@@ -78,6 +78,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | Primeiro teste do autor: a sexta precisa de mais movimento, o gesto precisa de um padrão estável e todo botão do sistema responde com algo sem sentido | Pedido do usuário; T010 a T012 |
 | 2026-12-28 | Final das 18h, chat, som e pausa aceitos, com a carta de demissão do computador e o botão "Responder" | Delegada; 591 testes e capturas conferidas; som só medido |
 | 2026-12-28 | A primeira derrota mostra a pista que ganhou; as outras, não | Delegada; o roteiro já dizia, e `telas.md` contradizia |
+| 2026-12-28 | Regras dos finais 3, 6 e 4 aceitas: a briga da ala só vem com a combinação, os três abrem um buraco no e-mail, e o cookie espanta o chefe por 10 s | Delegada; sem ela, o robô perdia muito mais no final 1 |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

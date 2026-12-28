@@ -103,6 +103,21 @@ namespace SegueEmAnexo
             return -1;
         }
 
+        /// <summary>Cola de volta uma palavra queimada: a do primeiro buraco livre.</summary>
+        /// <returns>Qual, ou -1 se não havia.</returns>
+        internal int Colar()
+        {
+            for (var i = 0; i < _palavras.Length; i++)
+            {
+                if (!_palavras[i].Livre) continue;
+                _palavras[i].Queimada = false;
+                _palavras[i].Letras = _palavras[i].Texto.Length;
+                Versao++;
+                return i;
+            }
+            return -1;
+        }
+
         /// <summary>A peça ocupa o maior buraco livre: palavras queimadas uma ao lado da outra. No empate, o primeiro.</summary>
         internal bool Por(int peca)
         {

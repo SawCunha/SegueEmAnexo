@@ -60,6 +60,7 @@ namespace SegueEmAnexo
             var finais = dados.Finais.Todos;
             _pecas = new Peca[finais.Count];
             _feitos = new bool[finais.Count][];
+            _aprontou = new bool[finais.Count];
             for (var i = 0; i < finais.Count; i++)
             {
                 _pecas[i] = new Peca(finais[i], i);
@@ -203,14 +204,17 @@ namespace SegueEmAnexo
             {
                 Mesa.PassarIcones(Passo);
                 Mesa.Dancar(Passo);
+                Mesa.Desempurrar(Passo);
+                PassarOFarelo();
                 PassarADistracao();
                 foreach (var caos in _caos)
                     if (caos.Aberto) caos.Passar(Passo);
+                    else caos.Esperar(Passo);
                 PassarPecas();
             }
             if (Anda(ParteDaPartida.Fogo)) _fogo.Passar(Passo);
             ContarOsAbertos();
-            if (Anda(ParteDaPartida.Travamento) && _distracao <= 0) _travamento.Subir(CaosAbertos, Passo);
+            if (Anda(ParteDaPartida.Travamento) && _distracao <= 0) _travamento.Subir(CaosAbertos, Passo, AvisosAbafados);
             if (_travamento.Cheio) Acabar(Desfecho.Derrota);
             else if (Hora >= _numeros.Sexta.Duracao) FecharODia();
             PassarAla(primeiro);
@@ -238,20 +242,26 @@ namespace SegueEmAnexo
                 Atualizacao.Apertar(); // na senha, é uma tentativa; na espera, nada
                 return;
             }
-            if (!Aceita(ComandoDaMesa.Escrever)) return;
+            if (Aceita(ComandoDaMesa.Escrever)) PorLetra();
+        }
+
+        /// <returns>Falso se não coube.</returns>
+        private bool PorLetra()
+        {
             foreach (var caos in _caos)
                 if (caos.Aberto && caos.ImpedeDeEscrever)
                 {
                     _diario.Contar(Aconteceu.NaoEscreveu);
-                    return;
+                    return false;
                 }
             if (!Email.Escrever(out var completou))
             {
                 _diario.Contar(Aconteceu.NaoEscreveu);
-                return;
+                return false;
             }
             _diario.Contar(Aconteceu.Escreveu);
             if (completou >= 0) FurarOEmail();
+            return true;
         }
 
         private void PassarAtualizacao()
@@ -283,7 +293,8 @@ namespace SegueEmAnexo
                 _diario.Contar(Aconteceu.FeriadoNaoVingou);
             }
             if (_avisosDeHora < n.AvisosDeHora.Count && Relogio >= n.AvisosDeHora[_avisosDeHora]) _diario.Contar(Aconteceu.DeuHora, valor: n.AvisosDeHora[_avisosDeHora++]);
-            if (Hora < _proximaPergunta || AlaFora) return;
+            ConferirConsequencias();
+            if (Hora < _proximaPergunta || AlaFora || AlaOffline) return;
             if (_perguntaNoAr) ToezimIgnorado++;
             _perguntaNoAr = true;
             _proximaPergunta = Hora + n.EntrePerguntas;
@@ -299,8 +310,14 @@ namespace SegueEmAnexo
         private void ContarOsAbertos()
         {
             CaosAbertos = 0;
+            AlaOffline = AvisosAbafados = false;
             foreach (var caos in _caos)
-                if (caos.Aberto) CaosAbertos++;
+            {
+                if (!caos.Aberto) continue;
+                CaosAbertos++;
+                AlaOffline |= caos.DeixaAAlaOffline;
+                AvisosAbafados |= caos.AbafaOsAvisos;
+            }
         }
 
         // ---------------------------------------------------------------- o fim

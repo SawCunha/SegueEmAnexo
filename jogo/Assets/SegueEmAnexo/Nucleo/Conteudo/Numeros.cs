@@ -42,6 +42,7 @@ namespace SegueEmAnexo
             Exigir(Fogo.PassaEm > 0 && Fogo.PorPalavra > 0, "confira \"fogo\"");
             Exigir(Mao.Janela > 0 && Mao.Limiar > 0, "confira \"mao\"");
             Exigir(Mao.Calmo > 0 && Mao.Calmo < Mao.Limiar && Mao.Limiar <= Mao.Claro && Mao.Acalma > 0 && Mao.Firmeza > 0, "confira \"mao\": calmo < limiar <= claro");
+            Exigir(Mesa.VoltaDoEmpurrao > 0, "confira \"mesa\"");
             Exigir(Voo.Raio > 0 && Voo.Volta > 0 && Voo.DuracaoMaxima > 0, "confira \"voo\"");
             var ids = new HashSet<string>();
             foreach (var icone in Icones)
@@ -61,8 +62,8 @@ namespace SegueEmAnexo
                 foreach (var vizinha in janela.Vizinhas) Exigir(Janela(vizinha) != null, $"janela \"{janela.Id}\": a vizinha \"{vizinha}\" não existe");
             foreach (var icone in Icones)
             {
-                if (icone.Uso != null) Conferir(icone, icone.Uso, EfeitoDoIcone.Distrai);
-                foreach (var efeito in icone.Arremesso) Conferir(icone, efeito, EfeitoDoIcone.ApagaPalavras, EfeitoDoIcone.EspalhaFogo, EfeitoDoIcone.Grita);
+                if (icone.Uso != null) Conferir(icone, icone.Uso, EfeitoDoIcone.Distrai, EfeitoDoIcone.Cola);
+                foreach (var efeito in icone.Arremesso) Conferir(icone, efeito, EfeitoDoIcone.ApagaPalavras, EfeitoDoIcone.EspalhaFogo, EfeitoDoIcone.Grita, EfeitoDoIcone.Digita);
             }
             Exigir(Janela(Alvo.Email) != null, "falta a janela do e-mail");
             Exigir(Janela(Alvo.Camera) != null, "falta a janela da câmera");
@@ -73,6 +74,7 @@ namespace SegueEmAnexo
             Exigir(ExisteAlvo(efeito.Em), $"ícone \"{icone.Id}\": o alvo \"{efeito.Em}\" não existe");
             Exigir(Array.IndexOf(podem, efeito.Efeito) >= 0, $"ícone \"{icone.Id}\": {efeito.Efeito} não vale aqui");
             Exigir(efeito.Efeito != EfeitoDoIcone.Grita || efeito.Quem?.Count > 0, $"ícone \"{icone.Id}\": falta quem grita");
+            Exigir(efeito.Efeito != EfeitoDoIcone.Digita || efeito.Quantas > 0 && efeito.PorSegundo > 0, $"ícone \"{icone.Id}\": confira \"quantas\" e \"porSegundo\"");
         }
 
         /// <summary>Uma janela, um lugar ou um dos alvos que mudam durante a sexta.</summary>
@@ -176,6 +178,8 @@ namespace SegueEmAnexo
         public float PecaAltura { get; set; }
         public float PecaDeY { get; set; }
         public float PecaAteY { get; set; }
+        /// <summary>Em pixels por segundo: a pressa das janelas de voltar ao lugar, quando ninguém mais as empurra.</summary>
+        public float VoltaDoEmpurrao { get; set; }
     }
 
     public sealed class NumerosDaDanca
@@ -206,7 +210,7 @@ namespace SegueEmAnexo
         public float Escala { get; set; }
     }
 
-    public enum EfeitoDoIcone { Nenhum, Distrai, ApagaPalavras, EspalhaFogo, Grita }
+    public enum EfeitoDoIcone { Nenhum, Distrai, ApagaPalavras, EspalhaFogo, Grita, Cola, Digita }
 
     /// <summary>O que um ícone faz num alvo, fora das combinações e dos caos.</summary>
     public sealed class EfeitoNoAlvo
@@ -214,6 +218,7 @@ namespace SegueEmAnexo
         public string Em { get; set; }
         public EfeitoDoIcone Efeito { get; set; }
         public int Quantas { get; set; }
+        public float PorSegundo { get; set; }
         /// <summary>Quem pode começar a gritar no chat.</summary>
         public List<string> Quem { get; set; }
     }

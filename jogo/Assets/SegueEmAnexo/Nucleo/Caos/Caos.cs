@@ -29,6 +29,12 @@ namespace SegueEmAnexo
         internal bool JaAbriu { get; private set; }
         internal virtual bool PodeAbrir => !Aberto;
         internal virtual bool ImpedeDeEscrever => false;
+        /// <summary>Os colegas ficam offline.</summary>
+        internal virtual bool DeixaAAlaOffline => false;
+        /// <summary>Os avisos da barra não se ouvem.</summary>
+        internal virtual bool AbafaOsAvisos => false;
+        /// <summary>Resolver agora conta, e alivia a barra.</summary>
+        internal virtual bool ValeAlivio => true;
 
         internal void Abrir()
         {
@@ -52,6 +58,9 @@ namespace SegueEmAnexo
             AbertoHa += dt;
             AoPassar(dt);
         }
+
+        /// <summary>Um passo com ele fechado.</summary>
+        internal virtual void Esperar(float dt) { }
 
         internal virtual bool Serve(string icone, in Alvo alvo)
         {

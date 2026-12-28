@@ -172,7 +172,7 @@ namespace SegueEmAnexo
             for (var i = _pecas.Length - 1; i >= 0; i--)
             {
                 var peca = _pecas[i];
-                if (peca.Estado != EstadoDaPeca.Solta || !AreaDa(peca).Contem(x, y)) continue;
+                if (peca.Estado != EstadoDaPeca.Solta || peca.Enterrada || !AreaDa(peca).Contem(x, y)) continue;
                 _peca = peca;
                 _pegaX = peca.X - x;
                 _pegaY = peca.Y - y;
@@ -188,8 +188,8 @@ namespace SegueEmAnexo
                 {
                     TrazerParaFrente(janela);
                     if (!janela.NoTitulo(x, y)) return;
-                    // Na mão ela não dança: fica onde estava e segue o ponteiro.
-                    var area = janela.Area;
+                    // Na mão ela não dança: fica onde estava e segue o ponteiro. O empurrão continua somado à parte.
+                    var area = janela.NoLugar;
                     janela.X = area.X;
                     janela.Y = area.Y;
                     janela.BalancoX = janela.BalancoY = janela.Embalo = 0;
@@ -339,6 +339,7 @@ namespace SegueEmAnexo
 
         internal void Abrir(JanelaDaMesa janela)
         {
+            if (!janela.Aberta) janela.EmpurraoX = janela.EmpurraoY = 0;
             janela.Aberta = true;
             Caber(janela);
             TrazerParaFrente(janela);

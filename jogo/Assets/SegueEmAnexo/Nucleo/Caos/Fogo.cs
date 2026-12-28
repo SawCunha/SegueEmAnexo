@@ -111,11 +111,13 @@ namespace SegueEmAnexo
         public float Pico { get; private set; }
         public bool Cheio => Valor >= 100;
 
-        public void Subir(int abertos, float dt)
+        /// <param name="abafado">Há barulho demais: os avisos se perdem.</param>
+        public void Subir(int abertos, float dt, bool abafado)
         {
             var antes = Valor;
             Valor = Math.Min(100, Valor + abertos * dt / _numeros.SegundosPorPonto);
             Pico = Math.Max(Pico, Valor);
+            if (abafado) return;
             foreach (var aviso in _numeros.Avisos)
                 if (antes < aviso && Valor >= aviso) _diario.Contar(Aconteceu.TravamentoSubiu, valor: aviso);
         }

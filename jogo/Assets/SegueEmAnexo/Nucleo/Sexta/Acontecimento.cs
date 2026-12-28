@@ -48,6 +48,9 @@ namespace SegueEmAnexo
         /// <summary>(Valor: a palavra, X, Y)</summary>
         PalavraQueimou,
 
+        /// <summary>A figurinha pôs uma palavra queimada de volta. (Icone, Alvo, Valor: a palavra, X, Y)</summary>
+        Colou,
+
         // Combinação e peça.
         /// <summary>A combinação de um final se completou. (Icone, Alvo, Valor: o final, X, Y)</summary>
         Combinou,
@@ -67,6 +70,9 @@ namespace SegueEmAnexo
         PecaPresa,
         /// <summary>O chefe levou, ou queimou. (Alvo: a peça, X, Y)</summary>
         PecaPerdida,
+
+        /// <summary>A hora em que o final já começa a aprontar, com a peça no e-mail; no 3, 17h58. (Alvo: a peça, Valor: o final)</summary>
+        Consequencia,
 
         // O dia.
         /// <summary>O relógio da barra passou desta hora. (Valor: 16 é 16h, 17,5 é 17h30)</summary>

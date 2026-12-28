@@ -62,14 +62,34 @@ namespace SegueEmAnexo
         /// <summary>De 0 a 1: quanto já entrou na dança. Na mão, ela para de dançar.</summary>
         internal float Embalo;
 
-        public Area Area => new Area(X + BalancoX, Y + BalancoY, Modelo.Largura, Modelo.Altura);
+        /// <summary>Quanto os caos já a empurraram. Volta a zero quando eles acabam.</summary>
+        public float EmpurraoX { get; internal set; }
+        public float EmpurraoY { get; internal set; }
+
+        /// <summary>Onde está e que tamanho tem agora.</summary>
+        public Area Area => new Area(X + BalancoX + EmpurraoX - _esquerda, Y + BalancoY + EmpurraoY - _cima, Modelo.Largura + _esquerda + _direita, Modelo.Altura + _cima + _baixo);
+        /// <summary>Onde estaria sem empurrão e sem crescer.</summary>
+        internal Area NoLugar => new Area(X + BalancoX, Y + BalancoY, Modelo.Largura, Modelo.Altura);
+
+        private float _esquerda, _cima, _direita, _baixo;
+
+        /// <summary>Estica cada lado na direção deste retângulo. Quanto: 0 é o tamanho de sempre, 1 é o retângulo inteiro.</summary>
+        internal void Crescer(in Area ate, float quanto)
+        {
+            float x = X + EmpurraoX, y = Y + EmpurraoY;
+            _esquerda = Math.Max(0, x - ate.X) * quanto;
+            _cima = Math.Max(0, y - ate.Y) * quanto;
+            _direita = Math.Max(0, ate.X + ate.Largura - x - Modelo.Largura) * quanto;
+            _baixo = Math.Max(0, ate.Y + ate.Altura - y - Modelo.Altura) * quanto;
+        }
+
         internal int Camada => Modelo.AoFundo ? 0 : Modelo.Copias > 1 ? 2 : 1;
-        internal bool NoTitulo(float x, float y) => new Area(X + BalancoX, Y + BalancoY, Modelo.Largura, Modelo.Titulo).Contem(x, y);
+        internal bool NoTitulo(float x, float y) => new Area(Area.X, Area.Y, Area.Largura, Modelo.Titulo).Contem(x, y);
 
         internal bool NoBotao(float x, float y)
         {
             var b = Modelo.Botao;
-            return b != null && new Area(X + BalancoX + b[0], Y + BalancoY + b[1], b[2], b[3]).Contem(x, y);
+            return b != null && new Area(Area.X + b[0], Area.Y + b[1], b[2], b[3]).Contem(x, y);
         }
     }
 
@@ -92,6 +112,8 @@ namespace SegueEmAnexo
         /// <summary>Presa com o clipe: o chefe não a leva mais.</summary>
         public bool Presa { get; internal set; }
         public bool NaMao { get; internal set; }
+        /// <summary>Embaixo de uma pilha: não dá para pegar.</summary>
+        public bool Enterrada { get; internal set; }
         /// <summary>O canto de cima, enquanto está solta.</summary>
         public float X { get; internal set; }
         public float Y { get; internal set; }

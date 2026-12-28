@@ -127,6 +127,21 @@ namespace SegueEmAnexo
             return false;
         }
 
+        /// <summary>Quantos caos empurram janelas agora.</summary>
+        internal int Empurroes;
+
+        /// <summary>Sem ninguém empurrando, as janelas voltam para onde estavam.</summary>
+        internal void Desempurrar(float dt)
+        {
+            if (Empurroes > 0) return;
+            var anda = _numeros.Mesa.VoltaDoEmpurrao * dt;
+            foreach (var janela in _janelas)
+            {
+                if (janela.EmpurraoX != 0) janela.EmpurraoX -= Entre(janela.EmpurraoX, -anda, anda);
+                if (janela.EmpurraoY != 0) janela.EmpurraoY -= Entre(janela.EmpurraoY, -anda, anda);
+            }
+        }
+
         /// <summary>As janelas dançam em par: vizinhas de lista giram em sentidos opostos.</summary>
         internal void Dancar(float dt)
         {

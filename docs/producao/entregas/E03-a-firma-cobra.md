@@ -10,7 +10,7 @@ Uma sexta mais cheia, com os finais 3, 6 e 4 além do 7 e do 1.
 
 ## Tarefas, em ordem
 1. T008 Regras dos finais 3, 6 e 4 (adiantada, em paralelo com a E01)
-2. Tela, arte e som desses finais (depende da T003 e da T004)
+2. T013 Tela, chat e som desses finais
 
 ## Fora desta entrega
 Com RH e os outros finais.

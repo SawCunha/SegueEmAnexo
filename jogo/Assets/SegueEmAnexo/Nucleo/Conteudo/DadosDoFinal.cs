@@ -22,6 +22,7 @@ namespace SegueEmAnexo
     public sealed class DadosDaPeca
     {
         public string Id { get; set; }
+        /// <summary>Uma janela ou, se sai na hora, também um lugar.</summary>
         public string SaiDe { get; set; }
         /// <summary>Segundos até sair, contados só enquanto a janela de onde sai está queimando. Zero: sai na hora.</summary>
         public float Demora { get; set; }
@@ -45,6 +46,10 @@ namespace SegueEmAnexo
         public int Teto { get; set; }
         public float PorSegundo { get; set; }
         public float Segundos { get; set; }
+        /// <summary>O retângulo que ele toma da tela, fora da faixa dos ícones: x, y, largura e altura.</summary>
+        public float[] Espaco { get; set; }
+        /// <summary>Quanto o chefe demora a voltar. Zero: resolver é de vez.</summary>
+        public float Volta { get; set; }
         public string Som { get; set; }
         public string Efeito { get; set; }
     }
@@ -65,6 +70,8 @@ namespace SegueEmAnexo
         public FechoDoFinal Fecha { get; set; }
         /// <summary>Quantas palavras a combinação já queima.</summary>
         public int FuraEmail { get; set; }
+        /// <summary>A hora do relógio em que a peça que está no e-mail apronta: 17,9667 é 17h58. Zero: só às 18h.</summary>
+        public float Consequencia { get; set; }
         public DadosDaPeca Peca { get; set; }
         public List<DadosDoCaos> Caos { get; set; }
         public TrocaDaCidinha Cidinha { get; set; }

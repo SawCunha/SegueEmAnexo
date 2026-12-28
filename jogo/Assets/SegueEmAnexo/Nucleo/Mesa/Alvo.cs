@@ -17,6 +17,8 @@ namespace SegueEmAnexo
         public float CentroY => Y + Altura / 2;
         public bool Contem(float x, float y) => x >= X && x < X + Largura && y >= Y && y < Y + Altura;
 
+        public bool Toca(in Area outra) => X < outra.X + outra.Largura && outra.X < X + Largura && Y < outra.Y + outra.Altura && outra.Y < Y + Altura;
+
         /// <summary>Um quadrado com este centro encosta aqui?</summary>
         public bool Encosta(float x, float y, float raio) => x + raio > X && x - raio < X + Largura && y + raio > Y && y - raio < Y + Altura;
     }

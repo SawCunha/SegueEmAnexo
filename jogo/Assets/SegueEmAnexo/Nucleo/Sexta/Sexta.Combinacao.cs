@@ -26,7 +26,7 @@ namespace SegueEmAnexo
             return false;
         }
 
-        bool IRegrasDaMesa.Serve(Icone icone, in Alvo alvo) => QuemResolve(icone, alvo) != null || Distrai(icone, alvo);
+        bool IRegrasDaMesa.Serve(Icone icone, in Alvo alvo) => QuemResolve(icone, alvo) != null || FazSozinho(icone, alvo);
 
         void IRegrasDaMesa.Pegou(Icone icone) => Contar(Aconteceu.Pegou, icone);
         void IRegrasDaMesa.Quicou(Icone icone) => Contar(Aconteceu.Quicou, icone);
@@ -37,11 +37,15 @@ namespace SegueEmAnexo
             if (!serve) Contar(Aconteceu.NaoServiu, icone, alvo);
             else if (QuemResolve(icone, alvo) is Caos caos)
             {
+                if (caos.ValeAlivio)
+                {
+                    Resolvidos++;
+                    _travamento.Aliviar();
+                }
                 caos.Resolver(alvo);
-                Resolvidos++;
-                _travamento.Aliviar();
                 _diario.Contar(Aconteceu.Resolveu, icone.Id, alvo.Id, caos.Id, 0, icone.X, icone.Y);
             }
+            else if (icone.Modelo.Uso.Efeito == EfeitoDoIcone.Cola) Colar(icone, alvo);
             else
             {
                 _distracao = _numeros.Sexta.Distracao;
@@ -106,7 +110,12 @@ namespace SegueEmAnexo
             return null;
         }
 
-        private bool Distrai(Icone icone, in Alvo alvo) => icone.Modelo.Uso != null && EsperaDoJogo <= 0 && alvo.Eh(icone.Modelo.Uso.Em);
+        // O uso que não depende de caos nenhum.
+        private bool FazSozinho(Icone icone, in Alvo alvo)
+        {
+            var uso = icone.Modelo.Uso;
+            return uso != null && alvo.Eh(uso.Em) && (uso.Efeito == EfeitoDoIcone.Cola ? Email.Buracos > 0 : EsperaDoJogo <= 0 && !AlaOffline);
+        }
 
         private void Estragar(EfeitoNoAlvo efeito, in Alvo alvo)
         {
@@ -117,6 +126,9 @@ namespace SegueEmAnexo
                     break;
                 case EfeitoDoIcone.EspalhaFogo:
                     _fogo.Espalhar(alvo.Janela);
+                    break;
+                case EfeitoDoIcone.Digita:
+                    Esfarelar(efeito);
                     break;
                 case EfeitoDoIcone.Grita:
                     QuemGrita = efeito.Quem[_enfeite.Inteiro(0, efeito.Quem.Count - 1)];
@@ -202,7 +214,7 @@ namespace SegueEmAnexo
 
         private void Sair(Peca peca)
         {
-            var janela = Mesa.Janela(peca.Final.Peca.SaiDe).Area;
+            var janela = OndeFica(peca.Final.Peca.SaiDe);
             float largura = _numeros.Mesa.PecaLargura, altura = _numeros.Mesa.PecaAltura;
             // A que queima nasce no meio da janela, dentro do fogo. A outra, logo acima, sem tampar o alvo.
             if (peca.Final.Peca.QueimaEm > 0) Mesa.Pousar(peca, janela.CentroX - largura / 2, janela.CentroY - altura / 2);

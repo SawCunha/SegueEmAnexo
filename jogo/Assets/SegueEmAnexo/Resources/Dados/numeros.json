@@ -52,7 +52,8 @@
     "pecaLargura": 420,
     "pecaAltura": 84,
     "pecaDeY": 44,
-    "pecaAteY": 920
+    "pecaAteY": 920,
+    "voltaDoEmpurrao": 900
   },
   "danca": {"amplitude": 85, "achatada": 0.6, "voltasPorSegundo": 0.16, "entrada": 0.6667},
   "conquistas": {

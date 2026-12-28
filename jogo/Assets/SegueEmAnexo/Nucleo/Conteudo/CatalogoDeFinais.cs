@@ -122,7 +122,8 @@ namespace SegueEmAnexo
                     _final.Peca = new DadosDaPeca();
                 }
                 Exigir(!string.IsNullOrEmpty(_final.Peca.Id), "peça sem id");
-                ExigirJanela(_final.Peca.SaiDe, "peça");
+                if (_final.Peca.Demora > 0 || !_numeros.TemLugar(_final.Peca.SaiDe)) ExigirJanela(_final.Peca.SaiDe, "peça");
+                Exigir(_final.Consequencia == 0 || _final.Consequencia > _numeros.Sexta.Abre && _final.Consequencia < _numeros.Sexta.Fecha, "a hora da consequência está fora do dia");
                 Exigir(_final.Peca.Demora <= 0 || _final.Caos.Any(c => c.Foco == _final.Peca.SaiDe), "a peça que demora pede um fogo na janela de onde sai");
                 Exigir(_final.Caos.Count > 0, "faltam os caos");
                 foreach (var caos in _final.Caos) Conferir(caos, true);
