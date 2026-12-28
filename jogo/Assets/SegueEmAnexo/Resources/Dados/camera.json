@@ -1,0 +1,307 @@
+{
+  "tempos": {
+    "descanso": 4,
+    "gestoDe": 6,
+    "gestoAte": 10,
+    "viradaDe": 45,
+    "viradaAte": 90,
+    "fumaca": 2.6,
+    "andar": 1.2,
+    "feriado": 3,
+    "fila": 0.3,
+    "passoAtras": 24,
+    "travou60": 60,
+    "travou85": 85,
+    "horaDaMimosa": 14,
+    "horaDaTarde": 16,
+    "horaDaNoite": 17.5,
+    "horaDeJuntar": 17,
+    "horaDeEncarar": 17.8333,
+    "escuroDaNoite": 0.35,
+    "escuroDoFeriado": 0.5,
+    "encosta": [-754, -12]
+  },
+  "mola": {"rigidez": 260, "amortecimento": 19, "rigidezCalma": 90},
+  "pontos": {"ceu": [142, 114], "porta": [1135, 240], "tv": [738, 82]},
+  "pessoas": {
+    "seu-tiao": {"atraso": 1.3, "borda": "esquerda", "olhos": [179, 302], "alcance": [7, 2.5], "topo": 320},
+    "toezim": {"atraso": 0, "borda": "esquerda", "olhos": [427, 214], "alcance": [6, 5], "topo": 385},
+    "minino": {"atraso": 0, "borda": "direita", "olhos": [752, 345], "alcance": [7, 8], "topo": 330},
+    "cidinha": {"atraso": 0, "borda": "direita", "olhos": [894, 279], "alcance": [5, 2.5], "topo": 370},
+    "mimosa": {"atraso": 0, "borda": "direita", "olhos": [530, 264], "alcance": [6, 2.5], "topo": 300},
+    "seu-geraldao": {"atraso": 0, "borda": "direita", "olhos": [1128, 254], "alcance": [6, 3], "topo": 300},
+    "cadeira-7": {"atraso": 0, "borda": "direita", "olhos": [1016, 327], "alcance": [4, 3], "topo": 330, "indiferente": true, "naoAnda": true}
+  },
+  "gestos": [
+    {"quem": "seu-tiao", "pose": "gole", "dura": 1.6},
+    {"quem": "toezim", "pose": "dedo", "dura": 1.5},
+    {"quem": "mimosa", "pose": "rumina", "dura": 3},
+    {"quem": "minino", "pose": "pisca", "dura": 0.8},
+    {"quem": "cidinha", "pose": "pisca", "dura": 0.8},
+    {"quem": "mimosa", "pose": "muuu", "dura": 1.2}
+  ],
+  "viradas": [{"quem": "cadeira-7", "pose": "tela", "dura": 1.2}, {"quem": "cadeira-7", "pose": "alegria", "dura": 1.2}],
+  "reacoes": [
+    {"quando": "errou", "prioridade": 4, "puxa": ["toezim"], "reserva": "minino", "fases": [{"dura": 1, "puxa": "tedio", "outros": "parado"}]},
+    {
+      "quando": "acertou",
+      "prioridade": 4,
+      "puxa": ["minino"],
+      "reserva": "toezim",
+      "aflige": true,
+      "balanca": true,
+      "fases": [{"dura": 1.6, "puxa": "susto", "outros": "acompanha", "poses": {"cidinha": "susto"}}]
+    },
+    {"quando": "resolveu", "prioridade": 4, "puxaOPior": true, "umDeCadaVez": 0.35, "fases": [{"dura": 1.5, "puxa": "alegria", "outros": "sorriso"}]},
+    {"quando": "pecaNoEmail", "prioridade": 4, "puxa": ["toezim"], "reserva": "minino", "fases": [{"dura": 2, "puxa": "alegria", "outros": "tela"}]},
+    {
+      "quando": "fogoNovo",
+      "prioridade": 5,
+      "puxa": ["minino"],
+      "aflige": true,
+      "fases": [{"dura": 2, "puxa": "fogoAlto", "outros": "acompanha", "poses": {"cidinha": "medo"}}]
+    },
+    {
+      "quando": "dejaVu",
+      "prioridade": 7,
+      "puxa": ["seu-tiao"],
+      "fases": [{"dura": 0.8, "puxa": "concorda", "outros": "repete"}, {"dura": 1.2, "puxa": "gole", "outros": "repete"}]
+    },
+    {"quando": "jogoNaTv", "prioridade": 3, "fases": [{"dura": 10, "outros": "acompanha", "olhar": "tv"}]},
+    {
+      "quando": "fimDaTarde",
+      "prioridade": 1,
+      "puxa": ["toezim"],
+      "fases": [{"dura": 3, "puxa": "junta", "outros": "acompanha", "olhar": "ceu", "olharDeQuemPuxa": "porta"}]
+    },
+    {"quando": "travou60", "prioridade": 1, "puxa": ["minino"], "repete": true, "fases": [{"dura": 2, "puxa": "pergunta"}, {"dura": 8}]},
+    {"quando": "travou85", "prioridade": 2, "fases": [{"outros": "tela"}]},
+    {"quando": "dezParaAsSeis", "prioridade": 2, "fases": [{"outros": "tela", "imovel": true}]},
+    {"quando": "iconeNoAr", "prioridade": 3, "sobra": 0.3, "fases": [{"outros": "acompanha"}]},
+    {"quando": "chefePuxa", "prioridade": 5, "puxa": ["seu-geraldao"], "fases": [{"puxa": "puxa", "outros": "finge"}]},
+    {
+      "quando": "fogoPerto",
+      "prioridade": 6,
+      "puxa": ["minino", "toezim"],
+      "aflige": true,
+      "fases": [{"puxa": "medo", "outros": "medo", "poses": {"cadeira-7": "medo", "seu-geraldao": "acompanha"}}]
+    },
+    {"quando": "telaApagada", "prioridade": 6, "fases": [{"outros": "acompanha"}]},
+    {"quando": "uaindows", "prioridade": 8, "fases": [{"dura": 1.6, "outros": "tela"}, {"outros": "tedio", "imovel": true}]},
+    {
+      "quando": "queijintosh",
+      "prioridade": 8,
+      "puxa": ["toezim"],
+      "fases": [{"dura": 1.6, "outros": "tela"}, {"dura": 3.4, "puxa": "exibe", "outros": "tedio", "poses": {"seu-tiao": "gole"}}, {"outros": "tedio"}]
+    },
+    {
+      "quando": "trenux",
+      "prioridade": 8,
+      "puxa": ["cidinha"],
+      "reserva": "minino",
+      "fases": [{"dura": 1.6, "outros": "tela"}, {"dura": 3, "puxa": "anotaTudo", "outros": "tedio"}, {"outros": "tedio"}]
+    },
+    {
+      "quando": "final9",
+      "prioridade": 9,
+      "saem": ["toezim", "mimosa", "minino", "cidinha", "seu-tiao"],
+      "fases": [{"dura": 3, "outros": "parado"}, {"outros": "parado", "poses": {"cadeira-7": "encostada"}, "imovel": true}]
+    },
+    {
+      "quando": "final21",
+      "prioridade": 9,
+      "puxa": ["toezim"],
+      "repete": true,
+      "fases": [{"dura": 2.4, "puxa": "digita", "outros": "acompanha", "olhar": "toezim"}, {"dura": 1.6, "puxa": "parou", "outros": "acompanha", "olhar": "toezim"}]
+    },
+    {"quando": "final22", "prioridade": 9, "naMesa": ["minino"], "fases": [{"outros": "acompanha", "olhar": "minino"}]},
+    {"quando": "final23", "prioridade": 9, "fases": [{"poses": {"seu-tiao": "parado"}}]},
+    {"quando": "final24", "prioridade": 9, "fases": [{"outros": "acompanha", "olhar": "cadeira-7", "imovel": true}]},
+    {
+      "quando": "final25",
+      "prioridade": 9,
+      "presentes": ["seu-tiao", "toezim", "minino", "cidinha", "mimosa", "cadeira-7"],
+      "fases": [{"outros": "tela", "imovel": true, "poses": {"seu-tiao": "emPe"}}]
+    }
+  ],
+  "poses": {
+    "seu-tiao": {
+      "parado": {"direcao": [0.5, 0.5]},
+      "acompanha": {"olhar": "coisa"},
+      "susto": {"olhar": "coisa", "pecas": {"olhos": "olhos_abertos"}, "giros": {"sobrancelhas": {"y": -9}}},
+      "alegria": {"olhar": "tela", "pecas": {"boca": "boca_alegria"}, "giros": {"sobrancelhas": {"y": -5}}},
+      "medo": {"olhar": "coisa", "mov": "esquenta", "giros": {"braco_D": {"r": -12, "x": -6}}},
+      "tedio": {"direcao": [0, 1], "mov": "cochila", "pecas": {"olhos": "olhos_fechados", "pupilas": null}, "giros": {"cabeca": {"r": 9}}},
+      "tela": {"olhar": "tela", "giros": {"sobrancelhas": {"y": -3}}},
+      "gole": {"olhar": "tela", "pecas": {"olhos": "olhos_base", "boca": "boca_gole", "braco_D": "braco_D_gole"}, "giros": {"cabeca": {"r": -5}}},
+      "sorriso": {"olhar": "tela", "pecas": {"boca": "boca_alegria"}, "giros": {"sobrancelhas": {"y": -5}}},
+      "finge": {"direcao": [0.5, 0.5]},
+      "concorda": {"olhar": "tela", "mov": "concorda", "pecas": {"boca": "boca_alegria"}},
+      "emPe": {"olhar": "tela", "pecas": {"bolo": "bolo", "plaquinha": null}, "giros": {"corpo": {"y": -38}}}
+    },
+    "toezim": {
+      "parado": {"direcao": [-0.3, 0.5], "pecas": {"braco_E": "braco_dedo", "boca": "boca_parado"}, "giros": {"cabeca": {"r": -3}}},
+      "acompanha": {"olhar": "coisa", "vira": true, "pecas": {"boca": "boca_reta"}, "giros": {"cabeca": {"r": -6}}},
+      "susto": {
+        "olhar": "coisa",
+        "pecas": {"olhos": "olhos_susto", "boca": "boca_o", "braco_E": "braco_alto"},
+        "giros": {"braco_D": {"r": 30}, "cabeca": {"r": -8}, "bone": {"y": -13, "r": -9}, "corpo": {"r": 5, "sy": 1.05}, "pupilas": {"sx": 0.7, "sy": 0.7}},
+        "grande": true
+      },
+      "alegria": {
+        "olhar": "tela",
+        "mov": "pula",
+        "pecas": {"olhos": "olhos_alegria", "pupilas": null, "boca": "boca_alegria", "braco_E": "braco_alto"},
+        "giros": {"braco_D": {"r": 118}, "cabeca": {"r": 5}},
+        "grande": true
+      },
+      "medo": {
+        "olhar": "coisa",
+        "mov": "treme",
+        "pecas": {"olhos": "olhos_susto", "boca": "boca_medo", "braco_E": "braco_alto"},
+        "giros": {"braco_D": {"r": 96}, "corpo": {"r": 6}, "cabeca": {"r": -6}, "pupilas": {"sx": 0.75, "sy": 0.75}},
+        "grande": true,
+        "sinal": {"peca": "susto", "dura": 0.7}
+      },
+      "tedio": {"direcao": [0.1, 1], "pecas": {"olhos": "olhos_tedio", "boca": "boca_reta"}, "giros": {"corpo": {"r": -3, "sy": 0.97}, "cabeca": {"r": -12}}},
+      "tela": {"olhar": "tela", "pecas": {"olhos": "olhos_base", "boca": "boca_reta"}, "giros": {"cabeca": {"r": 6, "sx": 1.06, "sy": 1.06}}},
+      "exibe": {
+        "olhar": "tela",
+        "mov": "mostra",
+        "pecas": {"olhos": "olhos_base", "boca": "boca_alegria", "braco_E": "braco_alto", "caneca_pro": "caneca_pro", "brilho": "brilho"},
+        "giros": {"braco_E": {"r": 12}, "caneca_pro": {"x": -8, "y": -92, "r": -12, "sx": 1.35, "sy": 1.35}, "corpo": {"r": -4}, "cabeca": {"r": 8}},
+        "grande": true
+      },
+      "sorriso": {"olhar": "tela", "pecas": {"boca": "boca_alegria"}, "giros": {"cabeca": {"r": 3}}},
+      "dedo": {"olhar": "tela", "mov": "acena", "pecas": {"braco_E": "braco_dedo", "boca": "boca_alegria"}, "giros": {"cabeca": {"r": 5}}},
+      "digita": {"direcao": [0.2, 1], "mov": "digita", "pecas": {"braco_E": "braco_peito", "boca": "boca_reta"}, "giros": {"cabeca": {"r": 7}}},
+      "parou": {"olhar": "tela", "pecas": {"braco_E": "braco_peito", "boca": "boca_o"}, "giros": {"cabeca": {"r": 2}}},
+      "junta": {"olhar": "tela", "pecas": {"braco_E": "braco_peito", "boca": "boca_parado"}, "giros": {"cabeca": {"r": 6}, "braco_D": {"r": -12}}},
+      "finge": {"direcao": [0.2, 1], "mov": "digita", "pecas": {"braco_E": "braco_peito", "boca": "boca_reta"}, "giros": {"cabeca": {"r": 7}}}
+    },
+    "minino": {
+      "parado": {"direcao": [0, 0.4], "pecas": {"boca": "boca_parado"}, "giros": {"fogo": {"sx": 0.5, "sy": 0.45}}},
+      "acompanha": {"olhar": "coisa", "vira": true, "pecas": {"boca": "boca_o"}, "giros": {"cabeca": {"r": -5}, "fogo": {"sx": 0.5, "sy": 0.5}}},
+      "susto": {
+        "olhar": "coisa",
+        "pecas": {"olhos": "olhos_susto", "boca": "boca_o", "braco_D": "braco_D_alto", "braco_E": "braco_E_alto"},
+        "giros": {"corpo": {"sy": 1.05}, "fogo": {"sx": 0.6, "sy": 1.05}, "pupilas": {"sx": 0.6, "sy": 0.6}},
+        "grande": true,
+        "sinal": {"peca": "susto", "dura": 0.7}
+      },
+      "alegria": {
+        "olhar": "tela",
+        "mov": "pula",
+        "pecas": {"olhos": "olhos_alegria", "pupilas": null, "boca": "boca_alegria", "braco_D": "braco_D_alto", "braco_E": "braco_E_alto"},
+        "giros": {"fogo": {"sx": 0.35, "sy": 0.3}},
+        "grande": true
+      },
+      "medo": {
+        "olhar": "coisa",
+        "mov": "corre",
+        "pecas": {"olhos": "olhos_susto", "boca": "boca_grito", "braco_D": "braco_D_alto", "braco_E": "braco_E_alto"},
+        "giros": {"fogo": {"sx": 1.25, "sy": 1.35}, "pupilas": {"sx": 0.7, "sy": 0.7}},
+        "grande": true
+      },
+      "tedio": {
+        "direcao": [0, 1],
+        "mov": "cochila",
+        "pecas": {"olhos": "olhos_dormindo", "pupilas": null, "boca": "boca_dormindo"},
+        "giros": {"cabeca": {"r": 13, "y": 6}, "fogo": {"sx": 0.4, "sy": 0.3}},
+        "sinal": {"peca": "zzz", "x": -92, "y": 44, "espera": 0.8}
+      },
+      "tela": {"olhar": "tela", "pecas": {"olhos": "olhos_base", "boca": "boca_reta"}, "giros": {"cabeca": {"sx": 1.05, "sy": 1.05}, "fogo": {"sx": 0.45, "sy": 0.4}}},
+      "pergunta": {
+        "olhar": "tela",
+        "pecas": {"olhos": "olhos_base", "boca": "boca_medo", "braco_E": "braco_E_dedo"},
+        "giros": {"fogo": {"sx": 1, "sy": 1}},
+        "sinal": {"peca": "suor", "x": -58, "y": 120}
+      },
+      "sorriso": {"olhar": "tela", "pecas": {"boca": "boca_alegria"}, "giros": {"fogo": {"sx": 0.4, "sy": 0.35}}},
+      "fogoAlto": {"olhar": "coisa", "pecas": {"boca": "boca_o"}, "giros": {"cabeca": {"r": -5}, "fogo": {"sx": 1.05, "sy": 1.15}}, "vira": true},
+      "pisca": {"direcao": [0, 0.4], "mov": "pisca", "pecas": {"boca": "boca_parado"}, "giros": {"fogo": {"sx": 0.5, "sy": 0.45}}},
+      "finge": {"direcao": [0, 1], "pecas": {"boca": "boca_reta"}, "giros": {"cabeca": {"r": 4, "y": 3}, "fogo": {"sx": 0.45, "sy": 0.4}}},
+      "anotaTudo": {"direcao": [0.3, 1], "mov": "anotaRapido", "pecas": {"boca": "boca_o", "braco_E": "braco_E_dedo"}, "giros": {"cabeca": {"r": 6}, "fogo": {"sx": 0.7, "sy": 0.8}}}
+    },
+    "cidinha": {
+      "parado": {"direcao": [-0.4, 1], "mov": "anota", "pecas": {"boca": "boca_parado"}, "giros": {"cabeca": {"r": -6}}},
+      "acompanha": {"olhar": "coisa", "vira": true, "pecas": {"boca": "boca_reta", "braco_E": "braco_E_baixo"}, "giros": {"cabeca": {"r": -4}}},
+      "susto": {
+        "olhar": "coisa",
+        "pecas": {"olhos": "olhos_susto", "boca": "boca_o", "braco_E": "braco_E_rosto"},
+        "giros": {"cabeca": {"r": 5}, "cabelo_tras": {"sy": 1.05}, "pupilas": {"sx": 0.75, "sy": 0.75}},
+        "grande": true
+      },
+      "alegria": {
+        "olhar": "tela",
+        "mov": "acena",
+        "pecas": {"olhos": "olhos_alegria", "pupilas": null, "boca": "boca_alegria", "braco_E": "braco_E_aceno"},
+        "giros": {"cabeca": {"r": 5}},
+        "grande": true
+      },
+      "medo": {
+        "olhar": "coisa",
+        "mov": "anotaRapido",
+        "pecas": {"olhos": "olhos_susto", "boca": "boca_reta", "braco_E": "braco_E_anota"},
+        "giros": {"cabeca": {"r": -8}, "corpo": {"r": -2}}
+      },
+      "tedio": {"direcao": [0, 1], "pecas": {"olhos": "olhos_tedio", "boca": "boca_reta", "braco_E": "braco_E_rosto"}, "giros": {"cabeca": {"r": 9}}},
+      "tela": {"olhar": "tela", "pecas": {"olhos": "olhos_base", "boca": "boca_reta", "braco_E": "braco_E_baixo"}, "giros": {"cabeca": {"sx": 1.05, "sy": 1.05}}},
+      "sorriso": {"olhar": "tela", "pecas": {"boca": "boca_alegria", "braco_E": "braco_E_baixo"}, "giros": {"cabeca": {"r": 3}}},
+      "pisca": {"direcao": [-0.4, 1], "mov": "pisca", "pecas": {"boca": "boca_parado"}, "giros": {"cabeca": {"r": -6}}},
+      "anotaTudo": {"direcao": [-0.2, 1], "mov": "anotaRapido", "pecas": {"boca": "boca_o", "braco_E": "braco_E_anota"}, "giros": {"cabeca": {"r": -10}}},
+      "finge": {"direcao": [-0.4, 1], "mov": "anota", "pecas": {"boca": "boca_parado"}, "giros": {"cabeca": {"r": -6}}}
+    },
+    "mimosa": {
+      "parado": {"direcao": [-0.4, 0.3], "mov": "mastiga"},
+      "acompanha": {"olhar": "coisa", "vira": true, "mov": "mastiga", "giros": {"cabeca": {"r": -3}}},
+      "susto": {"olhar": "coisa", "pecas": {"olhos": "olhos_abertos"}, "giros": {"cabeca": {"r": -5, "y": -6}}},
+      "alegria": {"olhar": "tela", "mov": "mastiga", "pecas": {"olhos": "olhos_fechados", "pupilas": null}, "giros": {"cabeca": {"r": 4}}},
+      "medo": {"olhar": "coisa", "mov": "mastiga", "giros": {"cabeca": {"r": 6}}},
+      "tedio": {"direcao": [0, 1], "mov": "mastiga", "pecas": {"olhos": "olhos_fechados", "pupilas": null}},
+      "tela": {"olhar": "tela", "pecas": {"olhos": "olhos_base"}, "giros": {"cabeca": {"sx": 1.05, "sy": 1.05}}},
+      "muuu": {"olhar": "tela", "pecas": {"olhos": "olhos_base", "boca": "boca_muuu", "samambaia": null}, "giros": {"cabeca": {"r": 8, "y": -8}}},
+      "sorriso": {"olhar": "tela", "mov": "mastiga", "pecas": {"olhos": "olhos_fechados", "pupilas": null}, "giros": {"cabeca": {"r": 4}}},
+      "finge": {"direcao": [-0.4, 0.3], "mov": "mastiga"},
+      "rumina": {"direcao": [-0.4, 0.3], "mov": "mastiga", "pecas": {"boca": "boca_rumina"}}
+    },
+    "seu-geraldao": {
+      "parado": {"olhar": "tela", "pecas": {"olhos": "olhos_base", "boca": "boca_manda", "braco_E": "braco_E_baixo"}},
+      "acompanha": {"olhar": "coisa", "pecas": {"braco_E": "braco_E_baixo"}},
+      "susto": {
+        "olhar": "coisa",
+        "pecas": {"olhos": "olhos_susto", "sobrancelhas": "sobrancelhas_medo", "boca": "boca_o", "braco_E": "braco_E_baixo"},
+        "giros": {"corpo": {"sy": 1.05}, "pupilas": {"sx": 0.7, "sy": 0.7}},
+        "grande": true
+      },
+      "alegria": {"olhar": "tela", "pecas": {"olhos": "olhos_alegria", "pupilas": null, "boca": "boca_alegria", "braco_E": "braco_E_baixo"}, "giros": {"cabeca": {"r": -5}}},
+      "medo": {
+        "olhar": "coisa",
+        "mov": "treme",
+        "pecas": {"olhos": "olhos_susto", "sobrancelhas": "sobrancelhas_medo", "boca": "boca_tremida", "braco_E": "braco_E_baixo"},
+        "giros": {"corpo": {"sy": 0.96}},
+        "grande": true
+      },
+      "tedio": {"direcao": [0, 1], "pecas": {"olhos": "olhos_base", "boca": "boca_tremida", "braco_E": "braco_E_baixo"}, "giros": {"cabeca": {"r": 8}}},
+      "tela": {"olhar": "tela", "pecas": {"olhos": "olhos_base", "braco_E": "braco_E_baixo"}, "giros": {"cabeca": {"sx": 1.05, "sy": 1.05}}},
+      "puxa": {
+        "direcao": [-1, 0.7],
+        "mov": "puxa",
+        "pecas": {"olhos": "olhos_base", "boca": "boca_manda", "braco_E": "braco_E_mouse"},
+        "giros": {"braco_E": {"y": -34}, "cabeca": {"r": -7}},
+        "grande": true
+      },
+      "sorriso": {"olhar": "tela", "pecas": {"boca": "boca_alegria", "braco_E": "braco_E_baixo"}}
+    },
+    "cadeira-7": {
+      "parado": {"olhar": "tela"},
+      "acompanha": {"olhar": "tela", "giros": {"encosto": {"r": -4}}},
+      "susto": {"olhar": "tela", "mov": "treme", "giros": {"encosto": {"r": 5}}},
+      "alegria": {"olhar": "tela", "pecas": {"encosto": "frente", "olhos": "olhos_base", "pupilas": "pupilas", "boca": "boca_alegria"}},
+      "medo": {"olhar": "tela", "mov": "treme"},
+      "tedio": {"olhar": "tela", "giros": {"encosto": {"r": 7}}},
+      "tela": {"olhar": "tela", "pecas": {"encosto": "frente", "olhos": "olhos_base", "pupilas": "pupilas", "boca": "boca_rancor"}},
+      "encostada": {"olhar": "tela", "giros": {"encosto": {"r": 9}, "assento": {"r": 4}}}
+    }
+  }
+}

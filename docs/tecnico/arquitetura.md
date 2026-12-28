@@ -147,7 +147,9 @@ Um lugar só decide, `DonoDaEntrada`, nesta ordem: **telas** (pausa, fim) → **
 2. `Ala` lê a fila no mesmo passo. Cada pessoa tem um **estado de base**, que sai da situação (calma, em chamas, fora, na mesa do jogador), e no máximo uma **reação** curta por cima.
 3. `Jogo/Ala` desenha o resultado no mesmo quadro. Não decide nada.
 
-**Reações ao mesmo tempo:** `camera.json` diz, por acontecimento, quem reage, a pose, a prioridade, a duração e o descanso. Por pessoa, vence a prioridade maior; empate fica com a que já está passando. Na câmera inteira, uma reação grande por vez, e os outros seguem na base. Quem perde é **descartado, não entra em fila**: reação atrasada não é ao vivo. Risco à peça e fogo vêm acima de piada.
+**Reações ao mesmo tempo:** `camera.json` diz, por acontecimento, quem reage, a pose, a prioridade, a duração e o descanso. Por pessoa, vence a prioridade maior; no empate, vale a mais nova. Na câmera inteira, uma reação grande por vez, e os outros seguem na base. Quem perde é **descartado, não entra em fila**: reação atrasada não é ao vivo. Risco à peça e fogo vêm acima de piada.
+
+**Já existe** em `Nucleo/Ala` e `Jogo/Ala`, com demonstração em `Prototipos/Ala`. Para ligar à partida: a cada passo, `ala.Passar(dt, situacao, fila)`, com a fila da sexta traduzida para `AcontecimentoDaAla`; a cada quadro, `camera.Mostrar(ala, dt)`. Falta somar `PecasDaAla.Caminhos()` ao carregamento, ligar as duas opções de conforto e desenhar na mesa quem estiver em `NaMesa`. Medido aqui, com RTX 5060: cerca de 0,25 ms por quadro.
 
 **Sair da câmera:** é a mesma pessoa mudando de lugar (`NaCamera`, `NaMesa`, `Fora`), nunca uma cópia. Finais 5, 10, 22 e 23 dependem disso.
 

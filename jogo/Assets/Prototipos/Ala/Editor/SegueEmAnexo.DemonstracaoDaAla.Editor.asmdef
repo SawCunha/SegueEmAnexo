@@ -1,0 +1,7 @@
+{
+  "name": "SegueEmAnexo.DemonstracaoDaAla.Editor",
+  "rootNamespace": "SegueEmAnexo",
+  "references": ["SegueEmAnexo.DemonstracaoDaAla"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}
