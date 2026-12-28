@@ -84,6 +84,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | As janelas da partida seguem as regras de um computador de verdade: clicou, vem para a frente e vira a ativa, inclusive o e-mail | Pedido do usuário; T014 |
 | 2026-12-28 | Ritmo novo aceito: primeiro caos aos 20 a 25 s, no máximo 14 s sem nada visível, e resolver alivia 4% em vez de 10%. Entra no jogo junto com os finais 3, 6 e 4 | Delegada; medido com robô nos cinco finais |
 | 2026-12-28 | Interrupção leve não move janela: a que espirra treme no lugar, e o ventilador só sopra papel | Delegada; o usuário achou confuso o que se move sozinho e quer o comportamento de um computador |
+| 2026-12-28 | A tela da partida é refeita como a de um PC, em `design/area-de-trabalho.md`: uma barra só embaixo, janelas livres por cima dos ícones, minimizar, maximizar e fechar de verdade. **Substitui** a faixa só dos ícones e a doca separada | Pedido do usuário; o desenho é delegado |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

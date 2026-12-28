@@ -8,3 +8,9 @@
 | "Quero todos os botões do sistema clicáveis, com funções fora de sentido ao tentar abrir" | Menus, "Começar", bolinhas e botões de janela eram só desenho | T012 |
 | Quer arrastar as janelas do sistema | Faltavam a atualização e o terminal | T009 |
 | "Quando a tela começa a se mover, os ícones ficam sobre as telas" | Na valsa, o e-mail passa por baixo das colunas de ícones | T009: a faixa dos ícones é só deles, e nenhuma janela entra nela |
+
+## Segunda versão, com botões e álbum
+| O que disse | Causa provável | O que muda |
+|---|---|---|
+| "A tela do computador deve ter o mesmo comportamento, não só ficar parecida: as telas, a prioridade delas quando clica" | Três camadas fixas de janela | T014 |
+| "O jogo ficou confuso, a tela toda tem que ser aproveitável como em um PC, revise ela por inteiro" | Três barras, faixa reservada, lugares fixos, objetos sem uso, avisos no mesmo canto. A faixa só dos ícones foi leitura errada nossa do primeiro teste | `area-de-trabalho.md`, T014 e T016 |

@@ -18,7 +18,8 @@ Do menu, "Jogar" abre uma sexta de 10 minutos no Sem RH. Dá para arremessar, de
 7. T010, T011 e T012: gesto estável, sexta mais agitada e botões sem sentido, do primeiro teste do autor
 8. T014 Janelas que se comportam como num computador de verdade
 9. T015 Desenhar as interrupções leves
-10. T006 Build de Linux e Windows, com roteiro automático
+10. T016 Área de trabalho nova
+11. T006 Build de Linux e Windows, com roteiro automático
 
 A câmera da ala e a atualização do sistema já existem ou estão chegando; a T003 as liga.
 

@@ -20,5 +20,8 @@ Clicar, arrastar e sobrepor janelas na partida funciona como em qualquer computa
 ## Contexto
 Pedido do usuário em 2026-12-28: "a tela do computador deve ter o mesmo comportamento, não só ficar parecido: as telas, a prioridade delas quando clica". Hoje há três camadas fixas (`JanelaDaMesa.Camada`), e as janelinhas dos botões ficam numa pilha à parte.
 
+## Ampliada em 2026-12-28
+Vale a tabela "Comportamento" de `docs/design/area-de-trabalho.md`: janela vai a qualquer lugar, por cima dos ícones; muda de tamanho; minimiza, maximiza e fecha de verdade.
+
 ## Fora desta tarefa
-Minimizar, maximizar e fechar, que são piada por pedido do usuário (T012). O teclado continua escrevendo o e-mail, qualquer que seja a janela ativa.
+O teclado continua escrevendo o e-mail, qualquer que seja a janela ativa.
