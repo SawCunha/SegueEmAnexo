@@ -1,0 +1,23 @@
+.tela { position: absolute; left: 0; top: 0; right: 0; bottom: 0; font-size: 26px; color: rgb(42, 23, 38); overflow: hidden; }
+.tela Label { margin: 0; padding: 0; }
+.camada { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.janela { position: absolute; left: 0; top: 0; }
+.titulo { position: absolute; left: 24px; top: 16px; height: 36px; font-size: 26px; }
+.titulo-claro { color: rgb(255, 245, 222); }
+.fechar { position: absolute; right: 22px; top: 12px; width: 40px; height: 40px; }
+.fechar:hover { opacity: 0.7; }
+.corpo { position: absolute; left: 26px; right: 30px; top: 72px; bottom: 24px; }
+.linha { font-size: 24px; white-space: nowrap; }
+.palavras { flex-direction: row; flex-wrap: wrap; font-size: 32px; }
+.tela .palavra { margin-right: 10px; margin-bottom: 18px; }
+.mensagem { flex-direction: row; margin-bottom: 8px; }
+.tela .bolha { flex-grow: 1; margin-left: 10px; padding: 6px 14px; font-size: 22px; }
+.icone { position: absolute; left: 0; top: 0; width: 150px; align-items: center; }
+.icone:hover { opacity: 0.85; }
+.tela .etiqueta { color: rgb(255, 245, 222); font-size: 22px; padding: 2px 10px; }
+.barra { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; flex-direction: row; align-items: center; color: rgb(255, 245, 222); padding-left: 20px; }
+.tela .barra Label { margin-right: 50px; }
+.trilho { width: 420px; height: 44px; margin-right: 20px; }
+.cheio { position: absolute; left: 6px; top: 6px; width: 408px; height: 32px; }
+.veu { background-color: rgba(20, 10, 24, 0.55); }
+.numeros { position: absolute; left: 8px; top: 4px; font-size: 20px; color: white; background-color: rgba(0, 0, 0, 0.7); }

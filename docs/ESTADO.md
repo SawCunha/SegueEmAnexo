@@ -69,10 +69,11 @@ versao_publicada: nenhuma
 | 2026-12-28 | E-mail com mais de um assunto: o espaço é o número de palavras do buraco que a peça ocupa; no empate, vale a mais recente | Delegada; fecha uma dúvida da arquitetura |
 | 2026-12-28 | Câmera da ala pronta e aceita, ainda sem partida para ligar. No empate de reações, vale a mais nova | Delegada; 54 testes novos e capturas comparadas com a arte |
 | 2026-12-28 | Regras da partida aceitas. A última página do final 7 leva 8 s de fogo para sair e para no meio se ele apagar; os números de dificuldade ficam como estão até dar para jogar | Delegada; 410 testes, sextas inteiras jogadas por um robô |
+| 2026-12-28 | UI Toolkit confirmado. Fogo em textura por janela, figurinhas em malha única e vídeo com `DSPTime` | Delegada; medidas em `tecnico/desempenho/RELATORIO.md` |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
-- UI Toolkit serve para o jogo final? O protótipo mostra.
+- UI Toolkit aguenta o PC mais fraco? Aqui, com RTX 5060, sobra muito. Falta medir com 4 GB e RX 580, onde a memória é o ponto apertado.
 - O ritmo depende dos tokens do Claude, sem horas fixas: o escopo se mede em tarefas, não em semanas.
 - Onde publicar, e se há data. A loja pode exigir declarar o uso de IA na arte.
 - A pista da primeira sexta (um ícone e o alvo piscam) basta? O teste com pessoas responde.

@@ -53,7 +53,8 @@ jogo/Assets/SegueEmAnexo/
 De trás para a frente: papel de parede · e-mail · outras janelas (cada uma com o próprio fogo) · avisos que se multiplicam · gente e bicho fora da câmera · peças · ícones · escuro do final 8 · barra de tarefas · atualização do sistema · conquista · telas (pausa, fim) · seta. O botão ⏸ sobe acima da atualização enquanto ela estiver aberta.
 
 - Mover é só `translate`, `rotate` e `scale`, com `UsageHints.DynamicTransform` posto antes de entrar no painel [doc]. Nunca `left`, `top` ou `width` por quadro: refazem o layout [doc].
-- Fogo: quadros de textura trocados, não `Painter2D` refeito a cada quadro, como faz o protótipo.
+- Fogo: quadros de textura trocados, dentro de cada janela. Figurinhas: uma malha só. Nunca `Painter2D` no que muda a cada quadro. Medido em `desempenho/RELATORIO.md`.
+- Mostrar e esconder pose ou camada: `scale` 0 e 1, não `visibility`, que cria memória e multiplica os desenhos. Lanterna em um elemento só.
 - Figurinha, aviso e crachá: elementos criados na carga e reusados.
 - Coordenada única de 1920×1080, para desenho e colisão. O tremor é só desenho. A valsa muda a posição de verdade, no núcleo; "Menos movimento" zera a amplitude, e o travamento continua igual.
 
@@ -181,7 +182,7 @@ Um lugar só decide, `DonoDaEntrada`, nesta ordem: **telas** (pausa, fim) → **
 
 ## Textos, vídeo, som e conquistas
 - **Textos:** `Dados/textos.pt-BR.json` para a interface e um por final. No UXML, `#chave`; no código, `Textos.De("chave")`. Chave sem texto aparece na tela e falha no teste. Só português: sem troca de idioma.
-- **Vídeo das 18h:** 1280×720, 24 quadros por segundo, 25 a 30 s, numa `RenderTexture` dentro da janela. O som é um `AudioSource`; o vídeo manda, e o som é acertado quando desvia mais de 0,12 s [TZ]. Pausa e pulo param os dois. `VideoTimeUpdateMode.DSPTime` promete essa sincronia [doc], mas não foi testado no Linux [?].
+- **Vídeo das 18h:** 1280×720, 24 ou 30 quadros por segundo, 25 a 30 s, numa `RenderTexture` dentro da janela. O som é um `AudioSource`, e a sincronia vem de `VideoTimeUpdateMode.DSPTime`: medido no Linux, até 29 ms de desvio e nenhum salto; o acerto de 0,12 s do TribunalZureta fazia o som saltar. Pausa e pulo param os dois. Falta testar no Windows [?].
 - **Legenda:** na interface, por cima do vídeo, com tempos no JSON do final, para corrigir texto e aumentar letra sem refazer o vídeo (PROPOSTA; muda como `arte.md` faz hoje). Tarja e carimbo continuam no vídeo.
 - **Se o vídeo falhar:** mostra a moldura e o texto do final. O final já está salvo.
 - **Efeitos** ouvem a fila de acontecimentos. Volumes: geral, música, efeitos e vídeos.
@@ -209,9 +210,9 @@ Metas são PROPOSTA, a medir num PC de 4 GB de RAM com RX 580. A placa sobra par
 
 | Medida | Meta | Pior cena | Medido em |
 |---|---|---|---|
-| Quadro, 99% deles | até 16,6 ms | a do teste acima | não medido |
-| CPU da tela (UI Toolkit) | até 8 ms | a mesma | não medido |
-| Câmera da ala | até 1 ms | 7 pessoas reagindo | não medido |
+| Quadro, 99% deles | até 17,5 ms a 60 | a do teste acima | 4,0 ms sem limite, com RTX 5060 |
+| CPU da tela (UI Toolkit) | até 8 ms | a mesma | 0,5 ms, com Ryzen 5 5500 |
+| Câmera da ala | até 1 ms | 7 pessoas reagindo | 0,1 a 0,4 ms |
 | `Sexta.Passar` | até 0,5 ms | todos os caos abertos | não medido |
 | Memória criada por quadro na partida | 0 B, fora de texto que mudou | a mesma | não medido |
 | RAM do jogo | até 700 MB, porque o sistema já ocupa boa parte dos 4 GB | vídeo aberto | não medido |

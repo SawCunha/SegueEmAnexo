@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Cena.uss" />
+    <ui:VisualElement name="tela" class="tela" />
+</ui:UXML>
