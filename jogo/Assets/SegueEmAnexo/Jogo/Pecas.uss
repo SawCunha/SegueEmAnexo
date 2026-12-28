@@ -1,0 +1,375 @@
+/* Gerado por jogo/Ferramentas/copia_arte.py, a partir de arte/interface/pecas/pecas.json. Não edite. */
+
+.botao {
+    background-image: url("Arte/Interface/botao_neutro_normal.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao:hover {
+    background-image: url("Arte/Interface/botao_neutro_sobre.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao:focus {
+    background-image: url("Arte/Interface/botao_neutro_foco.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao:active {
+    background-image: url("Arte/Interface/botao_neutro_apertado.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao.botao--desligado {
+    background-image: url("Arte/Interface/botao_neutro_indisponivel.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao--principal {
+    background-image: url("Arte/Interface/botao_principal_normal.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao--principal:hover {
+    background-image: url("Arte/Interface/botao_principal_sobre.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao--principal:focus {
+    background-image: url("Arte/Interface/botao_principal_foco.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao--principal:active {
+    background-image: url("Arte/Interface/botao_principal_apertado.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao--principal.botao--desligado {
+    background-image: url("Arte/Interface/botao_principal_indisponivel.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao--apagar {
+    background-image: url("Arte/Interface/botao_apagar_normal.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao--apagar:hover {
+    background-image: url("Arte/Interface/botao_apagar_sobre.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao--apagar:focus {
+    background-image: url("Arte/Interface/botao_apagar_foco.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao--apagar:active {
+    background-image: url("Arte/Interface/botao_apagar_apertado.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.botao--apagar.botao--desligado {
+    background-image: url("Arte/Interface/botao_apagar_indisponivel.png");
+    -unity-slice-left: 26;
+    -unity-slice-top: 26;
+    -unity-slice-right: 26;
+    -unity-slice-bottom: 31;
+    -unity-slice-scale: 1px;
+}
+
+.janela {
+    background-image: url("Arte/Interface/aviso_serio.png");
+    -unity-slice-left: 40;
+    -unity-slice-top: 70;
+    -unity-slice-right: 50;
+    -unity-slice-bottom: 52;
+    -unity-slice-scale: 1px;
+}
+
+.janela-x {
+    background-image: url("Arte/Interface/aviso_fechar_normal.png");
+}
+
+.janela-x:hover {
+    background-image: url("Arte/Interface/aviso_fechar_sobre.png");
+}
+
+.janela-x:active {
+    background-image: url("Arte/Interface/aviso_fechar_apertado.png");
+}
+
+.aba {
+    background-image: url("Arte/Interface/aba_normal.png");
+    -unity-slice-left: 18;
+    -unity-slice-top: 26;
+    -unity-slice-right: 18;
+    -unity-slice-bottom: 8;
+    -unity-slice-scale: 1px;
+}
+
+.aba:hover {
+    background-image: url("Arte/Interface/aba_sobre.png");
+    -unity-slice-left: 18;
+    -unity-slice-top: 26;
+    -unity-slice-right: 18;
+    -unity-slice-bottom: 8;
+    -unity-slice-scale: 1px;
+}
+
+.aba--ativa {
+    background-image: url("Arte/Interface/aba_ativa.png");
+    -unity-slice-left: 18;
+    -unity-slice-top: 26;
+    -unity-slice-right: 18;
+    -unity-slice-bottom: 8;
+    -unity-slice-scale: 1px;
+}
+
+.aba--ativa:hover {
+    background-image: url("Arte/Interface/aba_ativa.png");
+    -unity-slice-left: 18;
+    -unity-slice-top: 26;
+    -unity-slice-right: 18;
+    -unity-slice-bottom: 8;
+    -unity-slice-scale: 1px;
+}
+
+.deslizante-trilho {
+    background-image: url("Arte/Interface/deslizante_trilho.png");
+    -unity-slice-left: 12;
+    -unity-slice-top: 9;
+    -unity-slice-right: 12;
+    -unity-slice-bottom: 9;
+    -unity-slice-scale: 1px;
+}
+
+.deslizante-cheio {
+    background-image: url("Arte/Interface/deslizante_cheio.png");
+    -unity-slice-left: 12;
+    -unity-slice-top: 9;
+    -unity-slice-right: 12;
+    -unity-slice-bottom: 9;
+    -unity-slice-scale: 1px;
+}
+
+.deslizante-botao {
+    background-image: url("Arte/Interface/deslizante_botao_normal.png");
+}
+
+.deslizante:hover .deslizante-botao {
+    background-image: url("Arte/Interface/deslizante_botao_sobre.png");
+}
+
+.deslizante:focus .deslizante-botao {
+    background-image: url("Arte/Interface/deslizante_botao_foco.png");
+}
+
+.chave-desenho {
+    background-image: url("Arte/Interface/chave_desligado.png");
+}
+
+.chave--ligada .chave-desenho {
+    background-image: url("Arte/Interface/chave_ligado.png");
+}
+
+.chave:focus .chave-desenho {
+    background-image: url("Arte/Interface/chave_desligado_foco.png");
+}
+
+.chave--ligada:focus .chave-desenho {
+    background-image: url("Arte/Interface/chave_ligado_foco.png");
+}
+
+.seletor-valor {
+    background-image: url("Arte/Interface/lista_aberta.png");
+    -unity-slice-left: 14;
+    -unity-slice-top: 14;
+    -unity-slice-right: 14;
+    -unity-slice-bottom: 14;
+    -unity-slice-scale: 1px;
+}
+
+.seta-esquerda {
+    background-image: url("Arte/Interface/seta_esquerda_normal.png");
+}
+
+.seta-esquerda:hover {
+    background-image: url("Arte/Interface/seta_esquerda_sobre.png");
+}
+
+.seta-esquerda:active {
+    background-image: url("Arte/Interface/seta_esquerda_apertado.png");
+}
+
+.seta-direita {
+    background-image: url("Arte/Interface/seta_direita_normal.png");
+}
+
+.seta-direita:hover {
+    background-image: url("Arte/Interface/seta_direita_sobre.png");
+}
+
+.seta-direita:active {
+    background-image: url("Arte/Interface/seta_direita_apertado.png");
+}
+
+.foco {
+    background-image: url("Arte/Interface/foco.png");
+    -unity-slice-left: 28;
+    -unity-slice-top: 28;
+    -unity-slice-right: 28;
+    -unity-slice-bottom: 28;
+    -unity-slice-scale: 1px;
+}
+
+.caixa {
+    background-image: url("Arte/Interface/caixa_de_grupo.png");
+    -unity-slice-left: 14;
+    -unity-slice-top: 14;
+    -unity-slice-right: 14;
+    -unity-slice-bottom: 14;
+    -unity-slice-scale: 1px;
+}
+
+.etiqueta-nova {
+    background-image: url("Arte/Interface/etiqueta_nova.png");
+}
+
+.andamento {
+    background-image: url("Arte/Interface/andamento_trilho.png");
+    -unity-slice-left: 10;
+    -unity-slice-top: 11;
+    -unity-slice-right: 10;
+    -unity-slice-bottom: 11;
+    -unity-slice-scale: 1px;
+}
+
+.andamento-cheio {
+    background-image: url("Arte/Interface/andamento_cheio.png");
+    -unity-slice-left: 5;
+    -unity-slice-top: 0;
+    -unity-slice-right: 5;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 1px;
+}
+
+.rolagem-trilho, .unity-scroller--vertical > .unity-scroller__slider .unity-base-slider__tracker {
+    background-image: url("Arte/Interface/rolagem_trilho.png");
+    -unity-slice-left: 10;
+    -unity-slice-top: 12;
+    -unity-slice-right: 10;
+    -unity-slice-bottom: 12;
+    -unity-slice-scale: 1px;
+}
+
+.unity-scroller--vertical > .unity-scroller__slider .unity-base-slider__dragger {
+    background-image: url("Arte/Interface/rolagem_puxador.png");
+    -unity-slice-left: 10;
+    -unity-slice-top: 12;
+    -unity-slice-right: 10;
+    -unity-slice-bottom: 12;
+    -unity-slice-scale: 1px;
+}
+
+.barra {
+    background-image: url("Arte/Interface/barra_tarefas.png");
+    -unity-slice-left: 4;
+    -unity-slice-top: 8;
+    -unity-slice-right: 4;
+    -unity-slice-bottom: 8;
+    -unity-slice-scale: 1px;
+}
+
+.medalha--secreta {
+    background-image: url("Arte/Interface/medalha_secreta.png");
+}
+
+.medalha--comum {
+    background-image: url("Arte/Interface/medalha_comum.png");
+}
+
+.medalha--comum-apagada {
+    background-image: url("Arte/Interface/medalha_comum_apagada.png");
+}
+
+.medalha--incomum {
+    background-image: url("Arte/Interface/medalha_incomum.png");
+}
+
+.medalha--incomum-apagada {
+    background-image: url("Arte/Interface/medalha_incomum_apagada.png");
+}
+
+.medalha--rara {
+    background-image: url("Arte/Interface/medalha_rara.png");
+}
+
+.medalha--rara-apagada {
+    background-image: url("Arte/Interface/medalha_rara_apagada.png");
+}
+
+.medalha--muito_rara {
+    background-image: url("Arte/Interface/medalha_muito_rara.png");
+}
+
+.medalha--muito_rara-apagada {
+    background-image: url("Arte/Interface/medalha_muito_rara_apagada.png");
+}

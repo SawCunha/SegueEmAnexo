@@ -61,6 +61,8 @@ versao_publicada: nenhuma
 | 2026-12-28 | Câmera da ala, atualização do sistema e teste de desempenho começam antes do teste com pessoas, cada um em uma cópia do projeto | Pedido do usuário por três agentes de código; são as partes que não dependem do gesto |
 | 2026-12-28 | Vídeo do final 8 aprovado. O painel mostra o 67 antes do 68, e o silêncio do papel em branco fica | Delegada; quadros, som e duração conferidos por medida |
 | 2026-12-28 | Vídeo do final 9 aprovado; os dez do Sem RH estão prontos. O chefe fecha o notebook depois da revelação, e um computador lento se vira atrasado | Delegada; quadros, som e duração conferidos por medida |
+| 2026-12-28 | Base do jogo aceita: save, opções, abertura, menu, conquistas e tela azul. "Jogar" para numa tela provisória | Delegada; 227 testes EditMode e 17 PlayMode repetidos pela conversa principal. Windows não foi aberto |
+| 2026-12-28 | A tela azul usa IBM Plex Sans Light, não Selawik | Delegada; já está no jogo, com licença aberta, e afasta mais da tela real |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

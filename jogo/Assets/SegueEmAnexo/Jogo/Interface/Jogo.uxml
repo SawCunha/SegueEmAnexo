@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="Menu" src="Menu.uxml" />
+    <ui:Template name="Abertura" src="Abertura.uxml" />
+    <ui:Template name="Saves" src="Saves.uxml" />
+    <ui:Template name="Conquistas" src="Conquistas.uxml" />
+    <ui:Template name="Opcoes" src="Opcoes.uxml" />
+    <ui:Template name="Creditos" src="Creditos.uxml" />
+    <ui:Template name="Pergunta" src="Pergunta.uxml" />
+    <ui:Template name="Azul" src="Azul.uxml" />
+    <ui:Template name="Provisoria" src="Provisoria.uxml" />
+    <ui:VisualElement name="tela" class="tela">
+        <ui:Instance template="Menu" name="menu" class="camada" />
+        <ui:Instance template="Abertura" name="abertura" class="camada" />
+        <ui:Instance template="Saves" name="saves" class="camada" />
+        <ui:Instance template="Conquistas" name="conquistas" class="camada" />
+        <ui:Instance template="Opcoes" name="opcoes" class="camada" />
+        <ui:Instance template="Creditos" name="creditos" class="camada" />
+        <ui:Instance template="Pergunta" name="pergunta" class="camada" />
+        <ui:Instance template="Azul" name="azul" class="camada" />
+        <ui:Instance template="Provisoria" name="provisoria" class="camada" />
+    </ui:VisualElement>
+</ui:UXML>

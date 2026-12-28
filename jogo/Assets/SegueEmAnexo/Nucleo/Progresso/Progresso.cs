@@ -1,0 +1,182 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace SegueEmAnexo
+{
+    /// <summary>O que a tela de conquistas pode mostrar de uma delas. Numa escondida, só o id e o grupo.</summary>
+    public sealed class ConquistaNaTela
+    {
+        public string Id { get; internal set; }
+        public string Grupo { get; internal set; }
+        public string Simbolo { get; internal set; }
+        public Raridade Raridade { get; internal set; }
+        /// <summary>Secreta que ainda não saiu: nome, condição e raridade não aparecem.</summary>
+        public bool Escondida { get; internal set; }
+        /// <summary>A condição que não diz quantos finais existem.</summary>
+        public bool SemMeta { get; internal set; }
+        public DateTime? Data { get; internal set; }
+        public bool Nova { get; internal set; }
+        public long Feito { get; internal set; }
+        public long Meta { get; internal set; }
+
+        public bool Ganha => Data.HasValue;
+        /// <summary>De várias etapas, e sem segredo sobre quantas.</summary>
+        public bool TemAndamento => Meta > 1 && !Escondida && !SemMeta;
+    }
+
+    /// <summary>
+    /// Um save aberto: molduras, contadores e conquistas. Tudo que pode dar conquista passa por aqui e devolve as que saíram.
+    /// Não grava sozinho: quem muda chama <see cref="Gravar"/>.
+    /// </summary>
+    public sealed class Progresso
+    {
+        private readonly RepositorioDeSaves _saves;
+        private readonly FilaDeGravacao _fila;
+        private readonly CatalogoDeConquistas _catalogo;
+        private readonly Func<DateTime> _agora;
+        private readonly DadosDoSave _dados;
+
+        private Progresso(RepositorioDeSaves saves, FilaDeGravacao fila, CatalogoDeConquistas catalogo, int numero, Func<DateTime> agora)
+        {
+            _saves = saves;
+            _fila = fila;
+            _catalogo = catalogo;
+            _agora = agora;
+            Numero = numero;
+            var carga = saves.Carregar(numero);
+            _dados = carga.Dados;
+            Estado = carga.Estado;
+            Erro = carga.Erro;
+            PodeGravar = carga.PodeGravar;
+        }
+
+        public int Numero { get; }
+        /// <summary>Como o arquivo estava ao abrir.</summary>
+        public EstadoDoSave Estado { get; }
+        public string Erro { get; }
+        /// <summary>Falso para um save mais novo ou ilegível, que nunca é sobrescrito.</summary>
+        public bool PodeGravar { get; }
+
+        public int Molduras => _dados.Molduras.Values.Sum(m => m.Count);
+        public int MoldurasDe(Album album) => Metricas.Cheias(_dados, album);
+        public int ConquistasGanhas => _catalogo.Todas.Count(c => _dados.Conquistas.ContainsKey(c.Id));
+        public int ConquistasTotal => _catalogo.Todas.Count;
+        public bool JaJogou => _dados.JaJogou;
+        public Modo UltimoModo => _dados.UltimoModo;
+        public bool PastaAberta => _dados.PastaAberta;
+        public int Sextas => _dados.Sextas;
+        public IReadOnlyDictionary<string, int> Achados => _dados.Achados;
+        /// <summary>Número da sexta em que o pedido da padaria chega, ou nada.</summary>
+        public int? PedidoDaPadaria
+        {
+            get => _dados.PedidoDaPadaria;
+            set => _dados.PedidoDaPadaria = value;
+        }
+
+        public static Progresso Abrir(RepositorioDeSaves saves, FilaDeGravacao fila, CatalogoDeConquistas catalogo, int numero, Func<DateTime> agora)
+        {
+            fila.Esperar();
+            return new Progresso(saves, fila, catalogo, numero, agora);
+        }
+
+        /// <summary>O texto é montado agora; o disco fica para a fila.</summary>
+        /// <returns>O erro, ou null se gravou.</returns>
+        public Task<string> Gravar()
+        {
+            if (!PodeGravar) return Task.FromResult(Erro ?? "Este save não pode ser sobrescrito.");
+            var texto = RepositorioDeSaves.Escrever(_dados);
+            return _fila.Pedir(() => _saves.Gravar(Numero, texto));
+        }
+
+        public void ComecarPartida(Modo modo)
+        {
+            _dados.UltimoModo = modo;
+            _dados.JaJogou = true;
+        }
+
+        /// <summary>A sexta chegou ao fim, com ou sem final.</summary>
+        public void TerminarSexta() => _dados.Sextas++;
+
+        /// <summary>Enche a moldura do final. Rever um final não muda a data.</summary>
+        public IReadOnlyList<string> GuardarFinal(int final, Modo modo)
+        {
+            var album = Finais.AlbumDe(final, modo);
+            if (!_dados.Molduras.TryGetValue(album, out var molduras)) _dados.Molduras[album] = molduras = new Dictionary<int, Moldura>();
+            if (!molduras.ContainsKey(final)) molduras[final] = new Moldura { Data = _agora(), Nova = true };
+            return Conceder();
+        }
+
+        public IReadOnlyList<string> AbrirPasta()
+        {
+            _dados.PastaAberta = true;
+            return Conceder();
+        }
+
+        /// <summary>Um easter egg. Repetir não muda a sexta em que saiu.</summary>
+        public IReadOnlyList<string> GuardarAchado(string id)
+        {
+            if (!_dados.Achados.ContainsKey(id)) _dados.Achados[id] = _dados.Sextas + 1;
+            return Conceder();
+        }
+
+        public long Contador(string nome) => _dados.Contadores.TryGetValue(nome, out var valor) ? valor : 0;
+
+        public IReadOnlyList<string> Contar(string nome, long quantos = 1) => Definir(nome, Contador(nome) + quantos);
+
+        /// <summary>Para contagens que voltam a zero, como a de déjà vus seguidos.</summary>
+        public IReadOnlyList<string> Definir(string nome, long valor)
+        {
+            _dados.Contadores[nome] = Math.Max(0, valor);
+            return Conceder();
+        }
+
+        /// <summary>Algo que aconteceu agora e não fica contado, como acertar uma janela depois de quicar.</summary>
+        public IReadOnlyList<string> Registrar(string feito) => Conceder(feito);
+
+        /// <summary>Todas, na ordem dos dados. A tela agrupa por <see cref="ConquistaNaTela.Grupo"/>.</summary>
+        public IReadOnlyList<ConquistaNaTela> Conquistas() => _catalogo.Todas.Select(c =>
+        {
+            var ganha = _dados.Conquistas.TryGetValue(c.Id, out var dados);
+            return new ConquistaNaTela
+            {
+                Id = c.Id,
+                Grupo = c.Secreta ? CatalogoDeConquistas.GrupoDasSecretas : c.Grupo,
+                Simbolo = c.Simbolo,
+                Raridade = c.Raridade,
+                Escondida = c.Secreta && !ganha,
+                SemMeta = c.EsperaAPasta && !_dados.PastaAberta && !ganha,
+                Data = ganha ? dados.Data : (DateTime?)null,
+                Nova = ganha && dados.Nova,
+                Feito = ganha ? c.Meta : Math.Min(c.Meta, Metricas.Medir(c.Metrica, _dados)),
+                Meta = c.Meta
+            };
+        }).ToList();
+
+        /// <summary>A tela de conquistas foi vista. Devolve falso se não havia novas, e não é preciso gravar.</summary>
+        public bool VerConquistas()
+        {
+            var havia = false;
+            foreach (var ganha in _dados.Conquistas.Values)
+            {
+                havia |= ganha.Nova;
+                ganha.Nova = false;
+            }
+            return havia;
+        }
+
+        private IReadOnlyList<string> Conceder(string feito = null)
+        {
+            List<string> novas = null;
+            foreach (var c in _catalogo.Todas)
+            {
+                if (_dados.Conquistas.ContainsKey(c.Id)) continue;
+                if (Metricas.Medir(c.Metrica, _dados) < c.Meta && !(feito != null && Metricas.EhFeito(c.Metrica, feito))) continue;
+                _dados.Conquistas[c.Id] = new ConquistaGanha { Data = _agora(), Nova = true };
+                (novas ??= new List<string>()).Add(c.Id);
+            }
+            return novas ?? (IReadOnlyList<string>)Array.Empty<string>();
+        }
+    }
+}

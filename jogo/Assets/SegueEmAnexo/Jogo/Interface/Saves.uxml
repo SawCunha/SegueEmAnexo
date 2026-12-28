@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:jogo="SegueEmAnexo" editor-extension-mode="False">
+    <ui:VisualElement name="veu" class="veu" />
+    <ui:VisualElement name="janela" class="janela ">
+        <ui:Label text="#saves.titulo" picking-mode="Ignore" class="janela-titulo" />
+        <ui:Button name="fechar" focusable="false" class="janela-x" />
+        <ui:VisualElement name="corpo" class="janela-corpo">
+            <ui:VisualElement name="lista" class="saves-lista" />
+        </ui:VisualElement>
+        <ui:VisualElement name="rodape" class="janela-rodape">
+            <ui:Button name="voltar" text="#voltar" class="botao" />
+            <ui:VisualElement picking-mode="Ignore" class="cresce" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

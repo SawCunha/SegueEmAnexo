@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:jogo="SegueEmAnexo" editor-extension-mode="False">
+    <ui:VisualElement name="veu" class="veu" />
+    <ui:VisualElement name="janela" class="janela ">
+        <ui:Label text="#creditos.titulo" picking-mode="Ignore" class="janela-titulo" />
+        <ui:Button name="fechar" focusable="false" class="janela-x" />
+        <ui:VisualElement name="corpo" class="janela-corpo">
+            <ui:ScrollView name="rolo" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="AlwaysVisible" class="rolo">
+                <ui:Label text="#creditos.gente.titulo" class="grupo" />
+                <ui:Label text="#creditos.gente" class="creditos-texto" />
+                <ui:Label text="#creditos.ia.titulo" class="grupo" />
+                <ui:Label text="#creditos.ia" class="creditos-texto" />
+                <ui:Label text="#creditos.programas.titulo" class="grupo" />
+                <ui:Label text="#creditos.programas" class="creditos-texto" />
+                <ui:Label text="#creditos.fontes.titulo" class="grupo" />
+                <ui:Label text="#creditos.fontes" class="creditos-texto" />
+                <ui:Label text="#creditos.sons.titulo" class="grupo" />
+                <ui:Label text="#creditos.sons" class="creditos-texto" />
+                <ui:Label text="#creditos.codigo.titulo" class="grupo" />
+                <ui:Label text="#creditos.codigo" class="creditos-texto" />
+                <ui:Label text="#creditos.licencas" class="creditos-texto creditos-licencas" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:VisualElement name="rodape" class="janela-rodape">
+            <ui:Button name="voltar" text="#voltar" class="botao" />
+            <ui:VisualElement picking-mode="Ignore" class="cresce" />
+            <ui:Button name="rever" text="#creditos.rever" class="botao" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

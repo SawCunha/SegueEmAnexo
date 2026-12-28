@@ -127,7 +127,7 @@ Pedido do usuário: ao começar a jogar, uma tela **quase idêntica à tela azul
 | Porcentagem | 44 px, logo abaixo: "64% concluído". Sem barra |
 | Quadrado | 150 px, branco. Parece QR, mas **não é código**: tem o quadradão nos quatro cantos e o miolo forma um pão de queijo. Conferir com dois leitores de celular que nenhum lê |
 | Texto miúdo | 24 px, ao lado do quadrado, com o código de parada na última linha |
-| Fonte | **Selawik Light**, a substituta aberta da Segoe UI, licença SIL OFL 1.1. Reserva: **Open Sans Light**, também OFL 1.1. Conferir `ã ç é õ` e pôr a licença nos Créditos |
+| Fonte | Em uso: **IBM Plex Sans Light**, que o jogo já tem (decidido em 2026-12-28). Ideia original: **Selawik Light**, a substituta aberta da Segoe UI, licença SIL OFL 1.1. Reserva: **Open Sans Light**, também OFL 1.1. Conferir `ã ç é õ` e pôr a licença nos Créditos |
 
 **Textos aprovados.** Nenhuma frase é da Microsoft.
 - Frase da primeira partida: a do desenho acima.
@@ -187,7 +187,7 @@ Depois da derrota, "Outra sexta" passa pela azul rápida. As duas aparecem em se
 │   │      JOGAR       │             └───────────────────────┘ │
 │   └──────────────────┘              ┌ folhinha ┐             │
 │   [ Álbum        7 de 20 ]          │ 2026, um │  [NÃO É     │
-│   [ Conquistas  11 de 36 ]          │ ano      │   NADA]     │
+│   [ Conquistas  11 de 38 ]          │ ano      │   NADA]     │
 │   [ Opções               ]          │ tranquilo│             │
 │   [ Sair                 ]          └──────────┘             │
 │                                                              │
@@ -289,7 +289,7 @@ O total é "de 20" até a pasta aparecer, e só então "de 25", com a aba "NÃO 
 
 ### 3.7 Conquistas
 ```
-┌─ Conquistas ───────────────────────────── 11 de 36 ─────┐
+┌─ Conquistas ───────────────────────────── 11 de 38 ─────┐
 │ Finais                              ▲ │ Déjà vu · Rara   │
 │ (o) (o) (o) ( ) ( ) ( )             █ │ Refazer uma      │
 │ Déjà vu                             █ │ combinação já    │
@@ -300,7 +300,7 @@ O total é "de 20" até a pasta aparecer, e só então "de 25", com a aba "NÃO 
 │ [Voltar]                                                │
 └─────────────────────────────────────────────────────────┘
 ```
-Hoje são 36, em `conquistas.md`: 26 visíveis e 10 secretas.
+Hoje são 38, em `conquistas.md`: 26 visíveis e 12 secretas.
 
 | Tipo | Como aparece |
 |---|---|
@@ -312,7 +312,7 @@ Hoje são 36, em `conquistas.md`: 26 visíveis e 10 secretas.
 
 - As secretas ficam juntas, no grupo "Secretas", mesmo depois de ganhas. Se ficassem em "Finais", a contagem entregaria os extras.
 - **Conserto necessário em `conquistas.md`:** "Todos os finais" é visível e diz "Ver os 25 finais". Até a pasta aparecer, a tela deve dizer só "Ver todos os finais", sem barra nem número.
-- Vazia: "0 de 36" e a primeira medalha já selecionada, com a condição dela.
+- Vazia: "0 de 38" e a primeira medalha já selecionada, com a condição dela.
 - **Na partida:** aviso pequeno por 4 s, com símbolo e nome, num canto que não cobre o e-mail. Vários entram em fila.
 
 ### 3.8 Opções

@@ -1,0 +1,323 @@
+{
+ "cidinha": {
+  "escala": 1.0,
+  "pecas": [
+   {
+    "nome": "atras",
+    "x": -166.0,
+    "y": -867.0,
+    "largura": 332.0,
+    "altura": 404.0
+   },
+   {
+    "nome": "corpo",
+    "x": -162.0,
+    "y": -492.0,
+    "largura": 392.0,
+    "altura": 516.0
+   },
+   {
+    "nome": "cabeca",
+    "x": -166.0,
+    "y": -867.0,
+    "largura": 384.0,
+    "altura": 488.0
+   },
+   {
+    "nome": "olhos",
+    "x": -76.0,
+    "y": -557.0,
+    "largura": 144.0,
+    "altura": 60.0
+   },
+   {
+    "nome": "olhos_fechados",
+    "x": -77.0,
+    "y": -558.0,
+    "largura": 144.0,
+    "altura": 64.0
+   },
+   {
+    "nome": "oculos",
+    "x": -122.0,
+    "y": -591.0,
+    "largura": 236.0,
+    "altura": 108.0
+   },
+   {
+    "nome": "boca_0",
+    "x": -39.0,
+    "y": -478.0,
+    "largura": 72.0,
+    "altura": 36.0
+   },
+   {
+    "nome": "boca_1",
+    "x": -34.0,
+    "y": -476.0,
+    "largura": 64.0,
+    "altura": 36.0
+   },
+   {
+    "nome": "boca_2",
+    "x": -38.0,
+    "y": -481.0,
+    "largura": 72.0,
+    "altura": 52.0
+   },
+   {
+    "nome": "boca_3",
+    "x": -21.0,
+    "y": -479.0,
+    "largura": 36.0,
+    "altura": 44.0
+   }
+  ]
+ },
+ "ze": {
+  "escala": 1.5,
+  "pecas": [
+   {
+    "nome": "corpo",
+    "x": -93.33,
+    "y": -21.33,
+    "largura": 186.67,
+    "altura": 26.67
+   },
+   {
+    "nome": "braco_seis",
+    "x": -241.33,
+    "y": -446.67,
+    "largura": 184.0,
+    "altura": 208.0
+   },
+   {
+    "nome": "braco",
+    "x": 57.33,
+    "y": -445.33,
+    "largura": 184.0,
+    "altura": 208.0
+   },
+   {
+    "nome": "tronco",
+    "x": -92.67,
+    "y": -296.0,
+    "largura": 186.67,
+    "altura": 202.67
+   },
+   {
+    "nome": "cabeca",
+    "x": -148.67,
+    "y": -563.33,
+    "largura": 298.67,
+    "altura": 285.33
+   },
+   {
+    "nome": "olhos",
+    "x": -68.0,
+    "y": -430.0,
+    "largura": 136.0,
+    "altura": 32.0
+   },
+   {
+    "nome": "olhos_fechados",
+    "x": -68.0,
+    "y": -424.0,
+    "largura": 136.0,
+    "altura": 16.0
+   },
+   {
+    "nome": "boca_0",
+    "x": -49.33,
+    "y": -379.33,
+    "largura": 98.67,
+    "altura": 32.0
+   },
+   {
+    "nome": "boca_1",
+    "x": -50.67,
+    "y": -380.67,
+    "largura": 101.33,
+    "altura": 32.0
+   },
+   {
+    "nome": "boca_2",
+    "x": -54.67,
+    "y": -386.67,
+    "largura": 109.33,
+    "altura": 58.67
+   },
+   {
+    "nome": "boca_3",
+    "x": -17.33,
+    "y": -379.33,
+    "largura": 34.67,
+    "altura": 40.0
+   },
+   {
+    "nome": "microfone",
+    "x": 54.67,
+    "y": -385.33,
+    "largura": 82.67,
+    "altura": 90.67
+   }
+  ]
+ },
+ "minino": {
+  "escala": 1.2,
+  "pecas": [
+   {
+    "nome": "corpo",
+    "x": -170.83,
+    "y": -375.83,
+    "largura": 386.67,
+    "altura": 396.67
+   },
+   {
+    "nome": "torrado",
+    "x": -83.33,
+    "y": -670.83,
+    "largura": 166.67,
+    "altura": 130.0
+   },
+   {
+    "nome": "cabeca",
+    "x": -187.5,
+    "y": -589.17,
+    "largura": 376.67,
+    "altura": 300.0
+   },
+   {
+    "nome": "olhos",
+    "x": -99.17,
+    "y": -463.33,
+    "largura": 203.33,
+    "altura": 100.0
+   },
+   {
+    "nome": "olhos_fechados",
+    "x": -99.17,
+    "y": -415.0,
+    "largura": 200.0,
+    "altura": 26.67
+   },
+   {
+    "nome": "boca_0",
+    "x": -35.83,
+    "y": -351.67,
+    "largura": 73.33,
+    "altura": 20.0
+   },
+   {
+    "nome": "boca_1",
+    "x": -30.0,
+    "y": -355.0,
+    "largura": 63.33,
+    "altura": 33.33
+   },
+   {
+    "nome": "boca_2",
+    "x": -33.33,
+    "y": -360.0,
+    "largura": 70.0,
+    "altura": 53.33
+   },
+   {
+    "nome": "boca_3",
+    "x": -16.67,
+    "y": -357.5,
+    "largura": 36.67,
+    "altura": 43.33
+   },
+   {
+    "nome": "fumaca",
+    "x": -79.17,
+    "y": -60.0,
+    "largura": 146.67,
+    "altura": 113.33
+   }
+  ]
+ },
+ "geraldao": {
+  "escala": 1.1,
+  "pecas": [
+   {
+    "nome": "corpo",
+    "x": -284.55,
+    "y": -442.73,
+    "largura": 567.27,
+    "altura": 461.82
+   },
+   {
+    "nome": "bracos",
+    "x": -315.45,
+    "y": -392.73,
+    "largura": 629.09,
+    "altura": 261.82
+   },
+   {
+    "nome": "cabeca",
+    "x": -175.45,
+    "y": -771.82,
+    "largura": 356.36,
+    "altura": 381.82
+   },
+   {
+    "nome": "olhos",
+    "x": -90.0,
+    "y": -633.64,
+    "largura": 170.91,
+    "altura": 94.55
+   },
+   {
+    "nome": "olhos_fechados",
+    "x": -89.09,
+    "y": -633.64,
+    "largura": 170.91,
+    "altura": 98.18
+   },
+   {
+    "nome": "sobrancelhas",
+    "x": -100.91,
+    "y": -653.64,
+    "largura": 203.64,
+    "altura": 50.91
+   },
+   {
+    "nome": "boca_0",
+    "x": -53.64,
+    "y": -472.73,
+    "largura": 112.73,
+    "altura": 58.18
+   },
+   {
+    "nome": "boca_1",
+    "x": -42.73,
+    "y": -460.0,
+    "largura": 90.91,
+    "altura": 47.27
+   },
+   {
+    "nome": "boca_2",
+    "x": -47.27,
+    "y": -467.27,
+    "largura": 101.82,
+    "altura": 72.73
+   },
+   {
+    "nome": "boca_3",
+    "x": -23.64,
+    "y": -463.64,
+    "largura": 50.91,
+    "altura": 58.18
+   },
+   {
+    "nome": "bigode",
+    "x": -151.82,
+    "y": -580.91,
+    "largura": 305.45,
+    "altura": 141.82
+   }
+  ]
+ }
+}

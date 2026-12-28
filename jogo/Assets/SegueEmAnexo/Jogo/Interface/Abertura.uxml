@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="fundo" class="abertura-fundo" />
+    <ui:VisualElement name="video" picking-mode="Ignore" class="abertura-video" />
+    <ui:VisualElement name="avisos" picking-mode="Ignore" class="avisos">
+        <ui:VisualElement name="aviso-fundo" picking-mode="Ignore" class="aviso-fundo" />
+        <ui:VisualElement picking-mode="Ignore" class="palco">
+            <ui:VisualElement name="aviso-figura" picking-mode="Ignore" class="aviso-figura" />
+            <ui:VisualElement name="aviso-placa" picking-mode="Ignore" class="aviso-placa">
+                <ui:Label name="aviso-titulo" picking-mode="Ignore" class="aviso-titulo" />
+                <ui:Label name="aviso-texto" picking-mode="Ignore" class="aviso-texto" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="escuro" picking-mode="Ignore" class="abertura-escuro" />
+    <ui:Label name="abrindo" text="#abrindo" picking-mode="Ignore" class="abertura-abrindo" />
+    <ui:Label name="pular" text="#pular" picking-mode="Ignore" class="abertura-pular" />
+</ui:UXML>

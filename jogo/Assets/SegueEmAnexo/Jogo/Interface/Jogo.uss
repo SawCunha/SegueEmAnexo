@@ -1,0 +1,860 @@
+/* As telas fora da partida. As imagens das peças e as margens delas ficam em Pecas.uss, que é gerado. Medidas em 1920x1080. */
+@import url("../Pecas.uss");
+
+.tela {
+    --linha: #2a1726;
+    --papel: #fff6e0;
+    --cinzae: #5a5a66;
+    --noite: #26304f;
+    --destaque: #ffc928;
+    --t-comum: 28px;
+    --t-menor: 24px;
+    --t-titulo: 30px;
+    --t-barra: 26px;
+    --t-azul: 44px;
+    --t-carinha: 200px;
+    --t-aviso: 46px;
+    --fonte-titulo: url("../Fontes/IBMPlexSansCondensed-Bold.ttf");
+    --fonte-forte: url("../Fontes/IBMPlexSans-SemiBold.ttf");
+    --fonte-comum: url("../Fontes/IBMPlexSans-Medium.ttf");
+    --fonte-fina: url("../Fontes/IBMPlexSans-Light.ttf");
+    --fonte-aviso: url("../Fontes/Lato-Medium.ttf");
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #2a1726;
+    color: var(--linha);
+    font-size: var(--t-comum);
+    -unity-font-definition: var(--fonte-comum);
+}
+
+.texto-125 {
+    --t-comum: 35px;
+    --t-menor: 30px;
+    --t-titulo: 34px;
+    --t-barra: 32px;
+    --t-azul: 52px;
+    --t-carinha: 170px;
+    --t-aviso: 52px;
+}
+
+.texto-150 {
+    --t-comum: 42px;
+    --t-menor: 36px;
+    --t-titulo: 38px;
+    --t-barra: 34px;
+    --t-azul: 62px;
+    --t-carinha: 130px;
+    --t-aviso: 56px;
+}
+
+.tela Label {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.camada, .papel-de-parede, .veu, .avisos, .aviso-fundo, .abertura-fundo, .abertura-video, .abertura-escuro, .azul-fundo, .provisoria-fundo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.camada {
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Uma tela embaixo de outra fica desligada só para os comandos: não pode mudar de cara. */
+.camada:disabled, .camada:disabled * {
+    opacity: 1;
+}
+
+.palco {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1920px;
+    height: 1080px;
+    margin-left: -960px;
+    margin-top: -540px;
+}
+
+.cresce {
+    flex-grow: 1;
+}
+
+/* Botões. O tema da Unity pinta fundo e borda em cada estado; aqui tudo vem da imagem. */
+.botao, .botao:hover, .botao:focus, .botao:active,
+.aba, .aba:hover, .aba:focus, .aba:active,
+.janela-x, .janela-x:hover, .janela-x:focus, .janela-x:active {
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--linha);
+}
+
+.botao {
+    height: 84px;
+    min-width: 220px;
+    padding: 0 40px 4px 40px;
+    font-size: var(--t-comum);
+    -unity-font-definition: var(--fonte-forte);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.botao:hover, .botao:focus, .botao:active {
+    padding: 0 40px 4px 40px;
+}
+
+.texto-125 .botao, .texto-150 .botao {
+    height: 92px;
+}
+
+.botao:active {
+    padding: 4px 40px 0 40px;
+}
+
+.botao.botao--desligado {
+    opacity: 1;
+    color: var(--cinzae);
+}
+
+.botao--principal:hover, .botao--apagar:hover {
+    color: var(--linha);
+}
+
+.botao--principal, .botao--principal:focus, .botao--principal:active,
+.botao--apagar, .botao--apagar:focus, .botao--apagar:active {
+    color: var(--papel);
+}
+
+.botao--principal.botao--desligado {
+    color: var(--cinzae);
+}
+
+.foco {
+    position: absolute;
+    left: -8px;
+    top: -8px;
+    right: -8px;
+    bottom: -8px;
+    visibility: hidden;
+}
+
+/* Janelas */
+.veu {
+    background-color: rgba(42, 23, 38, 0.55);
+}
+
+.sem-fundo .veu {
+    background-color: #2a1726;
+}
+
+.janela {
+    width: 1500px;
+    height: 900px;
+    padding: 68px 26px 28px 16px;
+}
+
+.janela--pergunta {
+    width: 1000px;
+    height: auto;
+    min-height: 420px;
+}
+
+.tela .janela-titulo {
+    position: absolute;
+    left: 38px;
+    top: 10px;
+    height: 54px;
+    -unity-text-align: middle-left;
+    font-size: var(--t-titulo);
+    -unity-font-definition: var(--fonte-forte);
+    color: var(--papel);
+}
+
+.tela .janela-contagem {
+    position: absolute;
+    right: 100px;
+    top: 10px;
+    height: 54px;
+    -unity-text-align: middle-right;
+    font-size: var(--t-titulo);
+    color: var(--papel);
+}
+
+.janela-x {
+    position: absolute;
+    right: 27px;
+    top: 13px;
+    width: 48px;
+    height: 48px;
+}
+
+.janela-corpo {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    padding: 20px 28px 0 28px;
+}
+
+.janela--pergunta.sem-texto {
+    min-height: 0;
+}
+
+.janela--pergunta.sem-texto .janela-corpo {
+    display: none;
+}
+
+.janela--pergunta .janela-corpo {
+    flex-basis: auto;
+    justify-content: center;
+    padding-bottom: 12px;
+}
+
+.pergunta-texto {
+    padding: 16px 0;
+}
+
+.janela-rodape {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin-top: 10px;
+    padding: 6px 18px 12px 18px;
+}
+
+/* Rolagem */
+.rolo {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.rolo > .unity-scroll-view__content-and-vertical-scroll-container {
+    flex-grow: 1;
+}
+
+.rolo .unity-scroller--vertical {
+    width: 24px;
+    min-width: 24px;
+    max-width: 24px;
+    margin-left: 12px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.rolo .unity-scroller__low-button, .rolo .unity-scroller__high-button {
+    display: none;
+}
+
+.rolo .unity-scroller__slider {
+    margin: 0;
+    width: 24px;
+    min-width: 24px;
+}
+
+.rolo .unity-scroller__slider .unity-base-slider__input {
+    width: 24px;
+    margin: 0;
+}
+
+.rolo .unity-base-slider__tracker {
+    left: 0;
+    width: 24px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.rolo .unity-base-slider__dragger {
+    left: 0;
+    width: 24px;
+    min-height: 48px;
+    margin: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.rolo .unity-base-slider__dragger-border {
+    display: none;
+}
+
+.tela .grupo {
+    margin: 14px 0 6px 0;
+    font-size: var(--t-comum);
+    -unity-font-definition: var(--fonte-titulo);
+    color: var(--noite);
+}
+
+/* Menu */
+.papel-de-parede {
+    bottom: 72px;
+    background-image: url("../Arte/papel-de-parede.png");
+    background-size: cover;
+    background-position: bottom;
+}
+
+.menu-logo {
+    position: absolute;
+    /* arte/abertura/logo-no-menu.json: o ponto (740, 380) do desenho fica em (542, 268), com escala 0,625. */
+    left: 79.5px;
+    top: 30.5px;
+    width: 937.5px;
+    height: 600px;
+    transform-origin: 462.5px 237.5px;
+    rotate: -2deg;
+    background-image: url("../Arte/logo.png");
+}
+
+.menu-botoes {
+    position: absolute;
+    left: 130px;
+    top: 548px;
+    width: 480px;
+}
+
+.menu-botoes .botao {
+    height: 84px;
+}
+
+.menu-botoes .menu-jogar {
+    height: 100px;
+    font-size: 40px;
+}
+
+.texto-150 .menu-botoes .menu-jogar {
+    font-size: 50px;
+}
+
+.menu-botao {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.texto-150 .menu-botoes {
+    width: 505px;
+}
+
+.menu-barra {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 72px;
+}
+
+.barra-itens {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 0;
+    height: 72px;
+    padding-top: 4px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.tela .barra-texto {
+    margin-right: 16px;
+    white-space: nowrap;
+    font-size: var(--t-barra);
+    color: var(--papel);
+}
+
+.barra-itens .barra-botao {
+    height: 68px;
+    min-width: 0;
+    font-size: var(--t-barra);
+}
+
+.tela .barra-relogio {
+    margin: 0 0 0 16px;
+    font-size: 38px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+/* Abertura */
+.abertura-fundo, .abertura-escuro {
+    background-color: #2a1726;
+}
+
+.abertura-escuro {
+    opacity: 0;
+}
+
+.abertura-video {
+    background-size: contain;
+}
+
+.avisos {
+    display: none;
+    overflow: hidden;
+}
+
+.aviso-fundo {
+    background-size: cover;
+    background-position: bottom;
+}
+
+.aviso-figura {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.aviso-placa {
+    position: absolute;
+    top: 180px;
+    width: 1060px;
+    height: 640px;
+    padding: 130px 80px 60px 90px;
+    justify-content: center;
+}
+
+.tela .aviso-titulo {
+    margin-bottom: 20px;
+    font-size: 75px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.tela .aviso-texto {
+    font-size: var(--t-aviso);
+    -unity-font-definition: var(--fonte-aviso);
+}
+
+.tela .abertura-abrindo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    -unity-text-align: middle-center;
+    color: var(--papel);
+    visibility: hidden;
+}
+
+.tela .abertura-pular {
+    position: absolute;
+    right: 24px;
+    bottom: 20px;
+    padding: 6px 18px 8px 18px;
+    border-radius: 10px;
+    background-color: #2a1726;
+    color: var(--papel);
+}
+
+/* Saves */
+.saves-lista {
+    flex-grow: 1;
+}
+
+.save {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-bottom: 12px;
+    padding: 8px 14px 8px 28px;
+}
+
+.save-textos {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.tela .save-nome {
+    -unity-font-definition: var(--fonte-forte);
+}
+
+.tela .save-detalhe {
+    font-size: var(--t-menor);
+}
+
+/* Conquistas */
+.conquistas-colunas {
+    flex-grow: 1;
+    flex-direction: row;
+}
+
+.conquistas-rolo {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: 900px;
+}
+
+.fileira {
+    flex-direction: row;
+}
+
+.medalha {
+    width: 128px;
+    height: 136px;
+    margin: 6px 8px;
+}
+
+.medalha:focus .foco {
+    visibility: visible;
+}
+
+.medalha .foco {
+    left: -2px;
+    top: -2px;
+    right: -2px;
+    bottom: -2px;
+}
+
+.tela .medalha-simbolo {
+    position: absolute;
+    left: 32px;
+    top: 39px;
+    width: 64px;
+    height: 56px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    font-size: 34px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.tela .medalha-simbolo--longo {
+    font-size: 24px;
+}
+
+.tela .medalha-simbolo--apagado {
+    color: var(--cinzae);
+}
+
+.tela .etiqueta-nova {
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    width: 108px;
+    height: 52px;
+    padding: 0 10px 2px 12px;
+    -unity-text-align: middle-center;
+    font-size: 24px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.conquistas-detalhe {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    margin: 6px 0 0 20px;
+    padding: 24px 28px;
+}
+
+.tela .conquista-nome {
+    font-size: 40px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.texto-150 .conquista-nome {
+    font-size: 48px;
+}
+
+.tela .conquista-raridade {
+    margin-bottom: 20px;
+    font-size: var(--t-menor);
+    -unity-font-definition: var(--fonte-forte);
+    color: var(--cinzae);
+}
+
+.andamento {
+    height: 24px;
+    margin-top: 24px;
+    padding: 4px;
+}
+
+.andamento-cheio {
+    height: 16px;
+    min-width: 12px;
+}
+
+.tela .conquista-andamento {
+    margin-top: 4px;
+    font-size: var(--t-menor);
+}
+
+.tela .conquista-data {
+    margin-top: 24px;
+    font-size: var(--t-menor);
+    color: var(--cinzae);
+}
+
+/* Opções */
+.abas {
+    flex-direction: row;
+    flex-shrink: 0;
+}
+
+.aba {
+    width: 230px;
+    height: 66px;
+    margin-right: 10px;
+    padding-top: 6px;
+    font-size: var(--t-comum);
+    -unity-font-definition: var(--fonte-forte);
+    -unity-text-align: middle-center;
+}
+
+.aba:hover, .aba:focus, .aba:active {
+    margin-right: 10px;
+    padding-top: 6px;
+}
+
+.aba:focus .foco {
+    visibility: visible;
+}
+
+.painel {
+    flex-grow: 1;
+    padding-top: 16px;
+    border-top-width: 4px;
+    border-color: #2a1726;
+    margin-top: -4px;
+}
+
+.linha {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 80px;
+    padding: 4px 8px;
+}
+
+.linha-nomes {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    padding-right: 24px;
+}
+
+.tela .linha-explicacao {
+    font-size: var(--t-menor);
+    color: var(--cinzae);
+}
+
+.linha-lado {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.deslizante-pista {
+    width: 520px;
+    height: 56px;
+    margin: 0 28px;
+}
+
+.deslizante-trilho, .deslizante-cheio {
+    position: absolute;
+    left: 0;
+    top: 18px;
+    height: 20px;
+}
+
+.deslizante-trilho {
+    right: 0;
+}
+
+.deslizante-cheio {
+    min-width: 24px;
+}
+
+.deslizante-botao {
+    position: absolute;
+    top: 0;
+    width: 56px;
+    height: 56px;
+    margin-left: -28px;
+}
+
+.tela .deslizante-valor {
+    width: 70px;
+    -unity-text-align: middle-right;
+    -unity-font-definition: var(--fonte-forte);
+}
+
+.chave-desenho {
+    width: 116px;
+    height: 68px;
+}
+
+.tela .chave-estado {
+    min-width: 210px;
+    margin-left: 14px;
+    white-space: nowrap;
+}
+
+.tela .seletor-valor {
+    min-width: 460px;
+    height: 62px;
+    margin: 0 14px;
+    padding: 0 24px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+}
+
+.texto-125 .seletor-valor {
+    min-width: 560px;
+}
+
+.texto-150 .seletor-valor {
+    min-width: 660px;
+}
+
+.seletor:focus .foco {
+    visibility: visible;
+}
+
+.seta {
+    width: 48px;
+    height: 48px;
+}
+
+.linha-do-aplicar {
+    flex-direction: row;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    padding-right: 60px;
+}
+
+.tela .amostra {
+    margin: 12px 8px 0 8px;
+    padding: 14px 20px;
+    border-left-width: 8px;
+    border-color: #26304f;
+    background-color: #ffffff;
+}
+
+.tela .opcoes-erro {
+    flex-shrink: 1;
+    margin-right: 16px;
+    font-size: var(--t-menor);
+    color: #8c2f45;
+}
+
+/* Créditos */
+.creditos-licencas {
+    margin-top: 24px;
+}
+
+/* Tela azul */
+.azul-fundo {
+    padding: 110px 10% 60px 10%;
+    background-color: #0069ba;
+}
+
+.menos-clarao .azul-fundo {
+    background-color: #004f8c;
+}
+
+.tela .azul-carinha {
+    height: 250px;
+    margin-left: -10px;
+    font-size: var(--t-carinha);
+    -unity-font-definition: var(--fonte-fina);
+    -unity-text-align: middle-left;
+    color: #ffffff;
+}
+
+.texto-150 .azul-carinha {
+    height: 160px;
+}
+
+.tela .azul-frase {
+    max-width: 1280px;
+    font-size: var(--t-azul);
+    -unity-font-definition: var(--fonte-fina);
+    color: #ffffff;
+}
+
+.tela .azul-porcento {
+    margin-top: 28px;
+}
+
+.azul-baixo {
+    flex-direction: row;
+    margin-top: 40px;
+}
+
+.azul-quadrado {
+    width: 150px;
+    height: 150px;
+    margin-right: 28px;
+    flex-shrink: 0;
+    background-image: url("../Arte/quadrado.png");
+}
+
+.azul-textos {
+    flex-shrink: 1;
+}
+
+.tela .azul-miudo {
+    font-size: var(--t-menor);
+    color: #ffffff;
+}
+
+
+.azul-fundo .azul-voltar {
+    margin: 44px 0 0 -10px;
+    align-self: flex-start;
+}
+
+/* PROVISÓRIO: sai junto com TelaProvisoria.cs */
+.provisoria-fundo {
+    background-color: #a8a39f;
+}
+
+.tela .provisoria-faixa {
+    padding: 14px 0;
+    -unity-text-align: middle-center;
+    font-size: 48px;
+    -unity-font-definition: var(--fonte-titulo);
+    border-bottom-width: 8px;
+    border-color: #2a1726;
+    background-color: #ffc928;
+}
+
+.provisoria-meio {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.provisoria-figura {
+    width: 417px;
+    height: 627px;
+    margin-right: 60px;
+}
+
+.provisoria-textos {
+    width: 900px;
+    padding: 36px;
+}
+
+.tela .provisoria-titulo {
+    margin-bottom: 12px;
+    font-size: 48px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.tela .provisoria-texto {
+    margin-bottom: 24px;
+}
+
+.provisoria-textos .botao {
+    margin-top: 4px;
+}

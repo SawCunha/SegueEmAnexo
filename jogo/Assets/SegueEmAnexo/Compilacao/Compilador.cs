@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Linq;
 using Arremesso.Tela;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
@@ -16,6 +15,8 @@ namespace SegueEmAnexo.Compilacao
     {
         const string Pasta = "Assets/Prototipos/Arremesso/Tela";
         const string Cena = Pasta + "/Arremesso.unity";
+        const string PastaDoJogo = "Assets/SegueEmAnexo/Jogo";
+        const string CenaDoJogo = PastaDoJogo + "/Jogo.unity";
 
         [MenuItem("Segue em Anexo/Configurar projeto")]
         public static void Configurar()
@@ -68,19 +69,78 @@ namespace SegueEmAnexo.Compilacao
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Cena, true) };
         }
 
-        public static void Linux() => Gerar(BuildTarget.StandaloneLinux64, "linux/SegueEmAnexo.x86_64");
-        public static void Windows() => Gerar(BuildTarget.StandaloneWindows64, "windows/SegueEmAnexo.exe");
+        /// <summary>Cria de novo a cena única do jogo e o painel dela. A cena só tem a câmera e a interface.</summary>
+        [MenuItem("Segue em Anexo/Refazer a cena do jogo")]
+        public static void ConfigurarJogo()
+        {
+            const string painel = PastaDoJogo + "/Interface/Painel.asset";
+            var ajustes = AssetDatabase.LoadAssetAtPath<PanelSettings>(painel);
+            if (ajustes == null)
+            {
+                ajustes = ScriptableObject.CreateInstance<PanelSettings>();
+                AssetDatabase.CreateAsset(ajustes, painel);
+            }
+            ajustes.themeStyleSheet = Achar<ThemeStyleSheet>(PastaDoJogo + "/Interface/Tema.tss");
+            ajustes.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+            ajustes.referenceResolution = new Vector2Int(1920, 1080);
+            ajustes.screenMatchMode = PanelScreenMatchMode.Expand;
+            EditorUtility.SetDirty(ajustes);
 
-        static void Gerar(BuildTarget alvo, string destino)
+            var cena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var camera = new GameObject("Camera").AddComponent<Camera>();
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color32(42, 23, 38, 255);
+            camera.orthographic = true;
+            camera.cullingMask = 0;
+            camera.gameObject.AddComponent<AudioListener>();
+            var jogo = new GameObject("Jogo");
+            var tela = jogo.AddComponent<PanelRenderer>();
+            tela.panelSettings = ajustes;
+            tela.visualTreeAsset = Achar<VisualTreeAsset>(PastaDoJogo + "/Interface/Jogo.uxml");
+            jogo.AddComponent<JogoEmCena>();
+            EditorSceneManager.SaveScene(cena, CenaDoJogo);
+            AssetDatabase.SaveAssets();
+        }
+
+        static T Achar<T>(string caminho) where T : UnityEngine.Object
+        {
+            var achado = AssetDatabase.LoadAssetAtPath<T>(caminho);
+            return achado != null ? achado : throw new InvalidOperationException($"Não abriu: {caminho}");
+        }
+
+        // O protótipo do arremesso.
+        public static void Linux() => Gerar(BuildTarget.StandaloneLinux64, Cena, "linux/SegueEmAnexo.x86_64");
+        public static void Windows() => Gerar(BuildTarget.StandaloneWindows64, Cena, "windows/SegueEmAnexo.exe");
+
+        // O jogo.
+        public static void JogoLinux() => GerarJogo(BuildTarget.StandaloneLinux64, "jogo-linux/SegueEmAnexo.x86_64");
+        public static void JogoWindows() => GerarJogo(BuildTarget.StandaloneWindows64, "jogo-windows/SegueEmAnexo.exe");
+
+        static void GerarJogo(BuildTarget alvo, string destino)
+        {
+            Gerar(alvo, CenaDoJogo, destino);
+            File.Copy("Assets/SegueEmAnexo/Licencas/LICENCAS.txt", Path.Combine(Path.GetDirectoryName(Destino(destino)), "LICENCAS.txt"), true);
+        }
+
+        /// <summary>Em dist/, ou na pasta de "-destino PASTA", para provar um build sem trocar o que já está lá.</summary>
+        static string Destino(string destino)
+        {
+            var argumentos = Environment.GetCommandLineArgs();
+            var i = Array.IndexOf(argumentos, "-destino");
+            var pasta = i >= 0 && i + 1 < argumentos.Length ? argumentos[i + 1] : Path.Combine(Application.dataPath, "../../dist");
+            return Path.GetFullPath(Path.Combine(pasta, destino));
+        }
+
+        static void Gerar(BuildTarget alvo, string cena, string destino)
         {
             var apis = PlayerSettings.GetGraphicsAPIs(alvo);
             if (apis.Length != 1 || apis[0] != GraphicsDeviceType.Vulkan)
                 throw new InvalidOperationException($"{alvo} deveria usar só Vulkan. Rode Configurar.");
             var relatorio = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = EditorBuildSettings.scenes.Where(c => c.enabled).Select(c => c.path).ToArray(),
+                scenes = new[] { cena },
                 target = alvo,
-                locationPathName = Path.GetFullPath(Path.Combine(Application.dataPath, "../../dist", destino))
+                locationPathName = Destino(destino)
             });
             if (relatorio.summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException($"Build de {alvo}: {relatorio.summary.result}");

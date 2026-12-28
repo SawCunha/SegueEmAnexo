@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:jogo="SegueEmAnexo" editor-extension-mode="False">
+    <ui:VisualElement name="veu" class="veu" />
+    <ui:VisualElement name="janela" class="janela ">
+        <ui:Label text="#opcoes.titulo" picking-mode="Ignore" class="janela-titulo" />
+        <ui:Button name="fechar" focusable="false" class="janela-x" />
+        <ui:VisualElement name="corpo" class="janela-corpo">
+            <ui:VisualElement name="abas" class="abas">
+                <ui:Button name="aba-som" text="#opcoes.aba.som" class="aba"><ui:VisualElement picking-mode="Ignore" class="foco" /></ui:Button>
+                <ui:Button name="aba-tela" text="#opcoes.aba.tela" class="aba"><ui:VisualElement picking-mode="Ignore" class="foco" /></ui:Button>
+                <ui:Button name="aba-jogo" text="#opcoes.aba.jogo" class="aba"><ui:VisualElement picking-mode="Ignore" class="foco" /></ui:Button>
+                <ui:Button name="aba-conforto" text="#opcoes.aba.conforto" class="aba"><ui:VisualElement picking-mode="Ignore" class="foco" /></ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="painel-som" class="painel">
+                <jogo:Deslizante name="volume-geral" rotulo="#opcoes.som.geral" />
+                <jogo:Deslizante name="volume-musica" rotulo="#opcoes.som.musica" />
+                <jogo:Deslizante name="volume-efeitos" rotulo="#opcoes.som.efeitos" />
+                <jogo:Deslizante name="volume-videos" rotulo="#opcoes.som.videos" />
+            </ui:VisualElement>
+            <ui:VisualElement name="painel-tela" class="painel">
+                <jogo:Seletor name="modo" rotulo="#opcoes.tela.modo" />
+                <jogo:Seletor name="resolucao" rotulo="#opcoes.tela.resolucao" />
+                <ui:VisualElement class="linha-do-aplicar">
+                    <ui:Button name="aplicar" text="#opcoes.tela.aplicar" class="botao botao--principal" />
+                </ui:VisualElement>
+                <jogo:Chave name="vsync" rotulo="#opcoes.tela.vsync" explica="#opcoes.tela.vsync.explica" />
+            </ui:VisualElement>
+            <ui:VisualElement name="painel-jogo" class="painel">
+                <jogo:Chave name="pausar" rotulo="#opcoes.jogo.pausar" explica="#opcoes.jogo.pausar.explica" />
+            </ui:VisualElement>
+            <ui:VisualElement name="painel-conforto" class="painel">
+                <jogo:Chave name="menos-movimento" rotulo="#opcoes.conforto.movimento" explica="#opcoes.conforto.movimento.explica" />
+                <jogo:Chave name="menos-clarao" rotulo="#opcoes.conforto.clarao" explica="#opcoes.conforto.clarao.explica" />
+                <jogo:Seletor name="tamanho-do-texto" rotulo="#opcoes.conforto.texto" />
+                <ui:Label name="amostra" text="#opcoes.conforto.amostra" class="amostra" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="rodape" class="janela-rodape">
+            <ui:Button name="voltar" text="#voltar" class="botao" />
+            <ui:VisualElement picking-mode="Ignore" class="cresce" />
+            <ui:Label name="erro" text="#opcoes.naogravou" class="opcoes-erro" />
+            <ui:Button name="restaurar" text="#opcoes.restaurar" class="botao" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

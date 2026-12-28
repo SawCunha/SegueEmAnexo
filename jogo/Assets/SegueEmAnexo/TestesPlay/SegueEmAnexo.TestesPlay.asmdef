@@ -1,0 +1,10 @@
+{
+  "name": "SegueEmAnexo.TestesPlay",
+  "rootNamespace": "SegueEmAnexo.Testes",
+  "references": ["SegueEmAnexo.Nucleo", "SegueEmAnexo.Jogo", "Unity.InputSystem", "UnityEngine.TestRunner"],
+  "includePlatforms": [],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

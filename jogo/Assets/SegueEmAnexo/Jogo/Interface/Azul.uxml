@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="fundo" class="azul-fundo">
+        <ui:Label name="carinha" class="azul-carinha" />
+        <ui:Label name="frase" class="azul-frase" />
+        <ui:Label name="porcento" class="azul-frase azul-porcento" />
+        <ui:VisualElement class="azul-baixo">
+            <ui:VisualElement name="quadrado" class="azul-quadrado" />
+            <ui:VisualElement class="azul-textos">
+                <ui:Label name="miudo" class="azul-miudo" />
+                <ui:Label name="codigo" class="azul-miudo" />
+                <ui:Label name="pular" text="#pular" class="azul-miudo" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="voltar" text="#azul.voltar" class="botao azul-voltar" />
+    </ui:VisualElement>
+</ui:UXML>

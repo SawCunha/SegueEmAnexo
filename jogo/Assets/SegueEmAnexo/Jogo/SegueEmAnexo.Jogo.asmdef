@@ -1,0 +1,6 @@
+{
+  "name": "SegueEmAnexo.Jogo",
+  "rootNamespace": "SegueEmAnexo",
+  "references": ["SegueEmAnexo.Nucleo", "Unity.InputSystem"],
+  "autoReferenced": false
+}

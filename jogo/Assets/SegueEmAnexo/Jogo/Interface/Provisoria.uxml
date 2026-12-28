@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="fundo" class="provisoria-fundo">
+        <ui:Label text="#provisoria.faixa" class="provisoria-faixa" />
+        <ui:VisualElement class="provisoria-meio">
+            <ui:VisualElement name="figura" picking-mode="Ignore" class="provisoria-figura" />
+            <ui:VisualElement class="caixa provisoria-textos">
+                <ui:Label text="#provisoria.titulo" class="provisoria-titulo" />
+                <ui:Label text="#provisoria.texto" class="provisoria-texto" />
+                <ui:Button name="menu" text="#provisoria.menu" class="botao botao--principal" />
+                <ui:Button name="outra" text="#provisoria.outra" class="botao" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="papel-de-parede" class="papel-de-parede" />
+    <ui:VisualElement name="palco" picking-mode="Ignore" class="palco">
+        <ui:VisualElement name="logo" picking-mode="Ignore" class="menu-logo" />
+        <ui:VisualElement name="botoes" picking-mode="Ignore" class="menu-botoes">
+            <ui:Button name="jogar" text="#menu.jogar" class="botao botao--principal menu-jogar" />
+            <ui:Button name="conquistas" class="botao menu-botao">
+                <ui:Label text="#menu.conquistas" picking-mode="Ignore" />
+                <ui:Label name="conquistas-contagem" picking-mode="Ignore" class="menu-contagem" />
+            </ui:Button>
+            <ui:Button name="achados" class="botao menu-botao">
+                <ui:Label text="#menu.achados" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="opcoes" class="botao menu-botao">
+                <ui:Label text="#menu.opcoes" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="sair" class="botao menu-botao">
+                <ui:Label text="#menu.sair" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="barra" class="barra menu-barra">
+        <ui:VisualElement name="barra-itens" picking-mode="Ignore" class="barra-itens">
+            <ui:Label name="save-atual" picking-mode="Ignore" class="barra-texto" />
+            <ui:Button name="trocar-save" text="#menu.trocar" class="botao barra-botao" />
+            <ui:Button name="creditos" text="#menu.creditos" class="botao barra-botao" />
+            <ui:VisualElement picking-mode="Ignore" class="cresce" />
+            <ui:Label text="#menu.versao" picking-mode="Ignore" class="barra-texto barra-versao" />
+            <ui:Label text="#menu.relogio" picking-mode="Ignore" class="barra-texto barra-relogio" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
