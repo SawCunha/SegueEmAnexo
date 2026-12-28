@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-280 -780 560 1560" width="560" height="1560"><defs>
+<clipPath id="m_cab"><path d="M112 300 C108 220 170 172 258 172 C346 172 408 222 402 300 C400 384 342 428 258 428 C172 428 116 384 112 300 Z"/></clipPath>
+<clipPath id="m_cor"><path d="M196 442 C176 500 164 570 160 626 C214 646 304 646 356 626 C352 570 342 500 322 442 Z"/></clipPath>
+</defs><g transform="translate(-258 -726)"><g stroke="#2a1726" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><g id="olhos"><ellipse cx="204" cy="312" rx="40" ry="44" fill="#ffffff" stroke-width="7"/><ellipse cx="314" cy="312" rx="40" ry="44" fill="#ffffff" stroke-width="7"/><circle cx="210" cy="320" r="25" fill="#2a1726" stroke="none"/><circle cx="308" cy="320" r="25" fill="#2a1726" stroke="none"/><circle cx="201" cy="309" r="9" fill="#ffffff" stroke="none"/><circle cx="299" cy="309" r="9" fill="#ffffff" stroke="none"/><circle cx="218" cy="331" r="5" fill="#ffffff" stroke="none"/><circle cx="316" cy="331" r="5" fill="#ffffff" stroke="none"/>
+<path d="M172 340 Q204 366 236 340 M282 340 Q314 366 346 340" fill="#9cc9e3" stroke="none"/></g></g></g></svg>

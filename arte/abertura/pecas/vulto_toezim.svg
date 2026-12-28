@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-550 -550 1100 1100" width="1100" height="1100"><defs>
+<clipPath id="t_cab"><path d="M226 176 C220 256 230 330 262 372 C286 402 344 404 368 372 C398 332 404 250 396 176 Z"/></clipPath>
+<clipPath id="t_cor"><path d="M236 478 C222 540 236 620 226 690 C270 706 350 706 392 690 C388 620 400 540 380 478 C340 456 276 456 236 478 Z"/></clipPath>
+</defs><g transform="translate(-312 -390)"><g transform="translate(-5 -9)"><g id="cabeca" data-pivo="312 390" stroke="#7a4b96" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M232 220 C190 176 150 196 162 240 C172 280 208 302 236 290 Z" fill="#7a4b96"/><path d="M218 232 C196 214 180 222 186 242 M190 252 C200 266 212 270 222 268" fill="none" stroke-width="6"/>
+<path d="M392 220 C434 176 474 196 462 240 C452 280 416 302 388 290 Z" fill="#7a4b96"/><path d="M406 232 C428 214 444 222 438 242 M434 252 C424 266 412 270 402 268" fill="none" stroke-width="6"/>
+<path d="M226 176 C220 256 230 330 262 372 C286 402 344 404 368 372 C398 332 404 250 396 176 Z" fill="#7a4b96"/>
+<g clip-path="url(#t_cab)" stroke="none"><path d="M372 170 C384 270 366 350 316 404 L420 404 L420 170 Z" fill="#7a4b96"/><ellipse cx="256" cy="306" rx="18" ry="12" fill="#7a4b96"/><ellipse cx="368" cy="306" rx="18" ry="12" fill="#7a4b96"/><path d="M220 176 L400 176 L400 196 C340 210 280 210 220 196 Z" fill="#7a4b96"/></g>
+<path d="M230 186 C224 210 226 232 232 246 L246 236 L248 190 Z M394 186 C400 210 398 232 392 246 L378 236 L376 190 Z" fill="#7a4b96" stroke-width="4"/>
+
+
+
+<g fill="#7a4b96" stroke="none"><circle cx="252" cy="284" r="4"/><circle cx="264" cy="292" r="4"/><circle cx="256" cy="298" r="3.5"/><circle cx="366" cy="284" r="4"/><circle cx="356" cy="292" r="4"/></g>
+<path d="M276 314 l-6 -5 M286 317 l-4 -7 M342 314 l4 -7 M354 311 l6 -6" stroke-width="4"/>
+<g id="bone" data-pivo="312 180"><path d="M216 184 C206 96 250 52 316 52 C382 52 414 100 404 184 C340 200 280 200 216 184 Z" fill="#7a4b96"/>
+<path d="M316 52 C290 80 278 130 280 194 M316 52 C344 82 356 130 352 192" fill="none" stroke-width="5"/><circle cx="316" cy="50" r="10" fill="#7a4b96" stroke-width="7"/>
+<path d="M356 60 C384 84 396 130 388 186 L404 183 C412 118 396 74 356 60 Z" fill="#7a4b96" stroke="none"/>
+<path d="M212 176 C270 158 356 158 410 176 C470 176 520 190 534 210 C500 222 440 212 400 202 C340 212 270 210 216 200 C206 194 206 182 212 176 Z" fill="#7a4b96"/>
+<rect x="282" y="98" width="68" height="44" rx="10" fill="#7a4b96" stroke-width="6"/><text x="316" y="131" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="31" fill="#7a4b96" stroke="none">UAI</text></g>
+</g></g><g id="cabeca" data-pivo="312 390" stroke="#2a1726" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M232 220 C190 176 150 196 162 240 C172 280 208 302 236 290 Z" fill="#2a1726"/><path d="M218 232 C196 214 180 222 186 242 M190 252 C200 266 212 270 222 268" fill="none" stroke-width="6"/>
+<path d="M392 220 C434 176 474 196 462 240 C452 280 416 302 388 290 Z" fill="#2a1726"/><path d="M406 232 C428 214 444 222 438 242 M434 252 C424 266 412 270 402 268" fill="none" stroke-width="6"/>
+<path d="M226 176 C220 256 230 330 262 372 C286 402 344 404 368 372 C398 332 404 250 396 176 Z" fill="#2a1726"/>
+<g clip-path="url(#t_cab)" stroke="none"><path d="M372 170 C384 270 366 350 316 404 L420 404 L420 170 Z" fill="#2a1726"/><ellipse cx="256" cy="306" rx="18" ry="12" fill="#2a1726"/><ellipse cx="368" cy="306" rx="18" ry="12" fill="#2a1726"/><path d="M220 176 L400 176 L400 196 C340 210 280 210 220 196 Z" fill="#2a1726"/></g>
+<path d="M230 186 C224 210 226 232 232 246 L246 236 L248 190 Z M394 186 C400 210 398 232 392 246 L378 236 L376 190 Z" fill="#2a1726" stroke-width="4"/>
+
+
+
+<g fill="#2a1726" stroke="none"><circle cx="252" cy="284" r="4"/><circle cx="264" cy="292" r="4"/><circle cx="256" cy="298" r="3.5"/><circle cx="366" cy="284" r="4"/><circle cx="356" cy="292" r="4"/></g>
+<path d="M276 314 l-6 -5 M286 317 l-4 -7 M342 314 l4 -7 M354 311 l6 -6" stroke-width="4"/>
+<g id="bone" data-pivo="312 180"><path d="M216 184 C206 96 250 52 316 52 C382 52 414 100 404 184 C340 200 280 200 216 184 Z" fill="#2a1726"/>
+<path d="M316 52 C290 80 278 130 280 194 M316 52 C344 82 356 130 352 192" fill="none" stroke-width="5"/><circle cx="316" cy="50" r="10" fill="#2a1726" stroke-width="7"/>
+<path d="M356 60 C384 84 396 130 388 186 L404 183 C412 118 396 74 356 60 Z" fill="#2a1726" stroke="none"/>
+<path d="M212 176 C270 158 356 158 410 176 C470 176 520 190 534 210 C500 222 440 212 400 202 C340 212 270 210 216 200 C206 194 206 182 212 176 Z" fill="#2a1726"/>
+<rect x="282" y="98" width="68" height="44" rx="10" fill="#2a1726" stroke-width="6"/><text x="316" y="131" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="31" fill="#2a1726" stroke="none">UAI</text></g>
+</g></g></svg>

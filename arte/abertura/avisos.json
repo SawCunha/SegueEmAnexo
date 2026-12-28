@@ -1,0 +1,6 @@
+[
+  {"quem": "cidinha", "lado": "E", "tempo": [0, 5], "titulo": "É tudo inventado, meu bem", "linhas": ["A firma, a cidade, as pessoas e os finais", "deste jogo não existem. O ano de 2026,", "infelizmente, existiu."]},
+  {"quem": "ze", "lado": "D", "tempo": [5, 11], "titulo": "Feito com IA", "linhas": ["Imagens, animações, sons e parte dos textos", "foram gerados por inteligência artificial.", "Se alguém tiver seis dedos, é hora extra."]},
+  {"quem": "minino", "lado": "E", "tempo": [11, 16], "titulo": "Tem fogo, tremor e clarão", "linhas": ["Se incomodar, diminua em Opções,", "na aba Conforto.", "O Minino já se acostumou."]},
+  {"quem": "geraldao", "lado": "D", "tempo": [16, 20], "titulo": "Em cópia, os culpados", "linhas": ["Desenvolvimento e QA:", "*Mateus Fraga* e *Samuel Cunha*"]}
+]

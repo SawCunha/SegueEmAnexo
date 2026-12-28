@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="340" height="380" viewBox="0 0 340 380">
+  <title>t.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g>
+      <path d="M188.75 130.25 L188.75 274 L151.25 274 L151.25 130.25 L101 130.25 L101 99.5 L239 99.5 L239 130.25 Z" fill="#fff6e0" stroke="#fff6e0" stroke-width="46" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <path d="M188.75 130.25 L188.75 274 L151.25 274 L151.25 130.25 L101 130.25 L101 99.5 L239 99.5 L239 130.25 Z" fill="#2a1726" stroke="#2a1726" stroke-width="24" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <path d="M188.75 130.25 L188.75 274 L151.25 274 L151.25 130.25 L101 130.25 L101 99.5 L239 99.5 L239 130.25 Z" fill="#3f9a4e"/>
+    </g>
+  </g>
+</svg>

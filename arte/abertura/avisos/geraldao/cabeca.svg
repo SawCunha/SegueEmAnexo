@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -830 800 1660" width="800" height="1660"><defs>
+<clipPath id="g_corpo"><path d="M225 372 C120 420 78 560 118 700 C200 748 560 748 640 700 C684 560 640 420 535 372 C480 345 280 345 225 372 Z"/></clipPath>
+<clipPath id="g_cab"><path d="M262 205 C258 108 318 62 384 62 C452 62 510 108 504 205 C546 250 548 340 486 372 C440 396 326 396 280 372 C216 340 220 250 262 205 Z"/></clipPath>
+</defs><g transform="translate(-381 -788)"><g ><g id="cabeca" data-pivo="382 380" stroke="#2a1726" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M262 190 C226 172 206 200 214 232 C220 260 244 268 262 254 Z" fill="#f3b48d"/><path d="M246 206 C230 206 228 224 238 236" fill="none" stroke-width="5"/>
+<path d="M504 190 C540 172 560 200 552 232 C546 260 522 268 504 254 Z" fill="#d98463"/><path d="M520 206 C536 206 538 224 528 236" fill="none" stroke-width="5"/>
+<path d="M262 205 C258 108 318 62 384 62 C452 62 510 108 504 205 C546 250 548 340 486 372 C440 396 326 396 280 372 C216 340 220 250 262 205 Z" fill="#f3b48d"/>
+<g clip-path="url(#g_cab)" stroke="none">
+<path d="M470 40 C500 140 470 200 500 250 C520 320 470 380 360 400 L580 420 L580 40 Z" fill="#d98463" fill-opacity=".75"/>
+<ellipse cx="286" cy="300" rx="40" ry="28" fill="#d8232a" fill-opacity=".22"/><ellipse cx="478" cy="300" rx="36" ry="28" fill="#d8232a" fill-opacity=".22"/>
+<ellipse cx="340" cy="96" rx="44" ry="16" fill="#fff6e0" fill-opacity=".55" transform="rotate(-22 340 96)"/>
+</g>
+<path d="M262 208 C244 186 246 150 268 132 C262 156 272 164 284 160 C276 180 276 196 262 208 Z" fill="#5e5a66" stroke-width="7"/>
+<path d="M504 208 C522 186 520 150 498 132 C504 156 494 164 482 160 C490 180 490 196 504 208 Z" fill="#5e5a66" stroke-width="7"/>
+<g id="cabelo" fill="none" stroke-width="7"><path d="M268 140 C300 84 400 70 474 112"/><path d="M268 128 C300 48 430 34 496 116"/><path d="M272 116 C316 12 446 -4 474 58 C480 74 494 72 502 60"/></g>
+<path d="M296 366 C340 386 420 386 470 366" fill="none" stroke-width="6"/>
+
+
+
+
+
+
+</g></g></g></svg>

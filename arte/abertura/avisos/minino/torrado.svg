@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-280 -780 560 1560" width="560" height="1560"><defs>
+<clipPath id="m_cab"><path d="M112 300 C108 220 170 172 258 172 C346 172 408 222 402 300 C400 384 342 428 258 428 C172 428 116 384 112 300 Z"/></clipPath>
+<clipPath id="m_cor"><path d="M196 442 C176 500 164 570 160 626 C214 646 304 646 356 626 C352 570 342 500 322 442 Z"/></clipPath>
+</defs><g transform="translate(-258 -726)"><g stroke="#2a1726" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M190 176 C184 150 176 140 186 116 C198 124 206 134 208 146 C210 118 206 96 224 76 C234 96 236 112 238 130 C246 108 246 84 264 62 C272 86 276 106 276 128 C284 112 288 98 302 88 C310 108 306 126 306 144 C314 134 320 126 334 124 C338 146 330 160 326 176 Z" fill="#5e5a66"/>
+<path d="M224 76 C234 96 236 112 238 130 L226 118 Z M264 62 C272 86 276 106 276 128 L264 104 Z M302 88 C310 108 306 126 306 144 L296 122 Z" fill="#2a1726" stroke="none"/><path d="M206 168 q6 -10 14 0 M252 166 q8 -14 18 0 M296 168 q6 -10 14 0" fill="none" stroke="#f58a2b" stroke-width="9"/></g></g></svg>

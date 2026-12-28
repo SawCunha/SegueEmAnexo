@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -830 800 1660" width="800" height="1660"><defs>
+<clipPath id="g_corpo"><path d="M225 372 C120 420 78 560 118 700 C200 748 560 748 640 700 C684 560 640 420 535 372 C480 345 280 345 225 372 Z"/></clipPath>
+<clipPath id="g_cab"><path d="M262 205 C258 108 318 62 384 62 C452 62 510 108 504 205 C546 250 548 340 486 372 C440 396 326 396 280 372 C216 340 220 250 262 205 Z"/></clipPath>
+</defs><g transform="translate(-381 -788)"><g stroke="#2a1726" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><g id="olhos"><ellipse cx="334" cy="198" rx="36" ry="38" fill="#ffffff" stroke-width="7"/><ellipse cx="422" cy="198" rx="33" ry="36" fill="#ffffff" stroke-width="7"/>
+<circle cx="344" cy="206" r="9" fill="#2a1726" stroke="none"/><circle cx="416" cy="206" r="9" fill="#2a1726" stroke="none"/>
+<path d="M297 192 C304 154 362 152 371 192 Z" fill="#d98463" stroke-width="7"/><path d="M388 190 C396 154 448 154 456 190 Z" fill="#d98463" stroke-width="7"/>
+<path d="M306 236 Q334 250 362 238 M396 236 Q422 248 448 234" fill="none" stroke-width="5"/></g></g></g></svg>

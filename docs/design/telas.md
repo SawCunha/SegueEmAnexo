@@ -45,7 +45,10 @@ Nos finais 9 e 23, as conquistas ganhas aparecem no canto do menu seguinte. O cu
 
 ## 2. Abertura
 
-Quatro quadros e um vídeo, como no TZ: cerca de 20 s de avisos e 3,6 s de logo.
+O computador liga, passam quatro quadros de aviso, como no TZ, e entra o logo: 6 s, 20 s e 3,6 s. Prévia: `arte/abertura/previa-abertura.mp4`.
+
+### TremOS ligando
+Uaindows, Queijintosh e Trenux ligam ao mesmo tempo, com a mesma barrinha; a do Queijintosh custa R$ 19.999. Os três trombam e viram o TremOS. Segue a regra de "Pular e repetir".
 
 ### Quadros de aviso
 Personagem grande de um lado, placa com o texto do outro. O personagem sobe com mola, mexe a boca por 1,6 s e sai. Ficam na interface, não no vídeo, para o texto ser corrigido sem animar de novo. Textos aprovados.
@@ -53,12 +56,12 @@ Personagem grande de um lado, placa com o texto do outro. O personagem sobe com 
 | # | Tempo | Quem | Título | Texto |
 |---|---|---|---|---|
 | 1 | 0 a 5 s | Cidinha, com prancheta | É tudo inventado, meu bem | A firma, a cidade, as pessoas e os finais deste jogo não existem. O ano de 2026, infelizmente, existiu. |
-| 2 | 5 a 11 s | Zé Eficiência, feliz | Arte feita com IA | As imagens e as animações deste jogo foram geradas por inteligência artificial. Se alguém aparecer com seis dedos, é hora extra. |
+| 2 | 5 a 11 s | Zé Eficiência, feliz | Feito com IA | Imagens, animações, sons e parte dos textos foram gerados por inteligência artificial. Se alguém tiver seis dedos, é hora extra. |
 | 3 | 11 a 16 s | Minino, soltando fumaça | Tem fogo, tremor e clarão | Se incomodar, diminua em Opções, na aba Conforto. O Minino já se acostumou. |
 | 4 | 16 a 20 s | Seu Geraldão, de braços cruzados | Em cópia, os culpados | Desenvolvimento e QA: **Mateus Fraga** e **Samuel Cunha** |
 
 - **Som:** um "plim" de e-mail chegando quando a placa entra. Sem música: ela começa no menu.
-- O quadro 2 fala só da arte. Se voz, música ou texto também forem de IA, o aviso muda junto.
+- O quadro 2 mudou em 2026-12-28, porque os sons e parte dos textos também são de IA. Se entrar voz ou música de IA, ele muda de novo.
 
 ### Vídeo do logo: "o anexo que faltava"
 No TZ, o martelo bate e "ZURETA" salta. Aqui o e-mail diz "SEGUE EM", falta o anexo, e um clipe arremessado resolve do pior jeito.

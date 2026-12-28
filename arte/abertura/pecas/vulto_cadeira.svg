@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-550 -550 1100 1100" width="1100" height="1100"><defs><clipPath id="k_enc"><path d="M176 96 C190 44 450 44 464 96 C492 190 486 330 456 420 C440 452 200 452 184 420 C154 330 148 190 176 96 Z"/></clipPath><clipPath id="k_ass"><path d="M146 508 C160 484 480 484 494 508 C516 536 514 570 494 584 C420 600 220 600 146 584 C126 570 124 536 146 508 Z"/></clipPath></defs><g transform="translate(-320 -420)"><g transform="translate(-5 -9)"><g id="encosto" data-pivo="320 500" stroke="#7a4b96" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+<path d="M320 420 L320 500" fill="none" stroke="#7a4b96" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="M320 420 L320 500" fill="none" stroke="#7a4b96" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176 96 C190 44 450 44 464 96 C492 190 486 330 456 420 C440 452 200 452 184 420 C154 330 148 190 176 96 Z" fill="#7a4b96"/>
+<g clip-path="url(#k_enc)" stroke="none"><path d="M420 40 C450 160 440 330 380 460 L520 460 L520 40 Z" fill="#7a4b96"/><path d="M200 110 C186 190 186 260 196 330" fill="none" stroke="#7a4b96" stroke-width="12" stroke-linecap="round"/></g>
+
+
+
+<path d="M430 150 l22 -8 M428 172 l24 4 M440 138 l-4 46" stroke="#7a4b96" stroke-width="7"/>
+</g><g id="bracos" stroke-linejoin="round" stroke-linecap="round">
+<path d="M132 560 C96 540 92 470 104 424" fill="none" stroke="#7a4b96" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M132 560 C96 540 92 470 104 424" fill="none" stroke="#7a4b96" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508 560 C544 540 548 470 536 424" fill="none" stroke="#7a4b96" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M508 560 C544 540 548 470 536 424" fill="none" stroke="#7a4b96" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 410 L176 398" fill="none" stroke="#7a4b96" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 410 L176 398" fill="none" stroke="#7a4b96" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M558 410 L464 398" fill="none" stroke="#7a4b96" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="M558 410 L464 398" fill="none" stroke="#7a4b96" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g><g id="encosto" data-pivo="320 500" stroke="#2a1726" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+<path d="M320 420 L320 500" fill="none" stroke="#2a1726" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="M320 420 L320 500" fill="none" stroke="#2a1726" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M176 96 C190 44 450 44 464 96 C492 190 486 330 456 420 C440 452 200 452 184 420 C154 330 148 190 176 96 Z" fill="#2a1726"/>
+<g clip-path="url(#k_enc)" stroke="none"><path d="M420 40 C450 160 440 330 380 460 L520 460 L520 40 Z" fill="#2a1726"/><path d="M200 110 C186 190 186 260 196 330" fill="none" stroke="#2a1726" stroke-width="12" stroke-linecap="round"/></g>
+
+
+
+<path d="M430 150 l22 -8 M428 172 l24 4 M440 138 l-4 46" stroke="#2a1726" stroke-width="7"/>
+</g><g id="bracos" stroke-linejoin="round" stroke-linecap="round">
+<path d="M132 560 C96 540 92 470 104 424" fill="none" stroke="#2a1726" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M132 560 C96 540 92 470 104 424" fill="none" stroke="#2a1726" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508 560 C544 540 548 470 536 424" fill="none" stroke="#2a1726" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M508 560 C544 540 548 470 536 424" fill="none" stroke="#2a1726" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 410 L176 398" fill="none" stroke="#2a1726" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 410 L176 398" fill="none" stroke="#2a1726" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M558 410 L464 398" fill="none" stroke="#2a1726" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="M558 410 L464 398" fill="none" stroke="#2a1726" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g></svg>
