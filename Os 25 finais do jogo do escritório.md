@@ -62,7 +62,7 @@ Todo final faz a pessoa imaginar algo proibidíssimo e entrega uma besteira sem 
 O cursor resolve um caos soltando o ícone certo com calma e cria um final arremessando o ícone onde não devia. A receita é a mesma nos dois modos. No segundo, Cidinha ajuda, e a ajuda dela entra no lugar de um caos (tabela em `docs/design/narrativa.md`).
 
 1. **A partida dura 10 minutos.** Vai das 9h às 18h no relógio do jogo.
-2. **O cursor faz quatro coisas:** clica, arrasta, segura e arremessa. Vale para ícone, arquivo e janela aberta. Soltar devagar é usar; soltar em movimento é arremessar. O teclado serve só para escrever o e-mail: qualquer tecla põe a próxima letra do texto, que já vem pronto.
+2. **O cursor faz quatro coisas:** clica, arrasta, segura e arremessa. Vale para ícone, arquivo e janela aberta. Soltar devagar é usar; soltar em movimento é arremessar. O teclado serve só para escrever o e-mail: qualquer tecla põe a próxima letra do texto, que já vem pronto. O fogo só come o que já foi escrito, e dá para reescrever o que queimou. E-mail vazio porque ninguém escreveu não dá o final 8.
 3. **Qualquer final pode sair em qualquer partida.** Todos os ícones e alvos estão na tela desde o começo, e quem escolhe é o arremesso do jogador.
 4. **Três caos sorteados abrem o dia.** Eles vêm dos finais que ainda faltam e chegam nos minutos 1, 3 e 5. Cada um dá uma amostra de um final possível. Caos que mexe na peça só vem com a combinação, e os do final 9, só no feriado. Se não sobrar nenhum para sortear, valem os dos finais já vistos.
 5. **A combinação chama o resto.** Um ícone arremessado no outro solta a peça e os caos daquele final. Na receita, o primeiro voa e o segundo é o alvo. Dá para combinar até o minuto 8.
@@ -276,7 +276,7 @@ Cada final tem duas versões, uma por modo. São 20 molduras no álbum.
 
 **Combinação:** calculadora + ícone da impressora. Pega fogo, e a fila de impressão solta a última página.
 
-**Peça para pôr no e-mail:** a última página.
+**Peça para pôr no e-mail:** a última página, com o obituário na frente e o convite de casamento no verso.
 
 | Caos na tela | O cursor resolve com | Se ignorar |
 | --- | --- | --- |
@@ -499,7 +499,7 @@ As conquistas são guardadas na hora e não se perdem quando o relógio volta pa
 
 ## Falta decidir
 
-- [ ] Nomes dos três sistemas do TremOS. Sugestão: Uaindows, Queijintosh e Trenux
+- [x] Nomes dos três sistemas do TremOS: Uaindows, Queijintosh e Trenux
 - [ ] Atualização e senha: quantas por sexta, quanto duram e em que finais não aparecem. Proposta em `docs/design/camera-e-atualizacao.md`
 - [x] Vídeo das 18h: animação e fotos de baixa qualidade, tudo caricato
 - [x] O jogador escreve o e-mail no teclado
@@ -515,7 +515,8 @@ As conquistas são guardadas na hora e não se perdem quando o relógio volta pa
 - [ ] Final 8 com uma peça no e-mail e o texto todo queimado: vale qual? Sugestão: o da peça, porque o e-mail não está vazio
 - [ ] Horas dos finais 3 (17h58), 8 (17h59) e 10 (17h57): a combinação só vale até as 16h12. Sugestão: contar nessas horas só a consequência
 - [ ] Finais 2 e 3 não abrem buraco próprio para a peça. Sugestão: a aba e o áudio furam o texto ao cair
-- [ ] Final 9: palavra queimada antes do feriado impede o “texto inteiro”. Sugestão: no silêncio, dá para reescrever
+- [x] Final 9: palavra queimada antes do feriado pode ser reescrita
+- [x] Final 9: quando a ala sai no feriado, a Cadeira 7 fica encostada no botão do Seu Tião
 - [x] Final 9: o anexo certo é `relatorio_dos_trem.pdf`, que aparece quando a ala vai embora
 - [x] Final 9: ninguém deu tchau na saída, em vez de na quinta
 - [ ] Cadeira 7: cercar (finais 2 e 8) e arremessar (final 24) são o mesmo arrasto. Sugestão: as perguntas só começam quando o cursor acelera com ela

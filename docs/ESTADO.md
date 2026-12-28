@@ -37,6 +37,10 @@ versao_publicada: nenhuma
 | 2026-12-28 | A abertura mostra o sistema ligando, com o nome dos três | Escolha do usuário |
 | 2026-12-28 | Queijintosh, o Mac do TremOS: o povo paga caro por algo que os outros fazem igual e mais barato | Escolha do usuário |
 | 2026-12-28 | PC mais fraco: 4 GB de RAM e uma RX 580 | Escolha do usuário |
+| 2026-12-28 | O fogo só come o que já foi escrito, e dá para reescrever o que queimou. E-mail vazio por não escrever não dá o final 8 | Escolha do usuário |
+| 2026-12-28 | No feriado do final 9, a Cadeira 7 fica encostada no botão do Seu Tião | Escolha do usuário |
+| 2026-12-28 | Final 7: a última página tem o obituário na frente e o convite de casamento no verso | Escolha do usuário |
+| 2026-12-28 | Textos da partida aprovados (`design/textos.md`), com os nomes Uaindows, Queijintosh e Trenux | Escolha do usuário |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
