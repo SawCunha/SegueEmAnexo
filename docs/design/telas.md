@@ -39,7 +39,7 @@ abrir o jogo
 | 20 molduras cheias | Tela de fim, créditos falsos, menu com a pasta "NÃO É NADA" |
 | Final 23 | O save é gravado **antes**; depois o jogo fecha sozinho. Ao reabrir, a cadeira do Seu Tião está vazia na câmera do menu, com o pratinho de bolo |
 | 24 molduras cheias | "Jogar" abre direto a sexta do final 25, sem perguntar o modo |
-| Depois do 25 | O álbum ganha "Rever" em toda moldura. A folhinha do menu mostra 2027 (PROPOSTA) |
+| Depois do 25 | A folhinha do menu mostra 2027 (PROPOSTA) |
 
 Nos finais 9 e 23, as conquistas ganhas aparecem no canto do menu seguinte. O cursor lento, a mira do final 22 e a pena do 24 valem só na partida, nunca na pausa nem nos menus.
 
@@ -265,12 +265,15 @@ Título em tom de tela de login: PROPOSTA. Escolher um save volta ao menu com el
 |---|---|
 | Vazia | Número, "???" e "Ainda não aconteceu." |
 | Vazia com pista | O mesmo, com a pista do déjà vu: um ícone ou um alvo |
-| Cheia | Nome, imagem, receita e data. É a receita que serve para o outro modo |
+| Cheia | Nome, imagem, receita e data, mais **a história do final** e o botão "Rever". É a receita que serve para o outro modo |
 | Nova | Etiqueta "Nova" até ser aberta |
 | Vídeo interrompido | "Assistir", para quem saiu no meio na primeira vez |
-| Depois do final 25 | "Rever" |
 
 O total é "de 20" até a pasta aparecer, e só então "de 25", com a aba "NÃO É NADA". Antes disso, nada no jogo cita 25 finais.
+
+**A história do final** (pedido do usuário em 2026-12-28): ao abrir a moldura cheia, "O que aconteceu", em três trechos curtos (começo, meio e fim) e "A cara do chefe". Sai do roteiro, com até 90 palavras, em tom de recorte de jornal do Logo Ali. O texto fica no JSON do final. Final não visto nunca mostra texto, nem borrado. Cada modo tem a própria história.
+
+**"Rever" vale para todo final já visto**, sem esperar o 25. O déjà vu não muda: dentro da sexta, final repetido continua virando reprise até o 25.
 
 ### 3.6 Pasta "NÃO É NADA"
 ```
@@ -440,7 +443,7 @@ Segue as entregas de `escopo.md`. Antes da T001, nada disto é feito.
 | E02 | **Abertura completa**; menu, tela azul, álbum, pausa e fim com arte definitiva; modo; conforto (menos movimento, menos clarão, texto); créditos | Definitiva: é a fatia vertical |
 | E03 a E05 | Conquistas; 3 saves, troca e apagar; opções completas, com o desfazer da resolução | Definitiva |
 | E06 | Álbum e modo com o Com RH inteiro | Definitiva |
-| E07 | Créditos falsos, pasta, estados do menu (cadeira, folhinha, seta lenta), "Rever" | Definitiva |
+| E07 | Créditos falsos, pasta, estados do menu (cadeira, folhinha, seta lenta) | Definitiva |
 | E08 | Teste em 1280×720, 150% de texto, só mouse, só teclado, disco cheio e carregamento lento | - |
 
 - **Preciso desde o começo:** o formato do save com todos os campos e as conquistas contando, mesmo sem tela. Colocar depois faria a pessoa perder progresso.

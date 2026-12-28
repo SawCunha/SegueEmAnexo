@@ -71,6 +71,8 @@ versao_publicada: nenhuma
 | 2026-12-28 | Regras da partida aceitas. A última página do final 7 leva 8 s de fogo para sair e para no meio se ele apagar; os números de dificuldade ficam como estão até dar para jogar | Delegada; 410 testes, sextas inteiras jogadas por um robô |
 | 2026-12-28 | UI Toolkit confirmado. Fogo em textura por janela, figurinhas em malha única e vídeo com `DSPTime` | Delegada; medidas em `tecnico/desempenho/RELATORIO.md` |
 | 2026-12-28 | Meta de memória do jogo: até 1 GB, com o vídeo aberto (era 700 MB) | Escolha do usuário; o PC mais fraco continua com 4 GB |
+| 2026-12-28 | O álbum conta a história de cada final encontrado | Pedido do usuário |
+| 2026-12-28 | "Rever" no álbum vale para todo final visto, sem esperar o 25 | Delegada; quem gostou de um vídeo deve poder mostrá-lo a alguém. O déjà vu na sexta não muda |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

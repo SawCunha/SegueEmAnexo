@@ -88,7 +88,7 @@ Se a partida acabar sem uma peça nova, toca uma reprise de 5 segundos: Seu Gera
 - **O final 8 também entra no déjà vu.** Se ele já saiu, uma palavra sempre sobrevive ao fogo: “ok”.
 - **O final 9 também.** Se ele já saiu, ninguém emenda o feriado, e a ala volta às 14h.
 - **Seu Tião comenta as repetições** com uma frase nova a cada vez: “Uai, eu já vi pior na outra sexta.” Depois do final 23, comenta pelo chat, como “Seu Tião (aposentado)”.
-- **Depois do final 25, o déjà vu acaba.** O jogador repete o que quiser e revê os finais pelo álbum.
+- **Depois do final 25, o déjà vu acaba.** O jogador repete o que quiser dentro da sexta. Pelo álbum, já dá para rever desde cedo todo final encontrado.
 
 ### Os objetos da tela
 

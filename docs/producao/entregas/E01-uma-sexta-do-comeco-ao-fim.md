@@ -13,9 +13,10 @@ Do menu, "Jogar" abre uma sexta de 10 minutos no Sem RH. Dá para arremessar, de
 2. T003 Tela da partida (depende da T002)
 3. T004 Final das 18h, chat, som e pausa (depende da T002; anda junto com a T003)
 4. T005 Opções gráficas (depende do teste de desempenho)
-5. T006 Build de Linux e Windows, com roteiro automático
+5. T007 Álbum com as histórias dos finais (depende da T004)
+6. T006 Build de Linux e Windows, com roteiro automático
 
 A câmera da ala e a atualização do sistema já existem ou estão chegando; a T003 as liga.
 
 ## Fora desta entrega
-Com RH, os outros finais, álbum completo e easter eggs.
+Com RH, os outros finais, pasta dos extras e easter eggs.
