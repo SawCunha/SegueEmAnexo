@@ -382,6 +382,8 @@ Só dizem o que pisca: metade da combinação. A mesma frase fica na moldura vaz
 | pi01 | 1 | player do jogo | O jogo ao vivo pisca. Tem cheiro de brasa. | |
 
 ## Fundo do TremOS
+**Mudou em 2026-12-28, a pedido do usuário:** tudo na área de trabalho é clicável e responde com algo sem sentido (T012). Vale abaixo só o tom: nunca é um caos.
+
 **Nunca é um caos.** Fica atrás das janelas ou na barra, em cinza, parado, sem botão, sem X, sem triângulo e sem número que ande. Nenhum texto fala em aviso, erro, urgência ou senha. Como atualização agora é caos, a do fundo só aparece no passado.
 
 ### Terminal

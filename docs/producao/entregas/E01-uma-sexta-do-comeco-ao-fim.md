@@ -15,7 +15,8 @@ Do menu, "Jogar" abre uma sexta de 10 minutos no Sem RH. Dá para arremessar, de
 4. T005 Opções gráficas (depende do teste de desempenho)
 5. T007 Álbum com as histórias dos finais (depende da T004)
 6. T009 Arrastar todas as janelas da partida (depende da T003)
-7. T006 Build de Linux e Windows, com roteiro automático
+7. T010, T011 e T012: gesto estável, sexta mais agitada e botões sem sentido, do primeiro teste do autor
+8. T006 Build de Linux e Windows, com roteiro automático
 
 A câmera da ala e a atualização do sistema já existem ou estão chegando; a T003 as liga.
 
