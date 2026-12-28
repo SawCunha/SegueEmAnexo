@@ -49,6 +49,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | Vídeos em lotes de até três, na ordem das entregas | Delegada; poupa o limite do plano e a máquina |
 | 2026-12-28 | Fechados os sete pontos que restavam em "Falta decidir", do roteiro | Delegada; seguem as sugestões da validação |
 | 2026-12-28 | Vídeo do final 1, Sem RH, aprovado; o placar vira 1 x 1 no fim | Delegada; a virada fecha a piada da azeitona |
+| 2026-12-28 | Easter eggs para descobrir ao longo do jogo, mais loucos, sem referência direta e com humor ácido | Escolha do usuário; os 16 e as regras em `design/easter-eggs.md`, delegados |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

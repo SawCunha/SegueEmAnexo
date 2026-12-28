@@ -159,6 +159,7 @@ Um lugar só decide, `DonoDaEntrada`, nesta ordem: **telas** (pausa, fim) → **
 | `contadores` | Andamento das conquistas e números lidos no final 24 |
 | `pastaAberta`, `sextaEscolhida`, `diasDoTiao`, `penaDoCursor` | Extras, 23 e 24 |
 | `extrasQueFalharam` | Para a pista mais clara |
+| `achados` | Easter eggs, por id: a sexta em que saiu; e o pedido da padaria pendente |
 | `ultimoModo`, `jaJogou` | Menu e tela azul |
 
 `extrasQueFalharam` e os números do final 24 não estão na lista de `telas.md`, mas as regras de lá e do roteiro pedem. Total do álbum, folhinha e cadeira vazia são calculados, não gravados.

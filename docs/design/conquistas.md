@@ -1,5 +1,5 @@
 # Conquistas
-Todas saem do que já existe no roteiro: nenhuma pede sistema novo. Nomes provisórios. "Secreta" esconde o texto até ganhar.
+Quase todas saem do que já existe no roteiro. As duas de "Achados" dependem de `easter-eggs.md`. "Secreta" esconde o texto até ganhar.
 **P** marca as que já cabem no protótipo. A raridade é a intenção; a de verdade só se sabe com jogadores.
 
 ## Finais
@@ -57,6 +57,12 @@ Todas saem do que já existe no roteiro: nenhuma pede sistema novo. Nomes provis
 | cafe-primeiro | Prioridades | Salvar o café antes do estagiário | Incomum | sim | |
 | ocupado | Cê tá ocupado? | Ignorar o Tõezim 100 vezes, somando todas as sextas | Incomum | | |
 | ok | Ok | Receber três respostas "ok" do Seu Geraldão | Comum | | P |
+
+## Achados
+| id | Nome | Como ganhar | Raridade | Secreta | P |
+|---|---|---|---|---|---|
+| isso-nao-aconteceu | Isso não aconteceu | Achar o primeiro easter egg | Incomum | sim | |
+| quinta-feira | Pode piorar | Virar a folhinha | Muito rara | sim | |
 
 ## Regras
 - Cada uma sai uma vez, na hora, com aviso pequeno que não cobre o e-mail nem pausa.

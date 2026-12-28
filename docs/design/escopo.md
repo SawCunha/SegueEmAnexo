@@ -93,7 +93,8 @@ Contagem feita por script a partir da tabela acima. O final 23 usa todos os íco
 | Falas da ala e textos de janela | conteúdo | Essencial | sem conta ainda | P | Estimado |
 | Efeitos de som e música | som | Essencial | sem conta ainda | P a M | Estimado |
 | Opções: volume, tela, janela, tamanho do texto, menos tremor e clarão | interface | Essencial | 1 | M | Estimado |
-| Conquistas | sistema | Importante | 36 | P | Estimado |
+| Conquistas | sistema | Importante | 38 | P | Estimado |
+| Easter eggs e gaveta "Achados e perdidos" (`easter-eggs.md`) | conteúdo | Importante | 16 | P | Estimado |
 | Estragos sem final: cooler no fogo, mudo numa pessoa, cookie no teclado | conteúdo | Bom ter | 3 | P | Estimado |
 | Build de Windows e Linux, só Vulkan, em máquina limpa | build | Essencial | 2 | M | Estimado |
 | Página da loja, imagens, trailer e classificação | loja | Depende de publicar | 1 | M | Estimado |

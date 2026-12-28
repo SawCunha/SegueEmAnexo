@@ -380,6 +380,7 @@ Vale na hora e fica no computador, para todos os saves. A mesma janela abre pela
 | Extra que deu certo | O de final novo | Escolher a sexta, Ver o álbum, Menu |
 | 24ª moldura | O de final novo | Outra sexta, que já é a do 25, e Menu |
 
+- **Gaveta "Achados e perdidos":** surge no menu depois do primeiro easter egg. Mostra os objetos e as etiquetas, sem total. Regras em `easter-eggs.md`.
 - "Outra sexta" mantém o modo e volta às 9h pela tela azul rápida. É a seleção inicial.
 - **Quando grava:** às 18h, antes do vídeo. Conquista grava na hora.
 - **Erro ao salvar:** "Não foi possível gravar o save. Confira se há espaço no disco." Botões **Tentar de novo** e **Continuar sem salvar**. Aparece aqui, nunca por cima da partida. No final 23, aparece antes de o jogo fechar.
