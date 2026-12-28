@@ -11,7 +11,7 @@ namespace SegueEmAnexo.Testes
         private static readonly DadosDaAtualizacao Dados = PartidaDeMentira.Dados();
 
         private static List<AtualizacaoMarcada> Sortear(int sexta, ulong semente, MemoriaDaAtualizacao memoria = null) =>
-            AgendaDaAtualizacao.Sortear(Dados, memoria ?? new MemoriaDaAtualizacao(), sexta, new SorteioDaAtualizacao(semente));
+            AgendaDaAtualizacao.Sortear(Dados, memoria ?? new MemoriaDaAtualizacao(), sexta, new Sorteio(semente));
 
         [Test]
         public void NenhumaNaPrimeira_UmaNaSegunda_DuasDepois()

@@ -51,7 +51,7 @@ namespace SegueEmAnexo
         private readonly MemoriaDaAtualizacao _memoria;
         private readonly ISituacaoDaSexta _situacao;
         private readonly IReadOnlyList<AtualizacaoMarcada> _agenda;
-        private readonly SorteioDaAtualizacao _enfeite; // textos e bolinhas: nunca muda regra
+        private readonly Sorteio _enfeite; // textos e bolinhas: nunca muda regra
         private readonly Queue<AcontecimentoDaAtualizacao> _acontecimentos = new Queue<AcontecimentoDaAtualizacao>(32);
         private readonly List<FraseNaJanela> _frases = new List<FraseNaJanela>(3);
         private int _proxima;
@@ -62,7 +62,7 @@ namespace SegueEmAnexo
 
         /// <param name="numeroDaSexta">1 é a primeira do save.</param>
         public AtualizacaoDoSistema(DadosDaAtualizacao dados, MemoriaDaAtualizacao memoria, ISituacaoDaSexta situacao, int numeroDaSexta, ulong semente)
-            : this(dados, memoria, situacao, AgendaDaAtualizacao.Sortear(dados, memoria, numeroDaSexta, new SorteioDaAtualizacao(semente)), semente) { }
+            : this(dados, memoria, situacao, AgendaDaAtualizacao.Sortear(dados, memoria, numeroDaSexta, new Sorteio(semente)), semente) { }
 
         /// <summary>Com a agenda já escolhida, para a demonstração e os testes.</summary>
         public AtualizacaoDoSistema(DadosDaAtualizacao dados, MemoriaDaAtualizacao memoria, ISituacaoDaSexta situacao, IReadOnlyList<AtualizacaoMarcada> agenda, ulong semente)
@@ -71,7 +71,7 @@ namespace SegueEmAnexo
             _memoria = memoria;
             _situacao = situacao;
             _agenda = agenda;
-            _enfeite = new SorteioDaAtualizacao(~semente);
+            _enfeite = new Sorteio(~semente);
         }
 
         public DadosDaAtualizacao Dados => _dados;

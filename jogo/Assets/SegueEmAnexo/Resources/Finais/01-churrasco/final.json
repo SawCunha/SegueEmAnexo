@@ -1,0 +1,39 @@
+{
+  "id": 1,
+  "combinacao": [{"icone": "player", "alvo": "gravador"}],
+  "fecha": "peca",
+  "furaEmail": 1,
+  "peca": {"id": "zip-do-churrasco", "saiDe": "gravador"},
+  "caos": [
+    {
+      "id": "figurinhas",
+      "familia": "chuva",
+      "janela": "email",
+      "teto": 300,
+      "porSegundo": 20,
+      "resolve": [{"icone": "cooler", "em": "email"}]
+    },
+    {
+      "id": "fogo-gravador",
+      "familia": "fogo",
+      "foco": "gravador",
+      "resolve": [{"icone": "antivirus", "em": "janela-em-chamas"}]
+    },
+    {
+      "id": "cursor-do-chefe",
+      "familia": "chefe",
+      "abreODia": false,
+      "segundos": 45,
+      "resolve": [{"icone": "clipe", "em": "peca"}]
+    }
+  ],
+  "cidinha": {
+    "sai": "figurinhas",
+    "entra": {
+      "id": "cardapios",
+      "familia": "assina",
+      "janela": "email",
+      "resolve": [{"icone": "carimbo", "em": "email"}]
+    }
+  }
+}

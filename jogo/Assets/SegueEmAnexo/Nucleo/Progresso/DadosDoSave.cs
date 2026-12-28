@@ -35,6 +35,8 @@ namespace SegueEmAnexo
         public bool PenaDoCursor { get; set; }
         /// <summary>Extras tentados sem sucesso: a pasta mostra a pista mais clara.</summary>
         public List<int> ExtrasQueFalharam { get; set; } = new List<int>();
+        /// <summary>O rodízio e os textos da atualização do sistema. Muda só quando a sexta termina.</summary>
+        public MemoriaDaAtualizacao Atualizacao { get; set; } = new MemoriaDaAtualizacao();
         public Modo UltimoModo { get; set; }
         /// <summary>Já houve a primeira partida.</summary>
         public bool JaJogou { get; set; }
@@ -51,6 +53,8 @@ namespace SegueEmAnexo
             foreach (var chave in Contadores.Keys.ToList()) Contadores[chave] = Math.Max(0, Contadores[chave]);
             Achados ??= new Dictionary<string, int>();
             ExtrasQueFalharam = (ExtrasQueFalharam ?? new List<int>()).Where(Finais.EhExtra).Distinct().ToList();
+            Atualizacao ??= new MemoriaDaAtualizacao();
+            Atualizacao.Normalizar();
             Sextas = Math.Max(0, Sextas);
             DiasDoTiao = Math.Max(0, DiasDoTiao);
             if (SextaEscolhida is int escolhida && !Finais.EhExtra(escolhida)) SextaEscolhida = null;

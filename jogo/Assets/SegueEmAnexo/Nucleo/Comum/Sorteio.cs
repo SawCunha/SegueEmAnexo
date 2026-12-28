@@ -1,11 +1,11 @@
 namespace SegueEmAnexo
 {
-    /// <summary>Sorteio com semente (SplitMix64). A mesma semente dá a mesma sequência em qualquer PC, o que System.Random não promete.</summary>
-    public sealed class SorteioDaAtualizacao
+    /// <summary>O sorteio das regras, com semente (SplitMix64): um só por sexta. A mesma semente dá a mesma sequência em qualquer PC, o que System.Random não promete.</summary>
+    public sealed class Sorteio
     {
         private ulong _estado;
 
-        public SorteioDaAtualizacao(ulong semente) => _estado = semente;
+        public Sorteio(ulong semente) => _estado = semente;
 
         /// <summary>De 0, incluído, a 1, fora.</summary>
         public double Fracao()

@@ -1,0 +1,341 @@
+using System;
+using System.Collections.Generic;
+
+namespace SegueEmAnexo
+{
+    /// <summary>
+    /// Uma sexta, das 9h às 18h. A tela manda comandos, chama <see cref="Passar"/> uma vez por quadro, e depois lê o estado e os
+    /// <see cref="Acontecimentos"/>. Os mesmos comandos nas mesmas horas, com a mesma semente, dão a mesma sexta. Ver LEIA.md.
+    /// </summary>
+    public sealed partial class Sexta : IRegrasDaMesa, ISituacaoDaSexta
+    {
+        public const int PassosPorSegundo = 120;
+        public const float Passo = 1f / PassosPorSegundo;
+        /// <summary>Um quadro mais longo que isto é cortado: a sexta prefere atrasar a pular.</summary>
+        public const float MaiorQuadro = 0.1f;
+        private const double Sobra = 1e-6; // somar quadros não dá segundos exatos
+
+        private enum Comando { Ponteiro, Tecla }
+
+        private readonly struct Entrada
+        {
+            public readonly Comando Comando;
+            public readonly double Tempo;
+            public readonly float X, Y;
+            public readonly bool Apertado;
+
+            public Entrada(Comando comando, double tempo, float x, float y, bool apertado)
+            {
+                Comando = comando;
+                Tempo = tempo;
+                X = x;
+                Y = y;
+                Apertado = apertado;
+            }
+        }
+
+        private readonly Numeros _numeros;
+        private readonly ContextoDaSexta _contexto;
+        private readonly Sorteio _sorteio, _enfeite;
+        private readonly Diario _diario = new Diario();
+        private readonly Queue<Entrada> _entrada = new Queue<Entrada>(256);
+        private readonly Caos[] _caos;
+        private readonly Peca[] _pecas;
+        private readonly Fogo _fogo;
+        private readonly Travamento _travamento;
+        private double _pedido, _ultimoAcerto = double.NegativeInfinity;
+        private long _passos;
+        private int _caosDoDia, _avisosDeHora;
+        private float _distracao, _intervalo;
+        private double _proximaPergunta, _fimDaFalha;
+        private bool _perguntaNoAr, _saiu, _voltou;
+
+        public Sexta(DadosDaPartida dados, ContextoDaSexta contexto)
+        {
+            Dados = dados;
+            _numeros = dados.Numeros;
+            _contexto = contexto;
+            _sorteio = new Sorteio(contexto.Semente);
+            _enfeite = new Sorteio(~contexto.Semente);
+            var finais = dados.Finais.Todos;
+            _pecas = new Peca[finais.Count];
+            _feitos = new bool[finais.Count][];
+            for (var i = 0; i < finais.Count; i++)
+            {
+                _pecas[i] = new Peca(finais[i], i);
+                _feitos[i] = new bool[finais[i].Combinacao.Count];
+            }
+            Email = new Email(contexto.Texto, _pecas.Length);
+            Mesa = new Mesa(_numeros, contexto.Mao ?? new Mao(_numeros.Mao), _pecas, this);
+            _fogo = new Fogo(_numeros.Fogo, Mesa, Email, _sorteio, _diario);
+            _travamento = new Travamento(_numeros.Travamento, _diario);
+            var bancada = new Bancada
+            {
+                Numeros = _numeros, Mesa = Mesa, Email = Email, Fogo = _fogo, Sorteio = _sorteio, Diario = _diario, Pecas = _pecas, Perder = PerderPeca
+            };
+            var caos = new List<Caos>();
+            foreach (var final in finais)
+                foreach (var dado in final.CaosNo(contexto.Modo)) caos.Add(Familias.Criar(dado, final, bancada));
+            _caos = caos.ToArray();
+            _proximaPergunta = _numeros.Sexta.PrimeiraPergunta;
+
+            if (dados.Atualizacao != null)
+            {
+                // As regras dela saem do mesmo sorteio da sexta; a semente só serve aos textos e às bolinhas.
+                var agenda = AgendaDaAtualizacao.Sortear(dados.Atualizacao, contexto.Memoria, contexto.Numero, _sorteio);
+                Atualizacao = new AtualizacaoDoSistema(dados.Atualizacao, contexto.Memoria, this, agenda, contexto.Semente);
+            }
+            if (contexto.Numero == 1) _dica = SortearUmQueFalta()?.Combinacao[0];
+            MontarAla();
+        }
+
+        // ---------------------------------------------------------------- estado
+
+        public DadosDaPartida Dados { get; }
+        public ContextoDaSexta Contexto => _contexto;
+        public Mesa Mesa { get; }
+        public Email Email { get; }
+        /// <summary>Null, se os dados vieram sem ela.</summary>
+        public AtualizacaoDoSistema Atualizacao { get; }
+        /// <summary>Todos os caos dos finais, abertos ou não, sempre na mesma ordem.</summary>
+        public IReadOnlyList<Caos> TodosOsCaos => _caos;
+        public int CaosAbertos { get; private set; }
+
+        /// <summary>Segundos de partida: 0 é 9h, 600 é 18h.</summary>
+        public double Hora { get; private set; }
+        /// <summary>O relógio da barra: 9 é 9h, 17,5 é 17h30.</summary>
+        public float Relogio => _numeros.Sexta.Abre + (float)(Hora / _numeros.Sexta.Duracao) * (_numeros.Sexta.Fecha - _numeros.Sexta.Abre);
+        /// <summary>A hora de um comando dado agora. Não é a <see cref="Hora"/>: conta também o pedaço de passo que ainda não andou.</summary>
+        public double Agora => _pedido;
+        /// <summary>Quanto do próximo passo já passou, de 0 a 1: a tela desenha o ícone que voa entre a posição de antes e a de agora.</summary>
+        public float Fracao => (float)Math.Max(0, Math.Min(1, _pedido * PassosPorSegundo - _passos));
+
+        /// <summary>De 0 a 100.</summary>
+        public float Travamento => _travamento.Valor;
+        public float PicoDoTravamento => _travamento.Pico;
+        public Desfecho Desfecho { get; private set; }
+        public bool Acabou => Desfecho != Desfecho.EmAndamento;
+        /// <summary>O final das 18h, ou null.</summary>
+        public DadosDoFinal Final { get; private set; }
+        public bool Pausada { get; private set; }
+
+        public int Arremessos { get; private set; }
+        public int Acertos { get; private set; }
+        public int Resolvidos { get; private set; }
+        public bool TeveReprise { get; private set; }
+        /// <summary>Quantas perguntas do Tõezim ficaram sem resposta.</summary>
+        public int ToezimIgnorado { get; private set; }
+        /// <summary>A última pergunta dele ainda espera.</summary>
+        public bool ToezimEspera => _perguntaNoAr;
+        /// <summary>Quem está escrevendo em maiúsculas, ou null.</summary>
+        public string QuemGrita { get; private set; }
+
+        /// <summary>A ala parou para ver o jogo: a barra não sobe.</summary>
+        public bool Distraida => _distracao > 0;
+        /// <summary>Segundos até o jogo ao vivo poder distrair de novo. Arremessar vale sempre.</summary>
+        public float EsperaDoJogo => _distracao + _intervalo;
+        /// <summary>Entre 13h30 e 14h, para quem não arremessou nada.</summary>
+        public bool AlaFora => _saiu && !_voltou;
+        /// <summary>A tela falha, como fita repetida.</summary>
+        public bool TelaFalhando => Hora < _fimDaFalha;
+
+        /// <summary>O que aconteceu no último <see cref="Passar"/>. O próximo apaga a lista.</summary>
+        public IReadOnlyList<Acontecimento> Acontecimentos => _diario.Lista;
+
+        // ---------------------------------------------------------------- comandos
+
+        /// <summary>Onde está o ponteiro e se o botão está apertado. Uma vez por quadro, mesmo parado, e a cada evento.</summary>
+        public void Ponteiro(float x, float y, bool apertado) => Ponteiro(_pedido, x, y, apertado);
+
+        /// <param name="tempo">No relógio de <see cref="Agora"/>, sem voltar atrás.</param>
+        public void Ponteiro(double tempo, float x, float y, bool apertado) => Pedir(new Entrada(Comando.Ponteiro, tempo, x, y, apertado));
+
+        /// <summary>Uma tecla de texto foi apertada. Qual foi não se pergunta.</summary>
+        public void Tecla() => Tecla(_pedido);
+
+        public void Tecla(double tempo) => Pedir(new Entrada(Comando.Tecla, tempo, 0, 0, false));
+
+        private void Pedir(in Entrada entrada)
+        {
+            if (!Pausada && !Acabou) _entrada.Enqueue(entrada);
+        }
+
+        /// <summary>O jogo perdeu o ponteiro: o ícone volta ao lugar, e não conta como arremesso.</summary>
+        public void PerderPonteiro() => Mesa.PerderAMao();
+
+        public void ResponderToezim() => _perguntaNoAr = false;
+
+        public void Pausar()
+        {
+            if (Pausada) return;
+            Pausada = true;
+            _entrada.Clear();
+            Mesa.PerderAMao();
+            if (Atualizacao != null) Atualizacao.Pausada = true;
+        }
+
+        public void Continuar()
+        {
+            Pausada = false;
+            if (Atualizacao != null) Atualizacao.Pausada = false;
+        }
+
+        /// <summary>Um quadro da tela. Só anda em passos inteiros; o resto fica para o próximo.</summary>
+        public void Passar(float segundos)
+        {
+            _diario.Lista.Clear();
+            if (Pausada || Acabou) return;
+            _pedido += Math.Min(segundos, MaiorQuadro);
+            for (var ate = (long)Math.Floor(_pedido * PassosPorSegundo + Sobra); _passos < ate && !Acabou;) UmPasso();
+            Mesa.AtualizarMira();
+        }
+
+        // ---------------------------------------------------------------- um passo
+
+        private void UmPasso()
+        {
+            var primeiro = _diario.Lista.Count;
+            LerEntrada();
+            Hora = _diario.Hora = ++_passos / (double)PassosPorSegundo;
+            PassarAtualizacao();
+            PassarODia();
+            if (Anda(ParteDaPartida.CaosComTempo))
+            {
+                Mesa.PassarIcones(Passo);
+                Mesa.Dancar(Passo);
+                PassarADistracao();
+                foreach (var caos in _caos)
+                    if (caos.Aberto) caos.Passar(Passo);
+                PassarPecas();
+            }
+            if (Anda(ParteDaPartida.Fogo)) _fogo.Passar(Passo);
+            ContarOsAbertos();
+            if (Anda(ParteDaPartida.Travamento) && _distracao <= 0) _travamento.Subir(CaosAbertos, Passo);
+            if (_travamento.Cheio) Acabar(Desfecho.Derrota);
+            else if (Hora >= _numeros.Sexta.Duracao) FecharODia();
+            PassarAla(primeiro);
+        }
+
+        private bool Anda(ParteDaPartida parte) => Atualizacao == null || !Atualizacao.Para(parte);
+        private bool Aceita(ComandoDaMesa comando) => Atualizacao == null || Atualizacao.Aceita(comando);
+
+        private void LerEntrada()
+        {
+            // Tudo que foi pedido antes do fim deste passo: um comando dado agora vale já no próximo passo.
+            var fim = (_passos + 1) / (double)PassosPorSegundo - Sobra;
+            while (_entrada.Count > 0 && _entrada.Peek().Tempo < fim)
+            {
+                var entrada = _entrada.Dequeue();
+                if (entrada.Comando == Comando.Tecla) Escrever();
+                else Mesa.Ponteiro(entrada.Tempo, entrada.X, entrada.Y, entrada.Apertado, Aceita(ComandoDaMesa.Pegar));
+            }
+        }
+
+        private void Escrever()
+        {
+            if (Atualizacao != null && Atualizacao.Aberta)
+            {
+                Atualizacao.Apertar(); // na senha, é uma tentativa; na espera, nada
+                return;
+            }
+            if (!Aceita(ComandoDaMesa.Escrever)) return;
+            foreach (var caos in _caos)
+                if (caos.Aberto && caos.ImpedeDeEscrever)
+                {
+                    _diario.Contar(Aconteceu.NaoEscreveu);
+                    return;
+                }
+            if (!Email.Escrever(out var completou))
+            {
+                _diario.Contar(Aconteceu.NaoEscreveu);
+                return;
+            }
+            _diario.Contar(Aconteceu.Escreveu);
+            if (completou >= 0) FurarOEmail();
+        }
+
+        private void PassarAtualizacao()
+        {
+            if (Atualizacao == null) return;
+            var aberta = Atualizacao.Aberta;
+            Atualizacao.Passo(Passo);
+            if (!aberta && Atualizacao.Aberta) Mesa.PerderAMao(); // nunca há ícone na mão aqui: janela e peça ficam onde estavam
+            while (Atualizacao.TentarLer(out var acontecimento)) _diario.Contar(acontecimento);
+        }
+
+        private void PassarODia()
+        {
+            var n = _numeros.Sexta;
+            if (_caosDoDia < n.HorasDoCaos.Count && Hora >= n.HorasDoCaos[_caosDoDia])
+            {
+                _caosDoDia++;
+                SortearCaosDoDia()?.Abrir();
+            }
+            if (!_saiu && Arremessos == 0 && Hora >= n.Feriado)
+            {
+                // O final 9 ainda não existe: a ala sai e volta, e os caos ficam.
+                _saiu = true;
+                _diario.Contar(Aconteceu.Feriado);
+            }
+            if (AlaFora && Hora >= n.VoltaDoFeriado)
+            {
+                _voltou = true;
+                _diario.Contar(Aconteceu.FeriadoNaoVingou);
+            }
+            if (_avisosDeHora < n.AvisosDeHora.Count && Relogio >= n.AvisosDeHora[_avisosDeHora]) _diario.Contar(Aconteceu.DeuHora, valor: n.AvisosDeHora[_avisosDeHora++]);
+            if (Hora < _proximaPergunta || AlaFora) return;
+            if (_perguntaNoAr) ToezimIgnorado++;
+            _perguntaNoAr = true;
+            _proximaPergunta = Hora + n.EntrePerguntas;
+            _diario.Contar(Aconteceu.ToezimPerguntou);
+        }
+
+        private void PassarADistracao()
+        {
+            if (_distracao > 0) _distracao -= Passo;
+            else if (_intervalo > 0) _intervalo -= Passo;
+        }
+
+        private void ContarOsAbertos()
+        {
+            CaosAbertos = 0;
+            foreach (var caos in _caos)
+                if (caos.Aberto) CaosAbertos++;
+        }
+
+        // ---------------------------------------------------------------- o fim
+
+        private void FecharODia()
+        {
+            var vencedora = Email.Vencedora();
+            if (vencedora >= 0)
+            {
+                Final = _pecas[vencedora].Final;
+                Acabar(Desfecho.Final);
+            }
+            else Acabar(Desfecho.Empate);
+        }
+
+        private void Acabar(Desfecho desfecho)
+        {
+            Desfecho = desfecho;
+            Mesa.PerderAMao();
+            _entrada.Clear();
+            if (_perguntaNoAr) ToezimIgnorado++;
+            _perguntaNoAr = false;
+            if (desfecho == Desfecho.Empate || desfecho == Desfecho.Derrota && !_contexto.JaPerdeu) DarPista();
+            _diario.Contar(Aconteceu.Acabou, valor: Final?.Id ?? 0);
+        }
+
+        // ---------------------------------------------------------------- o que a atualização pergunta
+
+        bool ISituacaoDaSexta.IconeNaMaoOuNoAr => Mesa.IconeNaMaoOuNoAr;
+        double ISituacaoDaSexta.DesdeOAcerto => Hora - _ultimoAcerto;
+        double ISituacaoDaSexta.Travamento => _travamento.Valor;
+        bool ISituacaoDaSexta.TelaApagada => false;
+        bool ISituacaoDaSexta.Video => false;
+        bool ISituacaoDaSexta.ArremessouAlgo => Arremessos > 0;
+        bool ISituacaoDaSexta.Feriado => AlaFora;
+        int ISituacaoDaSexta.FinalExtra => 0;
+    }
+}

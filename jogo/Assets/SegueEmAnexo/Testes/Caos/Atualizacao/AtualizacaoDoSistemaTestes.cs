@@ -93,7 +93,7 @@ namespace SegueEmAnexo.Testes
         public void Senha_Depois_AceitaDentroDaFaixa(bool viuTudo, int de, int ate)
         {
             var vezes = new Dictionary<int, int>();
-            var sorteio = new SorteioDaAtualizacao(9);
+            var sorteio = new Sorteio(9);
             for (var i = 0; i < 300; i++)
             {
                 var memoria = viuTudo ? QuemViuTudo() : new MemoriaDaAtualizacao { SenhaJaPedida = true };

@@ -108,6 +108,23 @@ namespace SegueEmAnexo
             return Conceder();
         }
 
+        public bool JaViu(int final, Modo modo) => _dados.Molduras.TryGetValue(Finais.AlbumDe(final, modo), out var molduras) && molduras.ContainsKey(final);
+
+        /// <summary>A pista anotada na moldura vazia, ou null.</summary>
+        public Pista PistaDe(int final, Modo modo) => _dados.Pistas.TryGetValue(Finais.AlbumDe(final, modo), out var pistas) && pistas.TryGetValue(final, out var pista) ? pista : null;
+
+        public void GuardarPista(int final, Modo modo, Pista pista)
+        {
+            var album = Finais.AlbumDe(final, modo);
+            if (!_dados.Pistas.TryGetValue(album, out var pistas)) _dados.Pistas[album] = pistas = new Dictionary<int, Pista>();
+            pistas[final] = pista;
+        }
+
+        /// <summary>A sexta mexe numa cópia. Se for abandonada, o save continua como estava.</summary>
+        internal MemoriaDaAtualizacao CopiaDaMemoria() => Json.Ler<MemoriaDaAtualizacao>(Json.Escrever(_dados.Atualizacao));
+
+        internal void GuardarMemoria(MemoriaDaAtualizacao memoria) => _dados.Atualizacao = memoria;
+
         public IReadOnlyList<string> AbrirPasta()
         {
             _dados.PastaAberta = true;

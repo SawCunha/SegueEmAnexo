@@ -10,8 +10,8 @@ Do menu, "Jogar" abre uma sexta de 10 minutos no Sem RH. Dá para arremessar, de
 
 ## Tarefas, em ordem
 1. T002 Regras da sexta, em C# puro
-2. T003 Tela da partida (depende da T002 e do teste de desempenho)
-3. T004 Final das 18h: vídeo, moldura, conquista e som (depende da T003)
+2. T003 Tela da partida (depende da T002)
+3. T004 Final das 18h, chat, som e pausa (depende da T002; anda junto com a T003)
 4. T005 Opções gráficas (depende do teste de desempenho)
 5. T006 Build de Linux e Windows, com roteiro automático
 

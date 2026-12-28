@@ -16,6 +16,15 @@ namespace SegueEmAnexo
         /// <summary>Por grupo de textos, os ids que faltam sair, na ordem.</summary>
         public Dictionary<string, List<string>> Baralhos { get; set; } = new Dictionary<string, List<string>>();
 
+        /// <summary>Um arquivo mexido à mão pode trazer nulos.</summary>
+        internal void Normalizar()
+        {
+            Vistas = (Vistas ?? new List<string>()).Where(v => v != null).Distinct().ToList();
+            Fila ??= new List<SistemaDoPc>();
+            Baralhos ??= new Dictionary<string, List<string>>();
+            foreach (var baralho in Baralhos.Values) baralho?.RemoveAll(id => id == null);
+        }
+
         public bool ViuAsSeis() => Vistas.Distinct().Count() >= 6;
 
         public bool Viu(SistemaDoPc sistema, FormaDaAtualizacao forma) => Vistas.Contains(Chave(sistema, forma));
@@ -28,7 +37,7 @@ namespace SegueEmAnexo
         }
 
         /// <summary>O próximo sistema do rodízio, sem tirá-lo da fila: só sai quem apareceu de verdade.</summary>
-        internal SistemaDoPc Proximo(SistemaDoPc? menos, SorteioDaAtualizacao sorteio)
+        internal SistemaDoPc Proximo(SistemaDoPc? menos, Sorteio sorteio)
         {
             while (true)
             {
@@ -40,7 +49,7 @@ namespace SegueEmAnexo
         }
 
         /// <summary>Tira o próximo texto do grupo. Nenhum volta antes de saírem todos. Sem sorteio, saem na ordem escrita.</summary>
-        internal T Comprar<T>(string grupo, List<T> todos, Func<T, string> id, SorteioDaAtualizacao sorteio)
+        internal T Comprar<T>(string grupo, List<T> todos, Func<T, string> id, Sorteio sorteio)
         {
             if (!Baralhos.TryGetValue(grupo, out var faltam) || faltam == null) Baralhos[grupo] = faltam = new List<string>();
             faltam.RemoveAll(f => todos.All(t => id(t) != f)); // texto cortado numa versão nova do jogo
@@ -53,13 +62,13 @@ namespace SegueEmAnexo
             return texto;
         }
 
-        private static void Encher<T>(List<string> faltam, List<T> todos, Func<T, string> id, SorteioDaAtualizacao sorteio)
+        private static void Encher<T>(List<string> faltam, List<T> todos, Func<T, string> id, Sorteio sorteio)
         {
             faltam.AddRange(todos.Select(id));
             if (sorteio != null) Embaralhar(faltam, sorteio);
         }
 
-        private static List<T> Embaralhar<T>(List<T> lista, SorteioDaAtualizacao sorteio)
+        private static List<T> Embaralhar<T>(List<T> lista, Sorteio sorteio)
         {
             for (var i = lista.Count - 1; i > 0; i--)
             {

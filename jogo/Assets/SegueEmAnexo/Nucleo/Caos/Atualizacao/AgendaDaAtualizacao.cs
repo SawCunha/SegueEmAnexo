@@ -22,7 +22,7 @@ namespace SegueEmAnexo
     public static class AgendaDaAtualizacao
     {
         /// <param name="numeroDaSexta">1 é a primeira do save.</param>
-        public static List<AtualizacaoMarcada> Sortear(DadosDaAtualizacao dados, MemoriaDaAtualizacao memoria, int numeroDaSexta, SorteioDaAtualizacao sorteio)
+        public static List<AtualizacaoMarcada> Sortear(DadosDaAtualizacao dados, MemoriaDaAtualizacao memoria, int numeroDaSexta, Sorteio sorteio)
         {
             var agenda = new List<AtualizacaoMarcada>();
             var quantas = dados.PorSexta[Math.Min(Math.Max(numeroDaSexta, 1), dados.PorSexta.Count) - 1];
@@ -48,7 +48,7 @@ namespace SegueEmAnexo
         }
 
         // A forma que mostra mais versões novas; no empate, sorteio.
-        private static FormaDaAtualizacao Forma(MemoriaDaAtualizacao memoria, SistemaDoPc primeiro, SistemaDoPc? segundo, SorteioDaAtualizacao sorteio)
+        private static FormaDaAtualizacao Forma(MemoriaDaAtualizacao memoria, SistemaDoPc primeiro, SistemaDoPc? segundo, Sorteio sorteio)
         {
             var sorteada = (FormaDaAtualizacao)sorteio.Inteiro(0, 1);
             return Novas(Oposta(sorteada)) > Novas(sorteada) ? Oposta(sorteada) : sorteada;

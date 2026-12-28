@@ -30,6 +30,14 @@ namespace SegueEmAnexo
 
         public static T Ler<T>(string texto) => JsonConvert.DeserializeObject<T>(texto, Opcoes());
 
+        /// <summary>Para os dados do jogo: um campo que ninguém conhece é erro de digitação.</summary>
+        public static T LerSemSobras<T>(string texto)
+        {
+            var opcoes = Opcoes();
+            opcoes.MissingMemberHandling = MissingMemberHandling.Error;
+            return JsonConvert.DeserializeObject<T>(texto, opcoes);
+        }
+
         public static JObject LerArvore(string texto) => JsonConvert.DeserializeObject<JObject>(texto, Opcoes());
 
         public static T Converter<T>(JObject arvore) => arvore.ToObject<T>(JsonSerializer.Create(Opcoes()));

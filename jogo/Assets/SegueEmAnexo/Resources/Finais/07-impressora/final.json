@@ -1,0 +1,40 @@
+{
+  "id": 7,
+  "combinacao": [{"icone": "calculadora", "alvo": "impressora"}],
+  "fecha": "peca",
+  "peca": {"id": "ultima-pagina", "saiDe": "impressora", "demora": 8, "queimaEm": 30},
+  "caos": [
+    {
+      "id": "sem-ciano",
+      "familia": "multiplica",
+      "janela": "aviso-ciano",
+      "comeca": 3,
+      "porClique": 1,
+      "teto": 12,
+      "resolve": [{"icone": "clipe", "em": "aviso-ciano"}]
+    },
+    {
+      "id": "valsa",
+      "familia": "midia",
+      "janela": "assistente-ze",
+      "som": "valsa",
+      "efeito": "danca",
+      "resolve": [{"icone": "mudo", "em": "assistente-ze"}]
+    },
+    {
+      "id": "fogo-impressora",
+      "familia": "fogo",
+      "foco": "impressora",
+      "resolve": [{"icone": "antivirus", "em": "janela-em-chamas"}]
+    }
+  ],
+  "cidinha": {
+    "sai": "valsa",
+    "entra": {
+      "id": "roda-de-conversa",
+      "familia": "briga",
+      "janela": "chat",
+      "resolve": [{"icone": "cafe", "em": "chat"}]
+    }
+  }
+}

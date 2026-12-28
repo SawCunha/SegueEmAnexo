@@ -207,5 +207,16 @@
   "conquista.isso-nao-aconteceu.como": "Achar uma coisa que não aconteceu.",
   "conquista.quinta-feira.nome": "Pode piorar",
   "conquista.quinta-feira.como": "Virar a folhinha.",
-  "conquista.todos-os-finais.como-antes": "Ver todos os finais."
+  "conquista.todos-os-finais.como-antes": "Ver todos os finais.",
+  "email.assunto": "Segue em anexo",
+  "email.1": "Prezado doutor Geraldão, segue em anexo o relatório dos trem, conforme o senhor pediu sem dizer qual. Aguardo o seu ok. Atenciosamente, a Gerência.",
+  "email.2": "Prezado doutor Geraldão, segue em anexo, de novo, o mesmo relatório dos trem de sempre. Nada mudou. Aguardo o seu ok. Atenciosamente, a Gerência.",
+  "email.3": "Prezado doutor Geraldão, segue em anexo o relatório dos trem. Os trem continuam sendo trem, confirmei pessoalmente. Aguardo o seu ok. Atenciosamente, a Gerência.",
+  "email.4": "Prezado doutor Geraldão, segue em anexo o que o senhor pediu. Se não era isso, era parecido. Aguardo o seu ok. Atenciosamente, a Gerência.",
+  "email.5": "Prezado doutor Geraldão, segue em anexo o relatório. A parte do fogo foi acidente. A outra também. Aguardo o seu ok. Atenciosamente, a Gerência.",
+  "email.6": "Prezado doutor Geraldão, segue em anexo a versão final. Favor desconsiderar a final 2 e a definitiva. Aguardo o seu ok. Atenciosamente, a Gerência.",
+  "email.7": "Prezado doutor Geraldão, segue em anexo o arquivo correto. O anterior também era correto, mas sem vontade. Aguardo o seu ok. Atenciosamente, a Gerência.",
+  "email.8": "Prezado doutor Geraldão, segue em anexo o resumo do relatório. O relatório completo é do mesmo tamanho. Aguardo o seu ok. Atenciosamente, a Gerência.",
+  "email.9": "Prezado doutor Geraldão, segue em anexo o balanço da semana. Balançou bastante, mas a parede ainda segura. Aguardo o seu ok. Atenciosamente, a Gerência.",
+  "email.10": "Prezado doutor Geraldão, segue em anexo a planilha dos trem, com duas colunas: trem e outros trem. Aguardo o seu ok. Atenciosamente, a Gerência."
 }

@@ -68,6 +68,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | O teste com pessoas fica para o fim, e a partida começa a ser construída agora, na E01 | Escolha do usuário, para ter logo uma versão utilizável. Risco aceito: refazer o gesto depois; por isso ele fica isolado em `Mao` |
 | 2026-12-28 | E-mail com mais de um assunto: o espaço é o número de palavras do buraco que a peça ocupa; no empate, vale a mais recente | Delegada; fecha uma dúvida da arquitetura |
 | 2026-12-28 | Câmera da ala pronta e aceita, ainda sem partida para ligar. No empate de reações, vale a mais nova | Delegada; 54 testes novos e capturas comparadas com a arte |
+| 2026-12-28 | Regras da partida aceitas. A última página do final 7 leva 8 s de fogo para sair e para no meio se ele apagar; os números de dificuldade ficam como estão até dar para jogar | Delegada; 410 testes, sextas inteiras jogadas por um robô |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
