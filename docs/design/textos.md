@@ -234,7 +234,7 @@ Um dos três sistemas para tudo e se atualiza, ou pede uma senha que ninguém sa
 | at03 | `{SIS_A}` | andamento | 31%. Você se mexeu. 12%. | |
 | at04 | `{SIS_A}` | andamento | Faltam 2 minutos. Eu decido o que é minuto. | |
 | at05 | `{SIS_A}` | fim | Pronto. Nada mudou. Agradeça. | |
-| at06 | `{SIS_B}` | título | Novo {SIS_B}: igual ao antigo, por R$ 14.990. | |
+| at06 | `{SIS_B}` | título | Novo {SIS_B}: igual ao antigo, por R$ 19.999. | |
 | at07 | `{SIS_B}` | andamento | Os outros já tinham. Nós demos um nome. | |
 | at08 | `{SIS_B}` | andamento | A barra de andamento é vendida à parte. | |
 | at09 | `{SIS_B}` | andamento | Não é demora. É cura, como a do queijo caro. | |

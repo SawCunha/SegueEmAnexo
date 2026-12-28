@@ -77,6 +77,7 @@ Pessoa real, marca real, logotipo, ícone, som ou papel de parede de sistema rea
 | Ala, plantão, corredor, sala do chefe | Servem ao final 7; ala e plantão são os mais reusados |
 | Final 7, Sem RH | Pronto, com som, e aprovado como modelo |
 | Tela e 21 ícones | Alvo visual, não importar |
+| Peças da interface | Prontas em `arte/interface/pecas/`, com margens em `pecas.json`. Faltam os símbolos das conquistas, as imagens do álbum e a exportação em 2x |
 | Final 7, Com RH; final 1, Sem RH | Prontos, com som |
 | Os outros vídeos | A fazer, seguindo o modelo |
 
