@@ -52,6 +52,8 @@ versao_publicada: nenhuma
 | 2026-12-28 | Easter eggs para descobrir ao longo do jogo, mais loucos, sem referência direta e com humor ácido | Escolha do usuário; os 16 e as regras em `design/easter-eggs.md`, delegados |
 | 2026-12-28 | Peças da interface aprovadas. O cursor é sempre seta, mesmo segurando um ícone; as bolinhas do e-mail e o "Começar" ficam apagados | Delegada; a mão enfraqueceria o final 9 |
 | 2026-12-28 | O Queijintosh custa R$ 19.999 em todo lugar | Delegada; é o preço que aparece na abertura |
+| 2026-12-28 | Vídeos dos finais 3, 4 e 6 aprovados, com as piadas novas e a Dona Fiota | Delegada; quadros, som e duração conferidos por medida |
+| 2026-12-28 | A matriz muda dos vídeos novos não vai para o GitHub | Delegada; o `refaz.sh` gera de novo, e o repositório já tem 254 MB |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

@@ -78,7 +78,8 @@ Pessoa real, marca real, logotipo, ícone, som ou papel de parede de sistema rea
 | Final 7, Sem RH | Pronto, com som, e aprovado como modelo |
 | Tela e 21 ícones | Alvo visual, não importar |
 | Peças da interface | Prontas em `arte/interface/pecas/`, com margens em `pecas.json`. Faltam os símbolos das conquistas, as imagens do álbum e a exportação em 2x |
-| Final 7, Com RH; finais 1, 3 e 4, Sem RH | Prontos, com som |
+| Final 7, Com RH; finais 1, 3, 4 e 6, Sem RH | Prontos, com som |
+| Dona Fiota | Aprovada; nasceu no final 6 (`arte/videos/final-06/`). O cabelo é uma rosca trançada |
 | Os outros vídeos | A fazer, seguindo o modelo |
 
 ## Origem e licença
