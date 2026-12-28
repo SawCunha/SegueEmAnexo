@@ -64,6 +64,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | Base do jogo aceita: save, opções, abertura, menu, conquistas e tela azul. "Jogar" para numa tela provisória | Delegada; 227 testes EditMode e 17 PlayMode repetidos pela conversa principal. Windows não foi aberto |
 | 2026-12-28 | A tela azul usa IBM Plex Sans Light, não Selawik | Delegada; já está no jogo, com licença aberta, e afasta mais da tela real |
 | 2026-12-28 | Atualização do sistema pronta e aceita, ainda sem partida para ligar. As recusas de senha continuam de onde pararam; sexta abandonada no meio não conta na memória dela | Delegada; 32 testes EditMode e 6 PlayMode novos, com capturas conferidas |
+| 2026-12-28 | Opções ganham qualidade (Automática, Baixa, Média e Alta) e limite de quadros. Fora sombras, antisserrilhado e DLSS: o jogo é 2D | O usuário pediu mais níveis; o conteúdo de cada um é delegado e espera o teste de desempenho |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

@@ -336,6 +336,8 @@ Vale na hora e fica no computador, para todos os saves. A mesma janela abre pela
 | Tela | Modo | Tela cheia, Janela |
 | Tela | Resolução | Lista do monitor, com "recomendada"; só muda em "Aplicar" |
 | Tela | VSync | Ligado, Desligado |
+| Tela | Qualidade | **A fazer.** Automática (padrão), Baixa, Média e Alta. Muda fogo, figurinhas, animação da ala, enfeites e nitidez da arte; nunca regra, dificuldade ou texto. O que cada nível corta sai do teste de desempenho |
+| Tela | Limite de quadros | **A fazer.** 30, 60 (padrão) ou o máximo do monitor |
 | Jogo | Gesto de arremessar (PROPOSTA) | Leve, Normal, Firme: a velocidade que separa soltar de arremessar. Com área para experimentar. Só entra se o T001 mostrar que é preciso |
 | Jogo | Pausar ao trocar de janela | Ligado, Desligado |
 | Conforto | Menos movimento | Tira tremor, balanço e janela dançando. O caos continua valendo igual |
