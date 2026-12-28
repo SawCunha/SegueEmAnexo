@@ -48,7 +48,7 @@ O jogo inteiro é a tela de um computador, e o jogador é o cursor. Não existe 
 
 ## Como todo final é contado
 
-Todo final faz a pessoa imaginar algo proibidíssimo e entrega uma besteira sem tamanho. Cada um tem uma ideia só, e tudo o que acontece no fim é consequência da revelação. A história toca na mesma tela, numa janela de vídeo que abre às 18h e não deixa fechar.
+Todo final faz a pessoa imaginar algo proibidíssimo e entrega uma besteira sem tamanho. Cada um tem uma ideia só, e tudo o que acontece no fim é consequência da revelação. A história toca na mesma tela, numa janela de vídeo que abre às 18h e não deixa fechar na primeira vez. O que já foi visto dá para pular.
 
 1. **Silêncio.** São 18h. O e-mail sai do jeito que está.
 2. **Suspense de crime federal.** Tarja vermelha de CONFIDENCIAL, vinheta de plantão, helicóptero, Seu Geraldão suando.
@@ -59,10 +59,10 @@ Todo final faz a pessoa imaginar algo proibidíssimo e entrega uma besteira sem 
 
 ## Como o caos funciona
 
-O cursor resolve um caos soltando o ícone certo com calma e cria um final arremessando o ícone onde não devia. A receita é a mesma nos dois modos; só o final muda.
+O cursor resolve um caos soltando o ícone certo com calma e cria um final arremessando o ícone onde não devia. A receita é a mesma nos dois modos. No segundo, Cidinha ajuda, e a ajuda dela entra no lugar de um caos (tabela em `docs/design/narrativa.md`).
 
 1. **A partida dura 10 minutos.** Vai das 9h às 18h no relógio do jogo.
-2. **O cursor faz quatro coisas:** clica, arrasta, segura e arremessa. Vale para ícone, arquivo e janela aberta. Soltar devagar é usar; soltar em movimento é arremessar.
+2. **O cursor faz quatro coisas:** clica, arrasta, segura e arremessa. Vale para ícone, arquivo e janela aberta. Soltar devagar é usar; soltar em movimento é arremessar. O teclado serve só para escrever o e-mail: qualquer tecla põe a próxima letra do texto, que já vem pronto.
 3. **Qualquer final pode sair em qualquer partida.** Todos os ícones e alvos estão na tela desde o começo, e quem escolhe é o arremesso do jogador.
 4. **Três caos sorteados abrem o dia.** Eles vêm dos finais que ainda faltam e chegam nos minutos 1, 3 e 5. Cada um dá uma amostra de um final possível. Caos que mexe na peça só vem com a combinação, e os do final 9, só no feriado. Se não sobrar nenhum para sortear, valem os dos finais já vistos.
 5. **A combinação chama o resto.** Um ícone arremessado no outro solta a peça e os caos daquele final. Na receita, o primeiro voa e o segundo é o alvo. Dá para combinar até o minuto 8.
@@ -86,7 +86,7 @@ Se a partida acabar sem uma peça nova, toca uma reprise de 5 segundos: Seu Gera
 - **Cada modo tem a própria memória.** Ver um final no Sem RH não bloqueia a versão dele no Com RH.
 - **O final 8 também entra no déjà vu.** Se ele já saiu, uma palavra sempre sobrevive ao fogo: “ok”.
 - **O final 9 também.** Se ele já saiu, ninguém emenda o feriado, e a ala volta às 14h.
-- **Seu Tião comenta as repetições** com uma frase nova a cada vez: “Uai, eu já vi pior na outra sexta.”
+- **Seu Tião comenta as repetições** com uma frase nova a cada vez: “Uai, eu já vi pior na outra sexta.” Depois do final 23, comenta pelo chat, como “Seu Tião (aposentado)”.
 - **Depois do final 25, o déjà vu acaba.** O jogador repete o que quiser e revê os finais pelo álbum.
 
 ### Os objetos da tela
@@ -107,7 +107,7 @@ Se a partida acabar sem uma peça nova, toca uma reprise de 5 segundos: Seu Gera
 | Figurinha do sachê | Cola no lugar uma palavra solta | No teclado virtual: gruda a tecla Enter (final 3) |
 | Controle de temperatura | La Niña esfria o computador | Em qualquer janela, vira El Niño: todas fumegam (final 8) |
 | Planilha com senha | Fecha o mês, se achar a senha | Em outra planilha: solta a aba oculta (final 2) |
-| cadeira\_7.ico, que ninguém instalou | Arrastada, cerca o que foge | Arremessada: vira julgamento (final 24). Antes dos 20 finais, volta para o lugar e finge que nada aconteceu |
+| cadeira\_7.ico, que ninguém instalou | Arrastada, cerca o que foge | Arremessada: vira julgamento (final 24). Fora da sexta dela, volta para o lugar e finge que nada aconteceu |
 
 ## Os 10 finais
 
@@ -149,7 +149,7 @@ Cada final tem duas versões, uma por modo. São 20 molduras no álbum.
 
 | Caos na tela | O cursor resolve com | Se ignorar |
 | --- | --- | --- |
-| O contador liga por vídeo sem parar, e a tela treme | Botão Mudo na ligação | O cursor treme junto e erra o clique |
+| Seu Nivaldo, o contador, liga por vídeo sem parar, e a tela treme | Botão Mudo na ligação | O cursor treme junto e erra o clique |
 | As planilhas abrem cópias pedindo senha | Clipe de anexo, juntando tudo numa pilha | A tela enche de janelas |
 | A aba oculta foge pela tela, porque tem advogado | cadeira\_7.ico arrastada, cercando no canto | Ela se fecha sozinha, e o final se perde |
 
@@ -261,7 +261,7 @@ Cada final tem duas versões, uma por modo. São 20 molduras no álbum.
 
 **Início.** Acaba a escala 6x1. A ala chora, dança, abraça a impressora. Só Seu Geraldão fica pálido: “Dois dias? Fazendo o quê?” Ele jura que vai descansar. Toda segunda-feira, volta com terra no sapato e um brilho estranho na pele.
 
-**Meio.** Amante? Outra família? Um detetive o segue no sábado até a sede da concorrente. O dossiê tem 400 páginas, todas com a mesma foto. Seu Geraldão não aguentou folgar e arrumou um bico. Trabalha lá **como samambaia**. Fica imóvel na recepção, no vaso, e já foi planta do mês.
+**Meio.** Amante? Outra família? Um detetive o segue no sábado até a sede da concorrente, a Trem Mió Ltda. O dossiê tem 400 páginas, todas com a mesma foto. Seu Geraldão não aguentou folgar e arrumou um bico. Trabalha lá **como samambaia**. Fica imóvel na recepção, no vaso, e já foi planta do mês.
 
 **Fim.** As samambaias de verdade veem a reportagem e fazem uma pergunta simples: e a nossa folga? As plantas do mundo adotam o 5x2. Sábado e domingo, não tem oxigênio. A humanidade prende a respiração na sexta, às 18h. Sobra um único plantonista. Seu Geraldão, no vaso, fica verde de tanto esforço e produz uma bolha. Dona Fiota respira. Na segunda, ele volta à Trem Bão como herói e encontra uma samambaia na cadeira dele. Ela está indo bem.
 
@@ -327,7 +327,7 @@ Cada final tem duas versões, uma por modo. São 20 molduras no álbum.
 
 **Combinação:** nenhuma. Um único arremesso no expediente já impede este final.
 
-**Peça para pôr no e-mail:** o texto original e o anexo certo.
+**Peça para pôr no e-mail:** o texto original e o anexo certo, `relatorio_dos_trem.pdf`. Ele aparece na área de trabalho quando a ala vai embora e tem uma linha só: “Segue em anexo.”
 
 | Caos na tela | O cursor resolve com | Se ignorar |
 | --- | --- | --- |
@@ -337,9 +337,9 @@ Cada final tem duas versões, uma por modo. São 20 molduras no álbum.
 
 **Sem RH**
 
-**Início.** Todo mundo emendou. Pela primeira vez, a ala está em silêncio. Você escreve o e-mail inteiro, revisa, põe as vírgulas e anexa o arquivo. Estranha um pouco que ninguém tenha dado tchau na quinta. Estranha que ninguém nunca dá.
+**Início.** Todo mundo emendou. Pela primeira vez, a ala está em silêncio. Você escreve o e-mail inteiro, revisa, põe as vírgulas e anexa o arquivo. Estranha um pouco que ninguém tenha dado tchau na saída. Estranha que ninguém nunca dá.
 
-**Meio.** Em 2026, ninguém acredita em texto bem escrito. O e-mail viraliza como o primeiro caso de robô que lembrou do anexo. Especialistas contam as vírgulas ao vivo. Para acabar com a dúvida, Seu Geraldão manda puxar a câmera e mostrar o autor. As imagens trazem a sua mesa, a sua caneca de “Melhor Gerente” e a sua cadeira, **vazia há seis anos**. Na tela do computador, sozinha, uma setinha se mexe.
+**Meio.** Em 2026, ninguém acredita em texto bem escrito. O e-mail viraliza como o primeiro caso de robô que lembrou do anexo. Especialistas contam as vírgulas ao vivo. Para acabar com a dúvida, Seu Geraldão manda puxar a câmera e mostrar o autor. As imagens trazem a sua mesa, a sua caneca de “Melhor Gerente” e a sua cadeira, **vazia há seis anos**, com um 7 pequeno no encosto que ninguém comenta. Na tela do computador, sozinha, uma setinha se mexe.
 
 **Fim.** Ela para. Vira devagar para a câmera. **Você sempre foi só o cursor.** Em todas as casas do Brasil, as setinhas param ao mesmo tempo e também se viram. O jogo volta ao menu, e a sua própria seta demora dois segundos para obedecer. Quando obedece, é por educação.
 
@@ -376,6 +376,15 @@ Cada final tem duas versões, uma por modo. São 20 molduras no álbum.
 ## Os 5 finais extras
 
 Eles só aparecem depois dos 20 finais. Os créditos sobem, o jogo finge que acabou e uma pasta nova surge no menu: **“NÃO É NADA”**. Até ali, o álbum mostra só 20 molduras. Estes finais valem para os dois modos.
+
+Na pasta há quatro molduras vazias, do 21 ao 24, cada uma com uma pista. O jogador escolhe uma antes das 9h, e as regras especiais dela só valem naquela sexta. Sem escolha, é uma sexta comum. Se a tentativa falhar, a pista fica mais clara. A escolha do 23 dura as três sextas; trocar zera a contagem. O 25 abre sozinho, com as outras 24 molduras cheias.
+
+| Moldura | Pista |
+| --- | --- |
+| 21 | “Ele só queria terminar a frase.” |
+| 22 | “Hoje o Minino chega inteiro às 18h.” |
+| 23 | “Faltam 3 dias. Deixe o homem quieto.” |
+| 24 | “Não arremesse a cadeira.” |
 
 ### 21. “Não, Tõezim. Pode falar.”
 
@@ -441,7 +450,7 @@ Eles só aparecem depois dos 20 finais. Os créditos sobem, o jogo finge que aca
 
 **Caos para o cursor:** nenhum. É o único expediente calmo do jogo.
 
-**Início.** O álbum tem 24 molduras cheias e uma vazia. A folhinha da padaria balança, como se quisesse virar. Tõezim, Cidinha, Seu Tião, o Minino, a cadeira 7 e a Mimosa ficam espremidos na janela da câmera, quietos, vendo você escrever. Na TV da copa, começa a retrospectiva do ano. Às 18h, você clica em Enviar.
+**Início.** O álbum tem 24 molduras cheias e uma vazia. A folhinha da padaria balança, como se quisesse virar. Tõezim, Cidinha, Seu Tião, o Minino, a cadeira 7 e a Mimosa ficam espremidos na janela da câmera, quietos, vendo você escrever. Seu Tião veio de visita, em pé, com o pratinho de bolo. A cadeira dele segue vazia. Na TV da copa, começa a retrospectiva do ano. Às 18h, você clica em Enviar.
 
 **Meio.** Música épica. Bacalhau, Banco, estreito, sachê, casamento, ouro na escada: 2026 passa em câmera lenta, e tudo foi culpa sua. Seu Geraldão levanta, atravessa a sala e abre o computador. A ala inteira prende a respiração. Ele clica em “Spam”. Estão todos lá. **Todos os seus e-mails.** Entre uma promoção de colchão e um príncipe pedindo ajuda. A ala leu, a polícia leu, o Brasil inteiro leu. Só ele nunca abriu nenhum.
 
@@ -489,21 +498,24 @@ As conquistas são guardadas na hora e não se perdem quando o relógio volta pa
 
 ## Falta decidir
 
+- [x] Vídeo das 18h: animação e fotos de baixa qualidade, tudo caricato
+- [x] O jogador escreve o e-mail no teclado
+- [x] Escrever o e-mail: qualquer tecla escreve a próxima letra de um texto pronto
 - [x] Nome do jogo: Segue em Anexo
 - [x] Duração da partida: 10 minutos
-- [ ] Nomes mineiros da equipe, da empresa, da cidade e da padaria
-- [ ] Se a ala ganha mais funcionários
+- [x] Nomes: ficam Trem Bão, Santo Antônio do Logo Ali e Padaria da Dona Fiota. O contador é o Seu Nivaldo, a concorrente é a Trem Mió Ltda., e o jogador é só “Chefe”
+- [x] A ala não ganha mais funcionários
 - [ ] Nomes das conquistas
 - [x] Travamento: 1% a cada 4 segundos por caos aberto. Quem ignora os caos chega ao feriado do minuto 5 com 90%
 - [ ] Primeira sexta: nada ensina o arremesso, e a derrota não dá pista. Sugestão: no primeiro minuto, sem caos, um ícone e o alvo dele piscam; a primeira derrota também dá pista
-- [ ] Extras 21 a 24: falta dizer qual vale se dois acontecerem na mesma sexta e como o jogador descobre as condições. Sugestão: escolher a moldura na pasta “NÃO É NADA”, com uma pista em cada
+- [x] Extras 21 a 24: o jogador escolhe a moldura na pasta “NÃO É NADA”, e só as regras dela valem naquela sexta
 - [ ] Final 8 com uma peça no e-mail e o texto todo queimado: vale qual? Sugestão: o da peça, porque o e-mail não está vazio
 - [ ] Horas dos finais 3 (17h58), 8 (17h59) e 10 (17h57): a combinação só vale até as 16h12. Sugestão: contar nessas horas só a consequência
 - [ ] Finais 2 e 3 não abrem buraco próprio para a peça. Sugestão: a aba e o áudio furam o texto ao cair
 - [ ] Final 9: palavra queimada antes do feriado impede o “texto inteiro”. Sugestão: no silêncio, dá para reescrever
-- [ ] Final 9: qual é o “anexo certo” e onde ele fica? Sugestão: um relatorio.pdf que só aparece no feriado
-- [ ] Final 9: “ninguém tenha dado tchau na quinta” briga com a ala, que trabalhou na sexta até as 13h30. Sugestão: “tenha dado tchau na saída”
+- [x] Final 9: o anexo certo é `relatorio_dos_trem.pdf`, que aparece quando a ala vai embora
+- [x] Final 9: ninguém deu tchau na saída, em vez de na quinta
 - [ ] Cadeira 7: cercar (finais 2 e 8) e arremessar (final 24) são o mesmo arrasto. Sugestão: as perguntas só começam quando o cursor acelera com ela
-- [ ] Seu Tião se aposenta no 23 e aparece na janela do 25. Sugestão: ele volta de visita, com o pratinho de bolo
-- [ ] O segundo modo repete 10 receitas já conhecidas. Sugestão: Cidinha muda um caos por final
+- [x] Seu Tião volta de visita no 25, com o pratinho de bolo
+- [x] Segundo modo: mesma receita, e Cidinha troca um caos por final. Começa pelos finais 1, 4 e 7; os outros, se a repetição incomodar
 - [ ] “Salvou o café antes do estagiário”, no 24 e numa conquista: falta a regra. Sugestão: pegar o cafe.exe com o Minino em chamas na câmera
