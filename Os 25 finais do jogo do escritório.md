@@ -104,7 +104,7 @@ Se a partida acabar sem uma peça nova, toca uma reprise de 5 segundos: Seu Gera
 | Calculadora | Derruba uma cobrança | Na impressora: pega fogo (final 7) |
 | Previsão do tempo | Chove na janela, apaga faísca e sobe a maré | No relógio da barra: curto-circuito (final 6) |
 | samambaia.jpg | Atrai a Mimosa para longe | No teclado virtual: a Mimosa vem junto (final 10) |
-| Player do jogo ao vivo | Distrai a ala por 10 segundos | No gravador de CD: queima, literalmente (final 1) |
+| Player do jogo ao vivo | Distrai a ala por 10 segundos. Depois vem o intervalo, e ele demora a voltar | No gravador de CD: queima, literalmente (final 1) |
 | Figurinha do sachê | Cola no lugar uma palavra solta | No teclado virtual: gruda a tecla Enter (final 3) |
 | Controle de temperatura | La Niña esfria o computador | Em qualquer janela, vira El Niño: todas fumegam (final 8) |
 | Planilha com senha | Fecha o mês, se achar a senha | Em outra planilha: solta a aba oculta (final 2) |
@@ -302,13 +302,13 @@ Cada final tem duas versões, uma por modo. São 20 molduras no álbum.
 
 **Combinação:** controle de temperatura no El Niño + cafe.exe na bateria. São dois arremessos: as janelas fumegam, a tela apaga, e o fogo chega ao texto.
 
-**Peça para pôr no e-mail:** nenhuma. O e-mail precisa chegar às 18h vazio.
+**Peça para pôr no e-mail:** nenhuma. O e-mail precisa chegar às 18h vazio. Sem a combinação, o fogo sorteado nunca leva tudo: a última palavra sobrevive.
 
 | Caos na tela | O cursor resolve com | Se ignorar |
 | --- | --- | --- |
 | O fogo corre para a barra de tarefas | Antivírus Bombeirim, só na barra e nunca no e-mail | O travamento dispara |
 | As palavras fogem do e-mail para não queimar | cadeira\_7.ico arrastada, cercando todas | Uma palavra viva já impede o final |
-| Na tela apagada, só se enxerga em volta do cursor | Arrastar uma chama pequena como lanterna | Você apaga o fogo errado |
+| Na tela apagada, só se enxerga em volta do cursor | Arrastar uma chama pequena como lanterna e deixá-la acesa na tela | Você apaga o fogo errado |
 
 **Sem RH**
 

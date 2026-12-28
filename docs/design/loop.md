@@ -25,4 +25,4 @@ Se **soltar ou arremessar com o mouse** não for claro e gostoso, o jogo não fu
 **Menor versão testável:** finais 1, 7, 8 e 9, com 6 tipos de caos, sem arte e sem som.
 **Fica se:** quem nunca viu arremessa de propósito, sem ajuda, e pede outra sexta.
 **Morre se:** o gesto só faz sentido depois de explicado, ou a pessoa para depois de um final.
-**Resposta do teste:** ainda sem jogadores.
+**Resposta do teste:** em 2026-12-28, o autor jogou com mouse e achou o arremesso gostoso. Falta quem nunca viu o jogo.

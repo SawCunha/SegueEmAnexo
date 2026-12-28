@@ -1,0 +1,82 @@
+# Arte
+**Sensação em três palavras:** caricato, abafado, solene. A graça é tratar bobagem como crime federal.
+**Referências, só pela ideia:** charge de jornal (silhueta exagerada), adesivo (contorno grosso, cor chapada), plantão de TV local (tarja, letra enorme), foto de grupo da família (tudo torto).
+**Vista:** de frente, como numa tela. **Resolução:** interface em 1920x1080; vídeo em 1280x720, 24 quadros por segundo.
+**Original:** vetor em `arte/`; como refazer cada arquivo está em `arte/LEIA.md`.
+
+## Regras
+| Assunto | Regra |
+|---|---|
+| Paleta | `arte/paleta.gpl`, 31 cores. Cor fora dela só no efeito de foto |
+| Perigo | Vermelho `#d8232a`: fogo, caos, plantão e, no máximo, um detalhe pequeno |
+| Destaque | Amarelo `#ffc928`: o que se pega, relógio e aviso |
+| Traço | Contorno `#2a1726`, nunca preto. Em personagem de 900 px: 9 por fora, 5 a 7 por dentro. Objeto de cenário usa contorno cinza |
+| Proporção | Cabeça de 40% a 50% da altura, pernas curtas, mão de 4 dedos. Um exagero por personagem, um só |
+| Cor e luz | Chapada, com uma sombra. Luz de cima, à esquerda |
+| Fundo | Mais claro ou mais apagado que o personagem, sem contorno escuro |
+| Animação | Peças que giram, mais troca de olho, boca e braço. Antes do golpe, recuo; no golpe, achata; depois, passa do ponto e volta |
+| Letra | IBM Plex Sans Condensed Bold no vídeo. Interface: ver abaixo |
+
+| Quem | O exagero | Silhueta |
+|---|---|---|
+| Seu Geraldão | Bigode e barriga | Pera com dedo em riste |
+| Tõezim | Pescoço, dentes | Poste com boné |
+| Cidinha | Cabelo | Torre com caneta espetada |
+| Seu Tião | Pálpebra | Careca, dois tufos e caneca atrás da mesa. A mão esquerda nunca aparece |
+| Minino | Olhos e crachá | Cabeçudo com fogo no cabelo |
+| Mimosa | Indiferença | Caixa com pernas e samambaia na boca |
+| Cadeira 7 | Rancor | Cadeira de braços abertos |
+
+O jogador nunca aparece: é só o cursor.
+
+## A receita do vídeo péssimo
+| Desenha-se limpo | Faz-se por efeito |
+|---|---|
+| Pose, cenário, objeto, letra | Foto: torta de 5 a 9 graus, duas cópias tremidas, flash estourado no miolo, borda escura, dedão borrado, data errada, grão, 5 compressões seguidas (`foto_ruim.py`) |
+| Legenda, tarja, carimbo, círculo vermelho | **Nunca** sujar: entram por cima da foto, nítidos |
+| Animação inteira | Vídeo: reduz para 432 linhas, desloca a cor, grão leve e volta a 720 (`video_ruim.vf`) |
+
+A piada tem de sobreviver ao efeito. Se a foto ficar ilegível, diminua a compressão, não o enquadramento torto.
+
+**Duração aprovada: 25 a 30 s por vídeo.** Tempo da cena-modelo, de 15 s: o fato, 4,7 s; plantão, 2,2 s; papel, 1,2 s; duas fotos, 3,2 s; cara do chefe, 3,7 s.
+
+## Interface: o pior de cada um
+O computador é moderno e junta os defeitos de três sistemas. Nome: **TremOS**, aprovado em 2026-12-28. Cada janela parece de um sistema:
+
+- **E-mail:** cantos redondos e cinco bolinhas coloridas à esquerda, sem dizer o que fazem.
+- **Chat:** chapado, quadrado, fechar à direita, com anúncio no rodapé.
+- **Câmera:** barra cinza antiga, letra de máquina, fechar à esquerda.
+- **Doca:** transparente, ícones de tamanhos diferentes. Guarda os cinco alvos (aprovado). Ícones misturam três temas de propósito.
+- **Terminal, atualização eterna, três lojas:** cenário, sem função.
+
+Enfeite sem função não pode parecer botão (`telas.md`). Na amostra, as bolinhas do e-mail e o "Começar" ainda parecem: ao fazer a interface, ou funcionam, ou ficam apagados.
+
+**Piada não é caos.** O jogador distingue na hora:
+
+| | Caos que se resolve | Piada de cenário |
+|---|---|---|
+| Cor | Barra e borda vermelhas | Cinza ou transparente |
+| Forma | Triângulo com "!" e sombra dura | Sem triângulo e sem sombra |
+| Lugar | Por cima das janelas | Atrás ou nas barras |
+
+**Leitura em 1920x1080:** e-mail 34 px; chat 27; relógio 38; medidores 32; nada abaixo de 21, e nada importante abaixo de 24. Medidor tem sempre desenho, número e cor. A barra de baixo é a única peça séria: não entra em piada.
+
+## Conforto
+- Nada pisca. Fogo e lágrima mudam de forma, não de brilho. Flash é foto parada, nunca clarão de tela.
+- Mudança brusca de brilho, só em corte de plano: no máximo 2 em um segundo.
+- Tremor até 10 px, por até 8 quadros, uma vez por pancada. O jogo precisa de opção para desligar tremor e sujeira.
+
+## Nunca
+Pessoa real, marca real, logotipo, ícone, som ou papel de parede de sistema real. Cor de pele, idade ou corpo como a piada. Dia do mês. Texto dentro da foto suja que precise ser lido.
+
+## Peças
+| Peça | Estado |
+|---|---|
+| 7 personagens | Prontos para aprovar. Só Geraldão e Tõezim têm expressões extras |
+| Ala, plantão, corredor, sala do chefe | Servem ao final 7; ala e plantão são os mais reusados |
+| Final 7, Sem RH | Cena-modelo de 15 s. Faltam o viúvo, o enterro e o caminhão de toner |
+| Tela e 21 ícones | Alvo visual, não importar |
+| Final 7, Com RH, e os outros 23 vídeos | A fazer, depois da aprovação do estilo |
+
+## Origem e licença
+Tudo desenhado por IA (Claude), em vetor, com VectorCraft 0.27.0 e AniCraft 0.4.0, em 28/12/2026. Sem gerador de imagem, sem peça de terceiros. Fontes IBM Plex e Lato, SIL OFL 1.1. **O uso de IA precisa ser declarado na loja**, conforme a regra de cada uma.

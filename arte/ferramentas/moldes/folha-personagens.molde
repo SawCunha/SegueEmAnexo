@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1860" width="1760" height="1860"><title>Folha de personagens</title><rect width="1760" height="1860" fill="@parede"/><rect y="0" width="1760" height="84" fill="@linha"/>
+<text x="40" y="58" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="46" fill="@papel">SEGUE EM ANEXO: a ala</text><text x="1720" y="56" text-anchor="end" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="30" fill="@amarelo">o jogador é só o cursor</text>
+[[usar personagens/seu-geraldao.svg | translate(40 221.20000000000005) scale(0.72)]]
+<text x="313.59999999999997" y="840" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="36" fill="@linha">Seu Geraldão</text><text x="313.59999999999997" y="872" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="25" fill="@carpetes">chefe</text>
+[[usar personagens/toezim.svg | translate(560 142.0) scale(0.72)]]
+<text x="783.2" y="840" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="36" fill="@linha">Tõezim</text><text x="783.2" y="872" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="25" fill="@carpetes">vendas</text>
+[[usar personagens/cidinha.svg | translate(980 194.67999999999995) scale(0.66)]]
+<text x="1178.0" y="840" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="36" fill="@linha">Cidinha</text><text x="1178.0" y="872" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="25" fill="@carpetes">RH</text>
+[[usar personagens/minino.svg | translate(1360 341.12) scale(0.62)]]
+<text x="1521.2" y="840" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="36" fill="@linha">Minino</text><text x="1521.2" y="872" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="25" fill="@carpetes">estagiário</text>
+[[usar personagens/seu-tiao.svg | translate(60 873.5999999999999) scale(0.68)]]
+<text x="338.8" y="1420" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="36" fill="@linha">Seu Tião Sossego</text><text x="338.8" y="1452" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="25" fill="@carpetes">3 dias para aposentar</text>
+[[usar personagens/mimosa.svg | translate(660 862.72) scale(0.68)]]
+<text x="993.2" y="1420" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="36" fill="@linha">Mimosa</text><text x="993.2" y="1452" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="25" fill="@carpetes">vaca, outro setor</text>
+[[usar personagens/cadeira-7.svg | translate(1356 893.24) scale(0.58)]]
+<text x="1541.2" y="1420" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="36" fill="@linha">Cadeira 7</text><text x="1541.2" y="1452" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="25" fill="@carpetes">guarda rancor</text>
+<rect y="1490" width="1760" height="370" fill="@paredes"/><text x="40" y="1542" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="34" fill="@linha">Expressões por troca de peças</text>
+[[usar personagens/seu-geraldao.svg | translate(-60 1545) scale(.58) | sem sombra_chao pernas corpo braco_D braco_E suor ]]
+<text x="161" y="1828" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="27" fill="@linha">mandão</text>
+[[usar personagens/seu-geraldao.svg | translate(230 1545) scale(.58) | sem sombra_chao pernas corpo braco_D braco_E suor olhos sobrancelhas boca]]
+[[usar videos/final-07/pecas/geraldao_extras.svg | translate(230 1545) scale(.58) | sem olhos_choro olhos_marejados boca_choro jato_a jato_b gota faixa cravo]]
+<text x="451" y="1828" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="27" fill="@linha">nervoso</text>
+[[usar personagens/seu-geraldao.svg | translate(520 1545) scale(.58) | sem sombra_chao pernas corpo braco_D braco_E suor olhos sobrancelhas boca]]
+[[usar videos/final-07/pecas/geraldao_extras.svg | translate(520 1545) scale(.58) | sem olhos_choro olhos_nervosos pupilas boca_choro jato_a jato_b gota faixa cravo]]
+<text x="741" y="1828" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="27" fill="@linha">segurando</text>
+[[usar personagens/seu-geraldao.svg | translate(820 1545) scale(.58) | sem sombra_chao pernas corpo braco_D braco_E suor olhos sobrancelhas boca]]
+[[usar videos/final-07/pecas/geraldao_extras.svg | translate(820 1545) scale(.58) | sem olhos_marejados olhos_nervosos pupilas boca_tremida gota faixa cravo]]
+<text x="1041" y="1828" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="27" fill="@linha">desabou</text>
+[[usar personagens/toezim.svg | translate(1200 1540) scale(.62) | sem sombra_chao pernas corpo braco_D braco_E]]<text x="1392" y="1828" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="27" fill="@linha">pergunta</text>
+[[usar personagens/toezim.svg | translate(1462 1540) scale(.62) | sem sombra_chao pernas corpo braco_D braco_E bone olhos sobrancelhas boca]][[usar videos/final-07/pecas/toezim_extras.svg | translate(1462 1540) scale(.62) | sem braco_baixo braco_meio braco_alto braco_peito]]<text x="1656" y="1828" text-anchor="middle" font-family="IBM Plex Sans Condensed" font-weight="bold" font-size="27" fill="@linha">luto</text>
+</svg>

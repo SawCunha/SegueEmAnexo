@@ -1,0 +1,35 @@
+GIMP Palette
+Name: Segue em Anexo
+Columns: 8
+#
+ 42  23  38	Linha e contorno
+255 246 224	papel
+243 226 184	creme
+185 208 168	parede
+148 176 138	paredes
+ 79 127 128	carpete
+ 56  89  95	carpetes
+192 128  72	madeira
+143  86  50	madeiras
+217 214 207	cinzac
+168 163 159	cinza
+ 94  90 102	cinzae
+ 38  48  79	noite
+ 63 120 181	azul
+156 201 227	azulc
+ 63 154  78	verde
+ 39 102  59	verdee
+255 201  40	PEGAR: destaque e item
+245 138  43	laranja
+216  35  42	PERIGO: so fogo, caos e plantao
+224  52 139	Magenta: toner e festa
+122  75 150	roxo
+140  47  69	vinho
+243 180 141	clara
+217 132  99	claras
+204 138  88	media
+163  98  58	medias
+138  82  52	escura
+104  58  40	escuras
+139  74  44	vaca
+255 255 255	branco

@@ -36,9 +36,10 @@ versao_publicada: nenhuma
 | 2026-12-28 | Caos novo: atualização dos três sistemas do TremOS, que impede de usar o PC ou pede várias vezes uma senha que ninguém sabe, até aceitar | Escolha do usuário; regras em `design/camera-e-atualizacao.md` |
 | 2026-12-28 | A abertura mostra o sistema ligando, com o nome dos três | Escolha do usuário |
 | 2026-12-28 | Queijintosh, o Mac do TremOS: o povo paga caro por algo que os outros fazem igual e mais barato | Escolha do usuário |
+| 2026-12-28 | PC mais fraco: 4 GB de RAM e uma RX 580 | Escolha do usuário |
 
 ## Dúvidas abertas
-- Soltar ou arremessar é claro e divertido? (dúvida mortal, em `design/loop.md`)
+- Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
 - UI Toolkit serve para o jogo final? O protótipo mostra.
 - O ritmo depende dos tokens do Claude, sem horas fixas: o escopo se mede em tarefas, não em semanas.
 - Onde publicar, e se há data. A loja pode exigir declarar o uso de IA na arte.

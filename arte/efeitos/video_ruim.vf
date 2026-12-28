@@ -1,0 +1,1 @@
+scale=768:432:flags=area,chromashift=cbh=2:crh=-2,noise=alls=6:allf=t,unsharp=5:5:0.7,eq=saturation=1.12:contrast=1.05,scale=1280:720:flags=bilinear,vignette=PI/7

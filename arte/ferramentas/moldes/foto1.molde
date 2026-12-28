@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"><title>Foto 1, limpa: o casamento</title><rect width="1280" height="720" fill="@azulc"/><path d="M0 90 H1280 M0 180 H1280 M0 270 H1280 M0 360 H1280 M0 450 H1280 M90 0 V500 M200 0 V500 M310 0 V500 M420 0 V500 M530 0 V500 M640 0 V500 M750 0 V500 M860 0 V500 M970 0 V500 M1080 0 V500 M1190 0 V500" stroke="@papel" stroke-width="6"/><path d="M0 500 H1280 V720 H0 Z" fill="@madeira"/><path d="M0 500 H1280" stroke="@linha" stroke-width="8"/>
+<path d="M0 40 Q320 130 640 50 Q960 130 1280 40" fill="none" stroke="@linha" stroke-width="6"/><g stroke="@linha" stroke-width="6" stroke-linejoin="round"><path d="M70 62 l60 14 l-38 46 Z M390 92 l60 -10 l-20 54 Z M830 78 l60 12 l-40 46 Z" fill="@magenta"/><path d="M170 84 l60 6 l-32 50 Z M500 74 l60 -12 l-18 54 Z M940 92 l60 -2 l-30 52 Z" fill="@amarelo"/><path d="M280 94 l60 0 l-28 52 Z M710 58 l60 14 l-38 46 Z M1050 84 l60 -10 l-20 54 Z M1160 64 l60 -14 l-18 54 Z" fill="@verde"/></g>
+[[usar videos/final-07/pecas/torradeira.svg | translate(90 512) scale(1)]]
+[[usar videos/final-07/pecas/torradeira.svg | translate(246 500) scale(.86)]]
+[[usar videos/final-07/pecas/torradeira.svg | translate(1040 500) scale(.86)]]
+[[usar videos/final-07/pecas/torradeira.svg | translate(1200 512) scale(1.04)]]
+[[usar videos/final-07/pecas/ze.svg | translate(646 300) scale(1.08)]]
+<ellipse cx="450" cy="640" rx="230" ry="22" fill="@linha" fill-opacity=".3"/><ellipse cx="850" cy="640" rx="220" ry="22" fill="@linha" fill-opacity=".3"/>
+[[usar videos/final-07/pecas/impressora.svg | translate(440 636) scale(1.08)]]
+[[usar videos/final-07/pecas/imp_felizes.svg | translate(440 636) scale(1.08)]]
+[[usar videos/final-07/pecas/veu.svg | translate(440 636) scale(1.08)]]
+[[usar videos/final-07/pecas/microondas.svg | translate(856 636) scale(1.02)]]
+[[usar videos/final-07/pecas/torradeira.svg | translate(60 716) scale(1.25)]]
+[[usar videos/final-07/pecas/torradeira.svg | translate(1090 730) scale(1.2)]]
+</svg>

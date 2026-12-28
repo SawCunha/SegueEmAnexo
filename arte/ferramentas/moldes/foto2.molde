@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"><title>Foto 2, limpa: a menina</title><rect width="1280" height="720" fill="@creme"/><path d="M60 0 V720 M180 0 V720 M300 0 V720 M420 0 V720 M540 0 V720 M660 0 V720 M780 0 V720 M900 0 V720 M1020 0 V720 M1140 0 V720 M1260 0 V720" stroke="@clara" stroke-width="26" stroke-opacity=".5"/>
+<g stroke="@linha" stroke-width="10" stroke-linejoin="round"><path d="M120 300 C120 240 1160 240 1160 300 L1160 600 L120 600 Z" fill="@verdee"/><path d="M40 420 C40 380 140 380 140 420 L150 690 L40 690 Z M1240 420 C1240 380 1140 380 1140 420 L1130 690 L1240 690 Z" fill="@verdee"/><path d="M140 560 L1140 560 L1140 690 L140 690 Z" fill="@verde"/><path d="M640 560 V690"/></g>
+[[usar videos/final-07/pecas/impressora.svg | translate(338 566) scale(.98) rotate(4)]]
+[[usar videos/final-07/pecas/imp_felizes.svg | translate(338 566) scale(.98) rotate(4)]]
+[[usar videos/final-07/pecas/microondas.svg | translate(944 566) scale(.98) rotate(-4)]]
+[[usar videos/final-07/pecas/calculadora.svg | translate(640 428) scale(1.66) rotate(-3)]]
+<g stroke="@linha" stroke-width="8" stroke-linejoin="round"><path d="M632 268 L530 212 L540 312 Z M632 268 L736 204 L730 308 Z" fill="@magenta"/><circle cx="632" cy="267" r="21" fill="@magenta"/></g>
+<g stroke="@linha" stroke-width="7"><circle cx="604" cy="300" r="0"/></g></svg>
