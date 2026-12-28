@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Demonstracao.uss" />
+    <ui:Template name="Atualizacao" src="../../SegueEmAnexo/Jogo/Caos/Atualizacao/Atualizacao.uxml" />
+    <ui:VisualElement name="tela" class="tela">
+        <ui:VisualElement name="mesa" class="de-mesa" />
+        <ui:Label name="carta" class="de-carta" picking-mode="Ignore" />
+        <ui:VisualElement name="falas" class="de-falas" picking-mode="Ignore" />
+        <ui:VisualElement name="fogo" class="de-fogo" picking-mode="Ignore" />
+        <ui:VisualElement name="calculadora" class="de-calculadora" usage-hints="DynamicTransform" />
+        <ui:VisualElement class="de-travamento" picking-mode="Ignore">
+            <ui:VisualElement class="de-travamento-recorte"><ui:VisualElement name="travamento" class="de-travamento-cheio" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="porcento" class="de-porcento" picking-mode="Ignore" />
+        <ui:Label name="relogio" class="de-relogio" picking-mode="Ignore" />
+        <ui:Label name="ajuda" class="de-ajuda" picking-mode="Ignore" />
+        <ui:Instance template="Atualizacao" name="camada" class="de-camada" picking-mode="Ignore" />
+        <ui:VisualElement name="veu" class="de-veu"><ui:Label text="Em pausa. Esc continua." /></ui:VisualElement>
+        <ui:VisualElement name="pausa" class="de-pausa" />
+    </ui:VisualElement>
+</ui:UXML>

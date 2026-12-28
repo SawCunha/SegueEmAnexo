@@ -1,0 +1,18 @@
+/* A área de trabalho de mentira. Não é o jogo. */
+.de-mesa, .de-camada, .de-veu { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.de-mesa { background-image: url("Arte/mesa.png"); }
+.de-carta { position: absolute; left: 370px; top: 262px; width: 840px; font-size: 34px; }
+.de-falas { position: absolute; left: 1290px; top: 134px; width: 590px; }
+.de-falas Label { font-size: 26px; padding: 10px 14px; margin-bottom: 10px; background-color: #fff6e0; border-width: 3px; border-color: #2a1726; border-radius: 5px; }
+.de-fogo { position: absolute; left: 856px; top: 590px; width: 256px; height: 136px; }
+.de-calculadora { position: absolute; left: 156px; top: 708px; width: 160px; height: 160px; background-image: url("Arte/calculadora_normal.png"); }
+.de-calculadora--mao { background-image: url("Arte/calculadora_mao.png"); }
+.de-travamento { position: absolute; left: 730px; top: 1024px; width: 424px; height: 44px; background-image: url("Arte/travamento_trilho.png"); -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-slice-scale: 1px; }
+.de-travamento-recorte { position: absolute; left: 6px; right: 6px; top: 6px; bottom: 6px; overflow: hidden; }
+.de-travamento-cheio { width: 100%; height: 100%; background-color: #f5882a; }
+.de-porcento, .de-relogio { position: absolute; top: 1014px; height: 62px; background-color: #2a1726; color: #fff6e0; font-size: 32px; -unity-text-align: middle-left; -unity-font-definition: url("../../SegueEmAnexo/Jogo/Fontes/IBMPlexSansCondensed-Bold.ttf"); }
+.de-porcento { left: 1160px; width: 84px; padding-left: 8px; }
+.de-relogio { left: 1656px; width: 258px; color: #ffc928; font-size: 38px; -unity-text-align: middle-center; background-color: #26304f; border-width: 3px; border-color: #ffc928; border-radius: 6px; }
+.de-ajuda { position: absolute; left: 0; top: 0; width: 1920px; height: 40px; padding-left: 22px; font-size: 22px; color: #fff6e0; background-color: #3b1f36; -unity-text-align: middle-left; }
+.de-pausa { position: absolute; left: 1248px; top: 1018px; width: 56px; height: 54px; }
+.de-veu { display: none; background-color: rgba(42, 23, 38, 0.72); align-items: center; justify-content: center; color: #fff6e0; font-size: 44px; }

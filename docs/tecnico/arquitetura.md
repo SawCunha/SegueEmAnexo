@@ -135,6 +135,13 @@ Um lugar só decide, `DonoDaEntrada`, nesta ordem: **telas** (pausa, fim) → **
 - **Ícone na mão ou no ar:** a atualização espera para começar. Se a mão perder a captura por outro motivo, o ícone volta ao lugar e **não** conta como arremesso. Janela e peça ficam onde estavam.
 - **Senha descartada na hora:** a camada de entrada passa ao núcleo só "apertou". O campo é desenhado por nós, **não é `TextField`**, que guardaria o texto. Nenhum caractere vai para variável de classe, acontecimento, save, log ou captura de teste. A janela diz que ninguém sabe a senha e que qualquer tecla serve.
 
+**Já existe** em `Nucleo/Caos/Atualizacao` e `Jogo/Caos/Atualizacao`, com demonstração em `Prototipos/Atualizacao`. Para ligar à partida:
+1. A `Sexta` implementa `ISituacaoDaSexta` e cria `AtualizacaoDoSistema`. A cada passo: relógio, `Passo(dt)`, `Para(parte)` antes de andar cada parte, e esvaziar `TentarLer`.
+2. Mesa e e-mail perguntam `Aceita(...)`. Pausa liga `Pausada`. Chat e câmera ouvem os acontecimentos.
+3. `Atualizacao.uxml` fica na área de 1920×1080, acima da barra de tarefas e abaixo do ⏸. `JanelaDaAtualizacao` nasce antes de outros ouvintes de tecla.
+4. O save ganha `MemoriaDaAtualizacao`, com padrão e proteção contra nulo, gravada só quando a sexta termina.
+5. O sorteio dela (`SorteioDaAtualizacao`) vira o sorteio das regras da `Sexta`: um só para os dois.
+
 ## Câmera da ala, ao vivo
 1. A cada passo, o núcleo põe na fila o que aconteceu: `Arremessou`, `Acertou`, `PegouFogo`, `JanelaCaiu`, `TravamentoSubiu`, `Resolveu`, `Feriado`...
 2. `Ala` lê a fila no mesmo passo. Cada pessoa tem um **estado de base**, que sai da situação (calma, em chamas, fora, na mesa do jogador), e no máximo uma **reação** curta por cima.

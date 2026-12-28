@@ -244,6 +244,9 @@ Um dos três sistemas para tudo e se atualiza, ou pede uma senha que ninguém sa
 | at13 | `{SIS_C}` | andamento | libuai precisa de libtrem. | |
 | at14 | `{SIS_C}` | andamento | Os dois pacotes estão conversando. Dê espaço. | |
 | at15 | `{SIS_C}` | fim | Pronto. O som parou, mas agora ele é livre. | |
+| at16 | qualquer um | balão, 3 s antes | O {sistema} vai atualizar. | |
+| at17 | os três juntos | balão, 3 s antes | {SIS_A}, {SIS_B} e {SIS_C} vão atualizar. | |
+| at18 | qualquer um | embaixo da barra | Puxe a barra. | |
 
 ### O mesmo recurso, três preços
 Na atualização do `{SIS_B}`, ele anuncia a invenção, e os outros dois respondem embaixo, um de cada vez. Um recurso por atualização.

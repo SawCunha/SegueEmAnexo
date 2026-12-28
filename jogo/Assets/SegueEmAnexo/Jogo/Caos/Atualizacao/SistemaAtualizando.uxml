@@ -1,0 +1,41 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="janela" class="at-janela">
+        <ui:VisualElement class="at-moldura" picking-mode="Ignore" />
+        <ui:VisualElement class="at-nome" picking-mode="Ignore" />
+        <ui:VisualElement class="at-marca" picking-mode="Ignore" />
+        <ui:VisualElement class="at-corpo" picking-mode="Ignore">
+            <ui:VisualElement class="at-enfeite" picking-mode="Ignore" />
+            <ui:Label name="titulo" class="at-titulo" picking-mode="Ignore" />
+            <ui:VisualElement name="frases" class="at-frases" picking-mode="Ignore">
+                <ui:VisualElement class="at-frase" picking-mode="Ignore"><ui:Label class="at-quem" /><ui:Label class="at-texto" /></ui:VisualElement>
+                <ui:VisualElement class="at-frase" picking-mode="Ignore"><ui:Label class="at-quem" /><ui:Label class="at-texto" /></ui:VisualElement>
+                <ui:VisualElement class="at-frase" picking-mode="Ignore"><ui:Label class="at-quem" /><ui:Label class="at-texto" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="espera" class="at-espera" picking-mode="Ignore">
+                <ui:VisualElement name="barra" class="at-barra">
+                    <ui:VisualElement class="at-colchete at-colchete--esquerda" picking-mode="Ignore" />
+                    <ui:VisualElement class="at-trilho" picking-mode="Ignore" />
+                    <ui:VisualElement class="at-recorte" picking-mode="Ignore"><ui:VisualElement name="cheio" class="at-cheio" picking-mode="Ignore" usage-hints="DynamicTransform" /></ui:VisualElement>
+                    <ui:VisualElement class="at-colchete at-colchete--direita" picking-mode="Ignore" />
+                    <ui:VisualElement name="carro" class="at-carro" picking-mode="Ignore" usage-hints="DynamicTransform"><ui:VisualElement class="at-puxador" picking-mode="Ignore" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="recado" class="at-texto" picking-mode="Ignore" />
+                <ui:Label name="dica-da-barra" class="at-menor" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="senha" class="at-senha" picking-mode="Ignore">
+                <ui:Label name="rotulo" class="at-menor" picking-mode="Ignore" />
+                <ui:VisualElement name="campo" class="at-campo">
+                    <ui:VisualElement class="at-sinal" picking-mode="Ignore" />
+                    <ui:VisualElement name="bolinhas" class="at-bolinhas" picking-mode="Ignore" />
+                    <ui:VisualElement name="selo" class="at-selo" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="embaixo" class="at-menor" picking-mode="Ignore" />
+                <ui:VisualElement class="at-linha-da-resposta" picking-mode="Ignore">
+                    <ui:VisualElement name="chave" class="at-chave" picking-mode="Ignore" />
+                    <ui:Label name="resposta" class="at-texto" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="etiqueta" class="at-etiqueta" picking-mode="Ignore"><ui:Label name="preco" /></ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,487 @@
+/* A atualização do sistema. As peças e as margens ficam em PecasDaAtualizacao.uss, que é gerado. Medidas em 1920x1080.
+   As janelas deixam à vista o chat, a câmera e a barra de tarefas. Nunca azul chapado, nunca tela cheia. */
+@import url("PecasDaAtualizacao.uss");
+
+.at-camada {
+    --at-titulo: 34px;
+    --at-texto: 28px;
+    --at-menor: 24px;
+}
+
+.texto-125 .at-camada {
+    --at-titulo: 38px;
+    --at-texto: 33px;
+    --at-menor: 29px;
+}
+
+.texto-150 .at-camada {
+    --at-titulo: 42px;
+    --at-texto: 38px;
+    --at-menor: 34px;
+}
+
+.at-camada, .at-tampa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.at-camada Label {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.at-tampa, .at, .at-balao {
+    display: none;
+}
+
+.at-balao {
+    position: absolute;
+    left: 206px;
+    bottom: 74px;
+    max-width: 620px;
+    padding: 16px 24px 42px 24px;
+    font-size: var(--at-texto);
+    -unity-font-definition: url("../../Fontes/IBMPlexSansCondensed-Bold.ttf");
+    color: #2a1726;
+}
+
+/* ---------- a janela */
+.at {
+    position: absolute;
+    left: 180px;
+    top: 200px;
+    width: 940px;
+    height: 640px;
+}
+
+/* O Queijintosh gasta mais espaço, de propósito. */
+.at--uaindows, .at--trenux {
+    top: 240px;
+    height: 540px;
+}
+
+.at-janela {
+    flex-grow: 1;
+}
+
+.at-moldura {
+    position: absolute;
+    left: -10px;
+    top: -10px;
+    right: -20px;
+    bottom: -22px;
+}
+
+.at-nome, .at-marca {
+    position: absolute;
+}
+
+.at-corpo {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 96px;
+    bottom: 40px;
+}
+
+.at-titulo {
+    font-size: var(--at-titulo);
+}
+
+.at-frase {
+    flex-direction: row;
+    margin-top: 10px;
+}
+
+.at-texto, .at-quem {
+    font-size: var(--at-texto);
+}
+
+.at-quem {
+    display: none;
+    width: 170px;
+    flex-shrink: 0;
+}
+
+.at-frase .at-texto {
+    flex-shrink: 1;
+}
+
+.at-menor {
+    font-size: var(--at-menor);
+}
+
+.at-enfeite, .at-etiqueta, .at-colchete, .at-sinal {
+    display: none;
+}
+
+.at-espera, .at-senha {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* ---------- a barra */
+.at-barra {
+    height: 76px;
+    margin-bottom: 6px;
+}
+
+.at-trilho, .at-recorte {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+.at-recorte {
+    overflow: hidden;
+}
+
+.at-cheio {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.at-carro {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.at-puxador {
+    position: absolute;
+    left: 0;
+}
+
+/* ---------- a senha */
+.at-campo {
+    height: 84px;
+    margin: 0 -10px;
+    padding: 0 26px 0 30px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.at-bolinhas {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.at-bolinha {
+    margin-right: 10px;
+}
+
+.at-linha-da-resposta {
+    flex-direction: row;
+    align-items: center;
+    height: 90px;
+}
+
+.at-linha-da-resposta .at-texto {
+    flex-shrink: 1;
+}
+
+.at-chave {
+    margin-right: 16px;
+}
+
+/* ---------- Uaindows: manda */
+.at--uaindows {
+    color: #2a1726;
+    -unity-font-definition: url("../../Fontes/IBMPlexSans-SemiBold.ttf");
+}
+
+.at--uaindows .at-nome {
+    left: 40px;
+    top: 20px;
+}
+
+.at--uaindows .at-marca {
+    right: 38px;
+    top: 100px;
+}
+
+.at--uaindows .at-titulo, .at--trenux .at-titulo {
+    margin-top: 20px;
+    margin-right: 170px;
+}
+
+.at--uaindows .at-frases, .at--trenux .at-frases {
+    margin-top: 26px;
+}
+
+.at--uaindows .at-trilho {
+    top: 16px;
+    height: 44px;
+}
+
+.at--uaindows .at-recorte {
+    left: 6px;
+    right: 6px;
+    top: 22px;
+    height: 29px;
+}
+
+.at--uaindows .at-puxador {
+    top: 6px;
+    margin-left: -26px;
+}
+
+/* ---------- Queijintosh: se acha */
+.at--queijintosh {
+    color: #2a1726;
+    -unity-font-definition: url("Fontes/Lato-Bold.ttf");
+}
+
+.at--queijintosh .at-marca {
+    left: 50%;
+    margin-left: -75px;
+    top: 24px;
+}
+
+.at--queijintosh .at-nome {
+    left: 50%;
+    margin-left: -84px;
+    top: 138px;
+}
+
+.at--queijintosh .at-corpo {
+    left: 84px;
+    right: 84px;
+    top: 184px;
+    align-items: center;
+}
+
+.at--queijintosh .at-enfeite {
+    display: flex;
+}
+
+.at--queijintosh .at-titulo {
+    margin-top: 6px;
+    -unity-text-align: upper-center;
+}
+
+.at--queijintosh .at-frases {
+    margin-top: 8px;
+    align-self: stretch;
+}
+
+.at--queijintosh .at-quem {
+    display: flex;
+    color: #8c5530;
+}
+
+.at--queijintosh .at-espera > Label, .at--queijintosh .at-senha > Label {
+    -unity-text-align: upper-center;
+}
+
+.at--queijintosh .at-linha-da-resposta {
+    justify-content: center;
+}
+
+.at--queijintosh .at-linha-da-resposta .at-texto {
+    -unity-text-align: middle-center;
+}
+
+.at--queijintosh .at-trilho {
+    top: 30px;
+    height: 16px;
+}
+
+.at--queijintosh .at-recorte {
+    left: 3px;
+    right: 3px;
+    top: 35px;
+    height: 6px;
+}
+
+.at--queijintosh .at-puxador {
+    top: 8px;
+    margin-left: -30px;
+}
+
+.at--queijintosh .at-etiqueta {
+    display: flex;
+    position: absolute;
+    right: 46px;
+    top: 40px;
+    width: 220px;
+    height: 70px;
+    padding-left: 52px;
+    padding-right: 20px;
+    justify-content: center;
+}
+
+.at--queijintosh .at-etiqueta Label {
+    font-size: 28px;
+    color: #fff6e0;
+    -unity-text-align: middle-center;
+}
+
+/* ---------- Trenux: depende */
+.at--trenux {
+    color: #fff6e0;
+    -unity-font-definition: url("Fontes/IBMPlexMono-Bold.ttf");
+}
+
+.at--trenux .at-nome {
+    left: 40px;
+    top: 6px;
+}
+
+.at--trenux .at-marca {
+    right: 34px;
+    top: 80px;
+}
+
+.at--trenux .at-corpo {
+    top: 72px;
+    bottom: 48px;
+}
+
+.at--trenux .at-quem {
+    color: #b9d3a8;
+}
+
+.at--trenux .at-colchete {
+    display: flex;
+    position: absolute;
+    top: 18px;
+}
+
+.at--trenux .at-colchete--esquerda {
+    left: 0;
+}
+
+.at--trenux .at-colchete--direita {
+    right: 0;
+}
+
+/* a interrogação da chave é escura e sumiria no fundo */
+.at--trenux .at-chave {
+    background-color: #b9d3a8;
+    border-radius: 8px;
+}
+
+/* 40 letras de 20 px */
+.at--trenux .at-trilho, .at--trenux .at-recorte {
+    left: 22px;
+    right: auto;
+    width: 800px;
+    top: 18px;
+    height: 40px;
+}
+
+.at--trenux .at-cheio {
+    background-color: #2a1726;
+}
+
+.at--trenux .at-carro {
+    left: 22px;
+    width: 800px;
+}
+
+.at--trenux .at-puxador {
+    top: 8px;
+    margin-left: -22px;
+}
+
+.at--trenux .at-sinal {
+    display: flex;
+    margin-right: 14px;
+}
+
+/* ---------- a rara: os três ao mesmo tempo, o dono da barra na frente */
+.at--dono {
+    top: 392px;
+    height: 566px;
+}
+
+.at--esquerda, .at--direita {
+    left: 34px;
+    top: 58px;
+    width: 594px;
+    height: 316px;
+}
+
+.at--direita {
+    left: 652px;
+}
+
+.at--esquerda .at-espera, .at--esquerda .at-senha, .at--esquerda .at-marca, .at--direita .at-espera, .at--direita .at-senha, .at--direita .at-marca,
+.at--queijintosh.at--esquerda .at-enfeite, .at--queijintosh.at--direita .at-enfeite, .at--esquerda .at-etiqueta, .at--direita .at-etiqueta,
+.at-rara .at-quem {
+    display: none;
+}
+
+.at--esquerda .at-titulo, .at--direita .at-titulo {
+    margin-top: 6px;
+    margin-right: 0;
+}
+
+.at--queijintosh.at--esquerda .at-nome, .at--queijintosh.at--direita .at-nome {
+    top: 24px;
+}
+
+.at--queijintosh.at--esquerda .at-corpo, .at--queijintosh.at--direita .at-corpo {
+    left: 60px;
+    right: 60px;
+    top: 74px;
+}
+
+.at--queijintosh.at--dono .at-marca {
+    left: 40px;
+    margin-left: 0;
+}
+
+.at--queijintosh.at--dono .at-nome {
+    top: 30px;
+}
+
+.at--queijintosh.at--dono .at-corpo {
+    top: 78px;
+}
+
+/* ---------- letra maior: a janela cresce para cima, ainda sem cobrir o chat, a câmera e a barra de tarefas */
+.texto-125 .at, .texto-150 .at {
+    top: 200px;
+    height: 640px;
+}
+
+.texto-125 .at--queijintosh, .texto-150 .at--queijintosh {
+    top: 60px;
+    height: 880px;
+}
+
+.texto-125 .at-quem, .texto-150 .at-quem {
+    width: 236px;
+}
+
+.texto-125 .at-linha-da-resposta, .texto-150 .at-linha-da-resposta {
+    height: 110px;
+}
+
+.texto-125 .at--dono, .texto-150 .at--dono {
+    top: 416px;
+    height: 566px;
+}
+
+.texto-125 .at--esquerda, .texto-125 .at--direita, .texto-150 .at--esquerda, .texto-150 .at--direita {
+    top: 52px;
+    height: 350px;
+}
+
+/* As duas de trás são estreitas: nelas a letra cresce menos. A barra e o campo ficam na da frente. */
+.texto-125 .at--esquerda Label, .texto-125 .at--direita Label, .texto-150 .at--esquerda Label, .texto-150 .at--direita Label {
+    font-size: 31px;
+}

@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Atualizacao.uss" />
+    <ui:Template name="Sistema" src="SistemaAtualizando.uxml" />
+    <ui:VisualElement name="atualizacao" class="at-camada" picking-mode="Ignore">
+        <ui:VisualElement name="balao" class="at-balao" picking-mode="Ignore"><ui:Label name="aviso" picking-mode="Ignore" /></ui:VisualElement>
+        <ui:VisualElement name="tampa" class="at-tampa">
+            <ui:Instance template="Sistema" name="uaindows" class="at at--uaindows" picking-mode="Ignore" />
+            <ui:Instance template="Sistema" name="queijintosh" class="at at--queijintosh" picking-mode="Ignore" />
+            <ui:Instance template="Sistema" name="trenux" class="at at--trenux" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

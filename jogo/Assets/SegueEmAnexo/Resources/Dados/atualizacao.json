@@ -1,0 +1,316 @@
+{
+  "porSexta": [
+    0,
+    1,
+    2
+  ],
+  "horarios": [
+    {
+      "de": 100,
+      "ate": 165
+    },
+    {
+      "de": 330,
+      "ate": 440
+    }
+  ],
+  "aviso": 3,
+  "descansoDoAcerto": 10,
+  "travamentoMaximo": 85,
+  "silencioDesde": 270,
+  "finaisSem": [
+    21,
+    25
+  ],
+  "espera": 8,
+  "esperaCurta": 5,
+  "vezesPuxando": 2,
+  "tentativasNaEstreia": {
+    "de": 3,
+    "ate": 3
+  },
+  "tentativas": {
+    "de": 3,
+    "ate": 5
+  },
+  "tentativasCurta": {
+    "de": 2,
+    "ate": 4
+  },
+  "envioDaSenha": 0.8,
+  "respostaDaSenha": 1.2,
+  "senhaAceitaSozinha": 12,
+  "teclaMortaAoAbrir": 0.5,
+  "teclaMortaAoFechar": 0.3,
+  "bolinhas": {
+    "de": 4,
+    "ate": 9
+  },
+  "raraUmaEm": 8,
+  "segundaFrase": 0.25,
+  "terceiraFrase": 0.5,
+  "falaDoChat": 1.5,
+  "despedida": 3,
+  "avisoDaRara": "Uaindows, Queijintosh e Trenux vão atualizar.",
+  "campoDaSenha": "senha da firma",
+  "embaixoDaSenha": "Ninguém sabe a senha da firma. Qualquer tecla serve.",
+  "dicaDaSenha": "Dica: quem sabia saiu da firma.",
+  "sistemas": {
+    "uaindows": {
+      "nome": "Uaindows",
+      "aviso": "O Uaindows vai atualizar.",
+      "titulo": "Uaindows vai atualizar. Você vai assistir.",
+      "andamento": [
+        {
+          "id": "at02",
+          "texto": "Puxe a barra. Isso não é um pedido."
+        },
+        {
+          "id": "at03",
+          "texto": "31%. Você se mexeu. 12%."
+        },
+        {
+          "id": "at04",
+          "texto": "Faltam 2 minutos. Eu decido o que é minuto."
+        }
+      ],
+      "dicaDaBarra": "",
+      "fim": "Pronto. Nada mudou. Agradeça.",
+      "tituloDaSenha": "Senha da firma. Agora.",
+      "recusas": [
+        {
+          "id": "rc01",
+          "texto": "Senha errada."
+        },
+        {
+          "id": "rc02",
+          "texto": "Errada de novo. Essa era a de quinta."
+        },
+        {
+          "id": "rc03",
+          "texto": "Quase. Faltou respeito."
+        },
+        {
+          "id": "rc04",
+          "texto": "Certa, mas fora do horário de senha."
+        },
+        {
+          "id": "rc05",
+          "texto": "Essa senha já é usada pela Cadeira 7."
+        }
+      ],
+      "aceitacao": "Senha aceita. Era a primeira."
+    },
+    "queijintosh": {
+      "nome": "Queijintosh",
+      "aviso": "O Queijintosh vai atualizar.",
+      "titulo": "Novo Queijintosh: igual ao antigo, por R$ 19.999.",
+      "andamento": [
+        {
+          "id": "at07",
+          "texto": "Os outros já tinham. Nós demos um nome."
+        },
+        {
+          "id": "at08",
+          "texto": "A barra de andamento é vendida à parte."
+        },
+        {
+          "id": "at09",
+          "texto": "Não é demora. É cura, como a do queijo caro."
+        }
+      ],
+      "dicaDaBarra": "Puxe a barra.",
+      "fim": "Pronto. A firma já pagou. Repare na caixa.",
+      "tituloDaSenha": "Uma senha da firma à altura do preço.",
+      "recusas": [
+        {
+          "id": "rc06",
+          "texto": "Simples demais para um Queijintosh."
+        },
+        {
+          "id": "rc07",
+          "texto": "Bonita, mas é do modelo passado."
+        },
+        {
+          "id": "rc08",
+          "texto": "Letra maiúscula é acessório. R$ 349."
+        },
+        {
+          "id": "rc09",
+          "texto": "Errada, mas com acabamento escovado."
+        },
+        {
+          "id": "rc10",
+          "texto": "Gostamos tanto que patenteamos. Agora é nossa."
+        }
+      ],
+      "aceitacao": "Aceita. Qualquer uma servia, mas assim você valoriza.",
+      "etiqueta": "R$ 19.999"
+    },
+    "trenux": {
+      "nome": "Trenux",
+      "aviso": "O Trenux vai atualizar.",
+      "titulo": "Trenux quer atualizar, mas falta um pacote.",
+      "andamento": [
+        {
+          "id": "at12",
+          "texto": "libtrem precisa de libuai."
+        },
+        {
+          "id": "at13",
+          "texto": "libuai precisa de libtrem."
+        },
+        {
+          "id": "at14",
+          "texto": "Os dois pacotes estão conversando. Dê espaço."
+        }
+      ],
+      "dicaDaBarra": "Puxe a barra.",
+      "fim": "Pronto. O som parou, mas agora ele é livre.",
+      "tituloDaSenha": "Senha da firma, para instalar o pedido de senha.",
+      "recusas": [
+        {
+          "id": "rc11",
+          "texto": "Senha recusada. Motivo: ver arquivo motivo."
+        },
+        {
+          "id": "rc12",
+          "texto": "Arquivo motivo não encontrado."
+        },
+        {
+          "id": "rc13",
+          "texto": "Funcionou no computador do vizinho."
+        },
+        {
+          "id": "rc14",
+          "texto": "Aceita por 3 voluntários, recusada por 4."
+        },
+        {
+          "id": "rc15",
+          "texto": "Os voluntários brigaram. Agora são duas senhas."
+        }
+      ],
+      "aceitacao": "Aceita. Ninguém sabe por quê. Não mexa."
+    }
+  },
+  "recursos": [
+    {
+      "id": "copiar e colar",
+      "queijintosh": "Inventamos o copiar. R$ 2.490. Colar sai ano que vem.",
+      "uaindows": "Copiar e colar já vinha. Use.",
+      "trenux": "Grátis. Escolha um dos 11 jeitos de colar."
+    },
+    {
+      "id": "relógio",
+      "queijintosh": "A hora, como você nunca pagou: R$ 899.",
+      "uaindows": "Relógio incluído. Não se atrase.",
+      "trenux": "Grátis. Os ponteiros são outro pacote."
+    },
+    {
+      "id": "pé do monitor",
+      "queijintosh": "O pé do monitor: R$ 7.990. Deitado, ele já vem.",
+      "uaindows": "Vem com pé. Endireite as costas.",
+      "trenux": "Dois livros velhos. R$ 3 os dois."
+    },
+    {
+      "id": "cabo",
+      "queijintosh": "O cabo: R$ 649. A outra ponta: R$ 649.",
+      "uaindows": "Cabo na gaveta. Todos eles. Embolados.",
+      "trenux": "Grátis. Só serve virando três vezes."
+    }
+  ],
+  "defesas": [
+    {
+      "id": "df01",
+      "quem": "Seu Geraldão",
+      "texto": "É igual não, sô. O meu foi mais caro."
+    },
+    {
+      "id": "df02",
+      "quem": "Seu Geraldão",
+      "texto": "Cê não entende, uai. Olha essa caixa."
+    },
+    {
+      "id": "df03",
+      "quem": "Seu Geraldão",
+      "texto": "Travou com elegância, sô. Paguei por isso."
+    },
+    {
+      "id": "df04",
+      "quem": "Zé Eficiência",
+      "texto": "Comprei um suporte para o suporte! Combinou!"
+    },
+    {
+      "id": "df05",
+      "quem": "Minino",
+      "texto": "O de três reais faz igual. Devo contar?"
+    },
+    {
+      "id": "df06",
+      "quem": "Minino",
+      "texto": "Carreguei a caixa vazia. Ela tem seguro. Eu tenho?"
+    },
+    {
+      "id": "df07",
+      "quem": "Seu Tião",
+      "texto": "Em 92 o caro também travava."
+    }
+  ],
+  "palpites": [
+    {
+      "id": "pa01",
+      "quem": "Tõezim",
+      "texto": "É a senha de sempre... qual é a de sempre?"
+    },
+    {
+      "id": "pa02",
+      "quem": "Tõezim",
+      "texto": "Tenta \"queijo\"... com acento em algum lugar?"
+    },
+    {
+      "id": "pa03",
+      "quem": "Tõezim",
+      "texto": "Tava num papelzinho... quem limpou a mesa?"
+    },
+    {
+      "id": "pa04",
+      "quem": "Seu Geraldão",
+      "texto": "A senha é segredo, sô. Nem eu sei."
+    },
+    {
+      "id": "pa05",
+      "quem": "Seu Geraldão",
+      "texto": "Põe \"doutor\" na frente que ela aceita, uai."
+    },
+    {
+      "id": "pa06",
+      "quem": "Minino",
+      "texto": "Eu sabia a senha. Era obrigatório lembrar?"
+    },
+    {
+      "id": "pa07",
+      "quem": "Minino",
+      "texto": "Posso ser a senha? Seria meu primeiro cargo."
+    },
+    {
+      "id": "pa08",
+      "quem": "Seu Tião",
+      "texto": "A senha é de 87. O dono dela também."
+    },
+    {
+      "id": "pa09",
+      "quem": "Seu Tião",
+      "texto": "Em 95 a gente pedia licença e entrava."
+    },
+    {
+      "id": "pa10",
+      "quem": "Zé Eficiência",
+      "texto": "Troquei a senha por segurança! Esqueci por mais segurança!"
+    },
+    {
+      "id": "pa11",
+      "quem": "Zé Eficiência",
+      "texto": "Testei 9 milhões de senhas! Todas lindas!"
+    }
+  ]
+}

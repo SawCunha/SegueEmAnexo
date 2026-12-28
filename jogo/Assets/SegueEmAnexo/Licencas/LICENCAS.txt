@@ -1,6 +1,6 @@
 Segue em Anexo: licenças do que não foi feito para este jogo.
 
-=== IBM Plex Sans e IBM Plex Sans Condensed ===
+=== IBM Plex Sans, IBM Plex Sans Condensed e IBM Plex Mono ===
 Copyright © 2017, 2018 e 2019 IBM Corp. with Reserved Font Name "Plex"
 Licença: SIL Open Font License 1.1, copiada no fim deste arquivo.
 
