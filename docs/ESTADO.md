@@ -44,6 +44,9 @@ versao_publicada: nenhuma
 | 2026-12-28 | Vídeo do final 7 aprovado como modelo dos outros, com som e com as piadas novas | Escolha do usuário |
 | 2026-12-28 | Câmera da ala aprovada, com as reações de `design/camera-e-atualizacao.md` | Escolha do usuário |
 | 2026-12-28 | Atualização do sistema: tudo para, menos o relógio; até 2 por sexta, nenhuma na primeira; não conta como caos aberto nem como arremesso | Escolha do usuário; parar tudo evita derrota sem poder agir |
+| 2026-12-28 | Claude decide, aprova, valida com as skills e faz commit e push. Nada que custe dinheiro | Escolha do usuário |
+| 2026-12-28 | Abertura e final 7 Com RH aprovados. O aviso de IA cita também sons e parte dos textos | Delegada; quadros, som e duração conferidos por medida |
+| 2026-12-28 | Vídeos em lotes de até três, na ordem das entregas | Delegada; poupa o limite do plano e a máquina |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
