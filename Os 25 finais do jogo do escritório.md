@@ -508,18 +508,18 @@ As conquistas são guardadas na hora e não se perdem quando o relógio volta pa
 - [x] Duração da partida: 10 minutos
 - [x] Nomes: ficam Trem Bão, Santo Antônio do Logo Ali e Padaria da Dona Fiota. O contador é o Seu Nivaldo, a concorrente é a Trem Mió Ltda., e o jogador é só “Chefe”
 - [x] A ala não ganha mais funcionários
-- [ ] Nomes das conquistas
+- [x] Nomes das conquistas: ficam os de `docs/design/conquistas.md`
 - [x] Travamento: 1% a cada 4 segundos por caos aberto. Quem ignora os caos chega ao feriado do minuto 5 com 90%
-- [ ] Primeira sexta: nada ensina o arremesso, e a derrota não dá pista. Sugestão: no primeiro minuto, sem caos, um ícone e o alvo dele piscam; a primeira derrota também dá pista
+- [x] Primeira sexta: nada ensinava o arremesso, e a derrota não dava pista. No primeiro minuto, sem caos, um ícone e o alvo dele piscam; a primeira derrota também dá pista. Fora do protótipo, para não estragar o teste com pessoas; o teste pode mudar esta regra
 - [x] Extras 21 a 24: o jogador escolhe a moldura na pasta “NÃO É NADA”, e só as regras dela valem naquela sexta
-- [ ] Final 8 com uma peça no e-mail e o texto todo queimado: vale qual? Sugestão: o da peça, porque o e-mail não está vazio
-- [ ] Horas dos finais 3 (17h58), 8 (17h59) e 10 (17h57): a combinação só vale até as 16h12. Sugestão: contar nessas horas só a consequência
-- [ ] Finais 2 e 3 não abrem buraco próprio para a peça. Sugestão: a aba e o áudio furam o texto ao cair
+- [x] Final 8 com uma peça no e-mail e o texto todo queimado: vale o da peça, porque o e-mail não está vazio
+- [x] Horas dos finais 3 (17h58), 8 (17h59) e 10 (17h57): são a hora da consequência. A combinação só vale até as 16h12
+- [x] Finais 2 e 3 abrem o próprio buraco para a peça: a aba e o áudio furam o texto ao cair
 - [x] Final 9: palavra queimada antes do feriado pode ser reescrita
 - [x] Final 9: quando a ala sai no feriado, a Cadeira 7 fica encostada no botão do Seu Tião
 - [x] Final 9: o anexo certo é `relatorio_dos_trem.pdf`, que aparece quando a ala vai embora
 - [x] Final 9: ninguém deu tchau na saída, em vez de na quinta
-- [ ] Cadeira 7: cercar (finais 2 e 8) e arremessar (final 24) são o mesmo arrasto. Sugestão: as perguntas só começam quando o cursor acelera com ela
+- [x] Cadeira 7: cercar (finais 2 e 8) e arremessar (final 24) são o mesmo arrasto. As perguntas só começam quando o cursor acelera com ela
 - [x] Seu Tião volta de visita no 25, com o pratinho de bolo
 - [x] Segundo modo: mesma receita, e Cidinha troca um caos por final. Começa pelos finais 1, 4 e 7; os outros, se a repetição incomodar
-- [ ] “Salvou o café antes do estagiário”, no 24 e numa conquista: falta a regra. Sugestão: pegar o cafe.exe com o Minino em chamas na câmera
+- [x] “Salvou o café antes do estagiário”, no 24 e numa conquista: conta ao pegar o cafe.exe com o Minino em chamas na câmera
