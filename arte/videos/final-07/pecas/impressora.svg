@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -300 600 600" width="600" height="600"><title>Impressora (origem no pé)</title>
+<defs><clipPath id="i_c"><path d="M-170 -190 C-172 -206 172 -206 170 -190 L186 -26 C186 -8 -186 -8 -186 -26 Z"/></clipPath></defs>
+<g id="corpo" stroke="#2a1726" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-96 -196 L-112 -284 L96 -292 L104 -196 Z" fill="#ffffff"/><path d="M-84 -262 L70 -268 M-80 -240 L40 -245" stroke="#9cc9e3" stroke-width="7"/>
+<path d="M-128 -12 L-128 0 M128 -12 L128 0" stroke-width="22"/>
+<path d="M-170 -190 C-172 -206 172 -206 170 -190 L186 -26 C186 -8 -186 -8 -186 -26 Z" fill="#f3e2b8"/>
+<g clip-path="url(#i_c)" stroke="none"><path d="M120 -210 L134 0 L200 0 L200 -210 Z" fill="#2a1726" fill-opacity=".18"/><path d="M-200 -206 L200 -206 L200 -168 L-200 -168 Z" fill="#a8a39f"/></g>
+<path d="M-172 -168 L172 -168" stroke-width="7"/>
+<rect x="66" y="-152" width="88" height="46" rx="6" fill="#26304f" stroke-width="7"/>
+<path d="M-140 -62 L140 -62 L146 -26 L-146 -26 Z" fill="#2a1726" stroke-width="7"/>
+<circle cx="86" cy="-86" r="8" fill="#e0348b" stroke-width="5"/><circle cx="110" cy="-86" r="8" fill="#ffc928" stroke-width="5"/><circle cx="134" cy="-86" r="8" fill="#5e5a66" stroke-width="5"/>
+</g></svg>
