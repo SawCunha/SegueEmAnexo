@@ -1,0 +1,16 @@
+# Skills de jogo: refaça com o instalador
+.skills-jogo/biblioteca/
+.skills-jogo/anterior/
+
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+*.slnx
+.vscode/
+.idea/
+/dist/

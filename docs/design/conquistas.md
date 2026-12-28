@@ -48,7 +48,7 @@ Todas saem do que já existe no roteiro: nenhuma pede sistema novo. Nomes provis
 | travou | O computador pediu demissão | Perder com a barra em 100% | Comum | | P |
 | por-um-fio | Só mais uma aba | Chegar às 18h com um final novo e a barra em 90% ou mais | Rara | | P |
 | gelado | La Niña | Ver um final novo sem a barra passar de 30% no dia | Rara | | P |
-| uma-palavra | Prezado | Chegar às 18h com uma única palavra viva | Muito rara | sim | P |
+| uma-palavra | Prezado | Chegar às 18h com uma única palavra viva. O "ok" que sobra no déjà vu do final 8 não conta | Muito rara | sim | P |
 | salvo | Clipe amigo | Prender a peça com o cursor do chefe a menos de 5 segundos de levá-la | Rara | | P |
 
 ## A ala

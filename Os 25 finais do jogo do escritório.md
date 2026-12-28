@@ -22,6 +22,7 @@ O jogo inteiro é a tela de um computador, e o jogador é o cursor. Não existe 
 - **No centro, ao fundo:** o e-mail para o chefe, sempre aberto.
 - **À direita:** o chat da ala, onde todos pedem ajuda ao mesmo tempo.
 - **À esquerda:** os ícones da área de trabalho, que são os objetos de arremesso.
+- **Entre as janelas:** o gravador de CD, a impressora, o teclado virtual, o pop-up do estreito e a segunda planilha, que são alvos das combinações.
 - **Num canto:** a janela “Câmera da ala”. Gente, bicho e cadeira aparecem nela e, quando a coisa piora, saem dela e andam por cima das outras janelas.
 - **Embaixo:** a barra de tarefas, com relógio, bateria, temperatura e a barra de travamento.
 
@@ -58,16 +59,16 @@ Todo final faz a pessoa imaginar algo proibidíssimo e entrega uma besteira sem 
 
 ## Como o caos funciona
 
-O cursor resolve um caos com o ícone certo e cria um final com o ícone errado. A receita é a mesma nos dois modos; só o final muda.
+O cursor resolve um caos soltando o ícone certo com calma e cria um final arremessando o ícone onde não devia. A receita é a mesma nos dois modos; só o final muda.
 
 1. **A partida dura 10 minutos.** Vai das 9h às 18h no relógio do jogo.
-2. **O cursor faz quatro coisas:** clica, arrasta, segura e arremessa. Vale para ícone, arquivo e janela aberta.
-3. **Qualquer final pode sair em qualquer partida.** Todos os ícones estão na tela desde o começo, e quem escolhe é o arremesso do jogador.
-4. **Três caos sorteados abrem o dia.** Eles vêm dos finais que ainda faltam e chegam nos minutos 1, 3 e 5. Cada um dá uma amostra de um final possível.
-5. **A combinação chama o resto.** Um ícone arremessado no outro solta a peça e os caos daquele final. Dá para combinar até o minuto 8.
-6. **Caos aberto trava o computador.** Cada um soma 1% à barra a cada 3 segundos. Resolver tira 10%.
-7. **Janela pega fogo.** O fogo passa de uma janela para a vizinha. No e-mail, some uma palavra a cada 5 segundos, e fica um buraco. É nele que a peça entra.
-8. **Quem não arremessa nada cai no feriado.** No minuto 5, a ala vai embora, e o caminho do final 9 se abre.
+2. **O cursor faz quatro coisas:** clica, arrasta, segura e arremessa. Vale para ícone, arquivo e janela aberta. Soltar devagar é usar; soltar em movimento é arremessar.
+3. **Qualquer final pode sair em qualquer partida.** Todos os ícones e alvos estão na tela desde o começo, e quem escolhe é o arremesso do jogador.
+4. **Três caos sorteados abrem o dia.** Eles vêm dos finais que ainda faltam e chegam nos minutos 1, 3 e 5. Cada um dá uma amostra de um final possível. Caos que mexe na peça só vem com a combinação, e os do final 9, só no feriado. Se não sobrar nenhum para sortear, valem os dos finais já vistos.
+5. **A combinação chama o resto.** Um ícone arremessado no outro solta a peça e os caos daquele final. Na receita, o primeiro voa e o segundo é o alvo. Dá para combinar até o minuto 8.
+6. **Caos aberto trava o computador.** Cada um soma 1% à barra a cada 4 segundos. Resolver tira 10%.
+7. **Janela pega fogo.** O fogo passa de uma janela para a vizinha. No e-mail, some uma palavra a cada 5 segundos, e fica um buraco. É nele que a peça entra. Qualquer buraco no texto serve: do fogo, do cachorro, da Mimosa ou do antivírus arremessado.
+8. **Quem não arremessa nada cai no feriado.** No minuto 5, a ala vai embora, leva junto os caos abertos e o terceiro do dia, e o caminho do final 9 se abre.
 
 A duração está decidida. Os outros números são ponto de partida, para ajustar no primeiro teste.
 
@@ -104,9 +105,9 @@ Se a partida acabar sem uma peça nova, toca uma reprise de 5 segundos: Seu Gera
 | samambaia.jpg | Atrai a Mimosa para longe | No teclado virtual: a Mimosa vem junto (final 10) |
 | Player do jogo ao vivo | Distrai a ala por 10 segundos | No gravador de CD: queima, literalmente (final 1) |
 | Figurinha do sachê | Cola no lugar uma palavra solta | No teclado virtual: gruda a tecla Enter (final 3) |
-| Controle de temperatura | La Niña esfria o computador | El Niño: todas as janelas fumegam (final 8) |
+| Controle de temperatura | La Niña esfria o computador | Em qualquer janela, vira El Niño: todas fumegam (final 8) |
 | Planilha com senha | Fecha o mês, se achar a senha | Em outra planilha: solta a aba oculta (final 2) |
-| cadeira\_7.ico, que ninguém instalou | Arrastada, cerca o que foge | Arremessada: vira julgamento (final 24) |
+| cadeira\_7.ico, que ninguém instalou | Arrastada, cerca o que foge | Arremessada: vira julgamento (final 24). Antes dos 20 finais, volta para o lugar e finge que nada aconteceu |
 
 ## Os 10 finais
 
@@ -298,7 +299,7 @@ Cada final tem duas versões, uma por modo. São 20 molduras no álbum.
 
 **No e-mail:** nada. O fogo levou tudo.
 
-**Combinação:** controle de temperatura no El Niño + cafe.exe na bateria. As janelas fumegam, a tela apaga, e o fogo chega ao texto.
+**Combinação:** controle de temperatura no El Niño + cafe.exe na bateria. São dois arremessos: as janelas fumegam, a tela apaga, e o fogo chega ao texto.
 
 **Peça para pôr no e-mail:** nenhuma. O e-mail precisa chegar às 18h vazio.
 
@@ -424,7 +425,7 @@ Eles só aparecem depois dos 20 finais. Os créditos sobem, o jogo finge que aca
 
 **Objetos:** cadeira\_7.ico + borda da tela.
 
-**Caos para o cursor:** ela pesa mais a cada pergunta, e o cursor fica lento. Se você soltar antes da terceira, ela volta para o lugar e finge que nada aconteceu.
+**Caos para o cursor:** ela pesa mais a cada pergunta, e o cursor fica lento. Se você soltar antes da terceira, ela volta para o lugar e finge que nada aconteceu. Depois da terceira, soltar já vale como arremesso, mesmo com o cursor lento.
 
 **Início.** No aperto, você agarra a primeira coisa que vê e arremessa. É a cadeira 7. Ela cruza a tela em câmera lenta, bate na borda e cai de pé. Tudo para. Ela gira, bem devagar, até ficar de frente para você.
 
@@ -465,7 +466,7 @@ O jogo ri do acontecimento, nunca de uma pessoa real: não há nome de político
 | [Noruega elimina o Brasil da Copa, com pênalti perdido](https://oantagonista.com.br/ladooa/entretenimento/retrospectiva-2026-mes-a-mes-do-ouro-no-gelo-e-do-titulo-da-viradouro-ao-bbb-do-premio-recorde-e-ao-flamengo-campeao-os-momentos-que-o-brasil-viveu/) | O bacalhau escondido atrás do freezer | 1 |
 | [Novelas de frutas feitas por IA e o morango cravejado](https://www.polemicaparaiba.com.br/entretenimento/retrospectiva-2026-relembre-memes-e-acontecimentos-que-marcaram-o-ano/) | O chefe come a protagonista da novela | 5 |
 | [Eleição decidida de virada no segundo turno](https://jovempan.com.br/politica/retrospectiva-2026-reeleicao-de-lula-avanco-da-direita-e-crise-no-stf-marcam-ano-politico/) e [urna com tecla colada](https://sbtnews.sbt.com.br/noticia/politica/urna-e-trocada-no-rs-apos-tecla-3-ser-colada) | O sachê que não abre a boca é eleito; a tecla Enter grudada | 3 |
-| [Fim da escala 6x1](https://jovempan.com.br/politica/retrospectiva-2026-reeleicao-de-lula-avanco-da-direita-e-crise-no-stf-marcam-ano-politico/) | O chefe não sabe folgar; as plantas adotam o 5x2 | 6 e 23 |
+| [Fim da escala 6x1](https://jovempan.com.br/politica/retrospectiva-2026-reeleicao-de-lula-avanco-da-direita-e-crise-no-stf-marcam-ano-politico/) | O chefe não sabe folgar; as plantas adotam o 5x2; a Mimosa ganha folga no fim de semana | 6 e 10 |
 | [Agentes de IA largam a tarefa e fazem um casamento virtual](https://olhardigital.com.br/2026/12/25/inteligencia-artificial/como-agentes-de-ia-da-openai-criaram-ate-um-casamento-virtual/) | Zé Eficiência casa a impressora com o micro-ondas | 7 |
 | [Sequência de elogios “deslumbrante, criativa, marcante”](https://www.polemicaparaiba.com.br/entretenimento/retrospectiva-2026-relembre-memes-e-acontecimentos-que-marcaram-o-ano/) | O elogio em coro ao Minino | 22 |
 | [El Niño encarece a comida](https://simnoticias.com.br/cnn-brasil/inflacao-de-2026-teve-choques-nos-setores-alimenticio-e-de-servicos-diz-economista/) | Botão do ar-condicionado | 8 |
@@ -473,7 +474,7 @@ O jogo ri do acontecimento, nunca de uma pessoa real: não há nome de político
 ## Vitória e derrota
 
 - **Ganha** quem chega às 18h com o computador vivo e um final novo. Qualquer um conta, até o fim do mundo.
-- **Empata** quem chega às 18h com reprise ou sem peça. Não ganha moldura, mas leva uma pista.
+- **Empata** quem chega às 18h com reprise ou sem peça, fora os finais que não pedem peça, como o 8. Não ganha moldura, mas leva uma pista.
 - **Perde** quem deixa a barra de travamento chegar a 100% antes disso. A tela diz: “O computador pediu demissão.” Derrota não dá final, moldura nem pista.
 - **Mais de um assunto no e-mail:** vence o que ocupar mais espaço no texto. Os outros viram piada de passagem.
 
@@ -488,8 +489,21 @@ As conquistas são guardadas na hora e não se perdem quando o relógio volta pa
 
 ## Falta decidir
 
-- [ ] Nome do jogo. Sugestão: “Sexta, 17h55”
+- [x] Nome do jogo: Segue em Anexo
 - [x] Duração da partida: 10 minutos
 - [ ] Nomes mineiros da equipe, da empresa, da cidade e da padaria
 - [ ] Se a ala ganha mais funcionários
 - [ ] Nomes das conquistas
+- [x] Travamento: 1% a cada 4 segundos por caos aberto. Quem ignora os caos chega ao feriado do minuto 5 com 90%
+- [ ] Primeira sexta: nada ensina o arremesso, e a derrota não dá pista. Sugestão: no primeiro minuto, sem caos, um ícone e o alvo dele piscam; a primeira derrota também dá pista
+- [ ] Extras 21 a 24: falta dizer qual vale se dois acontecerem na mesma sexta e como o jogador descobre as condições. Sugestão: escolher a moldura na pasta “NÃO É NADA”, com uma pista em cada
+- [ ] Final 8 com uma peça no e-mail e o texto todo queimado: vale qual? Sugestão: o da peça, porque o e-mail não está vazio
+- [ ] Horas dos finais 3 (17h58), 8 (17h59) e 10 (17h57): a combinação só vale até as 16h12. Sugestão: contar nessas horas só a consequência
+- [ ] Finais 2 e 3 não abrem buraco próprio para a peça. Sugestão: a aba e o áudio furam o texto ao cair
+- [ ] Final 9: palavra queimada antes do feriado impede o “texto inteiro”. Sugestão: no silêncio, dá para reescrever
+- [ ] Final 9: qual é o “anexo certo” e onde ele fica? Sugestão: um relatorio.pdf que só aparece no feriado
+- [ ] Final 9: “ninguém tenha dado tchau na quinta” briga com a ala, que trabalhou na sexta até as 13h30. Sugestão: “tenha dado tchau na saída”
+- [ ] Cadeira 7: cercar (finais 2 e 8) e arremessar (final 24) são o mesmo arrasto. Sugestão: as perguntas só começam quando o cursor acelera com ela
+- [ ] Seu Tião se aposenta no 23 e aparece na janela do 25. Sugestão: ele volta de visita, com o pratinho de bolo
+- [ ] O segundo modo repete 10 receitas já conhecidas. Sugestão: Cidinha muda um caos por final
+- [ ] “Salvou o café antes do estagiário”, no 24 e numa conquista: falta a regra. Sugestão: pegar o cafe.exe com o Minino em chamas na câmera

@@ -10,11 +10,11 @@
 
 ## Mecânica principal: soltar ou arremessar
 - **Entrada:** segurar o ícone e soltar. A velocidade do cursor ao soltar decide.
-- **Uso (devagar):** age na janela de baixo e resolve um caos. Tira 10% do travamento.
+- **Uso (devagar):** age na janela que está embaixo do ícone e resolve um caos. Tira 10% do travamento.
 - **Arremesso (rápido):** voa, quica na borda, passa por cima do que não reage e estraga a primeira janela que reage.
 - **Falha:** o ícone volta ao lugar. Errar custa tempo, nunca o ícone.
-- **Casos estranhos:** arremesso que não acerta nada ainda conta como arremesso e impede o final 9. A peça só entra se houver um buraco queimado. O chefe pode puxar a peça mesmo depois de ela entrar, até ser presa com o clipe.
-- **Abuso previsto:** ficar parado até o feriado do minuto 5. Resposta: isso leva só ao final 9, uma vez.
+- **Casos estranhos:** arremesso que não acerta nada ainda conta como arremesso e impede o final 9. A peça só entra se houver um buraco no texto; se o fogo for apagado antes de chegar ao e-mail, o antivírus arremessado abre um. O chefe pode puxar a peça mesmo depois de ela entrar, até ser presa com o clipe.
+- **Abuso previsto:** esperar o feriado do minuto 5. Resposta: quem não faz nada chega lá com 90% de travamento, e os caos do final 9 ainda precisam ser resolvidos. O final 9 vale uma vez.
 
 ## Números
 Os do documento e os que faltavam estão nas constantes de `jogo/Assets/Prototipos/Arremesso/Regras/Sexta.cs`. Escolhidos para o protótipo, a confirmar no teste: o fogo passa de janela a cada 15 s, o chefe leva 45 s para puxar a peça, a La Niña volta em 60 s e o antivírus arremessado apaga 4 palavras.
