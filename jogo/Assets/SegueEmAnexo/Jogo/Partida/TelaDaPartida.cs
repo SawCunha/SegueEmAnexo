@@ -7,7 +7,7 @@ namespace SegueEmAnexo
 {
     /// <summary>
     /// A partida: leva o ponteiro e o teclado à sexta, anda o tempo e desenha. A regra é toda do núcleo; o desenho, de <see cref="MesaDaPartida"/>.
-    /// Ganchos para o resto do jogo: <see cref="AoAcontecer"/>, <see cref="Conteudo"/>, <see cref="PedirPausa"/> e <see cref="AoTerminar"/>.
+    /// O que cerca a mesa (chat, som, pausa e fim) é do <see cref="Acompanhamento"/>, um por sexta.
     /// </summary>
     public sealed class TelaDaPartida : Tela
     {
@@ -20,6 +20,8 @@ namespace SegueEmAnexo
         private Vector2 _ponteiro;
         private int _dono = -1; // o ponteiro que está apertado na mesa
         private bool _terminou;
+        private DadosDoChat _falas;
+        private Acompanhamento _volta;
 
         public TelaDaPartida(JogoEmCena jogo, VisualElement raiz) : base(jogo, raiz)
         {
@@ -35,6 +37,9 @@ namespace SegueEmAnexo
         }
 
         public override VisualElement Primeiro => Raiz;
+        public override Tema? Musica => Tema.Silencio; // a da partida é do acompanhamento
+        /// <summary>Chat, som, pausa e fim. Null antes da primeira sexta.</summary>
+        public Acompanhamento Volta => _volta;
 
         /// <summary>A sexta que está na tela, ou a última. Null antes da primeira.</summary>
         public Sexta Sexta => _partida?.Sexta;
@@ -43,7 +48,7 @@ namespace SegueEmAnexo
         public VisualElement Mesa => _mesa;
         /// <summary>Onde entram as mensagens da janela do chat. Null antes de <see cref="Montar"/>.</summary>
         public VisualElement Conteudo => Raiz.Q("chat-conteudo");
-        /// <summary>Uma vez por passada da sexta, com tudo que aconteceu nela. É por aqui que chat e som ouvem.</summary>
+        /// <summary>Uma vez por passada da sexta, com tudo que aconteceu nela. Os testes e o roteiro ouvem por aqui.</summary>
         public event Action<IReadOnlyList<Acontecimento>> AoAcontecer;
         /// <summary>De onde sai a semente de cada sexta. Os testes e o roteiro trocam.</summary>
         public Func<ulong> Semente { get; set; } = () => (ulong)DateTime.UtcNow.Ticks;
@@ -58,6 +63,7 @@ namespace SegueEmAnexo
             yield return () =>
             {
                 _dados ??= LeitorDaPartida.Ler();
+                _falas ??= LeitorDaPartida.LerChat();
                 _textos ??= TabelaDeTextos.Ler(Textos.LerArquivo("Dados/textos.pt-BR"));
             };
             yield return Montar;
@@ -81,6 +87,7 @@ namespace SegueEmAnexo
             _terminou = false;
             _dono = -1;
             _desenho.Comecar(Sexta);
+            _volta = new Acompanhamento(Jogo, _partida, _falas, Conteudo);
             _atualizacao.Ligar(Sexta.Atualizacao);
             _desenho.Desenhar(_ponteiro, 0f);
         }
@@ -88,6 +95,7 @@ namespace SegueEmAnexo
         public override void AoFechar()
         {
             SoltarCaptura();
+            _volta.Fechar();
             _desenho.Largar();
         }
 
@@ -156,7 +164,9 @@ namespace SegueEmAnexo
             Amostrar(); // mão parada também conta: sem isso, parar e soltar viraria arremesso
             Sexta.Passar(segundos);
             var conquistas = _partida.Conferir();
-            for (var i = 0; i < conquistas.Count; i++) _desenho.Conquistou(conquistas[i]);
+            if (!Sexta.Acabou) // as das 18h aparecem na tela de fim
+                for (var i = 0; i < conquistas.Count; i++) _desenho.Conquistou(conquistas[i]);
+            _volta.Atualizar(conquistas, segundos);
             _desenho.Reagir(Sexta.Acontecimentos);
             AoAcontecer?.Invoke(Sexta.Acontecimentos);
         }
@@ -164,16 +174,14 @@ namespace SegueEmAnexo
         // ---------------------------------------------------------------- pausa e fim
 
         public override void AoCancelar() => PedirPausa();
+        public override void AoPerderFoco() => PedirPausa();
 
         /// <summary>A única entrada da pausa: Esc e o botão ⏸ passam por aqui.</summary>
         public void PedirPausa()
         {
             if (_terminou || Jogo.Pilha.Topo != this) return;
             SoltarCaptura();
-            Sexta.Pausar();
-            // PROVISÓRIO: a T004 abre aqui a janela de pausa.
-            Jogo.Pergunta.Fazer(Textos.De("mesa.pausa.titulo"), Textos.De("mesa.pausa.texto"), Textos.De("mesa.pausa.continuar"), Sexta.Continuar,
-                Textos.De("mesa.pausa.sair"), () => Jogo.Pilha.VoltarPara(Jogo.Menu));
+            Jogo.Pausa.Abrir(_volta);
         }
 
         /// <summary>
@@ -185,10 +193,7 @@ namespace SegueEmAnexo
         private void AoTerminar(Desfecho desfecho, DadosDoFinal final, DadosDoFinal pista)
         {
             Debug.Log($"SEXTA acabou: {desfecho} {final?.Id}");
-            // PROVISÓRIO: a T004 abre aqui o vídeo das 18h e as telas de fim.
-            var titulo = desfecho == Desfecho.Final ? _dados.Finais.TextosDe(final.Id).De("nome") : Textos.De(desfecho == Desfecho.Derrota ? "mesa.fim.derrota" : "mesa.fim.empate");
-            var texto = pista != null ? _dados.Finais.TextosDe(pista.Id).De("pista") : Textos.De(desfecho == Desfecho.Final ? "mesa.fim.final.texto" : "mesa.fim.texto");
-            Jogo.Pergunta.Fazer(titulo, texto, Textos.De("mesa.fim.menu"), () => Jogo.Pilha.VoltarPara(Jogo.Menu), Textos.De("mesa.fim.outra"), () => Jogo.Jogar(true));
+            _volta.Terminar();
         }
     }
 }

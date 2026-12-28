@@ -50,6 +50,29 @@ namespace SegueEmAnexo
             FecharAcima(lugar - 1);
         }
 
+        /// <summary>A música que vale agora: a da tela mais de cima que tiver uma.</summary>
+        public Tema Tema
+        {
+            get
+            {
+                for (var i = _andares.Count - 1; i >= 0; i--)
+                    if (_andares[i].Tela.Musica is Tema tema) return tema;
+                return Tema.Silencio;
+            }
+        }
+
+        /// <summary>Tira as telas entre esta e a de cima, sem mexer em nenhuma das duas. Serve a quem troca o fundo por trás da tela azul.</summary>
+        public void LimparEntre(Tela debaixo)
+        {
+            for (var i = _andares.FindIndex(a => a.Tela == debaixo) + 1; i > 0 && i < _andares.Count - 1;)
+            {
+                var tela = _andares[i].Tela;
+                _andares.RemoveAt(i);
+                tela.Raiz.style.display = DisplayStyle.None;
+                tela.AoFechar();
+            }
+        }
+
         /// <summary>Fecha tudo que está em cima desta tela.</summary>
         public void VoltarPara(Tela tela)
         {

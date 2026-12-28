@@ -1,0 +1,389 @@
+{
+  "numeros": {
+    "comeca": 1,
+    "respiro": 1.4,
+    "porLetra": 0.045,
+    "guarda": 40,
+    "ignorado": 20,
+    "outraVezIgnorado": 45,
+    "travamentoAlto": 70,
+    "outraVezTravamento": 60,
+    "muitosArremessos": 10,
+    "fimDoDia": [
+      17.1,
+      17.55
+    ],
+    "calaNoFim": 17.9167
+  },
+  "pessoas": [
+    {"id": "seu-geraldao", "nome": "Seu Geraldão"},
+    {"id": "toezim", "nome": "Tõezim"},
+    {"id": "seu-tiao", "nome": "Seu Tião"},
+    {"id": "minino", "nome": "Minino"},
+    {"id": "ze", "nome": "Zé Eficiência"},
+    {"id": "cadeira-7", "nome": "Cadeira 7"},
+    {"id": "cidinha", "nome": "Cidinha"}
+  ],
+  "baralhos": [
+    {
+      "id": "abertura.primeira",
+      "prioridade": 90,
+      "validade": 60,
+      "emOrdem": true,
+      "falas": [
+        {"id": "ab01", "quem": "seu-geraldao", "texto": "Preciso daquele trem até as 18h, sô."},
+        {"id": "ab02", "quem": "seu-geraldao", "texto": "Me manda por e-mail, sô."}
+      ]
+    },
+    {
+      "id": "abertura.geraldao",
+      "prioridade": 90,
+      "validade": 60,
+      "falas": [
+        {"id": "ab04", "quem": "seu-geraldao", "texto": "Cê não me mandou aquele e-mail, sô."},
+        {"id": "ab05", "quem": "seu-geraldao", "texto": "Assunto: urgente. Qual assunto? Urgente, uai."},
+        {"id": "ab06", "quem": "seu-geraldao", "texto": "É doutor Geraldão. Faz falta o doutor, sô."},
+        {"id": "ab07", "quem": "seu-geraldao", "texto": "Não precisa explicar. Manda por e-mail, sô."},
+        {"id": "ab08", "quem": "seu-geraldao", "texto": "Dezoito horas, uai. Dezoito e um é segunda-feira."},
+        {"id": "ab09", "quem": "seu-geraldao", "texto": "Capricha, sô. Tem doutor envolvido."}
+      ]
+    },
+    {
+      "id": "abertura.ala",
+      "prioridade": 40,
+      "validade": 60,
+      "falas": [
+        {"id": "ab10", "quem": "seu-tiao", "texto": "Faltam três dias. Em 87 faltavam mais."},
+        {"id": "ab11", "quem": "seu-tiao", "texto": "Essa folhinha promete ano tranquilo desde 98."},
+        {"id": "ab12", "quem": "seu-tiao", "texto": "O elevador volta logo. Falaram isso em 2014."},
+        {"id": "ab13", "quem": "seu-tiao", "texto": "Em 91 sexta também começava às nove."},
+        {"id": "ab14", "quem": "seu-tiao", "texto": "Esse café é novo. De 2019 pra cá."},
+        {"id": "ab15", "quem": "minino", "texto": "Bom dia. Cheguei às seis. Era pra chegar?"},
+        {"id": "ab16", "quem": "minino", "texto": "Posso usar uma cadeira ou é benefício?"},
+        {"id": "ab17", "quem": "minino", "texto": "Assinei uma folha em branco. Era o contrato?"},
+        {"id": "ab18", "quem": "minino", "texto": "Meu crachá ainda diz NOME. Eu aguardo?"},
+        {"id": "ab19", "quem": "minino", "texto": "Trouxe seu café. O balcão descontou de mim."},
+        {"id": "ab20", "quem": "toezim", "texto": "Gente... o que é mesmo que a gente vende?"},
+        {"id": "ab21", "quem": "toezim", "texto": "Quase vendi ontem... aí perguntaram o quê."},
+        {"id": "ab22", "quem": "toezim", "texto": "Cliente na linha... falo que é uns trem?"},
+        {"id": "ab23", "quem": "toezim", "texto": "Sonhei com uma sexta igualzinha... será que é essa?"},
+        {"id": "ab24", "quem": "ze", "texto": "Bom dia! Organizei 4 mil arquivos por cheiro!"},
+        {"id": "ab25", "quem": "ze", "texto": "Agendei 14 reuniões! Nenhuma tem assunto!"},
+        {"id": "ab26", "quem": "ze", "texto": "Todas as pastas agora se chamam Pasta! Lindo!"},
+        {"id": "ab27", "quem": "ze", "texto": "Traduzi o manual da cafeteira para o latim!"},
+        {"id": "ab28", "quem": "cadeira-7", "texto": "(range)"}
+      ]
+    },
+    {
+      "id": "toezim.primeira",
+      "prioridade": 80,
+      "validade": 70,
+      "falas": [
+        {"id": "ab03", "quem": "toezim", "texto": "Chefe, cê tá ocupado?"}
+      ]
+    },
+    {
+      "id": "toezim.insiste",
+      "prioridade": 60,
+      "validade": 70,
+      "falas": [
+        {"id": "te02", "quem": "toezim", "texto": "Chefe...?"},
+        {"id": "te03", "quem": "toezim", "texto": "E agora, chefe, cê tá ocupado?"},
+        {"id": "te04", "quem": "toezim", "texto": "É rapidinho... cê tem um minutim?"},
+        {"id": "te05", "quem": "toezim", "texto": "Cê viu minha mensagem?"},
+        {"id": "te07", "quem": "toezim", "texto": "Esse ocupado é muito ocupado...?"},
+        {"id": "te08", "quem": "toezim", "texto": "Eu ia falar um trem... deixa."},
+        {"id": "te09", "quem": "toezim", "texto": "Tô digitando devagar pra não atrapalhar, viu...?"},
+        {"id": "te10", "quem": "toezim", "texto": "Deixa... quer dizer, não deixa não."},
+        {"id": "te11", "quem": "toezim", "texto": "Quando cê desocupar, cê fica ocupado de quê?"},
+        {"id": "te12", "quem": "toezim", "texto": "Posso perguntar se posso perguntar...?"}
+      ]
+    },
+    {
+      "id": "toezim.respondeu",
+      "prioridade": 95,
+      "validade": 15,
+      "falas": [
+        {"id": "te01", "quem": "toezim", "texto": "Nó, esqueci o que era..."}
+      ]
+    },
+    {
+      "id": "errou",
+      "prioridade": 20,
+      "validade": 4,
+      "chance": 0.5,
+      "descanso": 15,
+      "falas": [
+        {"id": "ar01", "quem": "toezim", "texto": "Uai... isso passou voando ou fui eu?"},
+        {"id": "ar02", "quem": "minino", "texto": "Passou rente. Preencho algum papel?"},
+        {"id": "ar03", "quem": "seu-tiao", "texto": "Em 92 voava mais baixo."},
+        {"id": "ar04", "quem": "seu-geraldao", "texto": "Quem tá brincando de passarinho, sô?"},
+        {"id": "ar05", "quem": "ze", "texto": "Criei um ranking de pousos! Esse ficou em nono!"}
+      ]
+    },
+    {
+      "id": "acertou",
+      "prioridade": 20,
+      "validade": 4,
+      "chance": 0.5,
+      "descanso": 15,
+      "falas": [
+        {"id": "ar06", "quem": "toezim", "texto": "Nó... isso aí tinha garantia?"},
+        {"id": "ar07", "quem": "minino", "texto": "Isso entra como dano ou como experiência?"},
+        {"id": "ar08", "quem": "seu-tiao", "texto": "Em 89 era máquina de escrever. Doía mais."},
+        {"id": "ar09", "quem": "seu-geraldao", "texto": "Que barulho foi esse, sô? Desconta de alguém."},
+        {"id": "ar10", "quem": "ze", "texto": "Que energia! Agendei o bis para ontem!"}
+      ]
+    },
+    {
+      "id": "tabela",
+      "prioridade": 30,
+      "validade": 5,
+      "chance": 0.8,
+      "descanso": 15,
+      "falas": [
+        {"id": "ar11", "quem": "toezim", "texto": "Cês viram a curva que aquilo fez...?"},
+        {"id": "ar12", "quem": "seu-tiao", "texto": "Tabela bonita. Não via uma dessas desde 94."}
+      ]
+    },
+    {
+      "id": "muitos",
+      "prioridade": 25,
+      "validade": 5,
+      "chance": 0.3,
+      "descanso": 60,
+      "falas": [
+        {"id": "ar13", "quem": "minino", "texto": "Estou embaixo da mesa. Conta como home office?"},
+        {"id": "ar14", "quem": "toezim", "texto": "Chefe... cê tá bravo ou tá trabalhando?"},
+        {"id": "ar15", "quem": "seu-tiao", "texto": "Em 99 foi o dia inteiro assim."},
+        {"id": "ar16", "quem": "seu-geraldao", "texto": "Sobrou algum trem em cima da mesa, uai?"}
+      ]
+    },
+    {
+      "id": "acertou.calculadora",
+      "prioridade": 50,
+      "validade": 6,
+      "descanso": 20,
+      "icone": "calculadora",
+      "alvo": "impressora",
+      "falas": [
+        {"id": "ar17", "quem": "toezim", "texto": "A impressora fez um bipe comprido... isso é bom?"},
+        {"id": "ar18", "quem": "minino", "texto": "Devo tirar o boné? Eu não tenho boné."}
+      ]
+    },
+    {
+      "id": "acertou.player",
+      "prioridade": 50,
+      "validade": 6,
+      "descanso": 20,
+      "icone": "player",
+      "alvo": "gravador",
+      "falas": [
+        {"id": "ar19", "quem": "seu-geraldao", "texto": "Esse arquivo é meu, sô. Abriu não, né?"},
+        {"id": "ar20", "quem": "toezim", "texto": "Uai... cadê o jogo que tava passando?"}
+      ]
+    },
+    {
+      "id": "acertou.antivirus",
+      "prioridade": 50,
+      "validade": 6,
+      "descanso": 20,
+      "icone": "antivirus",
+      "alvo": "email",
+      "falas": [
+        {"id": "ar21", "quem": "ze", "texto": "Limpeza total! Foi o vírus e foi o assunto!"}
+      ]
+    },
+    {
+      "id": "acertou.cooler",
+      "prioridade": 50,
+      "validade": 6,
+      "descanso": 20,
+      "icone": "cooler",
+      "alvo": "janela-em-chamas",
+      "falas": [
+        {"id": "ar22", "quem": "minino", "texto": "O vento trouxe o fogo. Assino o recebimento?"}
+      ]
+    },
+    {
+      "id": "grito.toezim",
+      "prioridade": 70,
+      "validade": 8,
+      "falas": [
+        {"id": "ar23", "quem": "toezim", "texto": "CHEFE, CÊ TÁ OCUPADO?"}
+      ]
+    },
+    {
+      "id": "grito.minino",
+      "prioridade": 70,
+      "validade": 8,
+      "falas": [
+        {"id": "ar24", "quem": "minino", "texto": "DESCULPE O TOM. É A TECLA OU SOU EU?"}
+      ]
+    },
+    {
+      "id": "grito.seu-geraldao",
+      "prioridade": 70,
+      "validade": 8,
+      "falas": [
+        {"id": "ar25", "quem": "seu-geraldao", "texto": "EU JÁ FALAVA ASSIM, UAI."}
+      ]
+    },
+    {
+      "id": "grito.seu-tiao",
+      "prioridade": 70,
+      "validade": 8,
+      "falas": [
+        {"id": "ar26", "quem": "seu-tiao", "texto": "EM 87 EU GRITEI UMA VEZ. NÃO GOSTEI."}
+      ]
+    },
+    {
+      "id": "ignorado.fogo",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ig01", "quem": "minino", "texto": "Eu tô pegando fogo. Conta como hora extra?"},
+        {"id": "ig02", "quem": "minino", "texto": "O fogo desconta do almoço?"},
+        {"id": "ig03", "quem": "seu-tiao", "texto": "Uai, eu já vi pior em 87."},
+        {"id": "ig04", "quem": "seu-tiao", "texto": "Em 87 foi numa terça. Pior."},
+        {"id": "ig05", "quem": "toezim", "texto": "Esse quentinho é o ar-condicionado...?"},
+        {"id": "ig06", "quem": "seu-geraldao", "texto": "Quem tá assando trem, sô? Guarda um pedaço."},
+        {"id": "ig07", "quem": "ze", "texto": "Aproveitei o fogo e assei 200 pães de queijo!"}
+      ]
+    },
+    {
+      "id": "ignorado.figurinhas",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ig08", "quem": "minino", "texto": "Recebi 300 figurinhas. Posso ir ao banheiro agora?"},
+        {"id": "ig09", "quem": "seu-geraldao", "texto": "Quem pôs o doutor nesse grupo, sô?"},
+        {"id": "ig10", "quem": "seu-tiao", "texto": "Em 2002 era corrente. Dava mais medo."}
+      ]
+    },
+    {
+      "id": "ignorado.cursor-do-chefe",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ig11", "quem": "seu-geraldao", "texto": "Faz de conta que eu não tô aí, sô."},
+        {"id": "ig12", "quem": "minino", "texto": "O doutor pegou seu arquivo. Finjo que não vi?"},
+        {"id": "ig13", "quem": "toezim", "texto": "Uai... tem dois mouse na sua tela?"}
+      ]
+    },
+    {
+      "id": "ignorado.sem-ciano",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ig14", "quem": "toezim", "texto": "Ciano é gente ou é cor...?"},
+        {"id": "ig15", "quem": "minino", "texto": "Imprimi meu holerite. Saiu sem o valor."},
+        {"id": "ig16", "quem": "seu-tiao", "texto": "Falta ciano desde 2009. Ninguém sentiu."},
+        {"id": "ig17", "quem": "seu-geraldao", "texto": "Já pedi o toner, sô. Pedi pro Zé."}
+      ]
+    },
+    {
+      "id": "ignorado.valsa",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ig18", "quem": "ze", "texto": "Toner? Já, já! Primeiro, a valsa!"},
+        {"id": "ig19", "quem": "minino", "texto": "Uma janela me tirou pra dançar. Posso recusar?"},
+        {"id": "ig20", "quem": "seu-tiao", "texto": "A última vez que dancei foi em 91."},
+        {"id": "ig21", "quem": "seu-geraldao", "texto": "Quem deu corda nesse trem, uai?"}
+      ]
+    },
+    {
+      "id": "ignorado.travamento",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ig22", "quem": "toezim", "texto": "O computador tá gemendo... é normal?"},
+        {"id": "ig23", "quem": "minino", "texto": "A tela travou na minha careta. É permanente?"},
+        {"id": "ig24", "quem": "seu-geraldao", "texto": "Computador tá novo, sô. Só não encosta."}
+      ]
+    },
+    {
+      "id": "feriado.saida",
+      "prioridade": 100,
+      "validade": 20,
+      "falas": [
+        {"id": "fv01", "quem": "toezim", "texto": "Vamo emendar, gente...? Quem dirige?"},
+        {"id": "fv02", "quem": "ze", "texto": "Feriado criado! Falta só avisar o país!"}
+      ]
+    },
+    {
+      "id": "feriado.volta",
+      "prioridade": 100,
+      "validade": 20,
+      "falas": [
+        {"id": "fv03", "quem": "toezim", "texto": "Voltamo... tava tudo fechado, menos aqui."},
+        {"id": "fv04", "quem": "minino", "texto": "Voltei. O feriado era só até a esquina?"},
+        {"id": "fv05", "quem": "seu-tiao", "texto": "Em 90 também voltaram. Eu nem levantei."},
+        {"id": "fv06", "quem": "seu-geraldao", "texto": "Feriado se pede por e-mail, sô."}
+      ]
+    },
+    {
+      "id": "fim-do-dia",
+      "prioridade": 45,
+      "validade": 25,
+      "falas": [
+        {"id": "fd01", "quem": "seu-geraldao", "texto": "Cadê meu e-mail, sô? Já tô de casaco."},
+        {"id": "fd02", "quem": "seu-geraldao", "texto": "Falta pouco, sô. Faz cara de pronto."},
+        {"id": "fd03", "quem": "seu-geraldao", "texto": "Às seis eu apago a luz, uai."},
+        {"id": "fd04", "quem": "toezim", "texto": "Cês já tão desligando...? Eu nem liguei."},
+        {"id": "fd05", "quem": "toezim", "texto": "Já pode ir lavando a marmita...?"},
+        {"id": "fd06", "quem": "toezim", "texto": "Se der seis horas... eu pergunto segunda?"},
+        {"id": "fd07", "quem": "minino", "texto": "Às seis eu saio ou sou liberado?"},
+        {"id": "fd08", "quem": "minino", "texto": "Posso apagar a luz? Eu ainda estou aceso."},
+        {"id": "fd09", "quem": "minino", "texto": "Meu horário acabou às três. Alguém me avisa?"},
+        {"id": "fd10", "quem": "seu-tiao", "texto": "Calma. Em 88 também deu seis horas."},
+        {"id": "fd11", "quem": "seu-tiao", "texto": "Correr pra quê. Corri em 93, cheguei igual."},
+        {"id": "fd12", "quem": "ze", "texto": "Concluí 412 tarefas! Nenhuma era sua!"},
+        {"id": "fd13", "quem": "ze", "texto": "Adiantei a segunda-feira! Vocês perderam a reunião!"}
+      ]
+    },
+    {
+      "id": "deja-vu",
+      "prioridade": 98,
+      "validade": 15,
+      "primeira": "dv01",
+      "falas": [
+        {"id": "dv01", "quem": "toezim", "texto": "Uai, isso já não aconteceu?"},
+        {"id": "dv02", "quem": "toezim", "texto": "Cê já fez isso, chefe... ou vai fazer?"},
+        {"id": "dv03", "quem": "toezim", "texto": "Esse cheiro eu conheço... é de outra sexta?"},
+        {"id": "dv04", "quem": "minino", "texto": "Senti que já queimei aqui. Recebo em dobro?"},
+        {"id": "dv05", "quem": "ze", "texto": "Detectei repetição! Vou repetir para confirmar!"},
+        {"id": "dv06", "quem": "seu-geraldao", "texto": "Já vi esse capítulo, sô. Muda de canal."}
+      ]
+    },
+    {
+      "id": "deja-vu.tiao",
+      "prioridade": 97,
+      "validade": 25,
+      "emOrdem": true,
+      "voltaEm": "ti02",
+      "falas": [
+        {"id": "ti01", "quem": "seu-tiao", "texto": "Uai, eu já vi pior na outra sexta."},
+        {"id": "ti02", "quem": "seu-tiao", "texto": "De novo? Em 87 pelo menos variavam."},
+        {"id": "ti03", "quem": "seu-tiao", "texto": "Fita repetida. Em 91 era só rebobinar."},
+        {"id": "ti04", "quem": "seu-tiao", "texto": "Gostou dessa, hein? Eu gostava de 89."},
+        {"id": "ti05", "quem": "seu-tiao", "texto": "Vi isso ontem. Ou foi em 97."},
+        {"id": "ti06", "quem": "seu-tiao", "texto": "Assustei não. Não assusto desde 1990."},
+        {"id": "ti07", "quem": "seu-tiao", "texto": "Café requentado. O de 87 ainda tá ali."},
+        {"id": "ti08", "quem": "seu-tiao", "texto": "Muda alguma coisa, chefe. Conselho de 92."},
+        {"id": "ti09", "quem": "seu-tiao", "texto": "Acaba de outro jeito também. Vi em 2000."},
+        {"id": "ti10", "quem": "seu-tiao", "texto": "Toda sexta isso. Em 2004 era quinta."},
+        {"id": "ti11", "quem": "seu-tiao", "texto": "Essa eu risquei na mesa. Do lado de 99."},
+        {"id": "ti13", "quem": "seu-tiao", "texto": "Já sei o final. Me contaram em 96."},
+        {"id": "ti14", "quem": "seu-tiao", "texto": "Tenho pressa não. Perdi ela em 95."}
+      ]
+    }
+  ]
+}

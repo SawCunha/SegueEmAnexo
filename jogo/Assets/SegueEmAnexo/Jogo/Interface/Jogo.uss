@@ -1,5 +1,7 @@
 /* As telas fora da partida. As imagens das peças e as margens delas ficam em Pecas.uss, que é gerado. Medidas em 1920x1080. */
 @import url("../Pecas.uss");
+@import url("../Chat/Chat.uss");
+@import url("../Fim/Fim.uss");
 
 .tela {
     --linha: #2a1726;

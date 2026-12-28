@@ -14,7 +14,7 @@ namespace SegueEmAnexo
     }
 
     /// <summary>
-    /// Primeiro lê de Resources, sem travar a tela, as imagens da partida; depois lê os dados e monta a mesa, um pedaço por quadro.
+    /// Primeiro lê de Resources, sem travar a tela, as imagens e os sons da partida; depois lê os dados e monta a mesa, um pedaço por quadro.
     /// Quem cria chama <see cref="Rodar"/> como corrotina.
     /// </summary>
     public sealed class CarregamentoDaPartida : ICarregamento
@@ -28,7 +28,7 @@ namespace SegueEmAnexo
         public CarregamentoDaPartida(IEnumerable<string> caminhos, IEnumerable<Action> partes)
         {
             _partes = new List<Action>(partes);
-            foreach (var caminho in caminhos) _pedidos.Add(Resources.LoadAsync<Texture2D>(caminho));
+            foreach (var caminho in caminhos) _pedidos.Add(Resources.LoadAsync<UnityEngine.Object>(caminho));
         }
 
         /// <summary>Tudo que a partida abre de Resources.</summary>

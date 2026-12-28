@@ -1,0 +1,7 @@
+{
+  "name": "SegueEmAnexo.DemonstracaoDoDezoito.Editor",
+  "rootNamespace": "SegueEmAnexo",
+  "references": ["SegueEmAnexo.DemonstracaoDoDezoito", "SegueEmAnexo.Jogo"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

@@ -1,0 +1,61 @@
+/* O miolo da janela do chat. As imagens e as margens ficam em PecasDoChat.uss, que é gerado. */
+@import url("PecasDoChat.uss");
+
+.conversa {
+    flex-grow: 1;
+    padding: 6px 8px 8px 8px;
+    overflow: hidden;
+}
+
+.conversa-lista {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.fala {
+    flex-direction: row;
+    align-items: flex-start;
+    flex-shrink: 0;
+    margin-top: 8px;
+}
+
+.fala-retrato {
+    width: 60px;
+    height: 60px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    background-size: contain;
+}
+
+.fala-balao {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    padding: 4px 12px 8px 14px;
+}
+
+.tela .fala-nome {
+    font-size: var(--t-menor);
+    color: #8c2f45;
+}
+
+.tela .fala-texto {
+    font-size: var(--t-comum);
+    -unity-font-definition: var(--fonte-aviso);
+}
+
+.texto-125 .fala-retrato, .texto-150 .fala-retrato {
+    width: 44px;
+    height: 44px;
+    margin-right: 6px;
+}
+
+.tela .conversa .chat-responder {
+    height: 72px;
+    min-width: 0;
+    margin: 6px 0 0 0;
+    flex-shrink: 0;
+}

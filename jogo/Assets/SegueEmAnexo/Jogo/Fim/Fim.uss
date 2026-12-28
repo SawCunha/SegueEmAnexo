@@ -1,0 +1,236 @@
+/* A tela das 18h e a pausa. Entra antes de Jogo.uss: o que muda uma classe de lá pede ".tela" na frente. As imagens e as margens ficam em PecasDoFim.uss, que é gerado. */
+@import url("PecasDoFim.uss");
+
+/* Pausa */
+.tela .pausa-janela {
+    width: 760px;
+    height: auto;
+}
+
+.tela .pausa-corpo {
+    flex-basis: auto;
+    padding: 24px 40px 28px 40px;
+}
+
+.tela .pausa-corpo .botao {
+    margin: 6px 0;
+}
+
+/* 18h00 */
+.tela .fim-janela {
+    width: 1500px;
+    height: 930px;
+}
+
+.fim-passando {
+    flex-grow: 1;
+    background-color: #000000;
+}
+
+.fim-video {
+    flex-grow: 1;
+    background-size: contain;
+}
+
+.tela .fim-hora {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    -unity-text-align: middle-center;
+    font-size: 260px;
+    -unity-font-definition: var(--fonte-titulo);
+    color: var(--destaque);
+}
+
+.fim-resultado {
+    flex-grow: 1;
+    display: none;
+}
+
+.fim-colunas {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    flex-direction: row;
+    padding: 30px 28px 0 36px;
+}
+
+.fim-textos {
+    width: 560px;
+    margin-right: 28px;
+}
+
+.fim-lado {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.tela .fim-numero {
+    font-size: var(--t-comum);
+    -unity-font-definition: var(--fonte-forte);
+    color: var(--cinzae);
+}
+
+.tela .fim-nome {
+    margin-bottom: 20px;
+    font-size: 56px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.texto-150 .fim-nome {
+    font-size: 64px;
+}
+
+.tela .fim-linha {
+    margin-bottom: 8px;
+    -unity-font-definition: var(--fonte-forte);
+}
+
+.tela .fim-conquistas {
+    margin-top: 8px;
+}
+
+.tela .fim-conquista {
+    margin-bottom: 6px;
+}
+
+.fim-moldura {
+    width: 832px;
+    height: 494px;
+    padding: 24px;
+}
+
+.fim-imagem {
+    flex-grow: 1;
+    background-size: cover;
+}
+
+.fim-pista {
+    display: none;
+    flex-direction: row;
+    margin-top: 12px;
+}
+
+.fim-pista-desenho {
+    width: 64px;
+    height: 64px;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.fim-pista-textos {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.tela .fim-anotado {
+    margin-top: 12px;
+    font-size: var(--t-menor);
+    color: var(--cinzae);
+}
+
+.fim-chefe {
+    width: 780px;
+    height: 640px;
+}
+
+.fim-figura {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 560px;
+    height: 600px;
+    background-size: contain;
+    background-position: bottom;
+}
+
+.tela .fim-balao {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    min-width: 220px;
+    padding: 18px 36px 22px 36px;
+}
+
+.tela .fim-ok {
+    -unity-text-align: middle-center;
+    font-size: 72px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.fim-ponta {
+    position: absolute;
+    left: 26px;
+    bottom: -30px;
+    width: 40px;
+    height: 34px;
+}
+
+.tela .fim-carimbo {
+    position: absolute;
+    left: 210px;
+    bottom: 70px;
+    padding: 4px 36px 10px 36px;
+    border-width: 10px;
+    border-radius: 14px;
+    border-color: #8c2f45;
+    background-color: #fff6e0;
+    color: #8c2f45;
+    font-size: 110px;
+    -unity-font-definition: var(--fonte-titulo);
+    rotate: -9deg;
+}
+
+.tela .fim-rodape {
+    justify-content: space-between;
+}
+
+/* A derrota nunca é azul: vem logo antes da tela azul, e as duas não podem se parecer. */
+.fim-derrota {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: #4b4b50;
+}
+
+.fim-carta {
+    width: 1000px;
+    padding: 70px 90px 60px 90px;
+    border-width: 3px;
+    border-color: #2a1726;
+    background-color: #fff6e0;
+    rotate: -1.5deg;
+}
+
+.tela .fim-assina {
+    margin-top: 36px;
+    -unity-text-align: upper-right;
+    -unity-font-definition: var(--fonte-forte);
+}
+
+.fim-derrota-conquistas {
+    width: 1000px;
+    max-height: 130px;
+    margin-top: 36px;
+    flex-shrink: 0;
+}
+
+.tela .fim-derrota-conquistas .fim-conquista {
+    color: var(--papel);
+    -unity-text-align: middle-center;
+}
+
+.tela .fim-derrota-rodape {
+    width: 700px;
+    margin-top: 28px;
+    flex-direction: row;
+}

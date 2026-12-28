@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -13,7 +14,8 @@ namespace SegueEmAnexo
     {
         private PanelRenderer _painel;
         private int _versaoDaInterface;
-        private bool _abriu;
+        private bool _abriu, _semFoco;
+        private SonsDaInterface _sonsDaInterface;
 
         /// <summary>De onde vem o andamento da tela azul. Os testes e o roteiro trocam, para imitar demora e falha.</summary>
         public Func<ICarregamento> Carregar { get; set; }
@@ -34,6 +36,12 @@ namespace SegueEmAnexo
         public Pergunta Pergunta { get; private set; }
         public TelaAzul TelaAzul { get; private set; }
         public TelaDaPartida TelaDaPartida { get; private set; }
+        public Pausa Pausa { get; private set; }
+        public TelaDeFim TelaDeFim { get; private set; }
+        /// <summary>A tela que "Jogar" abre depois da azul.</summary>
+        public Tela Partida { get; set; }
+        /// <summary>Abre o álbum, a partir da tela de fim. Null enquanto ele não existe: o botão não aparece.</summary>
+        public Action AbrirAlbum { get; set; }
 
         private void Awake()
         {
@@ -74,11 +82,15 @@ namespace SegueEmAnexo
             JanelaDeCreditos = new JanelaDeCreditos(this, Camada("creditos"));
             Pergunta = new Pergunta(this, Camada("pergunta"));
             TelaAzul = new TelaAzul(this, Camada("azul"));
-            TelaDaPartida = new TelaDaPartida(this, Camada("partida"));
+            Partida = TelaDaPartida = new TelaDaPartida(this, Camada("partida"));
+            TelaDeFim = new TelaDeFim(this, Camada("fim"));
+            Pausa = new Pausa(this, Camada("pausa"));
+            _sonsDaInterface = new SonsDaInterface(Raiz, Som.Tocar);
             AplicarConforto();
             Raiz.RegisterCallback<NavigationCancelEvent>(e =>
             {
                 e.StopPropagation();
+                if (Pilha.Topo is Janela || Pilha.Topo == Pergunta || Pilha.Topo == Pausa) _sonsDaInterface.Voltar();
                 Pilha.Topo?.AoCancelar();
             }, TrickleDown.TrickleDown);
 
@@ -97,6 +109,7 @@ namespace SegueEmAnexo
             TelaDoJogo.Atualizar();
             if (Raiz == null) return;
             var passo = RitmoDeQuadros.Passo;
+            Som.Musica.Tema = Pilha.Tema;
             Som.Atualizar(passo);
             if (ApertouTecla()) Pilha.Topo?.AoTeclar();
             Pilha.Atualizar(passo);
@@ -111,13 +124,21 @@ namespace SegueEmAnexo
         private void OnApplicationFocus(bool comFoco)
         {
             if (comFoco) RitmoDeQuadros.TentarDeNovo();
+            _semFoco = !comFoco && Opcoes.PausarSemFoco && !TelaDoJogo.SempreAndando;
+            if (_semFoco) PausarPorFaltaDeFoco();
             else TelaDaPartida?.PerderPonteiro();
-            AudioListener.pause = !comFoco && Opcoes.PausarSemFoco && !TelaDoJogo.SempreAndando;
+            AcertarPausaDoSom();
         }
+
+        /// <summary>O que acontece na tela de cima quando a pessoa vai para outro programa. Os testes chamam direto.</summary>
+        public void PausarPorFaltaDeFoco() => Pilha?.Topo?.AoPerderFoco();
+
+        /// <summary>O único lugar que cala tudo: sem foco ou com a pausa aberta.</summary>
+        internal void AcertarPausaDoSom() => AudioListener.pause = _semFoco || Pausa != null && Pausa.Aberta;
 
         private ICarregamento CarregarPartida()
         {
-            var carregamento = new CarregamentoDaPartida(CarregamentoDaPartida.Caminhos(), TelaDaPartida.Preparo());
+            var carregamento = new CarregamentoDaPartida(CarregamentoDaPartida.Caminhos().Concat(Som.Banco.Caminhos()), TelaDaPartida.Preparo());
             StartCoroutine(carregamento.Rodar());
             return carregamento;
         }
@@ -132,21 +153,33 @@ namespace SegueEmAnexo
                 Pilha.Abrir(JanelaDeSaves); // o save em uso não abre: a pessoa escolhe outro
                 return;
             }
-            Pilha.VoltarPara(Menu); // a sexta anterior sai antes: a próxima abre do zero
-            TelaAzul.Comecar(rapida, !save.JaJogou, Carregar(), () => Pilha.AbrirPorBaixo(TelaDaPartida), () => AvisarQueFalhou(rapida));
+            TelaAzul.Comecar(rapida, !save.JaJogou, Carregar(), AbrirPartida, () => AvisarQueFalhou(rapida));
+        }
+
+        /// <summary>Volta às 9h, no mesmo modo, pela tela azul rápida. O que estava aberto só sai quando ela já cobriu tudo.</summary>
+        public void OutraSexta() => Jogar(true);
+
+        private void AbrirPartida()
+        {
+            Pilha.LimparEntre(Menu);
+            Pilha.AbrirPorBaixo(Partida);
         }
 
         private void AvisarQueFalhou(bool rapida) =>
             Pergunta.Fazer(Textos.De("azul.falhou"), "", Textos.De("azul.voltar"), () => Pilha.VoltarPara(Menu), Textos.De("azul.denovo"), () => Jogar(rapida), fundo: true);
 
         /// <summary>Grava o save em uso sem parar o jogo. Se falhar, pergunta o que fazer.</summary>
-        public async void Gravar()
+        public void Gravar()
         {
-            var save = ServicoDeSaves.Atual;
-            if (save == null) return;
-            var erro = await save.Gravar();
+            if (ServicoDeSaves.Atual != null) AvisarSeNaoGravar(ServicoDeSaves.Atual.Gravar());
+        }
+
+        /// <summary>Espera uma gravação já pedida e, se ela falhar, pergunta o que fazer.</summary>
+        public async void AvisarSeNaoGravar(System.Threading.Tasks.Task<string> gravacao)
+        {
+            var erro = await gravacao;
             if (erro == null || this == null) return;
-            Debug.LogWarning($"Save {save.Numero} não gravado: {erro}");
+            Debug.LogWarning($"Save {ServicoDeSaves.Atual?.Numero} não gravado: {erro}");
             Pergunta.Fazer(Textos.De("gravar.titulo"), Textos.De("gravar.falhou"), Textos.De("gravar.semsalvar"), null, Textos.De("gravar.denovo"), Gravar);
         }
 

@@ -31,7 +31,8 @@ namespace SegueEmAnexo
         private IEnumerator SairDaPartida()
         {
             yield return _entrada.Teclar(Key.Escape);
-            Conferir("Esc pausa a partida", _jogo.Pilha.Topo == _jogo.Pergunta && Sexta.Pausada);
+            Conferir("Esc pausa a partida", _jogo.Pilha.Topo == _jogo.Pausa && Sexta.Pausada);
+            yield return _entrada.Clicar(Achar(_jogo.Pausa, "menu"));
             yield return _entrada.Clicar(Achar(_jogo.Pergunta, "outro"));
             Conferir("da pausa se volta ao menu", _jogo.Pilha.Topo == _jogo.Menu);
         }
@@ -63,7 +64,7 @@ namespace SegueEmAnexo
 
         private IEnumerator OutraSexta()
         {
-            yield return _entrada.Clicar(Achar(_jogo.Pergunta, "outro"));
+            yield return _entrada.Clicar(Achar(_jogo.TelaDeFim, "outra"));
             yield return Ate(() => _jogo.Pilha.Topo == Tela, 5f, "outra sexta");
         }
 
@@ -71,10 +72,10 @@ namespace SegueEmAnexo
         {
             var hora = Sexta.Hora;
             yield return _entrada.Clicar(Achar(Tela, "pausa"));
-            Conferir("o botão ⏸ pausa", _jogo.Pilha.Topo == _jogo.Pergunta && Sexta.Pausada);
+            Conferir("o botão ⏸ pausa", _jogo.Pilha.Topo == _jogo.Pausa && Sexta.Pausada);
             yield return Capturar("pausa");
             yield return _entrada.Teclar(Key.Escape);
-            Conferir("Esc continua de onde parou", Jogando && Sexta.Hora - hora < 0.6);
+            Conferir($"Esc continua de onde parou ({Sexta.Hora - hora:0.00} s a mais)", Jogando && Sexta.Hora - hora < 1); // o clique e a tecla levam uns oito quadros
         }
 
         // ---------------------------------------------------------------- as sextas
@@ -175,15 +176,39 @@ namespace SegueEmAnexo
             Tela.Passadas = 1;
             yield return null;
             Conferir($"{oque} ({Sexta.Desfecho} {Sexta.Final?.Id}, travamento {Sexta.Travamento:0}, pico {Sexta.PicoDoTravamento:0})", certo());
-            Conferir("a sexta acabou uma vez só, com a pergunta aberta", _jogo.Pilha.Topo == _jogo.Pergunta);
+            Conferir("a sexta acabou e abriu a tela de fim", _jogo.Pilha.Topo == _jogo.TelaDeFim);
+            if (Sexta.Desfecho == Desfecho.Final)
+            {
+                yield return Ate(() => _jogo.TelaDeFim.Tocador?.Hora > 6, 12f, "o vídeo das 18h toca");
+                yield return Capturar(foto + "-video");
+                yield return AcompanharOVideo();
+                Conferir("o vídeo ficou como visto no save", ServicoDeSaves.Atual.ViuOVideo(Sexta.Final.Id, Modo.SemRh));
+            }
+            yield return Esperar(1.5f); // a moldura entra, e os botões esperam quem ainda digitava
             yield return Capturar(foto);
+        }
+
+        private IEnumerator AcompanharOVideo()
+        {
+            var tocador = _jogo.TelaDeFim.Tocador;
+            double pior = 0;
+            long memoria = 0;
+            var quadros = 0;
+            for (var limite = Time.realtimeSinceStartup + 45f; _jogo.TelaDeFim.Agora == TelaDeFim.Parte.Video && Time.realtimeSinceStartup < limite; quadros++)
+            {
+                if (tocador.Tocando && tocador.HoraDoSom >= 0) pior = Math.Max(pior, Math.Abs(tocador.Hora - tocador.HoraDoSom));
+                if (quadros % 30 == 0) memoria = Math.Max(memoria, Memoria());
+                yield return null;
+            }
+            Conferir("o vídeo acaba e sai da memória", _jogo.TelaDeFim.Agora == TelaDeFim.Parte.Resultado && _jogo.TelaDeFim.Tocador == null);
+            Debug.Log($"ROTEIRO vídeo: som a até {pior * 1000:0} ms da imagem, {tocador.Acertos} acertos; {memoria} MB com ele aberto");
         }
 
         // ---------------------------------------------------------------- conforto e custo
 
         private IEnumerator Conforto()
         {
-            yield return _entrada.Clicar(Achar(_jogo.Pergunta, "seguro"));
+            yield return _entrada.Clicar(Achar(_jogo.TelaDeFim, "menu"));
             ServicoDeSaves.Apagar(3);
             ServicoDeSaves.Abrir(3); // um save sem finais vistos
             Opcoes.TamanhoDoTexto = 150;
@@ -230,7 +255,7 @@ namespace SegueEmAnexo
             Fotografar("travamento-85", () => Sexta.Travamento >= 87);
             while (Jogando) yield return Passar(5);
             yield return Fim("com tudo aberto, a barra enche e o computador trava", () => Sexta.Desfecho == Desfecho.Derrota, "fim-derrota");
-            yield return _entrada.Clicar(Achar(_jogo.Pergunta, "seguro"));
+            yield return _entrada.Clicar(Achar(_jogo.TelaDeFim, "derrota-menu"));
         }
 
         /// <summary>Quanto cada quadro demora e cria de memória. A memória só aparece em build com "-desenvolvimento".</summary>

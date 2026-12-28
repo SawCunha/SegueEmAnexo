@@ -1,0 +1,56 @@
+/* Gerado por jogo/Ferramentas/copia_som_e_finais.py, a partir de arte/interface/pecas/pecas.json. Não edite. */
+
+.fala-balao {
+    background-image: url("Arte/Interface/bolha_dos_outros.png");
+    -unity-slice-left: 10;
+    -unity-slice-top: 10;
+    -unity-slice-right: 10;
+    -unity-slice-bottom: 10;
+    -unity-slice-scale: 1px;
+}
+
+.fala--pergunta .fala-balao {
+    background-image: url("Arte/Interface/bolha_destaque.png");
+    -unity-slice-left: 10;
+    -unity-slice-top: 10;
+    -unity-slice-right: 10;
+    -unity-slice-bottom: 10;
+    -unity-slice-scale: 1px;
+}
+
+.fala--chefe .fala-balao {
+    background-image: url("Arte/Interface/bolha_do_chefe.png");
+    -unity-slice-left: 10;
+    -unity-slice-top: 10;
+    -unity-slice-right: 10;
+    -unity-slice-bottom: 10;
+    -unity-slice-scale: 1px;
+}
+
+.fala-retrato--cadeira-7 {
+    background-image: url("Arte/Interface/cadeira_7_normal.png");
+}
+
+.fala-retrato--toezim {
+    background-image: url("Arte/Interface/retrato_toezim.png");
+}
+
+.fala-retrato--cidinha {
+    background-image: url("Arte/Interface/retrato_cidinha.png");
+}
+
+.fala-retrato--seu-tiao {
+    background-image: url("Arte/Interface/retrato_seu_tiao.png");
+}
+
+.fala-retrato--minino {
+    background-image: url("Arte/Interface/retrato_minino.png");
+}
+
+.fala-retrato--seu-geraldao {
+    background-image: url("Arte/Interface/retrato_seu_geraldao.png");
+}
+
+.fala-retrato--ze {
+    background-image: url("Arte/Interface/retrato_ze.png");
+}

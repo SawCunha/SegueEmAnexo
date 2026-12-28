@@ -31,6 +31,7 @@ namespace SegueEmAnexo
         }
 
         public override VisualElement Primeiro => _jogar;
+        public override Tema? Musica => Tema.Menu;
 
         public override void AoAbrir()
         {

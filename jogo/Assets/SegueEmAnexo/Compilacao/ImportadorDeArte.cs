@@ -9,7 +9,7 @@ namespace SegueEmAnexo.Compilacao
     {
         private const string Raiz = "Assets/SegueEmAnexo/";
 
-        public override uint GetVersion() => 2;
+        public override uint GetVersion() => 3;
 
         private void OnPreprocessTexture()
         {
@@ -37,6 +37,8 @@ namespace SegueEmAnexo.Compilacao
             // Os sons dos vídeos são longos e tocam uma vez: ficam comprimidos na memória.
             var longo = assetPath.EndsWith("/tremos.wav", StringComparison.Ordinal) || assetPath.EndsWith("/logo.wav", StringComparison.Ordinal);
             ajuste.loadType = longo ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
+            // Os vídeos das 18h e as músicas: lidos aos poucos do disco, porque a memória é o ponto apertado.
+            if (assetPath.Contains("/Resources/Finais/") || assetPath.Contains("/Partida/musica_") || assetPath.EndsWith("/feriado_ambiente.ogg", StringComparison.Ordinal)) ajuste.loadType = AudioClipLoadType.Streaming;
             ajuste.compressionFormat = AudioCompressionFormat.Vorbis;
             ajuste.quality = 0.8f;
             som.defaultSampleSettings = ajuste;

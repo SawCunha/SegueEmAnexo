@@ -175,5 +175,38 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual(j.Sexta.Resolvidos >= 10, _novas.Contains("bombeiro"));
             Assert.GreaterOrEqual(j.Sexta.Resolvidos, 8);
         }
+
+        [Test]
+        public void Falas_ContinuamDeUmaSextaParaAOutra_MasNaoDeUmaAbandonada()
+        {
+            var chat = LeitorDaPartida.LerChat();
+            var (j, partida) = Comecar();
+            var conversa = new Chat(chat, partida.Sexta, partida.Falas);
+            for (var i = 0; i < 2000; i++)
+            {
+                j.UmQuadro();
+                conversa.Passar(1f / 120);
+            }
+            Assert.Greater(conversa.Versao, 0);
+            Assert.AreEqual(0, Comecar().Item2.Falas.Baralhos.Count, "A sexta largada gastou as falas.");
+            j.PassarAte(600);
+            Assert.AreEqual(partida.Falas.Baralhos.Count, Comecar().Item2.Falas.Baralhos.Count);
+            partida.Gravacao.Wait();
+            _save = Abrir();
+            Assert.AreEqual(partida.Falas.Baralhos.Count, Comecar().Item2.Falas.Baralhos.Count, "Não foram para o disco.");
+        }
+
+        [Test]
+        public void Video_SoFicaVistoDepoisDeIrAteOFim_ENaoSemAMoldura()
+        {
+            Assert.IsFalse(_save.VerVideo(7, Modo.SemRh), "Não há moldura.");
+            _save.GuardarFinal(7, Modo.SemRh);
+            Assert.IsFalse(_save.ViuOVideo(7, Modo.SemRh));
+            Assert.IsTrue(_save.VerVideo(7, Modo.SemRh));
+            Assert.IsFalse(_save.VerVideo(7, Modo.SemRh), "Nada mudou, não é preciso gravar.");
+            Assert.IsNull(_save.Gravar().Result);
+            Assert.IsTrue(Abrir().ViuOVideo(7, Modo.SemRh));
+            Assert.IsFalse(_save.ViuOVideo(7, Modo.ComRh));
+        }
     }
 }

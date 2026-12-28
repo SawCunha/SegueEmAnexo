@@ -166,7 +166,7 @@ namespace SegueEmAnexo.Testes
                 Assert.AreEqual(janela.Area.Altura, desenho.layout.height, 1.5f, janela.Id);
             }
             Assert.IsNotNull(Tela.Conteudo, "Falta o lugar das mensagens do chat.");
-            Assert.AreEqual(0, Tela.Conteudo.childCount);
+            Assert.AreSame(Tela.Volta.Conversa, Tela.Conteudo.Children().Single());
             Assert.IsNotNull(Achar("camera-da-ala"));
         }
 
@@ -418,13 +418,13 @@ namespace SegueEmAnexo.Testes
         public IEnumerator As18h_ASextaTerminaUmaVez_EOutraComecaDoZero()
         {
             Tela.Passadas = 40;
-            yield return Ate(() => _jogo.Pilha.Topo == _jogo.Pergunta, "o fim", 60f);
+            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaDeFim, "o fim", 60f);
             Assert.IsTrue(Sexta.Acabou);
             Assert.AreEqual(1, _diario.Count(a => a.Tipo == SegueEmAnexo.Aconteceu.Acabou));
             Tela.Passadas = 1;
             var primeira = Sexta;
-            yield return Quadros(3);
-            yield return _entrada.Clicar(_jogo.Pergunta.Raiz.Q("outro"));
+            yield return new WaitForSecondsRealtime(1f); // os botões esperam quem ainda digitava
+            yield return _entrada.Clicar(_jogo.TelaDeFim.Raiz.Q(Sexta.Desfecho == Desfecho.Derrota ? "derrota-outra" : "outra"));
             yield return Ate(() => _jogo.Pilha.Topo == Tela, "outra sexta");
             Assert.AreNotSame(primeira, Sexta);
             Assert.AreEqual(2, Sexta.Contexto.Numero);

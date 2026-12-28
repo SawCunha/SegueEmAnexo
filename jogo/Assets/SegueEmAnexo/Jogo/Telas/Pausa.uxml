@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="veu" class="veu" />
+    <ui:VisualElement name="janela" class="janela pausa-janela">
+        <ui:Label text="#pausa.titulo" picking-mode="Ignore" class="janela-titulo" />
+        <ui:VisualElement name="corpo" class="janela-corpo pausa-corpo">
+            <ui:Button name="continuar" text="#pausa.continuar" class="botao botao--principal" />
+            <ui:Button name="opcoes" text="#menu.opcoes" class="botao" />
+            <ui:Button name="outra" text="#pausa.outra" class="botao" />
+            <ui:Button name="menu" text="#pausa.menu" class="botao" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

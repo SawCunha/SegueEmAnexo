@@ -1,6 +1,6 @@
 ---
 id: T007
-estado: fila
+estado: fazendo
 entrega: E01
 skills: create-ui, codigo-testes-unity
 criada: 2026-12-28

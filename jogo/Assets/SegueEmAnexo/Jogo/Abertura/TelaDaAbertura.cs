@@ -37,6 +37,7 @@ namespace SegueEmAnexo
         }
 
         public override VisualElement Primeiro => Raiz;
+        public override Tema? Musica => Tema.Silencio;
 
         public Parte Agora { get; private set; }
         /// <summary>De 0 a 3, durante os avisos.</summary>

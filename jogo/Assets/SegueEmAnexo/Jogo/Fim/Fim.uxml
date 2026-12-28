@@ -1,0 +1,58 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="veu" class="veu" />
+    <ui:VisualElement name="janela" class="janela fim-janela">
+        <ui:Label name="titulo" picking-mode="Ignore" class="janela-titulo" />
+        <ui:VisualElement name="passando" picking-mode="Ignore" class="fim-passando">
+            <ui:VisualElement name="video" picking-mode="Ignore" class="fim-video" />
+            <ui:Label name="hora" text="#fim.titulo" picking-mode="Ignore" class="fim-hora" />
+            <ui:Label name="pular" text="#pular" picking-mode="Ignore" class="abertura-pular" />
+        </ui:VisualElement>
+        <ui:VisualElement name="resultado" class="fim-resultado">
+            <ui:VisualElement class="fim-colunas">
+                <ui:VisualElement name="textos" class="fim-textos">
+                    <ui:Label name="numero" class="fim-numero" />
+                    <ui:Label name="nome" class="fim-nome" />
+                    <ui:Label name="moldura-nova" class="fim-linha" />
+                    <ui:VisualElement name="pista" class="fim-pista">
+                        <ui:VisualElement class="fim-pista-desenho" />
+                        <ui:VisualElement class="fim-pista-textos">
+                            <ui:Label name="pista-texto" />
+                            <ui:Label text="#fim.pista" class="fim-anotado" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:ScrollView name="conquistas" mode="Vertical" horizontal-scroller-visibility="Hidden" class="rolo fim-conquistas" />
+                </ui:VisualElement>
+                <ui:VisualElement class="fim-lado">
+                    <ui:VisualElement name="moldura" class="fim-moldura">
+                        <ui:VisualElement name="imagem" class="fim-imagem" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="chefe" class="fim-chefe">
+                        <ui:VisualElement name="figura" class="fim-figura" />
+                        <ui:VisualElement name="ok" class="fim-balao">
+                            <ui:Label text="#fim.empate" class="fim-ok" />
+                            <ui:VisualElement class="fim-ponta" />
+                        </ui:VisualElement>
+                        <ui:Label name="carimbo" text="#fim.reprise" class="fim-carimbo" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="rodape" class="janela-rodape fim-rodape">
+                <ui:Button name="outra" text="#fim.outra" class="botao botao--principal" />
+                <ui:Button name="album" text="#fim.album" class="botao" />
+                <ui:Button name="menu" text="#fim.menu" class="botao" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="derrota" class="fim-derrota">
+        <ui:VisualElement class="fim-carta">
+            <ui:Label text="#fim.derrota" class="fim-nome" />
+            <ui:Label text="#fim.carta" class="fim-carta-texto" />
+            <ui:Label text="#fim.assina" class="fim-assina" />
+        </ui:VisualElement>
+        <ui:ScrollView name="derrota-conquistas" mode="Vertical" horizontal-scroller-visibility="Hidden" class="fim-derrota-conquistas" />
+        <ui:VisualElement class="fim-rodape fim-derrota-rodape">
+            <ui:Button name="derrota-outra" text="#fim.outra" class="botao botao--principal" />
+            <ui:Button name="derrota-menu" text="#fim.menu" class="botao" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

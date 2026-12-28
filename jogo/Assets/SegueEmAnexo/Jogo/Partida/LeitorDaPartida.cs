@@ -5,6 +5,8 @@ namespace SegueEmAnexo
     /// <summary>Lê de Resources os dados da partida. É lento: uma vez, na tela azul.</summary>
     public static class LeitorDaPartida
     {
+        public static DadosDoChat LerChat() => DadosDoChat.Ler(Textos.LerArquivo("Dados/chat"));
+
         public static DadosDaPartida Ler()
         {
             var numeros = Numeros.Ler(Textos.LerArquivo("Dados/numeros"));

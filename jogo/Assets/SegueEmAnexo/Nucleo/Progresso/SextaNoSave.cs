@@ -40,11 +40,15 @@ namespace SegueEmAnexo
                 if (progresso.JaViu(final.Id, modo)) contexto.Vistos.Add(final.Id);
                 if (progresso.PistaDe(final.Id, modo) != null) contexto.ComPista.Add(final.Id);
             }
+            Falas = progresso.CopiaDasFalas();
             progresso.ComecarPartida(modo);
             Sexta = new Sexta(dados, contexto);
         }
 
         public Sexta Sexta { get; }
+        public Progresso Save => _progresso;
+        /// <summary>O que o <see cref="Chat"/> desta sexta gasta. Uma cópia: só volta para o save no fim.</summary>
+        public MemoriaDoChat Falas { get; }
         /// <summary>A última gravação pedida. O resultado é o erro, ou null se gravou.</summary>
         public Task<string> Gravacao { get; private set; } = Task.FromResult<string>(null);
 
@@ -96,6 +100,7 @@ namespace SegueEmAnexo
             var modo = s.Contexto.Modo;
             _progresso.TerminarSexta();
             _progresso.GuardarMemoria(s.Contexto.Memoria);
+            _progresso.GuardarFalas(Falas);
             Juntar(_progresso.Contar(ToezimIgnorado, s.ToezimIgnorado));
             Juntar(_progresso.Contar(ImpressorasQueimadas, _impressoras));
             Juntar(_progresso.Definir(DejaVusSeguidos, s.TeveReprise ? _progresso.Contador(DejaVusSeguidos) + 1 : 0));

@@ -41,6 +41,7 @@ namespace SegueEmAnexo
 
         // Sem botões até os 20 s: a tela de verdade também não tem.
         public override VisualElement Primeiro => Raiz;
+        public override Tema? Musica => Tema.Silencio;
 
         public ContaDaTelaAzul Conta => _conta;
 

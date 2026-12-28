@@ -76,6 +76,8 @@ versao_publicada: nenhuma
 | 2026-12-28 | Tela da partida aceita. Impressora e gravador são alvos pequenos na doca, e não janelas; só aparecem os seis ícones que já funcionam | Delegada; segue a decisão de deixar os alvos na doca. 468 testes e capturas conferidas |
 | 2026-12-28 | Todas as janelas do sistema se arrastam durante a partida, inclusive a da atualização | Pedido do usuário |
 | 2026-12-28 | Primeiro teste do autor: a sexta precisa de mais movimento, o gesto precisa de um padrão estável e todo botão do sistema responde com algo sem sentido | Pedido do usuário; T010 a T012 |
+| 2026-12-28 | Final das 18h, chat, som e pausa aceitos, com a carta de demissão do computador e o botão "Responder" | Delegada; 591 testes e capturas conferidas; som só medido |
+| 2026-12-28 | A primeira derrota mostra a pista que ganhou; as outras, não | Delegada; o roteiro já dizia, e `telas.md` contradizia |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

@@ -24,6 +24,7 @@ namespace SegueEmAnexo
     public sealed class CatalogoDeFinais
     {
         private readonly Dictionary<int, TabelaDeTextos> _textos = new Dictionary<int, TabelaDeTextos>();
+        private readonly Dictionary<int, string> _pastas = new Dictionary<int, string>();
         private readonly List<DadosDoFinal> _todos = new List<DadosDoFinal>();
 
         private CatalogoDeFinais() { }
@@ -32,6 +33,9 @@ namespace SegueEmAnexo
         public DadosDoFinal De(int id) => _todos.Find(f => f.Id == id);
         /// <summary>Nome, pista, peça e falas dos caos.</summary>
         public TabelaDeTextos TextosDe(int id) => _textos[id];
+
+        /// <summary>Onde ficam o vídeo, o som e a moldura dele, em Resources.</summary>
+        public string PastaDe(int id) => "Finais/" + _pastas[id];
 
         /// <summary>A lista de pastas, em Dados/finais.json.</summary>
         public static List<string> LerPastas(string json) => Json.LerSemSobras<List<string>>(json) ?? new List<string>();
@@ -56,7 +60,11 @@ namespace SegueEmAnexo
                 var textos = TabelaDeTextos.Ler(pasta.Textos ?? "{}");
                 new Conferencia(numeros, pasta.Nome, final, textos, erros).Conferir();
                 if (catalogo._textos.ContainsKey(final.Id)) erros.Add($"{pasta.Nome}: o final {final.Id} já existe");
-                else catalogo._textos.Add(final.Id, textos);
+                else
+                {
+                    catalogo._textos.Add(final.Id, textos);
+                    catalogo._pastas.Add(final.Id, pasta.Nome);
+                }
                 catalogo._todos.Add(final);
             }
             if (catalogo._todos.Count == 0) erros.Add("nenhum final");

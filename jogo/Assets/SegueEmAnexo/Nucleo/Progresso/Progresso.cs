@@ -108,6 +108,16 @@ namespace SegueEmAnexo
             return Conceder();
         }
 
+        /// <summary>O vídeo deste final já foi até o fim alguma vez? Só então dá para pular.</summary>
+        public bool ViuOVideo(int final, Modo modo) => _dados.Molduras.TryGetValue(Finais.AlbumDe(final, modo), out var molduras) && molduras.TryGetValue(final, out var moldura) && moldura.VideoVisto;
+
+        /// <summary>O vídeo foi até o fim. Devolve falso se nada mudou, e não é preciso gravar.</summary>
+        public bool VerVideo(int final, Modo modo)
+        {
+            if (!JaViu(final, modo) || ViuOVideo(final, modo)) return false;
+            return _dados.Molduras[Finais.AlbumDe(final, modo)][final].VideoVisto = true;
+        }
+
         public bool JaViu(int final, Modo modo) => _dados.Molduras.TryGetValue(Finais.AlbumDe(final, modo), out var molduras) && molduras.ContainsKey(final);
 
         /// <summary>A pista anotada na moldura vazia, ou null.</summary>
@@ -124,6 +134,10 @@ namespace SegueEmAnexo
         internal MemoriaDaAtualizacao CopiaDaMemoria() => Json.Ler<MemoriaDaAtualizacao>(Json.Escrever(_dados.Atualizacao));
 
         internal void GuardarMemoria(MemoriaDaAtualizacao memoria) => _dados.Atualizacao = memoria;
+
+        internal MemoriaDoChat CopiaDasFalas() => Json.Ler<MemoriaDoChat>(Json.Escrever(_dados.Chat));
+
+        internal void GuardarFalas(MemoriaDoChat falas) => _dados.Chat = falas;
 
         public IReadOnlyList<string> AbrirPasta()
         {

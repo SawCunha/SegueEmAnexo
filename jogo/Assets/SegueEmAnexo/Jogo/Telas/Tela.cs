@@ -17,6 +17,9 @@ namespace SegueEmAnexo
         /// <summary>Quem recebe a seleção ao abrir. Pode ser null numa tela sem botões.</summary>
         public abstract VisualElement Primeiro { get; }
 
+        /// <summary>A música desta tela. Null: continua a da tela de baixo.</summary>
+        public virtual Tema? Musica => null;
+
         /// <summary>Só chega à tela de cima.</summary>
         public virtual void AoAbrir() { }
         /// <summary>Saiu da pilha, por qualquer caminho.</summary>
@@ -27,6 +30,8 @@ namespace SegueEmAnexo
         public virtual void Atualizar(float passo) { }
         /// <summary>Qualquer tecla, menos Esc, ao ser apertada. Só chega à tela de cima, e nunca diz qual foi.</summary>
         public virtual void AoTeclar() { }
+        /// <summary>A janela do jogo perdeu o foco, e a opção manda pausar. Só chega à tela de cima.</summary>
+        public virtual void AoPerderFoco() { }
         /// <summary>Esc.</summary>
         public virtual void AoCancelar() => Jogo.Pilha.Fechar(this);
     }

@@ -44,6 +44,7 @@ namespace SegueEmAnexo
             Opcoes.Armario = new ArmarioNaMemoria();
             ServicoDeSaves.Pasta = saves;
             TelaDoJogo.SempreAndando = true;
+            AudioListener.volume = 0f; // joga sozinho: ninguém pediu para ouvir
             Application.logMessageReceived += roteiro.Contar;
             roteiro.StartCoroutine(roteiro.Rodar());
         }

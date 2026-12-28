@@ -37,6 +37,8 @@ namespace SegueEmAnexo
         public List<int> ExtrasQueFalharam { get; set; } = new List<int>();
         /// <summary>O rodízio e os textos da atualização do sistema. Muda só quando a sexta termina.</summary>
         public MemoriaDaAtualizacao Atualizacao { get; set; } = new MemoriaDaAtualizacao();
+        /// <summary>As falas do chat que ainda não saíram. Muda só quando a sexta termina.</summary>
+        public MemoriaDoChat Chat { get; set; } = new MemoriaDoChat();
         public Modo UltimoModo { get; set; }
         /// <summary>Já houve a primeira partida.</summary>
         public bool JaJogou { get; set; }
@@ -55,6 +57,8 @@ namespace SegueEmAnexo
             ExtrasQueFalharam = (ExtrasQueFalharam ?? new List<int>()).Where(Finais.EhExtra).Distinct().ToList();
             Atualizacao ??= new MemoriaDaAtualizacao();
             Atualizacao.Normalizar();
+            Chat ??= new MemoriaDoChat();
+            Chat.Normalizar();
             Sextas = Math.Max(0, Sextas);
             DiasDoTiao = Math.Max(0, DiasDoTiao);
             if (SextaEscolhida is int escolhida && !Finais.EhExtra(escolhida)) SextaEscolhida = null;

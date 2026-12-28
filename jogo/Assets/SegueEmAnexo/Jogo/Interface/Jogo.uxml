@@ -8,6 +8,8 @@
     <ui:Template name="Pergunta" src="Pergunta.uxml" />
     <ui:Template name="Azul" src="Azul.uxml" />
     <ui:Template name="Partida" src="Partida.uxml" />
+    <ui:Template name="Fim" src="../Fim/Fim.uxml" />
+    <ui:Template name="Pausa" src="../Telas/Pausa.uxml" />
     <ui:VisualElement name="tela" class="tela">
         <ui:Instance template="Menu" name="menu" class="camada" />
         <ui:Instance template="Abertura" name="abertura" class="camada" />
@@ -18,5 +20,7 @@
         <ui:Instance template="Pergunta" name="pergunta" class="camada" />
         <ui:Instance template="Azul" name="azul" class="camada" />
         <ui:Instance template="Partida" name="partida" class="camada" />
+        <ui:Instance template="Fim" name="fim" class="camada" />
+        <ui:Instance template="Pausa" name="pausa" class="camada" />
     </ui:VisualElement>
 </ui:UXML>
