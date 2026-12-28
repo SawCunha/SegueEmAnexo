@@ -1,0 +1,107 @@
+.raiz { background-color: rgb(12, 14, 18); align-items: center; justify-content: center; }
+.palco { width: 1920px; height: 1080px; flex-shrink: 0; overflow: hidden; background-color: rgb(46, 74, 88); color: rgb(28, 30, 36); font-size: 22px; }
+.camada { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.palco Label { padding: 0; margin: 0; }
+.palco .papel-de-parede { position: absolute; left: 580px; top: 850px; width: 800px; color: rgba(255, 255, 255, 0.35); -unity-text-align: middle-center; font-size: 26px; }
+
+.avisos { position: absolute; left: 160px; right: 20px; top: 10px; height: 60px; background-color: rgba(10, 14, 20, 0.92); border-radius: 6px; padding: 0 20px; flex-direction: row; align-items: center; }
+.palco .aviso { color: white; font-size: 28px; -unity-font-style: bold; }
+
+.janela { position: absolute; left: 0; top: 0; background-color: rgb(236, 238, 240); border-width: 5px; border-color: rgb(70, 78, 90); border-radius: 6px; }
+.janela.mira-uso { border-color: rgb(40, 200, 255); }
+.janela.bateu { border-color: rgb(255, 120, 0); background-color: rgb(255, 214, 170); }
+.janela.resolveu { border-color: rgb(40, 200, 90); background-color: rgb(206, 246, 214); }
+.titulo { height: 42px; background-color: rgb(70, 78, 90); padding: 0 14px; justify-content: center; flex-shrink: 0; }
+.titulo:hover { background-color: rgb(92, 102, 118); }
+.palco .titulo Label { color: white; -unity-font-style: bold; }
+.corpo { flex-grow: 1; padding: 14px; overflow: hidden; }
+
+.palco .cabecalho { font-size: 22px; color: rgb(90, 96, 106); margin-bottom: 4px; }
+.risco { height: 2px; background-color: rgb(196, 200, 206); margin: 8px 0 14px 0; flex-shrink: 0; }
+.texto { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
+.palco .palavra { font-size: 34px; margin-left: 10px; margin-bottom: 12px; min-height: 42px; }
+.palco .pontuacao { margin-left: 0; }
+.palco .queimada { color: rgba(0, 0, 0, 0); background-color: rgb(24, 14, 8); border-width: 3px; border-color: rgb(214, 96, 24); border-radius: 12px; min-width: 24px; }
+.palco .palavra-peca { color: rgb(30, 24, 0); background-color: rgb(255, 214, 60); border-color: rgb(120, 84, 0); font-size: 24px; -unity-font-style: bold; padding: 4px 10px; border-radius: 4px; }
+
+.figurinha { position: absolute; width: 104px; height: 78px; border-width: 4px; border-color: white; align-items: center; justify-content: center; border-radius: 6px; transition-property: translate, opacity; transition-duration: 0.6s; transition-timing-function: ease-in; }
+.palco .figurinha Label { color: white; font-size: 24px; -unity-font-style: bold; }
+
+.popup { position: absolute; width: 330px; height: 130px; background-color: rgb(255, 246, 214); border-width: 3px; border-color: rgb(180, 60, 60); border-radius: 6px; }
+.popup-topo { height: 40px; background-color: rgb(180, 60, 60); flex-direction: row; justify-content: space-between; align-items: center; padding-left: 10px; }
+.palco .popup-topo Label { color: white; font-size: 22px; }
+.popup-x { width: 46px; height: 40px; background-color: rgb(120, 24, 24); align-items: center; justify-content: center; }
+.popup-x:hover { background-color: rgb(230, 60, 60); }
+.palco .popup-x Label { -unity-font-style: bold; }
+.palco .popup-texto { flex-grow: 1; -unity-text-align: middle-center; font-size: 28px; -unity-font-style: bold; }
+
+.conversa { justify-content: flex-end; }
+.mensagem { margin-top: 10px; background-color: white; border-radius: 8px; padding: 8px 12px; flex-shrink: 0; }
+.palco .quem { font-size: 20px; -unity-font-style: bold; color: rgb(30, 90, 130); }
+.palco .fala { white-space: normal; font-size: 24px; }
+
+.corpo.gente { padding: 2px; }
+.gente { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; }
+.pessoa { width: 116px; height: 92px; margin: 4px; border-radius: 4px; background-color: rgb(120, 132, 146); align-items: center; justify-content: center; }
+.palco .pessoa Label { color: white; font-size: 21px; -unity-font-style: bold; }
+.palco .aparelho { flex-grow: 1; -unity-text-align: middle-center; white-space: normal; font-size: 24px; color: rgb(80, 86, 96); }
+
+.icone { position: absolute; left: 0; top: 0; width: 140px; height: 118px; align-items: center; }
+.glifo { width: 78px; height: 78px; border-radius: 14px; border-width: 3px; border-color: rgba(255, 255, 255, 0.85); align-items: center; justify-content: center; flex-shrink: 0; }
+.icone:hover .glifo { border-color: rgb(255, 226, 90); border-width: 5px; }
+.palco .glifo Label { color: white; font-size: 19px; -unity-font-style: bold; }
+.palco .icone-nome { color: white; font-size: 20px; margin-top: 3px; background-color: rgba(10, 20, 28, 0.6); padding: 0 6px; border-radius: 4px; }
+.icone.na-mao .icone-nome, .icone.voando .icone-nome { display: none; }
+.icone.mira-uso .glifo { border-color: rgb(40, 200, 255); border-width: 6px; }
+.icone.mira-arremesso .glifo, .icone.voando .glifo { border-color: rgb(255, 90, 0); border-width: 7px; }
+.icone.piscando .glifo { border-color: rgb(255, 240, 0); border-width: 9px; }
+
+.peca { position: absolute; left: 0; top: 0; width: 360px; height: 74px; background-color: rgb(255, 214, 60); border-width: 4px; border-color: rgb(120, 84, 0); border-radius: 4px; align-items: center; justify-content: center; }
+.peca:hover { border-color: rgb(255, 255, 255); }
+.palco .peca Label { font-size: 19px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.peca.presa { border-color: rgb(40, 160, 80); border-width: 6px; }
+.chefe { position: absolute; left: 0; top: 0; width: 220px; height: 90px; }
+.palco .chefe-nome { position: absolute; left: 34px; top: 40px; background-color: rgb(170, 20, 40); color: white; font-size: 22px; -unity-font-style: bold; padding: 2px 10px; border-radius: 4px; }
+
+.barra { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; background-color: rgb(24, 28, 36); flex-direction: row; align-items: center; padding: 0 20px; }
+.palco .barra Label { color: white; font-size: 24px; }
+.trilho { width: 420px; height: 30px; background-color: rgb(60, 66, 78); border-radius: 4px; margin: 0 14px; overflow: hidden; }
+.cheio { height: 100%; background-color: rgb(80, 180, 110); }
+.cheio.medio { background-color: rgb(236, 170, 40); }
+.cheio.alto { background-color: rgb(224, 50, 50); }
+.vago { flex-grow: 1; }
+.bateria { position: absolute; left: 1400px; bottom: 6px; width: 240px; height: 50px; background-color: rgb(52, 110, 74); border-width: 3px; border-color: rgb(150, 220, 170); border-radius: 6px; align-items: center; justify-content: center; }
+.bateria.mira-uso { border-color: rgb(40, 200, 255); }
+.bateria.vazia { background-color: rgb(110, 60, 20); border-color: rgb(255, 120, 0); }
+.palco .barra .relogio { font-size: 34px; -unity-font-style: bold; }
+
+.palco .mira-rotulo { position: absolute; left: 0; top: 0; width: 440px; -unity-text-align: middle-center; font-size: 26px; -unity-font-style: bold; color: white; background-color: rgb(0, 92, 134); border-radius: 6px; padding: 4px 0; }
+.palco .mira-rotulo.arremesso { background-color: rgb(196, 56, 0); }
+.palco .flutuante { position: absolute; left: 0; top: 0; width: 600px; -unity-text-align: middle-center; font-size: 42px; -unity-font-style: bold; color: white; text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.9); }
+.palco .flutuante.ruim { color: rgb(255, 120, 30); }
+.palco .flutuante.bom { color: rgb(110, 255, 150); }
+.palco .painel { position: absolute; left: 580px; top: 740px; width: 800px; background-color: rgba(0, 0, 0, 0.82); color: rgb(150, 255, 170); font-size: 22px; padding: 12px; white-space: normal; }
+.falha { background-color: rgba(230, 230, 255, 0.75); }
+
+.fundo-fim { background-color: rgba(8, 8, 12, 0.94); }
+.fim { position: absolute; left: 30px; top: 30px; width: 1370px; height: 1020px; background-color: rgb(240, 238, 230); border-width: 4px; border-color: rgb(190, 30, 30); border-radius: 8px; padding: 24px 40px; }
+.palco .fim-passo { color: rgb(190, 30, 30); font-size: 24px; -unity-font-style: bold; }
+.palco .fim-titulo { font-size: 44px; -unity-font-style: bold; white-space: normal; margin: 4px 0 12px 0; }
+.palco .fim-texto { font-size: 30px; white-space: normal; }
+.fim-grade { flex-direction: row; flex-wrap: wrap; margin-top: 14px; padding-top: 10px; border-top-width: 2px; border-color: rgb(180, 176, 160); }
+.palco .fim-dado { width: 50%; font-size: 23px; margin-bottom: 4px; }
+.palco .fim-secao { font-size: 24px; -unity-font-style: bold; width: 100%; margin-bottom: 6px; }
+.palco .conquista-item { width: 24%; margin: 0 1% 7px 0; font-size: 18px; padding: 4px 8px; border-radius: 4px; background-color: rgb(190, 226, 200); }
+.palco .conquista-item.rara { background-color: rgb(58, 26, 92); color: rgb(255, 214, 90); -unity-font-style: bold; }
+.palco .conquista-item.falta { background-color: rgb(222, 219, 208); color: rgb(96, 94, 88); -unity-font-style: normal; }
+.palco .fim-botao { font-size: 30px; -unity-font-style: bold; height: 64px; margin: 14px 0 0 0; background-color: rgb(34, 90, 140); color: white; border-width: 0; border-radius: 6px; flex-shrink: 0; }
+.palco .fim-botao:hover { background-color: rgb(48, 120, 186); }
+
+.conquista { position: absolute; right: 20px; bottom: 72px; width: 480px; background-color: rgb(226, 238, 230); border-width: 3px; border-color: rgb(60, 140, 90); border-radius: 8px; padding: 8px 16px; transition-property: translate, opacity; transition-duration: 0.35s; }
+.conquista.fora { translate: 520px 0; opacity: 0; }
+.palco .conquista-selo { font-size: 20px; -unity-font-style: bold; color: rgb(30, 104, 60); }
+.palco .conquista-nome { font-size: 26px; -unity-font-style: bold; white-space: normal; }
+.palco .conquista-como { font-size: 20px; white-space: normal; }
+.conquista.rara { background-color: rgb(58, 26, 92); border-color: rgb(255, 204, 64); border-width: 6px; border-radius: 0; }
+.palco .conquista.rara Label { color: white; }
+.palco .conquista.rara .conquista-selo { color: rgb(255, 214, 90); }

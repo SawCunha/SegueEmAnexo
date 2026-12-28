@@ -1,0 +1,1 @@
+{ "name": "SegueEmAnexo.Compilacao", "references": ["Arremesso.Tela"], "includePlatforms": ["Editor"] }

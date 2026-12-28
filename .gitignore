@@ -14,3 +14,6 @@
 .vscode/
 .idea/
 /dist/
+
+# Arte: cache do Python
+__pycache__/

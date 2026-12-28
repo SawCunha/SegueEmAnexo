@@ -27,6 +27,15 @@ versao_publicada: nenhuma
 | 2026-12-28 | O computador do jogo é moderno e mistura o pior do Mac, do Linux e do Windows, em paródia, sem logotipos reais | Escolha do usuário |
 | 2026-12-28 | Abertura como a do TribunalZureta (quadros de aviso com personagem e vídeo curto do logo), telas de conquistas, opções e as demais do menu | Escolha do usuário; desenho em `design/telas.md` |
 | 2026-12-28 | O carregamento da partida é uma tela azul quase idêntica à do Windows, dizendo que está iniciando a partida; textos próprios, sem marca | Escolha do usuário |
+| 2026-12-28 | `design/telas.md` aprovado: textos da abertura e da tela azul, ideia do logo, créditos a Mateus Fraga e Samuel Cunha, 3 saves, só português do Brasil, Com RH aberto desde o começo, sexta interrompida não conta | Escolha do usuário |
+| 2026-12-28 | Estilo de arte e os sete personagens aprovados, como em `design/arte.md` e `arte/` | Escolha do usuário |
+| 2026-12-28 | Vídeos das 18h com 25 a 30 segundos | Cabe o fim de cada história e dá tempo de ler |
+| 2026-12-28 | O sistema do computador se chama TremOS | Escolha do usuário |
+| 2026-12-28 | Os alvos dos arremessos ficam na doca de baixo | Sempre à vista |
+| 2026-12-28 | A câmera da ala é ao vivo e reage ao que acontece na partida | Escolha do usuário: deixa o jogo mais dinâmico |
+| 2026-12-28 | Caos novo: atualização dos três sistemas do TremOS, que impede de usar o PC ou pede várias vezes uma senha que ninguém sabe, até aceitar | Escolha do usuário; regras em `design/camera-e-atualizacao.md` |
+| 2026-12-28 | A abertura mostra o sistema ligando, com o nome dos três | Escolha do usuário |
+| 2026-12-28 | Queijintosh, o Mac do TremOS: o povo paga caro por algo que os outros fazem igual e mais barato | Escolha do usuário |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? (dúvida mortal, em `design/loop.md`)

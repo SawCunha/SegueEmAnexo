@@ -22,8 +22,8 @@ O jogo inteiro é a tela de um computador, e o jogador é o cursor. Não existe 
 - **No centro, ao fundo:** o e-mail para o chefe, sempre aberto.
 - **À direita:** o chat da ala, onde todos pedem ajuda ao mesmo tempo.
 - **À esquerda:** os ícones da área de trabalho, que são os objetos de arremesso.
-- **Entre as janelas:** o gravador de CD, a impressora, o teclado virtual, o pop-up do estreito e a segunda planilha, que são alvos das combinações.
-- **Num canto:** a janela “Câmera da ala”. Gente, bicho e cadeira aparecem nela e, quando a coisa piora, saem dela e andam por cima das outras janelas.
+- **Na doca, embaixo das janelas:** o gravador de CD, a impressora, o teclado virtual, o estreito e a segunda planilha, que são alvos das combinações.
+- **Num canto:** a janela “Câmera da ala”, sempre ao vivo. A ala reage na hora ao que acontece na tela: ao arremesso, ao fogo, ao travamento, à janela que cai. Gente, bicho e cadeira aparecem nela e, quando a coisa piora, saem dela e andam por cima das outras janelas.
 - **Embaixo:** a barra de tarefas, com relógio, bateria, temperatura e a barra de travamento.
 
 ## A história do jogo
@@ -68,7 +68,8 @@ O cursor resolve um caos soltando o ícone certo com calma e cria um final arrem
 5. **A combinação chama o resto.** Um ícone arremessado no outro solta a peça e os caos daquele final. Na receita, o primeiro voa e o segundo é o alvo. Dá para combinar até o minuto 8.
 6. **Caos aberto trava o computador.** Cada um soma 1% à barra a cada 4 segundos. Resolver tira 10%.
 7. **Janela pega fogo.** O fogo passa de uma janela para a vizinha. No e-mail, some uma palavra a cada 5 segundos, e fica um buraco. É nele que a peça entra. Qualquer buraco no texto serve: do fogo, do cachorro, da Mimosa ou do antivírus arremessado.
-8. **Quem não arremessa nada cai no feriado.** No minuto 5, a ala vai embora, leva junto os caos abertos e o terceiro do dia, e o caminho do final 9 se abre.
+8. **O sistema se atualiza na pior hora.** O TremOS é a mistura de três sistemas que não se entendem, e cada um tem a própria atualização. Quando ela aparece, impede de usar o PC por um tempo ou pede uma senha que ninguém sabe, várias vezes, até aceitar.
+9. **Quem não arremessa nada cai no feriado.** No minuto 5, a ala vai embora, leva junto os caos abertos e o terceiro do dia, e o caminho do final 9 se abre.
 
 A duração está decidida. Os outros números são ponto de partida, para ajustar no primeiro teste.
 
@@ -498,6 +499,8 @@ As conquistas são guardadas na hora e não se perdem quando o relógio volta pa
 
 ## Falta decidir
 
+- [ ] Nomes dos três sistemas do TremOS. Sugestão: Uaindows, Queijintosh e Trenux
+- [ ] Atualização e senha: quantas por sexta, quanto duram e em que finais não aparecem. Proposta em `docs/design/camera-e-atualizacao.md`
 - [x] Vídeo das 18h: animação e fotos de baixa qualidade, tudo caricato
 - [x] O jogador escreve o e-mail no teclado
 - [x] Escrever o e-mail: qualquer tecla escreve a próxima letra de um texto pronto

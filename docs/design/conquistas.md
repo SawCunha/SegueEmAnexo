@@ -9,7 +9,7 @@ Todas saem do que já existe no roteiro: nenhuma pede sistema novo. Nomes provis
 | sem-rh | Ninguém segura | Ver os 10 finais no Sem RH | Incomum | | |
 | com-rh | De 0 a 10, quanto? | Ver os 10 finais no Com RH | Incomum | | |
 | nao-e-nada | Não é nada | Abrir a pasta dos finais extras | Incomum | sim | |
-| todos-os-finais | Todos os finais | Ver os 25 finais, com as duas versões dos 10 primeiros. No protótipo, os 4 | Rara | | P |
+| todos-os-finais | Todos os finais | Ver os 25 finais, com as duas versões dos 10 primeiros. Até a pasta "NÃO É NADA" aparecer, a tela diz só "Ver todos os finais". No protótipo, os 4 | Rara | | P |
 | churrasco | Produto de Portugal | Final 1 | Comum | | P |
 | banco | Favor não depositar | Final 2 | Comum | | |
 | audio | Abre a boca, desgraçado | Final 3 | Comum | | |

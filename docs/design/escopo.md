@@ -146,7 +146,7 @@ Folga: começar com 30% sobre o total quando houver horas, e corrigir com o que 
 - final com moral, tragédia real ou pessoa real (pilar 3);
 - multijogador, celular, console e placar online: nenhum documento pede;
 - finais além dos 25 e funcionários além dos sete;
-- *proposta a confirmar:* outros idiomas, porque a piada depende do português e de 2026.
+- outros idiomas, porque a piada depende do português e de 2026 (decidido em 2026-12-28).
 
 ## Ordem de corte
 **São sugestões. Nada sai sem o usuário decidir.** Vai do primeiro ao último. Os três primeiros não tiram nenhum final.
@@ -180,7 +180,7 @@ Cortar um final (4 a 6) mexe no número 25, no álbum, nas conquistas, no texto 
 Relatos parecidos dão peso aos dois primeiros riscos de conteúdo. O autor de *There Is No Game: Wrong Dimension* conta que quase não reaproveitou arte entre capítulos, que sentiu ter feito "seis jogos diferentes" e que gravou a narração três vezes ([Film Stories](https://filmstories.co.uk/features/how-i-made-there-is-no-game-wrong-dimension/)). Em *The Stanley Parable*, finais grandes foram cortados, alguns já prontos, e dois viraram um porque não funcionavam nos testes ([Game Informer](https://www.gameinformer.com/b/features/archive/2013/10/01/afterwords-the-stanley-parable.aspx)). Por isso, aqui, cada final é testado em rascunho antes de receber arte.
 
 ## Perguntas ao usuário
-**Respondidas em 2026-12-28:** 1 (o que houver de tokens do Claude); 4, em parte (grátis por enquanto; falta onde publicar); 6 (animação e fotos de baixa qualidade, tudo caricato); 7 (tudo por IA, com os programas do ArtCraft); 11 (pode digitar no teclado). O vídeo com animação é mais caro do que as fotos paradas sugeridas aqui: a E02 mede quanto.
+**Respondidas em 2026-12-28:** 1 (o que houver de tokens do Claude); 4, em parte (grátis por enquanto; falta onde publicar); 6 (animação e fotos de baixa qualidade, tudo caricato); 7 (tudo por IA, com os programas do ArtCraft); 10 (só português do Brasil); 11 (pode digitar no teclado). O vídeo com animação é mais caro do que as fotos paradas sugeridas aqui: a E02 mede quanto.
 
 **Para virar calendário**
 1. Quantas horas por semana você consegue de verdade para pedir, conferir e jogar?
