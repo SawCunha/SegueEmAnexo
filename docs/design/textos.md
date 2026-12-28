@@ -818,6 +818,9 @@ Este e-mail tem **24 palavras e 7 vírgulas**, para os especialistas contarem ao
 | v903 | legenda da foto | A mesa. A caneca. A cadeira. | adaptado |
 | v904 | legenda | Vazia há seis anos. | adaptado |
 | v905 | legenda | Você sempre foi só o cursor. | roteiro |
+| v906 | plantão, linha pequena | Gente de verdade esquece, diz especialista. | |
+| v907 | fala, Seu Geraldão | Puxa a câmera, sô. | adaptado |
+| v908 | fala, Seu Geraldão, fechando o notebook | Com licença, sô. | |
 
 ---
 
