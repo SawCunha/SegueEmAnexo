@@ -4,6 +4,10 @@
         <ui:VisualElement name="logo" picking-mode="Ignore" class="menu-logo" />
         <ui:VisualElement name="botoes" picking-mode="Ignore" class="menu-botoes">
             <ui:Button name="jogar" text="#menu.jogar" class="botao botao--principal menu-jogar" />
+            <ui:Button name="album" class="botao menu-botao">
+                <ui:Label text="#menu.album" picking-mode="Ignore" />
+                <ui:Label name="album-contagem" picking-mode="Ignore" class="menu-contagem" />
+            </ui:Button>
             <ui:Button name="conquistas" class="botao menu-botao">
                 <ui:Label text="#menu.conquistas" picking-mode="Ignore" />
                 <ui:Label name="conquistas-contagem" picking-mode="Ignore" class="menu-contagem" />

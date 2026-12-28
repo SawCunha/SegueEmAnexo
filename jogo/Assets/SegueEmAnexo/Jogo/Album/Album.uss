@@ -1,0 +1,190 @@
+/* O álbum. Entra antes de Jogo.uss: o que muda uma classe de lá pede ".tela" na frente. As imagens ficam em PecasDoAlbum.uss, que é gerado; as molduras cheias e a lupa são as de Fim.uss. */
+@import url("PecasDoAlbum.uss");
+
+.tela .album-janela {
+    width: 1700px;
+    height: 930px;
+}
+
+.album-colunas {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    flex-direction: row;
+}
+
+.album-lado {
+    width: 970px;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.tela .album-aba {
+    width: 360px;
+}
+
+.texto-150 .album-aba {
+    width: 440px;
+}
+
+/* A grade: duas fileiras de cinco */
+.album-grade {
+    flex-grow: 1;
+    justify-content: space-around;
+}
+
+.album-fileira {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.album-peca {
+    width: 186px;
+    align-items: center;
+}
+
+.tela .album-moldura {
+    width: 186px;
+    height: 200px;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+}
+
+.album-peca:focus .foco, .album-detalhe:focus > .foco {
+    visibility: visible;
+}
+
+.album-miniatura {
+    width: 138px;
+    height: 152px;
+    background-size: cover;
+}
+
+.album-interrogacao {
+    width: 60px;
+    height: 80px;
+}
+
+/* O ícone que a pista entregou, com a lupa em cima: não parece uma moldura cheia. */
+.album-icone-da-pista {
+    width: 140px;
+    height: 140px;
+}
+
+.album-lupa {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+}
+
+.album-assistir {
+    position: absolute;
+    left: 61px;
+    top: 68px;
+    width: 64px;
+    height: 64px;
+}
+
+.tela .album-numero {
+    margin-top: 2px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+/* O painel ao lado */
+.tela .album-detalhe {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    margin: 6px 0 0 0;
+    padding: 20px 12px 20px 28px;
+}
+
+.tela .album-nome {
+    margin-bottom: 14px;
+    font-size: 40px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.texto-150 .album-nome {
+    font-size: 48px;
+}
+
+.album-resumo {
+    flex-direction: row;
+    align-items: center;
+}
+
+.album-imagem {
+    width: 304px;
+    height: 171px;
+    border-width: 3px;
+    border-color: #2a1726;
+    background-size: cover;
+    flex-shrink: 0;
+}
+
+.album-receita {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.album-passo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+/* A margem negativa desconta a sobra transparente da peça. A impressora é a mais larga, e cabe justa. */
+.album-ingrediente {
+    width: 120px;
+    height: 120px;
+    margin: -14px;
+    background-size: contain;
+}
+
+.tela .album-seta {
+    font-size: 36px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.tela .album-receita-texto {
+    margin-top: 12px;
+    -unity-font-definition: var(--fonte-forte);
+}
+
+.tela .album-data {
+    font-size: var(--t-menor);
+    color: var(--cinzae);
+}
+
+/* O recorte de jornal */
+.album-historia {
+    margin-top: 18px;
+    padding: 16px 22px 20px 22px;
+    border-width: 2px;
+    border-color: #a89b86;
+    background-color: #ffffff;
+}
+
+/* Largura exata, e que continua inteira em 1280x720 e 1600x900: com sobra de fração, a conta da altura e o desenho quebravam a linha em lugares diferentes, e faltava uma linha. */
+.tela .album-historia > Label {
+    width: 480px;
+}
+
+.tela .album-chamada {
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom-width: 3px;
+    border-color: #2a1726;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.tela .album-trecho {
+    margin-bottom: 16px;
+}
+
+.album-pista {
+    margin-top: 24px;
+}

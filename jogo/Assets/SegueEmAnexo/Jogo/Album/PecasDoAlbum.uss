@@ -1,0 +1,18 @@
+/* Gerado por jogo/Ferramentas/copia_album.py, a partir de arte/interface/pecas/pecas.json. Não edite. */
+
+.album-moldura--vazia {
+    background-image: url("Arte/Interface/moldura_vazia.png");
+    -unity-slice-left: 44;
+    -unity-slice-top: 44;
+    -unity-slice-right: 44;
+    -unity-slice-bottom: 44;
+    -unity-slice-scale: 1px;
+}
+
+.album-interrogacao {
+    background-image: url("Arte/Interface/interrogacao.png");
+}
+
+.album-assistir {
+    background-image: url("Arte/Interface/assistir.png");
+}

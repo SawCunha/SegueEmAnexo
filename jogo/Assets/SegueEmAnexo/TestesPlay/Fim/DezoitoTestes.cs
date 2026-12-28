@@ -327,7 +327,7 @@ namespace SegueEmAnexo.Testes
             yield return null;
             var textos = NaTela(Fim);
             CollectionAssert.IsSubsetOf(new[] { "FINAL 7", "Quem matou a impressora?", "Moldura nova: 1 de 20", "+ conquista: Todos magenta", "Outra sexta", "Menu" }, textos);
-            CollectionAssert.DoesNotContain(textos, "Ver o álbum");
+            CollectionAssert.Contains(textos, "Ver o álbum");
             Assert.IsNotNull(Achar(Fim, "imagem").resolvedStyle.backgroundImage.texture);
             ServicoDeSaves.EsperarGravacao();
             StringAssert.Contains("\"videoVisto\": true", File.ReadAllText(Path.Combine(_pasta, "save_1.json")));
@@ -439,7 +439,7 @@ namespace SegueEmAnexo.Testes
             Assert.AreSame(Fim, _jogo.Pilha.Topo, "Quem ainda escrevia apertou um botão sem querer.");
             var textos = NaTela(Fim);
             CollectionAssert.Contains(textos, "O computador pediu demissão.");
-            CollectionAssert.DoesNotContain(textos, "Anotado na moldura.");
+            CollectionAssert.Contains(textos, "Anotado na moldura.", "A primeira derrota do save dá uma pista.");
             yield return Ate(() => Selecao == "derrota-outra", "a seleção");
             Assert.IsFalse(_jogo.Som.Musica.Tocando(Tema.Fim));
             yield return Ate(() => !_jogo.Som.Partida.Fonte(Laco.Ventoinha).isPlaying, "o computador desligar");

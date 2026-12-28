@@ -11,14 +11,14 @@ namespace SegueEmAnexo
 {
     /// <summary>
     /// "-roteiro PASTA": passa sozinho por todas as telas, com teclado e mouse de mentira, salva capturas e confere o que aconteceu.
-    /// Os saves e as opções dele são descartáveis. Com "-so-partida", só joga as sextas. Com "-em-textura", desenha em 1920x1080 numa janela pequena, que é o jeito de medir em tela virtual. Com "-sem-capturas", serve para medir a memória: tirar a foto da tela gasta a dela. O código de saída é o número de falhas.
+    /// Os saves e as opções dele são descartáveis. Com "-so-partida", só joga as sextas; com "-so-album", só abre o álbum e revê vídeos. Com "-em-textura", desenha em 1920x1080 numa janela pequena, que é o jeito de medir em tela virtual. Com "-sem-capturas", serve para medir a memória: tirar a foto da tela gasta a dela. O código de saída é o número de falhas.
     /// </summary>
     public sealed partial class Roteiro : MonoBehaviour
     {
         private JogoEmCena _jogo;
         private EntradaDeMentira _entrada;
         private string _pasta;
-        private bool _semCapturas, _soPartida;
+        private bool _semCapturas, _soPartida, _soAlbum;
         private RenderTexture _textura;
         private int _capturas, _falhas, _erros, _conferidas;
         private long _maiorMemoria;
@@ -33,6 +33,7 @@ namespace SegueEmAnexo
             var roteiro = jogo.gameObject.AddComponent<Roteiro>();
             roteiro._jogo = jogo;
             roteiro._soPartida = Array.IndexOf(argumentos, "-so-partida") >= 0;
+            roteiro._soAlbum = Array.IndexOf(argumentos, "-so-album") >= 0;
             if (Array.IndexOf(argumentos, "-em-textura") >= 0) roteiro.DesenharEmTextura();
             roteiro._semCapturas = Array.IndexOf(argumentos, "-sem-capturas") >= 0;
             roteiro._pasta = Path.GetFullPath(argumentos[i + 1]);
@@ -69,7 +70,8 @@ namespace SegueEmAnexo
 
             foreach (var parte in _soPartida
                 ? new Func<IEnumerator>[] { PularAbertura, AsSextas }
-                : new Func<IEnumerator>[] { Abertura, Menu, OpcoesDoJogo, TrocaDeTela, Saves, Conquistas, Creditos, Partida, TextoGrande, SegundaAbertura })
+                : _soAlbum ? new Func<IEnumerator>[] { PularAbertura, Album, VideosEmSequencia }
+                : new Func<IEnumerator>[] { Abertura, Menu, OpcoesDoJogo, TrocaDeTela, Saves, Conquistas, Album, Creditos, Partida, TextoGrande, SegundaAbertura })
             {
                 Debug.Log($"ROTEIRO parte {parte.Method.Name}, {Memoria()} MB");
                 var (quadros, inicio) = (Time.frameCount, Time.realtimeSinceStartup);
@@ -117,12 +119,12 @@ namespace SegueEmAnexo
             Conferir("o primeiro save nasce sozinho", ServicoDeSaves.Atual != null && File.Exists(Path.Combine(_pasta, "saves", "save_1.json")));
             Conferir("a gaveta dos achados não aparece", Achar(_jogo.Menu, "achados").resolvedStyle.display == DisplayStyle.None);
             yield return _entrada.Teclar(Key.DownArrow);
-            Conferir("a seta desce a seleção", Selecionado("conquistas"));
+            Conferir("a seta desce a seleção", Selecionado("album"));
             yield return _entrada.Apontar(Achar(_jogo.Menu, "sair"));
             yield return _entrada.Apontar(Achar(_jogo.Menu, "opcoes"));
             yield return Capturar("menu-foco-e-mouse");
             var imagem = Achar(_jogo.Menu, "opcoes").resolvedStyle.backgroundImage.texture;
-            Conferir("o mouse em cima muda o botão, sem mudar a seleção", imagem != null && imagem.name.EndsWith("_sobre") && Selecionado("conquistas"));
+            Conferir("o mouse em cima muda o botão, sem mudar a seleção", imagem != null && imagem.name.EndsWith("_sobre") && Selecionado("album"));
         }
 
         private IEnumerator OpcoesDoJogo()

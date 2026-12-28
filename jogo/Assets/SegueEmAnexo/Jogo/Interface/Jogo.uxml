@@ -3,6 +3,7 @@
     <ui:Template name="Abertura" src="Abertura.uxml" />
     <ui:Template name="Saves" src="Saves.uxml" />
     <ui:Template name="Conquistas" src="Conquistas.uxml" />
+    <ui:Template name="Album" src="../Album/Album.uxml" />
     <ui:Template name="Opcoes" src="Opcoes.uxml" />
     <ui:Template name="Creditos" src="Creditos.uxml" />
     <ui:Template name="Pergunta" src="Pergunta.uxml" />
@@ -15,12 +16,14 @@
         <ui:Instance template="Abertura" name="abertura" class="camada" />
         <ui:Instance template="Saves" name="saves" class="camada" />
         <ui:Instance template="Conquistas" name="conquistas" class="camada" />
+        <ui:Instance template="Album" name="album" class="camada" />
         <ui:Instance template="Opcoes" name="opcoes" class="camada" />
         <ui:Instance template="Creditos" name="creditos" class="camada" />
         <ui:Instance template="Pergunta" name="pergunta" class="camada" />
         <ui:Instance template="Azul" name="azul" class="camada" />
         <ui:Instance template="Partida" name="partida" class="camada" />
         <ui:Instance template="Fim" name="fim" class="camada" />
+        <ui:Instance template="Fim" name="rever" class="camada" />
         <ui:Instance template="Pausa" name="pausa" class="camada" />
     </ui:VisualElement>
 </ui:UXML>

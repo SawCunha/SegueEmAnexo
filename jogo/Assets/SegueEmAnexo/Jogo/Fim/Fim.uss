@@ -217,6 +217,17 @@
     -unity-font-definition: var(--fonte-forte);
 }
 
+/* A pista da primeira derrota: um bilhete embaixo da carta. */
+.tela .fim-derrota-pista {
+    width: 1000px;
+    margin-top: 36px;
+    padding: 20px 28px;
+    border-width: 3px;
+    border-color: #2a1726;
+    background-color: #fff6e0;
+    flex-shrink: 0;
+}
+
 .fim-derrota-conquistas {
     width: 1000px;
     max-height: 130px;

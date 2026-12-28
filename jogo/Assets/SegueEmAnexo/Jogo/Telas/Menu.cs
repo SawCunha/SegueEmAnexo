@@ -9,7 +9,7 @@ namespace SegueEmAnexo
 
         private readonly VisualElement _botoes, _barra;
         private readonly Button _jogar, _achados;
-        private readonly Label _conquistas, _save;
+        private readonly Label _album, _conquistas, _save;
         private float _relogio;
 
         public Menu(JogoEmCena jogo, VisualElement raiz) : base(jogo, raiz)
@@ -19,10 +19,12 @@ namespace SegueEmAnexo
             _botoes.usageHints = UsageHints.DynamicTransform;
             _jogar = raiz.Q<Button>("jogar");
             _achados = raiz.Q<Button>("achados");
+            _album = raiz.Q<Label>("album-contagem");
             _conquistas = raiz.Q<Label>("conquistas-contagem");
             _save = raiz.Q<Label>("save-atual");
             _jogar.clicked += () => jogo.Jogar(false);
             _achados.clicked += AbrirAchados;
+            raiz.Q<Button>("album").clicked += AbrirAlbum;
             raiz.Q<Button>("conquistas").clicked += () => jogo.Pilha.Abrir(jogo.JanelaDeConquistas);
             raiz.Q<Button>("opcoes").clicked += () => jogo.Pilha.Abrir(jogo.JanelaDeOpcoes);
             raiz.Q<Button>("sair").clicked += jogo.Sair;
@@ -60,9 +62,18 @@ namespace SegueEmAnexo
         {
             var save = ServicoDeSaves.Atual;
             _save.text = Textos.De(save == null ? "menu.save.ruim" : "menu.save", Opcoes.UltimoSave);
+            _album.text = save == null ? "" : Textos.De("menu.contagem", save.Molduras, save.MoldurasTotal);
             _conquistas.text = save == null ? "" : Textos.De("menu.contagem", save.ConquistasGanhas, save.ConquistasTotal);
             // A gaveta só existe depois do primeiro achado: antes disso, nada diz que há o que achar.
-            _achados.style.display = save != null && save.Achados.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            var gaveta = save != null && save.Achados.Count > 0;
+            _achados.style.display = gaveta ? DisplayStyle.Flex : DisplayStyle.None;
+            _botoes.EnableInClassList("menu-botoes--cheio", gaveta); // com seis, os botões baixam para caber acima da barra
+        }
+
+        private void AbrirAlbum()
+        {
+            if (ServicoDeSaves.Atual == null) Jogo.Pilha.Abrir(Jogo.JanelaDeSaves); // não há de quem ser o álbum
+            else Jogo.JanelaDoAlbum.Abrir(null, ServicoDeSaves.Atual.UltimoModo);
         }
 
         // Ponto de entrada da gaveta de docs/design/easter-eggs.md. A tela dela vem com os easter eggs.

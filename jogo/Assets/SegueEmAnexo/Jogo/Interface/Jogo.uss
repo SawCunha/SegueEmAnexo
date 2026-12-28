@@ -2,6 +2,7 @@
 @import url("../Pecas.uss");
 @import url("../Chat/Chat.uss");
 @import url("../Fim/Fim.uss");
+@import url("../Album/Album.uss");
 
 .tela {
     --linha: #2a1726;
@@ -326,6 +327,10 @@
 
 .menu-botoes .botao {
     height: 84px;
+}
+
+.menu-botoes--cheio .botao {
+    height: 71px;
 }
 
 .menu-botoes .menu-jogar {

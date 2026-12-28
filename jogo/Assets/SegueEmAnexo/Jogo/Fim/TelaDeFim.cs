@@ -21,8 +21,8 @@ namespace SegueEmAnexo
         private const float EntradaDaMoldura = 0.6f, SomDaConquista = 1.4f;
         private const float Bocejo = 2.2f, Rebobina = 3f, BatidaDoCarimbo = 0.25f;
 
-        private readonly VisualElement _janela, _passando, _video, _resultado, _textos, _moldura, _imagem, _pista, _chefe, _figura, _ok, _derrota;
-        private readonly Label _titulo, _hora, _pular, _numero, _nome, _molduraNova, _pistaTexto, _carimbo;
+        private readonly VisualElement _janela, _passando, _video, _resultado, _textos, _moldura, _imagem, _pista, _pistaDaDerrota, _chefe, _figura, _ok, _derrota;
+        private readonly Label _titulo, _hora, _pular, _numero, _nome, _molduraNova, _pistaTexto, _pistaDaDerrotaTexto, _carimbo;
         private readonly ScrollView _conquistas, _conquistasDaDerrota;
         private readonly Button _outra, _album, _outraDaDerrota;
 
@@ -57,6 +57,8 @@ namespace SegueEmAnexo
             _nome = raiz.Q<Label>("nome");
             _molduraNova = raiz.Q<Label>("moldura-nova");
             _pistaTexto = raiz.Q<Label>("pista-texto");
+            _pistaDaDerrota = raiz.Q("derrota-pista");
+            _pistaDaDerrotaTexto = raiz.Q<Label>("derrota-pista-texto");
             _ok = raiz.Q("ok");
             _carimbo = raiz.Q<Label>("carimbo");
             _conquistas = raiz.Q<ScrollView>("conquistas");
@@ -76,6 +78,9 @@ namespace SegueEmAnexo
         }
 
         public Parte Agora { get; private set; }
+        /// <summary>De quem é a moldura que esta sexta encheu ou em que anotou uma pista. Null se não mexeu em nenhuma.</summary>
+        public int? Moldura => (_partida?.Sexta.Final ?? _partida?.Sexta.PistaDe)?.Id;
+        public Modo Modo => _modo;
         /// <summary>Null fora do vídeo.</summary>
         public TocadorDeVideo Tocador => _tocador;
         /// <summary>De onde vem o vídeo. Os testes trocam, para imitar um arquivo que falta.</summary>
@@ -115,13 +120,16 @@ namespace SegueEmAnexo
             Passar(pasta, final);
         }
 
+        /// <summary>O fim do nome dos arquivos de um modo: "video-sem-rh", "moldura-com-rh".</summary>
+        internal static string Versao(Modo modo) => modo == Modo.ComRh ? "com-rh" : "sem-rh";
+
         // ---------------------------------------------------------------- a hora e o vídeo
 
         private void Passar(string pasta, int final)
         {
             _pasta = pasta;
             _final = final;
-            _versao = _modo == Modo.ComRh ? "com-rh" : "sem-rh";
+            _versao = Versao(_modo);
             _podePular = _save.ViuOVideo(final, _modo);
             Agora = Parte.Hora;
             _tempo = 0f;
@@ -192,7 +200,13 @@ namespace SegueEmAnexo
             Ligar(_passando, false);
             Ligar(_resultado, true);
             Listar(Derrotada ? _conquistasDaDerrota : _conquistas);
-            if (Derrotada) return;
+            var pista = sexta.PistaDe == null ? "" : sexta.Dados.Finais.TextosDe(sexta.PistaDe.Id).De("pista");
+            if (Derrotada)
+            {
+                Ligar(_pistaDaDerrota, sexta.PistaDe != null); // só a primeira do save dá
+                _pistaDaDerrotaTexto.text = pista;
+                return;
+            }
 
             var final = sexta.Desfecho == Desfecho.Final;
             // Sem pista nem conquista, não há o que ler: o "Ok." fica sozinho no meio.
@@ -209,7 +223,7 @@ namespace SegueEmAnexo
             {
                 _numero.text = Textos.De("fim.numero", _final);
                 _nome.text = sexta.Dados.Finais.TextosDe(_final).De("nome");
-                _molduraNova.text = Textos.De("fim.moldura", _save.Molduras, _save.PastaAberta ? Finais.Molduras : Finais.MoldurasDosModos);
+                _molduraNova.text = Textos.De("fim.moldura", _save.Molduras, _save.MoldurasTotal);
                 _moldura.EnableInClassList("fim-moldura--com-rh", _modo == Modo.ComRh);
                 _moldura.EnableInClassList("fim-moldura--extra", Finais.EhExtra(_final));
                 _imagem.style.backgroundImage = Resources.Load<Texture2D>(_pasta + "/moldura-" + _versao);
@@ -217,7 +231,7 @@ namespace SegueEmAnexo
             }
             else
             {
-                if (sexta.PistaDe != null) _pistaTexto.text = sexta.Dados.Finais.TextosDe(sexta.PistaDe.Id).De("pista");
+                _pistaTexto.text = pista;
                 _figura.style.backgroundImage = Resources.Load<Texture2D>(_reprise ? "Fim/geraldao-boceja" : "Fim/geraldao");
                 Ligar(_carimbo, _reprise);
                 Ligar(_ok, !_reprise);

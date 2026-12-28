@@ -60,6 +60,8 @@ namespace SegueEmAnexo
         public bool PodeGravar { get; }
 
         public int Molduras => _dados.Molduras.Values.Sum(m => m.Count);
+        /// <summary>Quantas a pessoa sabe que existem. Os extras só entram na conta depois que a pasta deles aparece.</summary>
+        public int MoldurasTotal => PastaAberta ? Finais.Molduras : Finais.MoldurasDosModos;
         public int MoldurasDe(Album album) => Metricas.Cheias(_dados, album);
         public int ConquistasGanhas => _catalogo.Todas.Count(c => _dados.Conquistas.ContainsKey(c.Id));
         public int ConquistasTotal => _catalogo.Todas.Count;
@@ -119,6 +121,18 @@ namespace SegueEmAnexo
         }
 
         public bool JaViu(int final, Modo modo) => _dados.Molduras.TryGetValue(Finais.AlbumDe(final, modo), out var molduras) && molduras.ContainsKey(final);
+
+        /// <summary>Null se está vazia.</summary>
+        internal Moldura MolduraDe(int final, Modo modo) => _dados.Molduras.TryGetValue(Finais.AlbumDe(final, modo), out var molduras) && molduras.TryGetValue(final, out var moldura) ? moldura : null;
+
+        /// <summary>A moldura foi aberta no álbum e deixa de ser nova. Devolve falso se nada mudou, e não é preciso gravar.</summary>
+        public bool VerMoldura(int final, Modo modo)
+        {
+            var moldura = MolduraDe(final, modo);
+            if (moldura == null || !moldura.Nova) return false;
+            moldura.Nova = false;
+            return true;
+        }
 
         /// <summary>A pista anotada na moldura vazia, ou null.</summary>
         public Pista PistaDe(int final, Modo modo) => _dados.Pistas.TryGetValue(Finais.AlbumDe(final, modo), out var pistas) && pistas.TryGetValue(final, out var pista) ? pista : null;

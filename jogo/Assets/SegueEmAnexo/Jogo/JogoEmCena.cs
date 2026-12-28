@@ -31,6 +31,7 @@ namespace SegueEmAnexo
         public TelaDaAbertura TelaDaAbertura { get; private set; }
         public JanelaDeSaves JanelaDeSaves { get; private set; }
         public JanelaDeConquistas JanelaDeConquistas { get; private set; }
+        public JanelaDoAlbum JanelaDoAlbum { get; private set; }
         public JanelaDeOpcoes JanelaDeOpcoes { get; private set; }
         public JanelaDeCreditos JanelaDeCreditos { get; private set; }
         public Pergunta Pergunta { get; private set; }
@@ -38,9 +39,11 @@ namespace SegueEmAnexo
         public TelaDaPartida TelaDaPartida { get; private set; }
         public Pausa Pausa { get; private set; }
         public TelaDeFim TelaDeFim { get; private set; }
+        /// <summary>A mesma tela, só para o vídeo que o álbum pede: a do fim da sexta pode estar embaixo dele, esperando.</summary>
+        public TelaDeFim TelaDeRever { get; private set; }
         /// <summary>A tela que "Jogar" abre depois da azul.</summary>
         public Tela Partida { get; set; }
-        /// <summary>Abre o álbum, a partir da tela de fim. Null enquanto ele não existe: o botão não aparece.</summary>
+        /// <summary>Abre o álbum, a partir da tela de fim, já na moldura da sexta que acabou. Null: o botão não aparece.</summary>
         public Action AbrirAlbum { get; set; }
 
         private void Awake()
@@ -78,12 +81,15 @@ namespace SegueEmAnexo
             TelaDaAbertura = new TelaDaAbertura(this, Camada("abertura"));
             JanelaDeSaves = new JanelaDeSaves(this, Camada("saves"));
             JanelaDeConquistas = new JanelaDeConquistas(this, Camada("conquistas"));
+            JanelaDoAlbum = new JanelaDoAlbum(this, Camada("album"));
             JanelaDeOpcoes = new JanelaDeOpcoes(this, Camada("opcoes"));
             JanelaDeCreditos = new JanelaDeCreditos(this, Camada("creditos"));
             Pergunta = new Pergunta(this, Camada("pergunta"));
             TelaAzul = new TelaAzul(this, Camada("azul"));
             Partida = TelaDaPartida = new TelaDaPartida(this, Camada("partida"));
             TelaDeFim = new TelaDeFim(this, Camada("fim"));
+            TelaDeRever = new TelaDeFim(this, Camada("rever"));
+            AbrirAlbum = () => JanelaDoAlbum.Abrir(TelaDeFim.Moldura, TelaDeFim.Modo);
             Pausa = new Pausa(this, Camada("pausa"));
             _sonsDaInterface = new SonsDaInterface(Raiz, Som.Tocar);
             AplicarConforto();

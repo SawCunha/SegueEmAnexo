@@ -271,7 +271,7 @@ Título em tom de tela de login: PROPOSTA. Escolher um save volta ao menu com el
 
 O total é "de 20" até a pasta aparecer, e só então "de 25", com a aba "NÃO É NADA". Antes disso, nada no jogo cita 25 finais.
 
-**A história do final** (pedido do usuário em 2026-12-28): ao abrir a moldura cheia, "O que aconteceu", em três trechos curtos (começo, meio e fim) e "A cara do chefe". Sai do roteiro, com até 90 palavras, em tom de recorte de jornal do Logo Ali. O texto fica no JSON do final. Final não visto nunca mostra texto, nem borrado. Cada modo tem a própria história.
+**A história do final** (pedido do usuário em 2026-12-28): ao abrir a moldura cheia, "O que aconteceu", em três trechos curtos (começo, meio e fim) e "A cara do chefe". Sai do roteiro, com até 90 palavras, em tom de recorte de jornal do Logo Ali. Os textos ficam em `Resources/Dados/historias.pt-BR.json`. Final não visto nunca mostra texto, nem borrado. Cada modo tem a própria história.
 
 **"Rever" vale para todo final já visto**, sem esperar o 25. O déjà vu não muda: dentro da sexta, final repetido continua virando reprise até o 25.
 

@@ -134,19 +134,19 @@ namespace SegueEmAnexo.Testes
         {
             yield return IrAoMenu();
             var vistos = new System.Collections.Generic.HashSet<string>();
-            for (var i = 0; i < 8; i++)
+            for (var i = 0; i < 9; i++)
             {
                 vistos.Add(Selecao);
                 yield return _entrada.Teclar(Key.Tab);
             }
-            CollectionAssert.IsSupersetOf(vistos, new[] { "jogar", "conquistas", "opcoes", "sair", "trocar-save", "creditos" });
+            CollectionAssert.IsSupersetOf(vistos, new[] { "jogar", "album", "conquistas", "opcoes", "sair", "trocar-save", "creditos" });
         }
 
         [UnityTest]
         public IEnumerator Janelas_AbremComSelecao_EscFecha_ESelecaoVoltaAoBotao()
         {
             yield return IrAoMenu();
-            foreach (var (botao, tela) in new (string, Tela)[] { ("conquistas", _jogo.JanelaDeConquistas), ("opcoes", _jogo.JanelaDeOpcoes), ("trocar-save", _jogo.JanelaDeSaves), ("creditos", _jogo.JanelaDeCreditos) })
+            foreach (var (botao, tela) in new (string, Tela)[] { ("album", _jogo.JanelaDoAlbum), ("conquistas", _jogo.JanelaDeConquistas), ("opcoes", _jogo.JanelaDeOpcoes), ("trocar-save", _jogo.JanelaDeSaves), ("creditos", _jogo.JanelaDeCreditos) })
             {
                 yield return _entrada.Clicar(Achar(_jogo.Menu, botao));
                 Assert.AreSame(tela, _jogo.Pilha.Topo);

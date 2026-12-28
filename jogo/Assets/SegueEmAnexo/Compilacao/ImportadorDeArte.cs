@@ -9,7 +9,7 @@ namespace SegueEmAnexo.Compilacao
     {
         private const string Raiz = "Assets/SegueEmAnexo/";
 
-        public override uint GetVersion() => 3;
+        public override uint GetVersion() => 4;
 
         private void OnPreprocessTexture()
         {
@@ -20,7 +20,7 @@ namespace SegueEmAnexo.Compilacao
             var nitida = cursor || assetPath.Contains("/Arte/Interface/") || assetPath.EndsWith("/quadrado.png", StringComparison.Ordinal);
             imagem.textureType = cursor ? TextureImporterType.Cursor : TextureImporterType.Default;
             imagem.npotScale = TextureImporterNPOTScale.None; // senão a Unity muda o tamanho, e as margens das fatias não batem
-            imagem.mipmapEnabled = false;
+            imagem.mipmapEnabled = assetPath.Contains("/Resources/Finais/"); // no álbum, a moldura aparece com um quinto do tamanho
             imagem.isReadable = cursor;
             imagem.alphaIsTransparency = true;
             imagem.wrapMode = TextureWrapMode.Clamp;

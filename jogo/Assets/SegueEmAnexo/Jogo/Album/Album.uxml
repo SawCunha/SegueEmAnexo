@@ -1,0 +1,54 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="veu" class="veu" />
+    <ui:VisualElement name="janela" class="janela album-janela">
+        <ui:Label text="#album.titulo" picking-mode="Ignore" class="janela-titulo" />
+        <ui:Label name="contagem" picking-mode="Ignore" class="janela-contagem" />
+        <ui:Button name="fechar" focusable="false" class="janela-x" />
+        <ui:VisualElement name="corpo" class="janela-corpo">
+            <ui:VisualElement class="album-colunas">
+                <ui:VisualElement class="album-lado">
+                    <ui:Label name="modo" class="grupo" />
+                    <ui:VisualElement name="abas" class="abas">
+                        <ui:Button name="aba-sem-rh" class="aba album-aba"><ui:VisualElement picking-mode="Ignore" class="foco" /></ui:Button>
+                        <ui:Button name="aba-com-rh" class="aba album-aba"><ui:VisualElement picking-mode="Ignore" class="foco" /></ui:Button>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="grade" class="album-grade" />
+                </ui:VisualElement>
+                <ui:VisualElement name="detalhe" focusable="true" class="caixa album-detalhe">
+                    <ui:ScrollView name="rolo" mode="Vertical" horizontal-scroller-visibility="Hidden" class="rolo">
+                        <ui:Label name="nome" class="album-nome" />
+                        <ui:VisualElement name="cheia">
+                            <ui:VisualElement class="album-resumo">
+                                <ui:VisualElement name="imagem" class="album-imagem" />
+                                <ui:VisualElement name="receita" class="album-receita" />
+                            </ui:VisualElement>
+                            <ui:Label name="receita-texto" class="album-receita-texto" />
+                            <ui:Label name="data" class="album-data" />
+                            <ui:VisualElement name="historia" class="album-historia">
+                                <ui:Label text="#album.historia" class="album-chamada" />
+                                <ui:Label name="comeco" class="album-trecho" />
+                                <ui:Label name="meio" class="album-trecho" />
+                                <ui:Label name="fim" class="album-trecho" />
+                                <ui:Label text="#album.chefe" class="album-chamada" />
+                                <ui:Label name="chefe" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="vazia">
+                            <ui:Label text="#album.vazia" />
+                            <ui:VisualElement name="pista" class="fim-pista album-pista">
+                                <ui:VisualElement class="fim-pista-desenho" />
+                                <ui:Label name="pista-texto" class="fim-pista-textos" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:ScrollView>
+                    <ui:VisualElement picking-mode="Ignore" class="foco" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="rodape" class="janela-rodape">
+            <ui:Button name="voltar" text="#voltar" class="botao" />
+            <ui:VisualElement picking-mode="Ignore" class="cresce" />
+            <ui:Button name="rever" class="botao botao--principal" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -49,6 +49,13 @@
             <ui:Label text="#fim.carta" class="fim-carta-texto" />
             <ui:Label text="#fim.assina" class="fim-assina" />
         </ui:VisualElement>
+        <ui:VisualElement name="derrota-pista" class="fim-pista fim-derrota-pista">
+            <ui:VisualElement class="fim-pista-desenho" />
+            <ui:VisualElement class="fim-pista-textos">
+                <ui:Label name="derrota-pista-texto" />
+                <ui:Label text="#fim.pista" class="fim-anotado" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:ScrollView name="derrota-conquistas" mode="Vertical" horizontal-scroller-visibility="Hidden" class="fim-derrota-conquistas" />
         <ui:VisualElement class="fim-rodape fim-derrota-rodape">
             <ui:Button name="derrota-outra" text="#fim.outra" class="botao botao--principal" />
