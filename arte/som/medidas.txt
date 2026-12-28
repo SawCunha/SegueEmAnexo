@@ -1,0 +1,88 @@
+arquivo                         família          seg  pico dB   LUFS  emenda (só laço)
+pegar_1                         mão             0.14     -5.0  -23.9  
+pegar_2                         mão             0.12     -5.3  -24.0  
+pegar_3                         mão             0.12     -6.3  -23.9  
+soltar_1                        mão             0.14     -4.4  -24.0  
+soltar_2                        mão             0.14     -5.1  -24.0  
+soltar_3                        mão             0.14     -4.4  -23.9  
+arremessar_1                    mão             0.27     -9.8  -24.4  
+arremessar_2                    mão             0.30    -10.4  -24.3  
+arremessar_3                    mão             0.25    -10.1  -24.3  
+arremessar_4                    mão             0.28    -11.3  -24.4  
+quicar_1                        pancada         0.34     -5.4  -20.0  
+quicar_2                        pancada         0.34     -5.2  -20.0  
+quicar_3                        pancada         0.34     -4.7  -20.0  
+quicar_4                        pancada         0.34     -5.2  -20.0  
+acertar_1                       pancada         0.55     -4.5  -20.1  
+acertar_2                       pancada         0.54     -4.5  -20.2  
+acertar_3                       pancada         0.57     -5.1  -20.1  
+errar_1                         pancada         0.46     -8.0  -19.9  
+errar_2                         pancada         0.46     -8.5  -19.9  
+errar_3                         pancada         0.46     -7.2  -19.9  
+tecla_1                         tecla           0.06     -4.4  -25.0  
+tecla_2                         tecla           0.06     -4.3  -25.0  
+tecla_3                         tecla           0.06     -4.4  -25.0  
+tecla_4                         tecla           0.06     -4.2  -25.1  
+tecla_5                         tecla           0.08     -4.3  -25.0  
+tecla_6                         tecla           0.06     -4.5  -25.1  
+tecla_7                         tecla           0.06     -4.4  -25.1  
+tecla_8                         tecla           0.08     -4.1  -25.0  
+figurinha_1                     mão             0.11     -4.5  -24.0  
+figurinha_2                     mão             0.13     -4.9  -24.0  
+figurinha_3                     mão             0.11     -5.2  -24.0  
+figurinha_4                     mão             0.13     -4.6  -24.0  
+figurinha_5                     mão             0.13     -5.7  -23.9  
+figurinha_6                     mão             0.11     -4.6  -24.0  
+peca_encaixa                    marco           1.35     -7.8  -20.0  
+caos_resolvido_1                marco           0.92     -7.8  -20.0  
+caos_resolvido_2                marco           0.92     -8.1  -20.0  
+alarme_1                        alarme          0.87    -14.3  -21.9  
+alarme_2                        alarme          3.20     -7.5  -23.0  salto 0.01  curva 0.03  degrau 27.6 (outros até 27.6)
+fogo                            laço            9.60     -9.4  -25.1  salto 0.18  curva 0.20  degrau 2.2 (outros até 4.5)
+ventoinha                       laço            6.00    -11.9  -25.2  salto 0.50  curva 0.16  degrau 1.5 (outros até 4.0)
+aviso_1                         marco           0.94     -7.8  -20.0  
+aviso_2                         marco           0.98     -8.7  -19.9  
+puxao_comeca                    marco           0.66     -8.8  -20.0  
+puxao_laco                      laço            3.00    -10.0  -25.0  salto 0.05  curva 0.03  degrau 1.4 (outros até 1.3)
+deja_vu                         marco           1.60    -10.4  -19.9  
+icone_cai_1                     mão             1.07    -11.5  -23.9  
+icone_cai_2                     mão             1.11    -13.0  -23.9  
+icone_cai_3                     mão             1.11    -13.4  -23.9  
+hora_18h                        marco           5.26     -5.4  -19.9  
+feriado_ambiente                ambiente       48.00    -22.4  -34.2  salto 1.01  curva 1.12  degrau 1.9 (outros até 3.8)
+ui_passar_1                     interface       0.05     -6.7  -29.0  
+ui_passar_2                     interface       0.05     -6.9  -29.0  
+ui_passar_3                     interface       0.05     -6.6  -28.9  
+ui_clicar_1                     interface       0.10     -4.4  -25.0  
+ui_clicar_2                     interface       0.10     -4.4  -24.9  
+ui_voltar                       interface       0.16     -7.5  -24.9  
+ui_erro                         interface       0.32    -14.8  -24.9  
+conquista_comum                 prêmio          1.12     -8.9  -18.9  
+conquista_incomum               prêmio          1.58     -9.3  -19.0  
+conquista_rara                  prêmio          1.97     -6.3  -19.0  
+conquista_muito_rara            prêmio          3.71     -8.6  -19.0  
+moldura_nova                    prêmio          2.33     -9.0  -19.0  
+musica_menu                     música         64.00     -4.6  -21.0  salto 0.05  curva 0.08  degrau 13.1 (outros até 38.3)
+musica_fim                      música         38.40     -6.0  -23.0  salto 0.15  curva 0.30  degrau 25.2 (outros até 27.8)
+musica_partida_1_expediente     música         76.80    -10.0  -26.1  salto 0.09  curva 0.63  degrau 24.1 (outros até 30.5)
+musica_partida_2_acumulo        música         76.80     -7.1  -27.2  salto 0.03  curva 0.28  degrau 4.4 (outros até 40.5)
+musica_partida_3_pane           música         76.80    -10.4  -24.1  salto 0.25  curva 0.26  degrau 0.5 (outros até 2.9)
+uaindows_inicio                 atualização     1.40     -8.0  -20.0  
+uaindows_andamento              atualização     4.00    -11.2  -23.9  salto 0.00  curva 0.12  degrau 37.3 (outros até 37.3)
+uaindows_recusada_1             atualização     0.80     -7.4  -20.0  
+uaindows_recusada_2             atualização     0.78     -7.3  -20.0  
+uaindows_aceita                 atualização     1.25     -7.5  -20.0  
+queijintosh_inicio              atualização     2.01    -10.4  -20.0  
+queijintosh_andamento           atualização     4.00     -9.8  -23.9  salto 0.01  curva 0.20  degrau 22.7 (outros até 26.6)
+queijintosh_recusada_1          atualização     1.46     -9.9  -19.9  
+queijintosh_recusada_2          atualização     1.42     -8.5  -20.0  
+queijintosh_aceita              atualização     1.72     -9.7  -20.0  
+trenux_inicio                   atualização     1.12     -9.5  -20.0  
+trenux_andamento                atualização     4.00     -4.4  -24.3  salto 0.05  curva 0.09  degrau 33.1 (outros até 33.6)
+trenux_recusada_1               atualização     0.93     -8.5  -20.0  
+trenux_recusada_2               atualização     0.93     -8.8  -20.0  
+trenux_aceita                   atualização     1.26     -9.8  -20.0  
+
+as três camadas da partida juntas: pico -4.4 dB, -20.5 LUFS, salto 0.06, curva 0.24, degrau 6.3 (outros até 10.1)
+83 arquivos, 47 sons, 6.30 MB em para-unity/
+ERROS: nenhum

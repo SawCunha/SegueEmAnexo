@@ -2,3 +2,6 @@ __pycache__/
 
 # Cópias mudas de trabalho: o refaz.sh de cada vídeo gera de novo
 videos/*/matriz/
+
+# WAV das sessões de som: o som/refaz.sh gera de novo
+som/sessoes/Audio Files/

@@ -1,0 +1,3718 @@
+{
+  "format_version": 1,
+  "name": "partida",
+  "sample_rate": 48000,
+  "bit_depth": "Int16",
+  "frame_rate": "Fps30",
+  "timecode_start": 0,
+  "tempo": {
+    "tempos": [
+      {
+        "tick": 0,
+        "bpm": 120.0
+      }
+    ],
+    "meters": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ]
+  },
+  "key_signatures": [],
+  "tracks": [
+    {
+      "id": 1,
+      "name": "gesto",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        86,
+        132,
+        214
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "gesto",
+          "clips": [
+            {
+              "id": 12,
+              "name": "pegar_1",
+              "start": 24000,
+              "length": 5903,
+              "content": {
+                "Audio": {
+                  "source": 11,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 15,
+              "name": "soltar_1",
+              "start": 53903,
+              "length": 6959,
+              "content": {
+                "Audio": {
+                  "source": 14,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 18,
+              "name": "pegar_2",
+              "start": 84862,
+              "length": 5903,
+              "content": {
+                "Audio": {
+                  "source": 17,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 21,
+              "name": "soltar_2",
+              "start": 114765,
+              "length": 6959,
+              "content": {
+                "Audio": {
+                  "source": 20,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 24,
+              "name": "pegar_3",
+              "start": 145724,
+              "length": 5903,
+              "content": {
+                "Audio": {
+                  "source": 23,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 27,
+              "name": "soltar_3",
+              "start": 175627,
+              "length": 6959,
+              "content": {
+                "Audio": {
+                  "source": 26,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 30,
+              "name": "arremessar_1",
+              "start": 206586,
+              "length": 13200,
+              "content": {
+                "Audio": {
+                  "source": 29,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 33,
+              "name": "arremessar_2",
+              "start": 243786,
+              "length": 14640,
+              "content": {
+                "Audio": {
+                  "source": 32,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 36,
+              "name": "arremessar_3",
+              "start": 282426,
+              "length": 12240,
+              "content": {
+                "Audio": {
+                  "source": 35,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 39,
+              "name": "arremessar_4",
+              "start": 318666,
+              "length": 13680,
+              "content": {
+                "Audio": {
+                  "source": 38,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 117,
+              "name": "figurinha_1",
+              "start": 2293018,
+              "length": 5232,
+              "content": {
+                "Audio": {
+                  "source": 116,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 120,
+              "name": "figurinha_2",
+              "start": 2322250,
+              "length": 5232,
+              "content": {
+                "Audio": {
+                  "source": 119,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 123,
+              "name": "figurinha_3",
+              "start": 2351482,
+              "length": 5232,
+              "content": {
+                "Audio": {
+                  "source": 122,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 126,
+              "name": "figurinha_4",
+              "start": 2380714,
+              "length": 5232,
+              "content": {
+                "Audio": {
+                  "source": 125,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 129,
+              "name": "figurinha_5",
+              "start": 2409946,
+              "length": 5232,
+              "content": {
+                "Audio": {
+                  "source": 128,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 132,
+              "name": "figurinha_6",
+              "start": 2439178,
+              "length": 5232,
+              "content": {
+                "Audio": {
+                  "source": 131,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 150,
+              "name": "icone_cai_1",
+              "start": 2932593,
+              "length": 51274,
+              "content": {
+                "Audio": {
+                  "source": 149,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 153,
+              "name": "icone_cai_2",
+              "start": 3007867,
+              "length": 53297,
+              "content": {
+                "Audio": {
+                  "source": 152,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 156,
+              "name": "icone_cai_3",
+              "start": 3085164,
+              "length": 53359,
+              "content": {
+                "Audio": {
+                  "source": 155,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 2,
+      "name": "tecla",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        94,
+        170,
+        214
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "tecla",
+          "clips": [
+            {
+              "id": 72,
+              "name": "tecla_1",
+              "start": 809756,
+              "length": 3120,
+              "content": {
+                "Audio": {
+                  "source": 71,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 75,
+              "name": "tecla_2",
+              "start": 836876,
+              "length": 3120,
+              "content": {
+                "Audio": {
+                  "source": 74,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 78,
+              "name": "tecla_3",
+              "start": 863996,
+              "length": 3120,
+              "content": {
+                "Audio": {
+                  "source": 77,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 81,
+              "name": "tecla_4",
+              "start": 891116,
+              "length": 3120,
+              "content": {
+                "Audio": {
+                  "source": 80,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 84,
+              "name": "tecla_5",
+              "start": 918236,
+              "length": 3120,
+              "content": {
+                "Audio": {
+                  "source": 83,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 87,
+              "name": "tecla_6",
+              "start": 945356,
+              "length": 3120,
+              "content": {
+                "Audio": {
+                  "source": 86,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 90,
+              "name": "tecla_7",
+              "start": 972476,
+              "length": 3120,
+              "content": {
+                "Audio": {
+                  "source": 89,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 93,
+              "name": "tecla_8",
+              "start": 999596,
+              "length": 3120,
+              "content": {
+                "Audio": {
+                  "source": 92,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 3,
+      "name": "impacto",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        80,
+        190,
+        168
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "impacto",
+          "clips": [
+            {
+              "id": 42,
+              "name": "quicar_1",
+              "start": 356346,
+              "length": 16560,
+              "content": {
+                "Audio": {
+                  "source": 41,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 45,
+              "name": "quicar_2",
+              "start": 396906,
+              "length": 16560,
+              "content": {
+                "Audio": {
+                  "source": 44,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 48,
+              "name": "quicar_3",
+              "start": 437466,
+              "length": 16560,
+              "content": {
+                "Audio": {
+                  "source": 47,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 51,
+              "name": "quicar_4",
+              "start": 478026,
+              "length": 16560,
+              "content": {
+                "Audio": {
+                  "source": 50,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 54,
+              "name": "acertar_1",
+              "start": 518586,
+              "length": 26679,
+              "content": {
+                "Audio": {
+                  "source": 53,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 57,
+              "name": "acertar_2",
+              "start": 569265,
+              "length": 26231,
+              "content": {
+                "Audio": {
+                  "source": 56,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 60,
+              "name": "acertar_3",
+              "start": 619496,
+              "length": 27300,
+              "content": {
+                "Audio": {
+                  "source": 59,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 63,
+              "name": "errar_1",
+              "start": 670796,
+              "length": 22320,
+              "content": {
+                "Audio": {
+                  "source": 62,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 66,
+              "name": "errar_2",
+              "start": 717116,
+              "length": 22320,
+              "content": {
+                "Audio": {
+                  "source": 65,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 69,
+              "name": "errar_3",
+              "start": 763436,
+              "length": 22320,
+              "content": {
+                "Audio": {
+                  "source": 68,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 4,
+      "name": "marco",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        104,
+        186,
+        98
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "marco",
+          "clips": [
+            {
+              "id": 96,
+              "name": "peca_encaixa",
+              "start": 1026716,
+              "length": 64911,
+              "content": {
+                "Audio": {
+                  "source": 95,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 99,
+              "name": "caos_resolvido_1",
+              "start": 1115627,
+              "length": 44457,
+              "content": {
+                "Audio": {
+                  "source": 98,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 102,
+              "name": "caos_resolvido_2",
+              "start": 1184084,
+              "length": 44461,
+              "content": {
+                "Audio": {
+                  "source": 101,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 135,
+              "name": "aviso_1",
+              "start": 2468410,
+              "length": 45316,
+              "content": {
+                "Audio": {
+                  "source": 134,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 138,
+              "name": "aviso_2",
+              "start": 2537726,
+              "length": 46006,
+              "content": {
+                "Audio": {
+                  "source": 137,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 141,
+              "name": "puxao_comeca",
+              "start": 2607732,
+              "length": 31917,
+              "content": {
+                "Audio": {
+                  "source": 140,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 147,
+              "name": "deja_vu",
+              "start": 2831649,
+              "length": 76944,
+              "content": {
+                "Audio": {
+                  "source": 146,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 159,
+              "name": "hora_18h",
+              "start": 3162523,
+              "length": 252279,
+              "content": {
+                "Audio": {
+                  "source": 158,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 5,
+      "name": "alarme",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        168,
+        196,
+        76
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "alarme",
+          "clips": [
+            {
+              "id": 105,
+              "name": "alarme_1",
+              "start": 1252545,
+              "length": 42073,
+              "content": {
+                "Audio": {
+                  "source": 104,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 6,
+      "name": "alarme_laco",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        222,
+        196,
+        72
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "alarme_laco",
+          "clips": [
+            {
+              "id": 108,
+              "name": "alarme_2",
+              "start": 1318618,
+              "length": 153600,
+              "content": {
+                "Audio": {
+                  "source": 107,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 7,
+      "name": "laco",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        230,
+        152,
+        62
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "laco",
+          "clips": [
+            {
+              "id": 111,
+              "name": "fogo",
+              "start": 1496218,
+              "length": 460800,
+              "content": {
+                "Audio": {
+                  "source": 110,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 114,
+              "name": "ventoinha",
+              "start": 1981018,
+              "length": 288000,
+              "content": {
+                "Audio": {
+                  "source": 113,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            },
+            {
+              "id": 144,
+              "name": "puxao_laco",
+              "start": 2663649,
+              "length": 144000,
+              "content": {
+                "Audio": {
+                  "source": 143,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 8,
+      "name": "ambiente",
+      "kind": "Audio",
+      "format": "Stereo",
+      "color": [
+        222,
+        104,
+        72
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "ambiente",
+          "clips": [
+            {
+              "id": 162,
+              "name": "feriado_ambiente",
+              "start": 3438802,
+              "length": 2304000,
+              "content": {
+                "Audio": {
+                  "source": 161,
+                  "offset": 0
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": {
+          "Hardware": "In 1-2"
+        },
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "waveform",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 9,
+      "name": "Mestre",
+      "kind": "Master",
+      "format": "Stereo",
+      "color": [
+        140,
+        140,
+        140
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "Mestre",
+          "clips": []
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": "Main",
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "volume",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    }
+  ],
+  "sources": [
+    {
+      "id": 11,
+      "name": "pegar_1",
+      "path": "Audio Files/pegar_1.wav",
+      "channels": 1,
+      "frames": 5903,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 14,
+      "name": "soltar_1",
+      "path": "Audio Files/soltar_1.wav",
+      "channels": 1,
+      "frames": 6959,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 17,
+      "name": "pegar_2",
+      "path": "Audio Files/pegar_2.wav",
+      "channels": 1,
+      "frames": 5903,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 20,
+      "name": "soltar_2",
+      "path": "Audio Files/soltar_2.wav",
+      "channels": 1,
+      "frames": 6959,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 23,
+      "name": "pegar_3",
+      "path": "Audio Files/pegar_3.wav",
+      "channels": 1,
+      "frames": 5903,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 26,
+      "name": "soltar_3",
+      "path": "Audio Files/soltar_3.wav",
+      "channels": 1,
+      "frames": 6959,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 29,
+      "name": "arremessar_1",
+      "path": "Audio Files/arremessar_1.wav",
+      "channels": 1,
+      "frames": 13200,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 32,
+      "name": "arremessar_2",
+      "path": "Audio Files/arremessar_2.wav",
+      "channels": 1,
+      "frames": 14640,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 35,
+      "name": "arremessar_3",
+      "path": "Audio Files/arremessar_3.wav",
+      "channels": 1,
+      "frames": 12240,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 38,
+      "name": "arremessar_4",
+      "path": "Audio Files/arremessar_4.wav",
+      "channels": 1,
+      "frames": 13680,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 41,
+      "name": "quicar_1",
+      "path": "Audio Files/quicar_1.wav",
+      "channels": 1,
+      "frames": 16560,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 44,
+      "name": "quicar_2",
+      "path": "Audio Files/quicar_2.wav",
+      "channels": 1,
+      "frames": 16560,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 47,
+      "name": "quicar_3",
+      "path": "Audio Files/quicar_3.wav",
+      "channels": 1,
+      "frames": 16560,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 50,
+      "name": "quicar_4",
+      "path": "Audio Files/quicar_4.wav",
+      "channels": 1,
+      "frames": 16560,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 53,
+      "name": "acertar_1",
+      "path": "Audio Files/acertar_1.wav",
+      "channels": 1,
+      "frames": 26679,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 56,
+      "name": "acertar_2",
+      "path": "Audio Files/acertar_2.wav",
+      "channels": 1,
+      "frames": 26231,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 59,
+      "name": "acertar_3",
+      "path": "Audio Files/acertar_3.wav",
+      "channels": 1,
+      "frames": 27300,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 62,
+      "name": "errar_1",
+      "path": "Audio Files/errar_1.wav",
+      "channels": 1,
+      "frames": 22320,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 65,
+      "name": "errar_2",
+      "path": "Audio Files/errar_2.wav",
+      "channels": 1,
+      "frames": 22320,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 68,
+      "name": "errar_3",
+      "path": "Audio Files/errar_3.wav",
+      "channels": 1,
+      "frames": 22320,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 71,
+      "name": "tecla_1",
+      "path": "Audio Files/tecla_1.wav",
+      "channels": 1,
+      "frames": 3120,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 74,
+      "name": "tecla_2",
+      "path": "Audio Files/tecla_2.wav",
+      "channels": 1,
+      "frames": 3120,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 77,
+      "name": "tecla_3",
+      "path": "Audio Files/tecla_3.wav",
+      "channels": 1,
+      "frames": 3120,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 80,
+      "name": "tecla_4",
+      "path": "Audio Files/tecla_4.wav",
+      "channels": 1,
+      "frames": 3120,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 83,
+      "name": "tecla_5",
+      "path": "Audio Files/tecla_5.wav",
+      "channels": 1,
+      "frames": 3120,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 86,
+      "name": "tecla_6",
+      "path": "Audio Files/tecla_6.wav",
+      "channels": 1,
+      "frames": 3120,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 89,
+      "name": "tecla_7",
+      "path": "Audio Files/tecla_7.wav",
+      "channels": 1,
+      "frames": 3120,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 92,
+      "name": "tecla_8",
+      "path": "Audio Files/tecla_8.wav",
+      "channels": 1,
+      "frames": 3120,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 95,
+      "name": "peca_encaixa",
+      "path": "Audio Files/peca_encaixa.wav",
+      "channels": 1,
+      "frames": 64911,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 98,
+      "name": "caos_resolvido_1",
+      "path": "Audio Files/caos_resolvido_1.wav",
+      "channels": 1,
+      "frames": 44457,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 101,
+      "name": "caos_resolvido_2",
+      "path": "Audio Files/caos_resolvido_2.wav",
+      "channels": 1,
+      "frames": 44461,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 104,
+      "name": "alarme_1",
+      "path": "Audio Files/alarme_1.wav",
+      "channels": 1,
+      "frames": 42073,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 107,
+      "name": "alarme_2",
+      "path": "Audio Files/alarme_2.wav",
+      "channels": 1,
+      "frames": 153600,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 110,
+      "name": "fogo",
+      "path": "Audio Files/fogo.wav",
+      "channels": 1,
+      "frames": 460800,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 113,
+      "name": "ventoinha",
+      "path": "Audio Files/ventoinha.wav",
+      "channels": 1,
+      "frames": 288000,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 116,
+      "name": "figurinha_1",
+      "path": "Audio Files/figurinha_1.wav",
+      "channels": 1,
+      "frames": 5232,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 119,
+      "name": "figurinha_2",
+      "path": "Audio Files/figurinha_2.wav",
+      "channels": 1,
+      "frames": 5232,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 122,
+      "name": "figurinha_3",
+      "path": "Audio Files/figurinha_3.wav",
+      "channels": 1,
+      "frames": 5232,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 125,
+      "name": "figurinha_4",
+      "path": "Audio Files/figurinha_4.wav",
+      "channels": 1,
+      "frames": 5232,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 128,
+      "name": "figurinha_5",
+      "path": "Audio Files/figurinha_5.wav",
+      "channels": 1,
+      "frames": 5232,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 131,
+      "name": "figurinha_6",
+      "path": "Audio Files/figurinha_6.wav",
+      "channels": 1,
+      "frames": 5232,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 134,
+      "name": "aviso_1",
+      "path": "Audio Files/aviso_1.wav",
+      "channels": 1,
+      "frames": 45316,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 137,
+      "name": "aviso_2",
+      "path": "Audio Files/aviso_2.wav",
+      "channels": 1,
+      "frames": 46006,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 140,
+      "name": "puxao_comeca",
+      "path": "Audio Files/puxao_comeca.wav",
+      "channels": 1,
+      "frames": 31917,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 143,
+      "name": "puxao_laco",
+      "path": "Audio Files/puxao_laco.wav",
+      "channels": 1,
+      "frames": 144000,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 146,
+      "name": "deja_vu",
+      "path": "Audio Files/deja_vu.wav",
+      "channels": 1,
+      "frames": 76944,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 149,
+      "name": "icone_cai_1",
+      "path": "Audio Files/icone_cai_1.wav",
+      "channels": 1,
+      "frames": 51274,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 152,
+      "name": "icone_cai_2",
+      "path": "Audio Files/icone_cai_2.wav",
+      "channels": 1,
+      "frames": 53297,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 155,
+      "name": "icone_cai_3",
+      "path": "Audio Files/icone_cai_3.wav",
+      "channels": 1,
+      "frames": 53359,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 158,
+      "name": "hora_18h",
+      "path": "Audio Files/hora_18h.wav",
+      "channels": 1,
+      "frames": 252279,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 161,
+      "name": "feriado_ambiente",
+      "path": "Audio Files/feriado_ambiente.wav",
+      "channels": 2,
+      "frames": 2304000,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    }
+  ],
+  "videos": [],
+  "busses": [],
+  "outputs": [
+    {
+      "name": "Out 1-2",
+      "first_channel": 0,
+      "format": "Stereo"
+    }
+  ],
+  "markers": [
+    {
+      "id": 10,
+      "number": 1,
+      "name": "pegar_1",
+      "kind": "Marker",
+      "start": 24000,
+      "end": 24000,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 13,
+      "number": 2,
+      "name": "soltar_1",
+      "kind": "Marker",
+      "start": 53903,
+      "end": 53903,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 16,
+      "number": 3,
+      "name": "pegar_2",
+      "kind": "Marker",
+      "start": 84862,
+      "end": 84862,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 19,
+      "number": 4,
+      "name": "soltar_2",
+      "kind": "Marker",
+      "start": 114765,
+      "end": 114765,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 22,
+      "number": 5,
+      "name": "pegar_3",
+      "kind": "Marker",
+      "start": 145724,
+      "end": 145724,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 25,
+      "number": 6,
+      "name": "soltar_3",
+      "kind": "Marker",
+      "start": 175627,
+      "end": 175627,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 28,
+      "number": 7,
+      "name": "arremessar_1",
+      "kind": "Marker",
+      "start": 206586,
+      "end": 206586,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 31,
+      "number": 8,
+      "name": "arremessar_2",
+      "kind": "Marker",
+      "start": 243786,
+      "end": 243786,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 34,
+      "number": 9,
+      "name": "arremessar_3",
+      "kind": "Marker",
+      "start": 282426,
+      "end": 282426,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 37,
+      "number": 10,
+      "name": "arremessar_4",
+      "kind": "Marker",
+      "start": 318666,
+      "end": 318666,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 40,
+      "number": 11,
+      "name": "quicar_1",
+      "kind": "Marker",
+      "start": 356346,
+      "end": 356346,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 43,
+      "number": 12,
+      "name": "quicar_2",
+      "kind": "Marker",
+      "start": 396906,
+      "end": 396906,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 46,
+      "number": 13,
+      "name": "quicar_3",
+      "kind": "Marker",
+      "start": 437466,
+      "end": 437466,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 49,
+      "number": 14,
+      "name": "quicar_4",
+      "kind": "Marker",
+      "start": 478026,
+      "end": 478026,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 52,
+      "number": 15,
+      "name": "acertar_1",
+      "kind": "Marker",
+      "start": 518586,
+      "end": 518586,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 55,
+      "number": 16,
+      "name": "acertar_2",
+      "kind": "Marker",
+      "start": 569265,
+      "end": 569265,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 58,
+      "number": 17,
+      "name": "acertar_3",
+      "kind": "Marker",
+      "start": 619496,
+      "end": 619496,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 61,
+      "number": 18,
+      "name": "errar_1",
+      "kind": "Marker",
+      "start": 670796,
+      "end": 670796,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 64,
+      "number": 19,
+      "name": "errar_2",
+      "kind": "Marker",
+      "start": 717116,
+      "end": 717116,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 67,
+      "number": 20,
+      "name": "errar_3",
+      "kind": "Marker",
+      "start": 763436,
+      "end": 763436,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 70,
+      "number": 21,
+      "name": "tecla_1",
+      "kind": "Marker",
+      "start": 809756,
+      "end": 809756,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 73,
+      "number": 22,
+      "name": "tecla_2",
+      "kind": "Marker",
+      "start": 836876,
+      "end": 836876,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 76,
+      "number": 23,
+      "name": "tecla_3",
+      "kind": "Marker",
+      "start": 863996,
+      "end": 863996,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 79,
+      "number": 24,
+      "name": "tecla_4",
+      "kind": "Marker",
+      "start": 891116,
+      "end": 891116,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 82,
+      "number": 25,
+      "name": "tecla_5",
+      "kind": "Marker",
+      "start": 918236,
+      "end": 918236,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 85,
+      "number": 26,
+      "name": "tecla_6",
+      "kind": "Marker",
+      "start": 945356,
+      "end": 945356,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 88,
+      "number": 27,
+      "name": "tecla_7",
+      "kind": "Marker",
+      "start": 972476,
+      "end": 972476,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 91,
+      "number": 28,
+      "name": "tecla_8",
+      "kind": "Marker",
+      "start": 999596,
+      "end": 999596,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 94,
+      "number": 29,
+      "name": "peca_encaixa",
+      "kind": "Marker",
+      "start": 1026716,
+      "end": 1026716,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 97,
+      "number": 30,
+      "name": "caos_resolvido_1",
+      "kind": "Marker",
+      "start": 1115627,
+      "end": 1115627,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 100,
+      "number": 31,
+      "name": "caos_resolvido_2",
+      "kind": "Marker",
+      "start": 1184084,
+      "end": 1184084,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 103,
+      "number": 32,
+      "name": "alarme_1",
+      "kind": "Marker",
+      "start": 1252545,
+      "end": 1252545,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 106,
+      "number": 33,
+      "name": "alarme_2",
+      "kind": "Marker",
+      "start": 1318618,
+      "end": 1318618,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 109,
+      "number": 34,
+      "name": "fogo",
+      "kind": "Marker",
+      "start": 1496218,
+      "end": 1496218,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 112,
+      "number": 35,
+      "name": "ventoinha",
+      "kind": "Marker",
+      "start": 1981018,
+      "end": 1981018,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 115,
+      "number": 36,
+      "name": "figurinha_1",
+      "kind": "Marker",
+      "start": 2293018,
+      "end": 2293018,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 118,
+      "number": 37,
+      "name": "figurinha_2",
+      "kind": "Marker",
+      "start": 2322250,
+      "end": 2322250,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 121,
+      "number": 38,
+      "name": "figurinha_3",
+      "kind": "Marker",
+      "start": 2351482,
+      "end": 2351482,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 124,
+      "number": 39,
+      "name": "figurinha_4",
+      "kind": "Marker",
+      "start": 2380714,
+      "end": 2380714,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 127,
+      "number": 40,
+      "name": "figurinha_5",
+      "kind": "Marker",
+      "start": 2409946,
+      "end": 2409946,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 130,
+      "number": 41,
+      "name": "figurinha_6",
+      "kind": "Marker",
+      "start": 2439178,
+      "end": 2439178,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 133,
+      "number": 42,
+      "name": "aviso_1",
+      "kind": "Marker",
+      "start": 2468410,
+      "end": 2468410,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 136,
+      "number": 43,
+      "name": "aviso_2",
+      "kind": "Marker",
+      "start": 2537726,
+      "end": 2537726,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 139,
+      "number": 44,
+      "name": "puxao_comeca",
+      "kind": "Marker",
+      "start": 2607732,
+      "end": 2607732,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 142,
+      "number": 45,
+      "name": "puxao_laco",
+      "kind": "Marker",
+      "start": 2663649,
+      "end": 2663649,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 145,
+      "number": 46,
+      "name": "deja_vu",
+      "kind": "Marker",
+      "start": 2831649,
+      "end": 2831649,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 148,
+      "number": 47,
+      "name": "icone_cai_1",
+      "kind": "Marker",
+      "start": 2932593,
+      "end": 2932593,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 151,
+      "number": 48,
+      "name": "icone_cai_2",
+      "kind": "Marker",
+      "start": 3007867,
+      "end": 3007867,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 154,
+      "number": 49,
+      "name": "icone_cai_3",
+      "kind": "Marker",
+      "start": 3085164,
+      "end": 3085164,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 157,
+      "number": 50,
+      "name": "hora_18h",
+      "kind": "Marker",
+      "start": 3162523,
+      "end": 3162523,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    },
+    {
+      "id": 160,
+      "number": 51,
+      "name": "feriado_ambiente",
+      "kind": "Marker",
+      "start": 3438802,
+      "end": 3438802,
+      "comments": "",
+      "color": null,
+      "ruler": 1,
+      "track": null
+    }
+  ],
+  "groups": [],
+  "auto_names": {},
+  "edit": {
+    "tool": "Smart",
+    "edit_mode": "Slip",
+    "selection": {
+      "start": 0,
+      "end": 0
+    },
+    "selected_tracks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "selected_clips": [],
+    "selected_sources": [],
+    "playhead": 0,
+    "grid": {
+      "Note": {
+        "value": "Sixteenth",
+        "dotted": false,
+        "triplet": false
+      }
+    },
+    "nudge": {
+      "Seconds": 1.0
+    },
+    "grid_follow_main": false,
+    "nudge_follow_main": false,
+    "grid_clips_markers": false,
+    "grid_lines": true,
+    "main_counter": "MinSecs",
+    "sub_counter": "Samples",
+    "zoom": {
+      "samples_per_px": 1024.0,
+      "scroll": 0,
+      "waveform_zoom": 1.0,
+      "presets": [
+        64.0,
+        256.0,
+        1024.0,
+        4096.0,
+        16384.0
+      ]
+    },
+    "zoom_toggle": null,
+    "rulers": [
+      "bars_beats",
+      "min_secs",
+      "tempo",
+      "meter",
+      "markers"
+    ],
+    "link_timeline_edit": true,
+    "link_track_edit": false,
+    "insertion_follows_playback": false,
+    "loop_playback": false,
+    "pre_post_roll": false,
+    "pre_roll": 96000,
+    "post_roll": 96000,
+    "tab_to_transient": false,
+    "automation_follows_edit": true,
+    "markers_follow_edit": false,
+    "layered_editing": false,
+    "mirrored_midi": false,
+    "click": false,
+    "countoff": false,
+    "countoff_bars": 2,
+    "midi_merge": false,
+    "record_mode": "normal",
+    "loop_record": false,
+    "quickpunch": false,
+    "scrolling": "page",
+    "solo_mode": "sip",
+    "pre_fader_metering": false,
+    "delay_compensation": true,
+    "keyboard_focus": "commands",
+    "timeline_selection": {
+      "start": 0,
+      "end": 0
+    },
+    "flags": [
+      "io.none_is_no_input",
+      "view.clip.gain_line",
+      "view.clip.name",
+      "view.clip.overlap_shadows",
+      "view.marker.ruler_lines",
+      "waveform.peak"
+    ],
+    "values": {}
+  },
+  "next_id": 163,
+  "comments": "",
+  "midi_originals": {}
+}

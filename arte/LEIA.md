@@ -27,6 +27,8 @@ Regras visuais em `docs/design/arte.md`. O original é sempre o SVG (ou o `.anic
 
 **Vídeo novo:** copie `videos/final-07`, troque peças e números. `ferramentas/partes.py` recorta grupos de um personagem; `ferramentas/anicraft.py` cria camadas e quadros-chave.
 
+**Sons e música:** `som/`, com guia próprio em `som/LEIA.md`.
+
 ## Abertura
 **Assistir:** `abertura/previa-abertura.mp4` (31,4 s: TremOS ligando, quatro avisos, logo). **Refazer tudo:** `bash arte/abertura/refaz.sh`, cerca de 2 minutos; no fim ele mede tudo com `confere.py`. Precisa também do SoundCraft (`soundcraft-cli`).
 

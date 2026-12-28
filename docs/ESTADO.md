@@ -54,6 +54,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | O Queijintosh custa R$ 19.999 em todo lugar | Delegada; é o preço que aparece na abertura |
 | 2026-12-28 | Vídeos dos finais 3, 4 e 6 aprovados, com as piadas novas e a Dona Fiota | Delegada; quadros, som e duração conferidos por medida |
 | 2026-12-28 | A matriz muda dos vídeos novos não vai para o GitHub | Delegada; o `refaz.sh` gera de novo, e o repositório já tem 254 MB |
+| 2026-12-28 | Sons e música aceitos para entrar no jogo; volumes ainda por acertar de ouvido | Delegada; pico, volume e emenda dos laços conferidos por medida, ninguém ouviu |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

@@ -1,0 +1,605 @@
+{
+ "leia": "volume = ponto de partida, de 0 a 1. As três camadas da partida têm o mesmo tamanho e começam juntas.",
+ "sons": [
+  {
+   "nome": "pegar",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Agarrar ícone, arquivo ou janela",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 3,
+   "arquivos": [
+    "pegar_1.ogg",
+    "pegar_2.ogg",
+    "pegar_3.ogg"
+   ]
+  },
+  {
+   "nome": "soltar",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Soltar com calma",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 3,
+   "arquivos": [
+    "soltar_1.ogg",
+    "soltar_2.ogg",
+    "soltar_3.ogg"
+   ]
+  },
+  {
+   "nome": "arremessar",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Soltar em movimento",
+   "volume": 0.9,
+   "laco": false,
+   "variacoes": 4,
+   "arquivos": [
+    "arremessar_1.ogg",
+    "arremessar_2.ogg",
+    "arremessar_3.ogg",
+    "arremessar_4.ogg"
+   ]
+  },
+  {
+   "nome": "quicar",
+   "grupo": "Efeitos",
+   "familia": "pancada",
+   "uso": "Bater na borda da tela",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 4,
+   "arquivos": [
+    "quicar_1.ogg",
+    "quicar_2.ogg",
+    "quicar_3.ogg",
+    "quicar_4.ogg"
+   ]
+  },
+  {
+   "nome": "acertar",
+   "grupo": "Efeitos",
+   "familia": "pancada",
+   "uso": "Arremesso no alvo",
+   "volume": 1,
+   "laco": false,
+   "variacoes": 3,
+   "arquivos": [
+    "acertar_1.ogg",
+    "acertar_2.ogg",
+    "acertar_3.ogg"
+   ]
+  },
+  {
+   "nome": "errar",
+   "grupo": "Efeitos",
+   "familia": "pancada",
+   "uso": "Arremesso que não deu em nada",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 3,
+   "arquivos": [
+    "errar_1.ogg",
+    "errar_2.ogg",
+    "errar_3.ogg"
+   ]
+  },
+  {
+   "nome": "tecla",
+   "grupo": "Efeitos",
+   "familia": "tecla",
+   "uso": "Uma por letra do e-mail; sortear sem repetir a última",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 8,
+   "arquivos": [
+    "tecla_1.ogg",
+    "tecla_2.ogg",
+    "tecla_3.ogg",
+    "tecla_4.ogg",
+    "tecla_5.ogg",
+    "tecla_6.ogg",
+    "tecla_7.ogg",
+    "tecla_8.ogg"
+   ]
+  },
+  {
+   "nome": "figurinha",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Figurinha colando; no máximo 4 ao mesmo tempo",
+   "volume": 0.6,
+   "laco": false,
+   "variacoes": 6,
+   "arquivos": [
+    "figurinha_1.ogg",
+    "figurinha_2.ogg",
+    "figurinha_3.ogg",
+    "figurinha_4.ogg",
+    "figurinha_5.ogg",
+    "figurinha_6.ogg"
+   ]
+  },
+  {
+   "nome": "peca_encaixa",
+   "grupo": "Efeitos",
+   "familia": "marco",
+   "uso": "Peça entra no buraco do e-mail",
+   "volume": 1,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "peca_encaixa.ogg"
+   ]
+  },
+  {
+   "nome": "caos_resolvido",
+   "grupo": "Efeitos",
+   "familia": "marco",
+   "uso": "Caos resolvido, menos 10% na barra",
+   "volume": 0.9,
+   "laco": false,
+   "variacoes": 2,
+   "arquivos": [
+    "caos_resolvido_1.ogg",
+    "caos_resolvido_2.ogg"
+   ]
+  },
+  {
+   "nome": "alarme_1",
+   "grupo": "Efeitos",
+   "familia": "alarme",
+   "uso": "Travamento em 60%: uma vez a cada 10 s",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "alarme_1.ogg"
+   ]
+  },
+  {
+   "nome": "alarme_2",
+   "grupo": "Efeitos",
+   "familia": "alarme",
+   "uso": "Travamento em 85%: enquanto durar",
+   "volume": 0.6,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "alarme_2.ogg"
+   ]
+  },
+  {
+   "nome": "fogo",
+   "grupo": "Efeitos",
+   "familia": "laço",
+   "uso": "Janela em chamas; um só laço, volume sobe com o número de janelas",
+   "volume": 0.5,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "fogo.ogg"
+   ]
+  },
+  {
+   "nome": "ventoinha",
+   "grupo": "Efeitos",
+   "familia": "laço",
+   "uso": "Computador; subir o tom de 1,0 a 1,3 com o travamento",
+   "volume": 0.4,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "ventoinha.ogg"
+   ]
+  },
+  {
+   "nome": "aviso",
+   "grupo": "Efeitos",
+   "familia": "marco",
+   "uso": "Janela de aviso ou caos novo",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 2,
+   "arquivos": [
+    "aviso_1.ogg",
+    "aviso_2.ogg"
+   ]
+  },
+  {
+   "nome": "puxao_comeca",
+   "grupo": "Efeitos",
+   "familia": "marco",
+   "uso": "O cursor do chefe agarra a peça",
+   "volume": 0.9,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "puxao_comeca.ogg"
+   ]
+  },
+  {
+   "nome": "puxao_laco",
+   "grupo": "Efeitos",
+   "familia": "laço",
+   "uso": "Enquanto o chefe puxa",
+   "volume": 0.8,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "puxao_laco.ogg"
+   ]
+  },
+  {
+   "nome": "deja_vu",
+   "grupo": "Efeitos",
+   "familia": "marco",
+   "uso": "A tela falha por 1 s e a peça sai REPRISE",
+   "volume": 0.9,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "deja_vu.ogg"
+   ]
+  },
+  {
+   "nome": "icone_cai",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Feriado: ícone caindo sozinho",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 3,
+   "arquivos": [
+    "icone_cai_1.ogg",
+    "icone_cai_2.ogg",
+    "icone_cai_3.ogg"
+   ]
+  },
+  {
+   "nome": "hora_18h",
+   "grupo": "Efeitos",
+   "familia": "marco",
+   "uso": "O relógio chega às 18h",
+   "volume": 1,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "hora_18h.ogg"
+   ]
+  },
+  {
+   "nome": "feriado_ambiente",
+   "grupo": "Efeitos",
+   "familia": "ambiente",
+   "uso": "Feriado: entra no lugar da música, em 3 s",
+   "volume": 1,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "feriado_ambiente.ogg"
+   ]
+  },
+  {
+   "nome": "ui_passar",
+   "grupo": "Efeitos",
+   "familia": "interface",
+   "uso": "Cursor ou seleção passa por um botão",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 3,
+   "arquivos": [
+    "ui_passar_1.ogg",
+    "ui_passar_2.ogg",
+    "ui_passar_3.ogg"
+   ]
+  },
+  {
+   "nome": "ui_clicar",
+   "grupo": "Efeitos",
+   "familia": "interface",
+   "uso": "Confirmar",
+   "volume": 0.9,
+   "laco": false,
+   "variacoes": 2,
+   "arquivos": [
+    "ui_clicar_1.ogg",
+    "ui_clicar_2.ogg"
+   ]
+  },
+  {
+   "nome": "ui_voltar",
+   "grupo": "Efeitos",
+   "familia": "interface",
+   "uso": "Voltar, Esc",
+   "volume": 0.9,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "ui_voltar.ogg"
+   ]
+  },
+  {
+   "nome": "ui_erro",
+   "grupo": "Efeitos",
+   "familia": "interface",
+   "uso": "Não dá para fazer isso",
+   "volume": 0.9,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "ui_erro.ogg"
+   ]
+  },
+  {
+   "nome": "conquista_comum",
+   "grupo": "Efeitos",
+   "familia": "prêmio",
+   "uso": "As duas primeiras notas do tema",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "conquista_comum.ogg"
+   ]
+  },
+  {
+   "nome": "conquista_incomum",
+   "grupo": "Efeitos",
+   "familia": "prêmio",
+   "uso": "Quatro notas do tema",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "conquista_incomum.ogg"
+   ]
+  },
+  {
+   "nome": "conquista_rara",
+   "grupo": "Efeitos",
+   "familia": "prêmio",
+   "uso": "Carimbo, harpa e harmônio",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "conquista_rara.ogg"
+   ]
+  },
+  {
+   "nome": "conquista_muito_rara",
+   "grupo": "Efeitos",
+   "familia": "prêmio",
+   "uso": "Rufo, cortejo inteiro e harpa",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "conquista_muito_rara.ogg"
+   ]
+  },
+  {
+   "nome": "moldura_nova",
+   "grupo": "Efeitos",
+   "familia": "prêmio",
+   "uso": "Final novo pendurado no álbum",
+   "volume": 0.9,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "moldura_nova.ogg"
+   ]
+  },
+  {
+   "nome": "musica_menu",
+   "grupo": "Música",
+   "familia": "música",
+   "uso": "Menu, álbum e opções",
+   "volume": 0.7,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "musica_menu.ogg"
+   ]
+  },
+  {
+   "nome": "musica_fim",
+   "grupo": "Música",
+   "familia": "música",
+   "uso": "Tela de fim",
+   "volume": 0.7,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "musica_fim.ogg"
+   ]
+  },
+  {
+   "nome": "musica_partida_1_expediente",
+   "grupo": "Música",
+   "familia": "música",
+   "uso": "Partida: sempre",
+   "volume": 0.5,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "musica_partida_1_expediente.ogg"
+   ]
+  },
+  {
+   "nome": "musica_partida_2_acumulo",
+   "grupo": "Música",
+   "familia": "música",
+   "uso": "Partida: entra de 30% a 60% de travamento",
+   "volume": 0.5,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "musica_partida_2_acumulo.ogg"
+   ]
+  },
+  {
+   "nome": "musica_partida_3_pane",
+   "grupo": "Música",
+   "familia": "música",
+   "uso": "Partida: entra de 60% a 85% de travamento",
+   "volume": 0.5,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "musica_partida_3_pane.ogg"
+   ]
+  },
+  {
+   "nome": "uaindows_inicio",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "A janela da atualização abre",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "uaindows_inicio.ogg"
+   ]
+  },
+  {
+   "nome": "uaindows_andamento",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "Barra andando ou senha esperando",
+   "volume": 0.6,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "uaindows_andamento.ogg"
+   ]
+  },
+  {
+   "nome": "uaindows_recusada",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "Senha errada; até 5 vezes na mesma atualização",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 2,
+   "arquivos": [
+    "uaindows_recusada_1.ogg",
+    "uaindows_recusada_2.ogg"
+   ]
+  },
+  {
+   "nome": "uaindows_aceita",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "A senha passou ou a barra encheu",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "uaindows_aceita.ogg"
+   ]
+  },
+  {
+   "nome": "queijintosh_inicio",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "A janela da atualização abre",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "queijintosh_inicio.ogg"
+   ]
+  },
+  {
+   "nome": "queijintosh_andamento",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "Barra andando ou senha esperando",
+   "volume": 0.6,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "queijintosh_andamento.ogg"
+   ]
+  },
+  {
+   "nome": "queijintosh_recusada",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "Senha errada; até 5 vezes na mesma atualização",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 2,
+   "arquivos": [
+    "queijintosh_recusada_1.ogg",
+    "queijintosh_recusada_2.ogg"
+   ]
+  },
+  {
+   "nome": "queijintosh_aceita",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "A senha passou ou a barra encheu",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "queijintosh_aceita.ogg"
+   ]
+  },
+  {
+   "nome": "trenux_inicio",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "A janela da atualização abre",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "trenux_inicio.ogg"
+   ]
+  },
+  {
+   "nome": "trenux_andamento",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "Barra andando ou senha esperando",
+   "volume": 0.6,
+   "laco": true,
+   "variacoes": 1,
+   "arquivos": [
+    "trenux_andamento.ogg"
+   ]
+  },
+  {
+   "nome": "trenux_recusada",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "Senha errada; até 5 vezes na mesma atualização",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 2,
+   "arquivos": [
+    "trenux_recusada_1.ogg",
+    "trenux_recusada_2.ogg"
+   ]
+  },
+  {
+   "nome": "trenux_aceita",
+   "grupo": "Efeitos",
+   "familia": "atualização",
+   "uso": "A senha passou ou a barra encheu",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "trenux_aceita.ogg"
+   ]
+  }
+ ]
+}
