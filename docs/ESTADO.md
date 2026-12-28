@@ -74,6 +74,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | O álbum conta a história de cada final encontrado | Pedido do usuário |
 | 2026-12-28 | "Rever" no álbum vale para todo final visto, sem esperar o 25 | Delegada; quem gostou de um vídeo deve poder mostrá-lo a alguém. O déjà vu na sexta não muda |
 | 2026-12-28 | Tela da partida aceita. Impressora e gravador são alvos pequenos na doca, e não janelas; só aparecem os seis ícones que já funcionam | Delegada; segue a decisão de deixar os alvos na doca. 468 testes e capturas conferidas |
+| 2026-12-28 | Todas as janelas do sistema se arrastam durante a partida, inclusive a da atualização | Pedido do usuário |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
