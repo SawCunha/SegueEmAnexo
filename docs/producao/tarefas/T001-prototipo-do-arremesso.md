@@ -1,6 +1,6 @@
 ---
 id: T001
-estado: fazendo
+estado: revisar
 entrega: nenhuma
 skills: prototype-fast, create-ui, grafico-vulkan
 criada: 2026-12-28

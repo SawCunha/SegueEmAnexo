@@ -1,6 +1,6 @@
 ---
 trilha: completa
-fase: ideia
+fase: construcao
 engine: Unity 6000.7.1f1
 versao_publicada: nenhuma
 ---
@@ -65,6 +65,8 @@ versao_publicada: nenhuma
 | 2026-12-28 | A tela azul usa IBM Plex Sans Light, não Selawik | Delegada; já está no jogo, com licença aberta, e afasta mais da tela real |
 | 2026-12-28 | Atualização do sistema pronta e aceita, ainda sem partida para ligar. As recusas de senha continuam de onde pararam; sexta abandonada no meio não conta na memória dela | Delegada; 32 testes EditMode e 6 PlayMode novos, com capturas conferidas |
 | 2026-12-28 | Opções ganham qualidade (Automática, Baixa, Média e Alta) e limite de quadros. Fora sombras, antisserrilhado e DLSS: o jogo é 2D | O usuário pediu mais níveis; o conteúdo de cada um é delegado e espera o teste de desempenho |
+| 2026-12-28 | O teste com pessoas fica para o fim, e a partida começa a ser construída agora, na E01 | Escolha do usuário, para ter logo uma versão utilizável. Risco aceito: refazer o gesto depois; por isso ele fica isolado em `Mao` |
+| 2026-12-28 | E-mail com mais de um assunto: o espaço é o número de palavras do buraco que a peça ocupa; no empate, vale a mais recente | Delegada; fecha uma dúvida da arquitetura |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
@@ -78,3 +80,4 @@ versao_publicada: nenhuma
 |---|---|---|
 | 2026-12-28 | Projeto iniciado, trilha completa | |
 | 2026-12-28 | Roteiro e design validados com sete skills `gd-` | Commit desta mudança; falta teste com pessoas |
+| 2026-12-28 | Fase construção, sem o teste com pessoas que a fase de ideia pedia | Escolha do usuário; entrega E01 aberta |

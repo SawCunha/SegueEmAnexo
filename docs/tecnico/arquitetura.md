@@ -274,7 +274,7 @@ Por isso, antes do resultado, só faz sentido adiantar o que está na última c�
 - IL2CPP para Windows a partir do Linux: não está instalado e não faz falta agora.
 
 ## Falta decidir
-1. Mais de um assunto no e-mail: como se mede o "espaço" de cada peça, e quem vence no empate.
+1. ~~Mais de um assunto no e-mail~~ Decidido: conta o número de palavras do buraco ocupado; no empate, vale a peça mais recente.
 2. Final 7: quanto a última página demora a sair, e o que acontece se o fogo for apagado antes.
 3. Legenda na interface, como proposto, ou desenhada no vídeo.
 4. Final 22: o nome dado ao Minino fica guardado? Final 23: de onde vem "o seu nome" da etiqueta?
