@@ -215,7 +215,7 @@ Metas são PROPOSTA, a medir num PC de 4 GB de RAM com RX 580. A placa sobra par
 | Câmera da ala | até 1 ms | 7 pessoas reagindo | 0,1 a 0,4 ms |
 | `Sexta.Passar` | até 0,5 ms | todos os caos abertos | não medido |
 | Memória criada por quadro na partida | 0 B, fora de texto que mudou | a mesma | não medido |
-| RAM do jogo | até 700 MB, porque o sistema já ocupa boa parte dos 4 GB | vídeo aberto | não medido |
+| RAM do jogo | até 1 GB (era 700 MB; o usuário aumentou em 2026-12-28). O sistema já ocupa boa parte dos 4 GB | vídeo aberto | não medido |
 | Carregar a partida | até 2 s | "Jogar", na segunda vez | não medido |
 | Vídeos | até 10 MB cada, 250 MB no total | 25 vídeos | não medido |
 

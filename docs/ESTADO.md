@@ -70,6 +70,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | Câmera da ala pronta e aceita, ainda sem partida para ligar. No empate de reações, vale a mais nova | Delegada; 54 testes novos e capturas comparadas com a arte |
 | 2026-12-28 | Regras da partida aceitas. A última página do final 7 leva 8 s de fogo para sair e para no meio se ele apagar; os números de dificuldade ficam como estão até dar para jogar | Delegada; 410 testes, sextas inteiras jogadas por um robô |
 | 2026-12-28 | UI Toolkit confirmado. Fogo em textura por janela, figurinhas em malha única e vídeo com `DSPTime` | Delegada; medidas em `tecnico/desempenho/RELATORIO.md` |
+| 2026-12-28 | Meta de memória do jogo: até 1 GB, com o vídeo aberto (era 700 MB) | Escolha do usuário; o PC mais fraco continua com 4 GB |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
