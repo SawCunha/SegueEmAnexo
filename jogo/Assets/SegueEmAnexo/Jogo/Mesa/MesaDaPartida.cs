@@ -110,7 +110,7 @@ namespace SegueEmAnexo
             {
                 var ponto = Montagem.Novo("ponto", doca);
                 ponto.Mover(x, y);
-                pecas.Imagem(nome, ponto);
+                pecas.Imagem(nome, ponto).name = "doca-" + nome; // é um botão de botoes.json
             }
         }
 

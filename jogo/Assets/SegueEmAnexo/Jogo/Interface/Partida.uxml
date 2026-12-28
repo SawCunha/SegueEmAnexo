@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="../Mesa/Partida.uss" />
+    <Style src="../Botoes/Botoes.uss" />
     <ui:Template name="Atualizacao" src="../Caos/Atualizacao/Atualizacao.uxml" />
     <ui:VisualElement class="papel-de-parede papel-da-partida" />
     <ui:VisualElement name="palco" picking-mode="Ignore" class="palco">
@@ -7,16 +8,16 @@
         <ui:VisualElement name="mesa" class="tudo">
             <ui:VisualElement name="treme" picking-mode="Ignore" class="tudo">
                 <ui:VisualElement picking-mode="Ignore" class="menu-do-tremos">
-                    <ui:Label text="#mesa.menu.sistema" picking-mode="Ignore" class="menu-sistema" />
-                    <ui:Label text="#mesa.menu.1" picking-mode="Ignore" />
-                    <ui:Label text="#mesa.menu.2" picking-mode="Ignore" />
-                    <ui:Label text="#mesa.menu.3" picking-mode="Ignore" />
-                    <ui:Label text="#mesa.menu.4" picking-mode="Ignore" />
-                    <ui:Label text="#mesa.menu.5" picking-mode="Ignore" />
-                    <ui:Label text="#mesa.menu.6" picking-mode="Ignore" />
-                    <ui:Label text="#mesa.menu.7" picking-mode="Ignore" />
+                    <ui:Label name="menu-tremos" text="#mesa.menu.sistema" picking-mode="Ignore" class="menu-sistema" />
+                    <ui:Label name="menu-arquivo" text="#mesa.menu.1" picking-mode="Ignore" />
+                    <ui:Label name="menu-editar" text="#mesa.menu.2" picking-mode="Ignore" />
+                    <ui:Label name="menu-exibir" text="#mesa.menu.3" picking-mode="Ignore" />
+                    <ui:Label name="menu-reclamar" text="#mesa.menu.4" picking-mode="Ignore" />
+                    <ui:Label name="menu-janela" text="#mesa.menu.5" picking-mode="Ignore" />
+                    <ui:Label name="menu-outra-janela" text="#mesa.menu.6" picking-mode="Ignore" />
+                    <ui:Label name="menu-ajuda" text="#mesa.menu.7" picking-mode="Ignore" />
                     <ui:VisualElement picking-mode="Ignore" class="cresce" />
-                    <ui:Label text="#mesa.menu.ontem" picking-mode="Ignore" class="menu-ontem" />
+                    <ui:Label name="menu-ontem" text="#mesa.menu.ontem" picking-mode="Ignore" class="menu-ontem" />
                 </ui:VisualElement>
                 <ui:VisualElement picking-mode="Ignore" class="doca" />
                 <ui:VisualElement name="doca" picking-mode="Ignore" class="ponto" />
@@ -24,6 +25,7 @@
                 <ui:VisualElement name="janelas" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="gente" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="recados" picking-mode="Ignore" class="tudo" />
+                <ui:VisualElement name="janelinhas" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="pecas" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="chefe" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="icones" picking-mode="Ignore" class="ponto" />
@@ -53,6 +55,7 @@
                 <ui:Label name="carga" picking-mode="Ignore" class="barra-numero barra-carga" />
                 <ui:Label name="hora" picking-mode="Ignore" class="relogio" />
             </ui:VisualElement>
+            <ui:VisualElement name="marcas-dos-botoes" picking-mode="Ignore" class="tudo" />
             <ui:VisualElement name="mira" picking-mode="Ignore" class="tudo" />
         </ui:VisualElement>
         <ui:Instance template="Atualizacao" name="atualizacao-do-sistema" picking-mode="Ignore" class="tudo" />

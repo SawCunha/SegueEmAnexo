@@ -1,0 +1,852 @@
+{
+  "cliqueAnda": 8,
+  "cliqueDura": 0.5,
+  "janelinhasAbertas": 3,
+  "fala": 3.2,
+  "trecho": 1.6,
+  "botoes": [
+    {
+      "id": "tremos",
+      "onde": ["#menu-tremos"],
+      "passos": [
+        {
+          "tipo": "menu",
+          "itens": [
+            {
+              "texto": "Sobre este TremOS",
+              "faz": {"tipo": "janela", "titulo": "Sobre este TremOS", "texto": "Versão: sexta-feira. Memória: pouca, e só das coisas ruins.", "imagem": "travamento_cara_bem"}
+            },
+            {"texto": "Sobre aquele TremOS", "faz": {"tipo": "janela", "titulo": "Sobre aquele TremOS", "texto": "Aquele era melhor. A gente não toca no nome dele."}},
+            {
+              "texto": "Preferências do sistema",
+              "faz": {"tipo": "janela", "titulo": "Preferências do sistema", "texto": "O sistema prefere que você não mexa.", "itens": [{"texto": "Respeitar", "foge": 3}]}
+            },
+            {
+              "texto": "Desligar com jeitinho",
+              "faz": {
+                "tipo": "barra",
+                "titulo": "Desligando com jeitinho",
+                "trechos": [
+                  {"ate": 90, "texto": "Apagando as luzes de dentro."},
+                  {"ate": 40, "texto": "Lembrou que é sexta."},
+                  {"ate": 0, "texto": "Desistiu. Ficou ligado por teimosia."}
+                ]
+              }
+            }
+          ]
+        },
+        {"tipo": "janela", "titulo": "O TremOS notou você", "texto": "Dois cliques no nome dele. Ele foi se arrumar.", "efeito": {"em": "#menu-tremos", "como": "pular"}},
+        {
+          "tipo": "efeito",
+          "efeito": {"em": "#menu-tremos", "como": "girar"},
+          "fala": "Agora ele tem sobrenome.",
+          "troca": {"em": "#menu-tremos", "texto": "TremOS da Silva"}
+        },
+        {
+          "tipo": "formulario",
+          "titulo": "Avalie o TremOS",
+          "campos": [{"rotulo": "Nota", "opcoes": ["10", "dez", "10 com louvor"]}, {"rotulo": "Motivo", "opcoes": ["gratidão", "costume", "não achei a porta"]}],
+          "enviar": "Avaliar",
+          "recusas": ["Nota baixa. Tente uma maior que 10.", "O motivo não emocionou a banca.", "Recebido. O TremOS deu parabéns a ele mesmo."],
+          "texto": "Seja sincero, mas só para cima.",
+          "troca": {"em": "#menu-tremos", "texto": "TremOS"}
+        }
+      ]
+    },
+    {
+      "id": "arquivo",
+      "onde": ["#menu-arquivo"],
+      "passos": [
+        {
+          "tipo": "menu",
+          "itens": [
+            {"texto": "Novo", "faz": {"tipo": "janela", "titulo": "Novo", "texto": "Não temos nada novo. Veja em Velho."}},
+            {"texto": "Velho", "faz": {"tipo": "janela", "titulo": "Velho", "texto": "Tudo aqui é velho. Pode escolher com calma."}},
+            {
+              "texto": "Abrir",
+              "faz": {"tipo": "janela", "titulo": "Abriu", "texto": "Pronto, está aberto. Agora está ventando.", "efeito": {"em": "#email", "como": "tremer"}}
+            },
+            {
+              "texto": "Salvar",
+              "faz": {
+                "tipo": "barra",
+                "titulo": "Salvando você",
+                "trechos": [
+                  {"ate": 50, "texto": "Separando as suas partes boas."},
+                  {"ate": 15, "texto": "Eram poucas. Conferindo de novo."},
+                  {"ate": 15, "texto": "Salvo como rascunho."}
+                ]
+              }
+            },
+            {
+              "texto": "Salvar como?",
+              "faz": {
+                "tipo": "formulario",
+                "titulo": "Salvar como?",
+                "campos": [{"rotulo": "Jeito", "opcoes": ["com fé", "com calma", "de qualquer jeito"]}],
+                "enviar": "Salvar assim",
+                "recusas": ["Com esse jeito não coube.", "Coube, mas ficou de lado.", "Salvo. Ninguém sabe onde."],
+                "texto": "Capriche. Ninguém vai conferir."
+              }
+            },
+            {"texto": "Fechar", "faz": {"tipo": "efeito", "efeito": {"em": "#chat", "como": "encolher"}, "fala": "Fechou o que deu."}}
+          ]
+        },
+        {"tipo": "janela", "titulo": "Arquivo morto", "texto": "Ele só está descansando. Fale baixo.", "efeito": {"em": "#menu-arquivo", "como": "virar"}},
+        {
+          "tipo": "janela",
+          "titulo": "Arquivo vivo",
+          "texto": "Acordou de mau humor. Quer café e cargo.",
+          "itens": [
+            {"texto": "Dar café", "faz": {"tipo": "efeito", "efeito": {"em": "#menu-arquivo", "como": "tremer"}, "fala": "Tremeu. Era café demais."}},
+            {"texto": "Dar cargo", "faz": {"tipo": "janela", "titulo": "Parabéns", "texto": "O arquivo agora coordena as pastas. As pastas pediram transferência."}}
+          ]
+        }
+      ],
+      "conversas": [
+        {
+          "depoisDe": "reclamar",
+          "resposta": {"tipo": "janela", "titulo": "Gaveta de reclamações", "texto": "O protocolo {protocolo} está bem guardado. Nem a gaveta sabe em qual gaveta."}
+        }
+      ]
+    },
+    {
+      "id": "editar",
+      "onde": ["#menu-editar"],
+      "passos": [
+        {
+          "tipo": "menu",
+          "itens": [
+            {"texto": "Recortar", "faz": {"tipo": "efeito", "efeito": {"em": "#email", "como": "encolher"}, "fala": "Recortamos as sobras. Sobrou isto."}},
+            {"texto": "Copiar", "faz": {"tipo": "janela", "titulo": "Copiado", "texto": "Copiamos o jeito do vizinho. Nele ficava melhor."}},
+            {"texto": "Colar", "faz": {"tipo": "janela", "titulo": "Colado", "texto": "Esta janela colou aqui. Puxe pelo canto."}},
+            {"texto": "Desfazer", "faz": {"tipo": "janela", "titulo": "Desfeito", "texto": "Desfizemos o almoço. De nada."}},
+            {"texto": "Refazer", "faz": {"tipo": "janela", "titulo": "Refeito", "texto": "Refizemos o almoço. Esfriou."}}
+          ],
+          "foge": ["ajuda", "editar", "outra-janela"]
+        },
+        {"tipo": "janela", "titulo": "Os itens cansaram", "texto": "Correram muito. Da próxima vez, editam sentados."},
+        {
+          "tipo": "menu",
+          "itens": [
+            {"texto": "Recortar, sentado", "faz": {"tipo": "efeito", "efeito": {"em": "#menu-editar", "como": "encolher"}, "fala": "Recortou de longe."}},
+            {"texto": "Copiar, deitado", "faz": {"tipo": "janela", "titulo": "Copiado", "texto": "Copiou a parede. Ficou igualzinha."}},
+            {"texto": "Colar, dormindo", "faz": {"tipo": "efeito", "efeito": {"em": "#menu-editar", "como": "virar"}, "fala": "Não acorde o item."}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exibir",
+      "onde": ["#menu-exibir"],
+      "passos": [
+        {
+          "tipo": "menu",
+          "itens": [
+            {"texto": "Maior", "faz": {"tipo": "efeito", "efeito": {"em": "#email", "como": "crescer"}, "fala": "Cresceu. O assunto continua pequeno."}},
+            {"texto": "Menor", "faz": {"tipo": "efeito", "efeito": {"em": "#chat", "como": "encolher"}, "fala": "Diminuiu. A conversa continua comprida."}},
+            {"texto": "De ponta-cabeça", "faz": {"tipo": "efeito", "efeito": {"em": "#camera", "como": "virar"}, "fala": "Assim a ala faz sentido."}},
+            {"texto": "Tela cheia", "faz": {"tipo": "janela", "titulo": "Tela cheia", "texto": "Cheia de quê, a tela não quis comentar."}},
+            {
+              "texto": "Tela farta",
+              "faz": {"tipo": "janela", "titulo": "Tela farta", "texto": "Está farta de clique. Volte depois do café.", "efeito": {"em": "#chat", "como": "tremer"}}
+            }
+          ]
+        },
+        {"tipo": "janela", "titulo": "Exibido", "texto": "O Zé soube que era para exibir alguém e já veio penteado.", "imagem": "ze_normal"},
+        {"tipo": "efeito", "efeito": {"em": "#menu-exibir", "como": "girar"}, "fala": "Olha eu!"}
+      ]
+    },
+    {
+      "id": "reclamar",
+      "onde": ["#menu-reclamar"],
+      "passos": [
+        {
+          "tipo": "menu",
+          "itens": [
+            {"texto": "Do barulho", "faz": {"tipo": "efeito", "efeito": {"em": "#menu-reclamar", "como": "tremer"}, "fala": "BARULHO ANOTADO!"}},
+            {"texto": "Do silêncio", "faz": {"tipo": "janela", "titulo": "Reclamação do silêncio", "texto": "Anotado na ponta dos pés."}},
+            {
+              "texto": "Do calor",
+              "faz": {
+                "tipo": "janela",
+                "titulo": "Reclamação do calor",
+                "texto": "Repassamos ao termômetro. Ele levou para o lado pessoal.",
+                "imagem": "termometro_quente",
+                "efeito": {"em": "#termometro", "como": "pular"}
+              }
+            },
+            {"texto": "Deste menu", "faz": {"tipo": "janela", "titulo": "Reclamação deste menu", "texto": "O menu leu tudo e não gostou do seu tom."}},
+            {
+              "texto": "Gerar protocolo",
+              "faz": {
+                "tipo": "janela",
+                "titulo": "Protocolo {protocolo}",
+                "texto": "Guarde este número. Ele não serve para nada, mas gosta de companhia.",
+                "itens": [
+                  {
+                    "texto": "Reclamar do protocolo",
+                    "faz": {
+                      "tipo": "janela",
+                      "titulo": "Protocolo {protocolo} responde",
+                      "texto": "Agora quem reclama sou eu. Abri um protocolo contra você.",
+                      "itens": [{"texto": "Reclamar mais alto", "faz": {"tipo": "efeito", "efeito": {"em": "#menu-reclamar", "como": "crescer"}, "fala": "O PROTOCOLO OUVIU!"}}]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tipo": "formulario",
+          "titulo": "Reclamação do protocolo",
+          "campos": [{"rotulo": "Quem reclama", "opcoes": ["o protocolo", "um primo dele"]}, {"rotulo": "Contra", "opcoes": ["você", "o seu clique", "o seu jeito"]}],
+          "enviar": "Assinar por ele",
+          "recusas": ["A letra não é dele.", "A letra é dele, mas ele nega.", "Aceita. Você foi avisado por você."],
+          "texto": "O protocolo {protocolo} não sabe escrever. Ajude."
+        },
+        {
+          "tipo": "barra",
+          "titulo": "Fila de reclamação",
+          "trechos": [
+            {"ate": 80, "texto": "Na sua frente: duas reclamações."},
+            {"ate": 60, "texto": "Chegou uma preferencial."},
+            {"ate": 20, "texto": "A fila reclamou da fila."},
+            {"ate": 5, "texto": "Fechou para o almoço da fila."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "janela",
+      "onde": ["#menu-janela"],
+      "passos": [
+        {
+          "tipo": "menu",
+          "itens": [
+            {"texto": "Abrir a janela", "faz": {"tipo": "janela", "titulo": "Janela aberta", "texto": "Entraram um passarinho e uma cobrança."}},
+            {"texto": "Fechar a janela", "faz": {"tipo": "janela", "titulo": "Janela fechada", "texto": "Ficou alguém do lado de fora. Está acenando."}},
+            {
+              "texto": "Limpar a janela",
+              "faz": {"tipo": "janela", "titulo": "Janela limpa", "texto": "Passamos um pano. O pano estava pior.", "efeito": {"em": "#email", "como": "tremer"}}
+            },
+            {
+              "texto": "Janela para o pátio",
+              "faz": {"tipo": "janela", "titulo": "Janela para o pátio", "texto": "Não temos pátio. É a parede do vizinho, com carinho.", "moldura": "camera"}
+            }
+          ]
+        },
+        {"tipo": "janela", "titulo": "Janela", "texto": "Isto é uma janela. Dúvidas, procure outra janela.", "moldura": "email"},
+        {
+          "tipo": "janela",
+          "titulo": "Janela da janela",
+          "texto": "Vista livre para outra janela. Bate sol, se o sol quiser.",
+          "moldura": "chat",
+          "itens": [{"texto": "Pular a janela", "faz": {"tipo": "janela", "titulo": "Você pulou", "texto": "Era térreo."}, "foge": 1}]
+        }
+      ]
+    },
+    {
+      "id": "outra-janela",
+      "onde": ["#menu-outra-janela"],
+      "passos": [
+        {
+          "tipo": "janela",
+          "titulo": "Escolha a janela",
+          "texto": "Qual das duas?",
+          "itens": [
+            {"texto": "Esta", "faz": {"tipo": "janela", "titulo": "Esta", "texto": "Esta já estava escolhida. Queremos ver você se arriscar.", "moldura": "email"}},
+            {"texto": "Aquela", "faz": {"tipo": "janela", "titulo": "Aquela", "texto": "Aquela era esta, vista de longe.", "moldura": "camera"}}
+          ]
+        },
+        {
+          "tipo": "formulario",
+          "titulo": "Sob medida",
+          "campos": [{"rotulo": "Largura", "opcoes": ["estreita de ideias", "larga demais"]}, {"rotulo": "Vista", "opcoes": ["para dentro", "para trás", "cansada"]}],
+          "enviar": "Encomendar",
+          "recusas": ["Essa medida só existe em porta.", "O vidraceiro riu e desligou.", "Encomendada. Chega aberta."],
+          "texto": "Fazemos qualquer janela, menos a que você quer."
+        },
+        {
+          "tipo": "janela",
+          "titulo": "Acabaram as outras",
+          "texto": "Sobraram estas. Elas ouviram você pedir outra.",
+          "moldura": "chat",
+          "efeito": {"em": "#menu-outra-janela", "como": "tremer"}
+        }
+      ],
+      "conversas": [
+        {
+          "depoisDe": "janela",
+          "resposta": {
+            "tipo": "janela",
+            "titulo": "Ciúme",
+            "texto": "A Janela viu você clicando na Outra Janela. Está fechada para conversa.",
+            "efeito": {"em": "#menu-janela", "como": "tremer"}
+          }
+        }
+      ]
+    },
+    {
+      "id": "ajuda",
+      "onde": ["#menu-ajuda"],
+      "passos": [
+        {
+          "tipo": "janela",
+          "titulo": "Ajuda?",
+          "texto": "Aceito, obrigado. O que é um arquivo?",
+          "itens": [
+            {"texto": "É um trem", "faz": {"tipo": "janela", "titulo": "Obrigado", "texto": "“É um trem.” Já anotei no manual. Era a página que faltava."}},
+            {"texto": "Não sei", "faz": {"tipo": "janela", "titulo": "Que alívio", "texto": "Achei que era só eu."}}
+          ]
+        },
+        {
+          "tipo": "menu",
+          "itens": [
+            {"texto": "Ajudar com o ombro", "faz": {"tipo": "efeito", "efeito": {"em": "#menu-ajuda", "como": "virar"}, "fala": "Pode soltar. Pode soltar!"}},
+            {"texto": "Ajudar olhando", "faz": {"tipo": "janela", "titulo": "Muito obrigado", "texto": "Com você olhando, demorou o dobro. Mas foi bonito."}},
+            {"texto": "Ajudar de longe", "faz": {"tipo": "efeito", "efeito": {"em": "#menu-ajuda", "como": "encolher"}, "fala": "Mais longe..."}},
+            {"texto": "Indicar um amigo", "faz": {"tipo": "janela", "titulo": "Seu amigo recusou", "texto": "Ele disse que você sempre faz isso."}}
+          ]
+        },
+        {
+          "tipo": "formulario",
+          "titulo": "Pedido de ajuda do sistema",
+          "campos": [{"rotulo": "Posso contar com você?", "opcoes": ["sim", "claro", "sim, chorando"]}, {"rotulo": "Quando", "opcoes": ["agora", "já", "antes"]}],
+          "enviar": "Socorrer",
+          "recusas": ["Não senti firmeza.", "Agora senti, mas foi pena.", "Combinado. Eu espero aqui, sem fazer nada."],
+          "texto": "Eu não pediria se não fosse para mim."
+        }
+      ],
+      "conversas": [
+        {
+          "depoisDe": "reclamar",
+          "resposta": {
+            "tipo": "janela",
+            "titulo": "Fiquei sabendo",
+            "texto": "Reclamar você sabe, né? Ajudar, que é bom...",
+            "itens": [{"texto": "Pedir desculpa", "faz": {"tipo": "efeito", "efeito": {"em": "#menu-ajuda", "como": "pular"}, "fala": "Desculpado. Por hoje."}}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ontem",
+      "onde": ["#menu-ontem"],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#menu-ontem", "como": "tremer"}, "troca": {"em": "#menu-ontem", "texto": "Os cantos ficaram mais redondos. É só isso."}},
+        {
+          "tipo": "efeito",
+          "efeito": {"em": "#menu-ontem", "como": "tremer"},
+          "troca": {"em": "#menu-ontem", "texto": "Novidade de ontem: o menu mudou de lado. Ninguém pediu."}
+        },
+        {"tipo": "efeito", "efeito": {"em": "#menu-ontem", "como": "tremer"}, "troca": {"em": "#menu-ontem", "texto": "Removemos aquilo que você usava."}},
+        {
+          "tipo": "janela",
+          "titulo": "Correção da correção",
+          "texto": "Amanhã corrigimos a de hoje. Ela ainda nem foi feita, mas já dá para ver.",
+          "troca": {"em": "#menu-ontem", "texto": "Ontem corrigimos a correção de anteontem."}
+        }
+      ]
+    },
+    {
+      "id": "comecar",
+      "onde": [".comecar"],
+      "passos": [
+        {
+          "tipo": "menu",
+          "itens": [
+            {"texto": "Começar amanhã", "faz": {"tipo": "janela", "titulo": "Amanhã", "texto": "Agendado para amanhã. Amanhã, a gente vê se é hoje."}},
+            {
+              "texto": "Começar pelo fim",
+              "faz": {
+                "tipo": "barra",
+                "titulo": "Começando pelo fim",
+                "trechos": [{"ate": 100, "texto": "Pronto, acabou."}, {"ate": 60, "texto": "Agora falta fazer."}, {"ate": 0, "texto": "Melhor não ter olhado."}]
+              }
+            },
+            {"texto": "Começar a pensar", "faz": {"tipo": "janela", "titulo": "Pensando", "texto": "Pensamos em começar. Já cansou."}},
+            {"texto": "Começar uma dieta", "faz": {"tipo": "janela", "titulo": "Segunda-feira", "texto": "Dieta só começa na segunda. Hoje é sexta."}},
+            {"texto": "Não começar", "faz": {"tipo": "janela", "titulo": "Muito bem", "texto": "Você é o primeiro a terminar isso."}}
+          ]
+        },
+        {"tipo": "efeito", "efeito": {"em": ".comecar", "como": "passear"}, "fala": "Partiu sem você."},
+        {
+          "tipo": "janela",
+          "titulo": "Quem começa?",
+          "texto": "“Pode começar.” “Não, começa você.” Estamos assim desde cedo.",
+          "itens": [{"texto": "Começo eu", "faz": {"tipo": "janela", "titulo": "Não, imagina", "texto": "Que isso. Faça questão, não."}, "foge": 2}]
+        },
+        {
+          "tipo": "barra",
+          "titulo": "Começando a começar",
+          "trechos": [{"ate": 30, "texto": "Alongando."}, {"ate": 30, "texto": "Alongando o outro lado."}, {"ate": 10, "texto": "Deu câimbra."}]
+        }
+      ]
+    },
+    {
+      "id": "atualizado",
+      "onde": [".barra-ontem"],
+      "passos": [
+        {
+          "tipo": "efeito",
+          "efeito": {"em": ".barra-ontem", "como": "pular"},
+          "fala": "Conferimos. Faz mais tempo.",
+          "troca": {"em": ".barra-ontem", "texto": "Atualizado anteontem"}
+        },
+        {"tipo": "efeito", "efeito": {"em": ".barra-ontem", "como": "tremer"}, "fala": "Vimos o recibo.", "troca": {"em": ".barra-ontem", "texto": "Atualizado em março"}},
+        {
+          "tipo": "janela",
+          "titulo": "Data em discussão",
+          "texto": "O calendário diz uma coisa, a poeira diz outra. Ficamos com a poeira.",
+          "troca": {"em": ".barra-ontem", "texto": "Atualizado ontem"}
+        }
+      ]
+    },
+    {
+      "id": "cara",
+      "onde": ["#cara"],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#cara", "como": "girar"}, "fala": "Ui. De novo."},
+        {
+          "tipo": "janela",
+          "titulo": "Olho no olho",
+          "texto": "Ela quer saber se tem alguma coisa na cara dela.",
+          "imagem": "travamento_cara_bem",
+          "itens": [
+            {"texto": "Tem", "faz": {"tipo": "janela", "titulo": "Agora tem", "texto": "Era a cara. Saiu esfregando.", "imagem": "travamento_cara_suando"}},
+            {"texto": "Não tem", "faz": {"tipo": "janela", "titulo": "Mentira", "texto": "Ela viu que você demorou para responder.", "imagem": "travamento_cara_mal"}}
+          ]
+        },
+        {
+          "tipo": "formulario",
+          "titulo": "Fotografia para o crachá",
+          "campos": [{"rotulo": "Sorriso", "opcoes": ["de lado", "de cansaço", "de reunião"]}, {"rotulo": "Olhos", "opcoes": ["abertos", "um de cada vez"]}],
+          "enviar": "Fotografar",
+          "recusas": ["Piscou.", "Piscou o outro.", "Ficou boa. Não parece você, nem ela."],
+          "texto": "Fique parado. Ela fica também."
+        }
+      ],
+      "conversas": [
+        {
+          "depoisDe": "exibir",
+          "resposta": {
+            "tipo": "janela",
+            "titulo": "Exibida é ela",
+            "texto": "Soube que você exibiu o Zé primeiro. Está fazendo cara de quem não liga.",
+            "imagem": "travamento_cara_suando"
+          }
+        }
+      ]
+    },
+    {
+      "id": "travamento",
+      "onde": ["#trilho", "#porcento", ".barra-rotulo"],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#trilho", "como": "tremer"}, "fala": "Para! Eu tenho cócegas."},
+        {
+          "tipo": "barra",
+          "titulo": "Barra que mede a barra",
+          "trechos": [{"ate": 50, "texto": "Medindo a barra de baixo."}, {"ate": 70, "texto": "Ela encolheu a barriga."}, {"ate": 50, "texto": "Deu uma barra e meia."}]
+        },
+        {
+          "tipo": "janela",
+          "titulo": "Barra no divã",
+          "texto": "“Todo mundo olha para mim só quando eu encho.”",
+          "itens": [{"texto": "Consolar", "faz": {"tipo": "efeito", "efeito": {"em": "#trilho", "como": "pular"}, "fala": "Ela disse que está ótima."}}]
+        }
+      ]
+    },
+    {
+      "id": "termometro",
+      "onde": ["#termometro", "#graus"],
+      "passos": [
+        {
+          "tipo": "formulario",
+          "titulo": "Consulta rápida",
+          "campos": [{"rotulo": "Medir em", "opcoes": ["graus", "agasalhos", "ventiladores"]}, {"rotulo": "Dói quando", "opcoes": ["clica", "não clica", "é sexta"]}],
+          "enviar": "Medir",
+          "recusas": ["Deu 2 agasalhos. É frio de parede.", "Deu meio ventilador. É calor de gente.", "O termômetro pediu para medir você."],
+          "texto": "Sem hora marcada e sem doutor."
+        },
+        {"tipo": "efeito", "efeito": {"em": "#termometro", "como": "girar"}, "fala": "Sacudiu. Agora está quente e tonto."},
+        {"tipo": "janela", "titulo": "Previsão da ala", "texto": "Tarde abafada, com pancadas de reunião no fim do dia.", "imagem": "termometro_quente"}
+      ]
+    },
+    {
+      "id": "bateria",
+      "onde": ["#bateria", "#carga"],
+      "passos": [
+        {"tipo": "janela", "titulo": "Bateria", "texto": "Não é falta de carga. É a semana.", "imagem": "bateria_baixa"},
+        {"tipo": "efeito", "efeito": {"em": "#bateria", "como": "virar"}, "fala": "Cinco minutinhos."},
+        {
+          "tipo": "barra",
+          "titulo": "Carregando nas costas",
+          "trechos": [{"ate": 20, "texto": "Tomou café."}, {"ate": 20, "texto": "O café não pegou."}, {"ate": 5, "texto": "Carregou a culpa também."}]
+        }
+      ],
+      "conversas": [
+        {
+          "depoisDe": "termometro",
+          "resposta": {
+            "tipo": "janela",
+            "titulo": "Ela também quer",
+            "texto": "A bateria soube que o termômetro teve consulta. Agora está sentindo uma coisa aqui do lado.",
+            "imagem": "bateria_critica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "relogio",
+      "onde": ["#hora"],
+      "passos": [
+        {
+          "tipo": "formulario",
+          "titulo": "Solicitação de tempo",
+          "campos": [
+            {"rotulo": "Quantidade", "opcoes": ["5 minutos", "um tantim", "15 minutos de 4"]},
+            {"rotulo": "Para", "opcoes": ["respirar", "olhar o relógio", "pedir mais tempo"]}
+          ],
+          "enviar": "Solicitar",
+          "recusas": ["O prazo para pedir tempo acabou há pouco.", "Falta a assinatura de ontem.", "Aprovado. O tempo foi todo gasto na análise."],
+          "texto": "Preencha com calma. A calma não conta como tempo."
+        },
+        {"tipo": "janela", "titulo": "As horas", "texto": "As horas não podem atender. Elas passam mais tarde.", "moldura": "email"},
+        {"tipo": "efeito", "efeito": {"em": "#hora", "como": "girar"}, "fala": "Deu a volta inteira. Continua sexta."}
+      ],
+      "conversas": [
+        {
+          "depoisDe": "comecar",
+          "resposta": {"tipo": "janela", "titulo": "Tempo para começar", "texto": "Você clicou em Começar sem reservar tempo. Agora ele começou com o tempo de outra pessoa."}
+        }
+      ]
+    },
+    {
+      "id": "bolinhas",
+      "onde": [".bolinhas"],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": ".bolinhas", "como": "pular"}, "fala": "Uma delas fecha. Nenhuma lembra qual."},
+        {"tipo": "efeito", "efeito": {"em": ".bolinhas", "como": "virar"}, "fala": "Agora estão em ordem alfabética."},
+        {"tipo": "janela", "titulo": "Reunião das bolinhas", "texto": "As cinco decidiram ser seis. Estão esperando a sexta.", "moldura": "email"},
+        {
+          "tipo": "formulario",
+          "titulo": "Vaga de sexta bolinha",
+          "campos": [{"rotulo": "Cor", "opcoes": ["cor de burro", "cor de segunda", "transparente"]}, {"rotulo": "Experiência", "opcoes": ["ser redonda", "quase redonda"]}],
+          "enviar": "Candidatar",
+          "recusas": ["Redonda demais para a vaga.", "Boa bolinha, mas mora longe.", "Contratada. Começa no canto."],
+          "texto": "Não pede reunião. Já teve.",
+          "moldura": "email"
+        }
+      ]
+    },
+    {
+      "id": "enviar",
+      "onde": [".enviar"],
+      "passos": [
+        {"tipo": "janela", "titulo": "Envia às 18h", "texto": "São 18h em algum lugar. O e-mail não mora lá.", "moldura": "email"},
+        {"tipo": "efeito", "efeito": {"em": ".enviar", "como": "encolher"}, "fala": "Clicar mais gasta o botão."},
+        {
+          "tipo": "formulario",
+          "titulo": "Pedido de pressa",
+          "campos": [{"rotulo": "Pressa", "opcoes": ["pouca", "muita", "a de sempre"]}, {"rotulo": "Motivo", "opcoes": ["pressa", "ver acima"]}],
+          "enviar": "Apressar",
+          "recusas": ["A pressa está vindo, sem pressa.", "A pressa passou direto.", "Apressado. Vai às 18h, só que ofegante."],
+          "texto": "Prazo de resposta: sem pressa.",
+          "moldura": "email"
+        },
+        {
+          "tipo": "barra",
+          "titulo": "Aquecendo o envio",
+          "trechos": [{"ate": 25, "texto": "Lambendo o selo."}, {"ate": 25, "texto": "E-mail não tem selo. Continuando."}, {"ate": 0, "texto": "Guardado para as 18h."}],
+          "moldura": "email"
+        }
+      ]
+    },
+    {
+      "id": "para",
+      "onde": ["^.campo-email"],
+      "passos": [
+        {"tipo": "janela", "titulo": "Para quem?", "texto": "Para o doutor. Doutor em quê, o sistema procurou e não achou.", "moldura": "email"},
+        {
+          "tipo": "formulario",
+          "titulo": "Tratamento",
+          "campos": [{"rotulo": "Chamar de", "opcoes": ["doutor", "doutor doutor", "excelentíssimo"]}],
+          "enviar": "Tratar",
+          "recusas": ["Faltou doutor.", "Quase. Pode pôr mais doutor.", "Agora sobrou nome e faltou campo."],
+          "texto": "Quanto mais doutor, melhor o campo se sente.",
+          "moldura": "email"
+        },
+        {"tipo": "efeito", "efeito": {"em": ".campo-email", "como": "crescer"}, "fala": "O campo estufou o peito."}
+      ]
+    },
+    {
+      "id": "assunto",
+      "onde": ["^.email-assunto"],
+      "passos": [
+        {
+          "tipo": "janela",
+          "titulo": "Mudar de assunto",
+          "texto": "E esse calor, hein?",
+          "moldura": "email",
+          "itens": [
+            {
+              "texto": "Pois é",
+              "faz": {
+                "tipo": "janela",
+                "titulo": "Mudar de assunto",
+                "texto": "E a chuva, vem ou não vem?",
+                "moldura": "email",
+                "itens": [
+                  {
+                    "texto": "Vamos aguardar",
+                    "faz": {"tipo": "janela", "titulo": "Boa conversa", "texto": "Fazia tempo que ninguém falava com este campo.", "moldura": "email"}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {"tipo": "efeito", "efeito": {"em": ".email-assunto", "como": "virar"}, "fala": "Virou o assunto da semana."},
+        {"tipo": "janela", "titulo": "Assunto encerrado", "texto": "Foi bom enquanto durou. Ele não quer falar sobre isso.", "moldura": "email"}
+      ]
+    },
+    {
+      "id": "anexo",
+      "onde": [".email-anexo"],
+      "passos": [
+        {
+          "tipo": "janela",
+          "titulo": "Onde está o anexo?",
+          "texto": "Procuramos atrás do e-mail. Achamos uma meia.",
+          "moldura": "email",
+          "itens": [
+            {"texto": "É minha", "faz": {"tipo": "janela", "titulo": "Meia devolvida", "texto": "A outra continua em análise.", "moldura": "email"}},
+            {"texto": "Não é minha", "faz": {"tipo": "janela", "titulo": "Meia guardada", "texto": "Está no achado sem perdido.", "moldura": "email"}}
+          ]
+        },
+        {"tipo": "efeito", "efeito": {"em": ".email-anexo", "como": "tremer"}, "fala": "Só caiu poeira."},
+        {
+          "tipo": "barra",
+          "titulo": "Procurando coragem",
+          "trechos": [{"ate": 60, "texto": "Tinha um pouco na gaveta."}, {"ate": 60, "texto": "Venceu na terça."}, {"ate": 10, "texto": "Serve assim mesmo."}],
+          "moldura": "email"
+        }
+      ]
+    },
+    {
+      "id": "chat-minimizar",
+      "onde": [".chat-enfeite--minimizar"],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#chat", "como": "encolher"}, "fala": "Minimizamos o problema. Ele voltou."},
+        {"tipo": "janela", "titulo": "Minimizar", "texto": "O chat já é o mínimo que a ala consegue conversar.", "moldura": "chat"},
+        {"tipo": "efeito", "efeito": {"em": ".chat-enfeite--minimizar", "como": "girar"}, "fala": "O tracinho cansou de ficar deitado."}
+      ],
+      "conversas": [
+        {
+          "depoisDe": "chat-fechar",
+          "resposta": {"tipo": "janela", "titulo": "Recado do chat", "texto": "Depois do que você fez, o chat só fala com você pelo botão do lado.", "moldura": "chat"}
+        }
+      ]
+    },
+    {
+      "id": "chat-maximizar",
+      "onde": [".chat-enfeite--maximizar"],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#chat", "como": "crescer"}, "fala": "O chat prendeu o ar."},
+        {"tipo": "janela", "titulo": "Maximizar", "texto": "Maximizamos a expectativa. O tamanho ficou igual.", "moldura": "chat"},
+        {
+          "tipo": "barra",
+          "titulo": "Aumentando o chat",
+          "trechos": [{"ate": 40, "texto": "Empurrando a câmera."}, {"ate": 40, "texto": "A câmera empurrou de volta."}, {"ate": 0, "texto": "Fizeram as pazes no tamanho antigo."}],
+          "moldura": "chat"
+        }
+      ]
+    },
+    {
+      "id": "chat-fechar",
+      "onde": [".chat-enfeite--fechar"],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#chat", "como": "magoar"}, "fala": "Eu vi você clicando no X."},
+        {
+          "tipo": "janela",
+          "titulo": "Carta aberta do chat",
+          "texto": "“Fiquei um segundo fechado. Foi o suficiente para eu me conhecer.”",
+          "moldura": "chat",
+          "efeito": {"em": "#chat", "como": "magoar"}
+        },
+        {
+          "tipo": "formulario",
+          "titulo": "Desculpas ao chat",
+          "campos": [{"rotulo": "Sinto muito por", "opcoes": ["fechar", "clicar", "ter mouse"]}, {"rotulo": "Foi", "opcoes": ["sem querer", "querendo", "a mão"]}],
+          "enviar": "Pedir desculpa",
+          "recusas": ["O chat visualizou.", "O chat está digitando... parou.", "Desculpado, com testemunha."],
+          "texto": "O chat promete ler com a cara fechada.",
+          "moldura": "chat"
+        },
+        {
+          "tipo": "janela",
+          "titulo": "O X tirou licença",
+          "texto": "Fechou tanto que precisou se abrir com alguém.",
+          "moldura": "chat",
+          "efeito": {"em": ".chat-enfeite--fechar", "como": "girar"}
+        }
+      ]
+    },
+    {
+      "id": "anuncio",
+      "onde": [".chat-anuncio"],
+      "passos": [
+        {
+          "tipo": "efeito",
+          "efeito": {"em": ".chat-anuncio", "como": "tremer"},
+          "troca": {"em": ".chat-anuncio", "texto": "Biscoito de polvilho: faz barulho por você na reunião."}
+        },
+        {
+          "tipo": "efeito",
+          "efeito": {"em": ".chat-anuncio", "como": "tremer"},
+          "troca": {"em": ".chat-anuncio", "texto": "Compre dez pães e ganhe a sacola. Sacola: R$ 1."}
+        },
+        {
+          "tipo": "efeito",
+          "efeito": {"em": ".chat-anuncio", "como": "tremer"},
+          "troca": {"em": ".chat-anuncio", "texto": "Salgado para festa e para briga. Avisar qual."}
+        },
+        {"tipo": "efeito", "efeito": {"em": ".chat-anuncio", "como": "tremer"}, "troca": {"em": ".chat-anuncio", "texto": "Fiado só amanhã. Hoje é sexta de novo."}}
+      ]
+    },
+    {
+      "id": "camera",
+      "onde": ["#camera .titulo-da-janela"],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#camera", "como": "tremer"}, "fala": "Sorria. Grava mal, mas grava."},
+        {
+          "tipo": "janela",
+          "titulo": "Câmera da câmera",
+          "texto": "Vigia a câmera que vigia a ala. Falta contratar quem vigie esta.",
+          "moldura": "camera",
+          "itens": [{"texto": "Vigiar esta", "faz": {"tipo": "janela", "titulo": "A terceira câmera", "texto": "Daqui só se vê a nuca da outra.", "moldura": "camera"}}]
+        },
+        {"tipo": "efeito", "efeito": {"em": "#camera", "como": "virar"}, "fala": "Este é o lado bom dela."}
+      ]
+    },
+    {
+      "id": "gravador",
+      "onde": ["#gravador"],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#gravador", "como": "girar"}, "fala": "Gravei um minuto de silêncio. Ficou com chiado."},
+        {
+          "tipo": "janela",
+          "titulo": "Gravador de CD",
+          "texto": "Ele pergunta se ainda se usa CD. Seja delicado.",
+          "imagem": "gravador_normal",
+          "itens": [
+            {"texto": "Usa, sim", "faz": {"tipo": "efeito", "efeito": {"em": "#gravador", "como": "crescer"}, "fala": "Rodou de alegria."}},
+            {"texto": "Olha...", "faz": {"tipo": "janela", "titulo": "Gravador de CD", "texto": "Ele entendeu. Vai tocar um samba triste."}}
+          ]
+        },
+        {"tipo": "efeito", "efeito": {"em": "#gravador", "como": "encolher"}, "fala": "Está lendo o próprio manual."}
+      ]
+    },
+    {
+      "id": "planilha",
+      "onde": ["#doca-planilha_2_indisponivel"],
+      "folga": [-34, -28],
+      "passos": [
+        {"tipo": "janela", "titulo": "Planilha", "texto": "Soma: sim. Total: talvez. Média: na média."},
+        {"tipo": "efeito", "efeito": {"em": "#doca-planilha_2_indisponivel", "como": "girar"}, "fala": "Virou gráfico de pizza."},
+        {
+          "tipo": "formulario",
+          "titulo": "Fórmula nova",
+          "campos": [{"rotulo": "Some", "opcoes": ["tudo", "o que der", "daqui"]}, {"rotulo": "Arredonde", "opcoes": ["para o lado", "com a mão", "até ficar bonito"]}],
+          "enviar": "Calcular",
+          "recusas": ["Deu sexta.", "Deu sexta, vírgula cinco.", "Bateu. Ninguém vai acreditar."],
+          "texto": "Conta de cabeça também vale, se for a dela."
+        }
+      ]
+    },
+    {
+      "id": "teclado",
+      "onde": ["#doca-teclado_indisponivel"],
+      "folga": [-34, -28],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#doca-teclado_indisponivel", "como": "pular"}, "fala": "Aperte qualquer tecla. Essa não."},
+        {"tipo": "janela", "titulo": "Teclado", "texto": "A tecla que você procura pediu transferência para outro teclado.", "imagem": "teclado_indisponivel"},
+        {"tipo": "efeito", "efeito": {"em": "#doca-teclado_indisponivel", "como": "tremer"}, "fala": "qwerty? qwerty!"}
+      ]
+    },
+    {
+      "id": "impressora",
+      "onde": ["#impressora"],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#impressora", "como": "tremer"}, "fala": "Hoje não, obrigada."},
+        {"tipo": "janela", "titulo": "Impressora", "texto": "Ela imprime em duas cores: não e talvez.", "imagem": "impressora_normal"},
+        {"tipo": "efeito", "efeito": {"em": "#impressora", "como": "virar"}, "fala": "Está procurando a tampa."}
+      ]
+    },
+    {
+      "id": "estreito",
+      "onde": ["#doca-estreito_indisponivel"],
+      "folga": [-34, -28],
+      "passos": [
+        {"tipo": "janela", "titulo": "Estreito", "texto": "É bem estreito. Passa uma ideia por vez, e de lado.", "imagem": "estreito_indisponivel"},
+        {"tipo": "efeito", "efeito": {"em": "#doca-estreito_indisponivel", "como": "encolher"}, "fala": "Ficou mais estreito."},
+        {"tipo": "janela", "titulo": "Largo", "texto": "Fica logo depois do estreito. Sem previsão de largura."}
+      ]
+    },
+    {
+      "id": "ze",
+      "onde": ["#doca-ze_normal"],
+      "folga": [-34, -28],
+      "passos": [
+        {"tipo": "efeito", "efeito": {"em": "#doca-ze_normal", "como": "pular"}, "fala": "Já estou fazendo! O que é?"},
+        {
+          "tipo": "janela",
+          "titulo": "Zé Eficiência ajudou",
+          "texto": "Terminei antes de começar! Falta só a parte do meio!",
+          "imagem": "ze_normal",
+          "itens": [
+            {
+              "texto": "Obrigado?",
+              "faz": {
+                "tipo": "barra",
+                "titulo": "Zé fazendo o meio",
+                "trechos": [{"ate": 100, "texto": "Pronto!"}, {"ate": 100, "texto": "Pronto de novo!"}, {"ate": 30, "texto": "Revisei! Estraguei!"}]
+              }
+            }
+          ]
+        },
+        {"tipo": "efeito", "efeito": {"em": "#doca-ze_normal", "como": "girar"}, "fala": "Rodei 9 mil testes! Fiquei tonto!"}
+      ]
+    },
+    {
+      "id": "terminal",
+      "onde": ["#terminal"],
+      "passos": [
+        {
+          "tipo": "efeito",
+          "efeito": {"em": "#terminal", "como": "tremer"},
+          "troca": {"em": "#terminal .terminal-texto", "texto": "$ sudo cafe\nCom jeito vai.\nCom sudo, não."}
+        },
+        {
+          "tipo": "efeito",
+          "efeito": {"em": "#terminal", "como": "tremer"},
+          "troca": {"em": "#terminal .terminal-texto", "texto": "$ find sentido\n0 resultados\nem 3 andares"}
+        },
+        {
+          "tipo": "efeito",
+          "efeito": {"em": "#terminal", "como": "tremer"},
+          "troca": {"em": "#terminal .terminal-texto", "texto": "$ rm tristeza\nArquivo em uso.\n$ date\nsexta-feira, ainda"}
+        },
+        {
+          "tipo": "janela",
+          "titulo": "Terminal",
+          "texto": "Ele é só terminal no nome. Está bem de saúde.",
+          "moldura": "camera",
+          "troca": {"em": "#terminal .terminal-texto", "texto": "$ echo uai\nuai\n$ kill reuniao\nA reunião voltou."}
+        }
+      ]
+    }
+  ]
+}

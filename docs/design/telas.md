@@ -379,7 +379,7 @@ Vale na hora e fica no computador, para todos os saves. A mesma janela abre pela
 |---|---|---|
 | Final novo | Número, nome, moldura e conquistas | Outra sexta, Ver o álbum, Menu |
 | Empate | "Ok." e a pista ganha: "Anotado na moldura." | Os mesmos |
-| Derrota | "O computador pediu demissão." Sem moldura nem pista. Visual em 3.1 | Outra sexta, Menu |
+| Derrota | "O computador pediu demissão." Sem moldura. Só a primeira derrota do save mostra uma pista. Visual em 3.1 | Outra sexta, Menu |
 | 20ª moldura | O de final novo | Só "Continuar", que leva aos créditos falsos |
 | Extra que falhou | "Hoje não deu." e a pista mais clara | Escolher a sexta, Menu |
 | Extra que deu certo | O de final novo | Escolher a sexta, Ver o álbum, Menu |

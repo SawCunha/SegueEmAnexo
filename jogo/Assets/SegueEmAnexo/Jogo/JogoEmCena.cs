@@ -15,7 +15,7 @@ namespace SegueEmAnexo
         private PanelRenderer _painel;
         private int _versaoDaInterface;
         private bool _abriu, _semFoco;
-        private SonsDaInterface _sonsDaInterface;
+        public SonsDaInterface SonsDaInterface { get; private set; }
 
         /// <summary>De onde vem o andamento da tela azul. Os testes e o roteiro trocam, para imitar demora e falha.</summary>
         public Func<ICarregamento> Carregar { get; set; }
@@ -91,12 +91,12 @@ namespace SegueEmAnexo
             TelaDeRever = new TelaDeFim(this, Camada("rever"));
             AbrirAlbum = () => JanelaDoAlbum.Abrir(TelaDeFim.Moldura, TelaDeFim.Modo);
             Pausa = new Pausa(this, Camada("pausa"));
-            _sonsDaInterface = new SonsDaInterface(Raiz, Som.Tocar);
+            SonsDaInterface = new SonsDaInterface(Raiz, Som.Tocar);
             AplicarConforto();
             Raiz.RegisterCallback<NavigationCancelEvent>(e =>
             {
                 e.StopPropagation();
-                if (Pilha.Topo is Janela || Pilha.Topo == Pergunta || Pilha.Topo == Pausa) _sonsDaInterface.Voltar();
+                if (Pilha.Topo is Janela || Pilha.Topo == Pergunta || Pilha.Topo == Pausa) SonsDaInterface.Voltar();
                 Pilha.Topo?.AoCancelar();
             }, TrickleDown.TrickleDown);
 

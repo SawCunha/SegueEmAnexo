@@ -16,6 +16,7 @@ namespace SegueEmAnexo
         private TabelaDeTextos _textos;
         private MesaDaPartida _desenho;
         private JanelaDaAtualizacao _atualizacao;
+        private BotoesNaMesa _botoes;
         private SextaNoSave _partida;
         private Vector2 _ponteiro;
         private int _dono = -1; // o ponteiro que está apertado na mesa
@@ -48,6 +49,8 @@ namespace SegueEmAnexo
         public VisualElement Mesa => _mesa;
         /// <summary>Onde entram as mensagens da janela do chat. Null antes de <see cref="Montar"/>.</summary>
         public VisualElement Conteudo => Raiz.Q("chat-conteudo");
+        /// <summary>Os botões do sistema, que respondem sem mexer na sexta. Null antes de <see cref="Montar"/>.</summary>
+        public BotoesNaMesa Botoes => _botoes;
         /// <summary>Uma vez por passada da sexta, com tudo que aconteceu nela. Os testes e o roteiro ouvem por aqui.</summary>
         public event Action<IReadOnlyList<Acontecimento>> AoAcontecer;
         /// <summary>De onde sai a semente de cada sexta. Os testes e o roteiro trocam.</summary>
@@ -74,6 +77,7 @@ namespace SegueEmAnexo
             if (_desenho != null) return;
             _desenho = new MesaDaPartida(Raiz, _dados);
             _atualizacao = new JanelaDaAtualizacao(Raiz.Q("atualizacao-do-sistema"), Raiz, _dados.Numeros.Mesa.JanelaDeX);
+            _botoes = new BotoesNaMesa(Raiz, _dados.Numeros, Jogo.SonsDaInterface);
         }
 
         /// <summary>Uma sexta nova, das 9h. O relógio só anda quando esta tela for a de cima.</summary>
@@ -89,6 +93,7 @@ namespace SegueEmAnexo
             _desenho.Comecar(Sexta);
             _volta = new Acompanhamento(Jogo, _partida, _falas, Conteudo);
             _atualizacao.Ligar(Sexta.Atualizacao);
+            _botoes.Comecar(Sexta);
             _desenho.Desenhar(_ponteiro, 0f);
         }
 
@@ -97,6 +102,7 @@ namespace SegueEmAnexo
             SoltarCaptura();
             _volta.Fechar();
             _desenho.Largar();
+            _botoes.Limpar();
         }
 
         // ---------------------------------------------------------------- ponteiro
@@ -152,6 +158,7 @@ namespace SegueEmAnexo
             for (var i = 0; i < Passadas && !Sexta.Acabou; i++) Passar(Time.unscaledDeltaTime);
             _desenho.Desenhar(_ponteiro, passo);
             _atualizacao.Atualizar(passo);
+            _botoes.Desenhar(_ponteiro, passo);
             if (!Sexta.Acabou) return;
             _terminou = true;
             SoltarCaptura();

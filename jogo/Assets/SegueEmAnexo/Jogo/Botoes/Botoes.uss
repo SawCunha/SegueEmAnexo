@@ -1,0 +1,224 @@
+/* Os botões do sistema: a marca de que se clica, o balão e as janelinhas. As letras seguem as de Partida.uss. */
+.palco {
+    --p-janelinha: 470px;
+}
+
+.texto-125 .palco {
+    --p-janelinha: 540px;
+}
+
+.texto-150 .palco {
+    --p-janelinha: 610px;
+}
+
+/* Com um ícone ou uma peça na mão, dá para ver o alvo atrás. */
+.janelinhas--de-lado {
+    opacity: 0.35;
+}
+
+.marca-do-botao {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-width: 3px;
+    border-radius: 8px;
+    border-color: #fff6e0;
+    background-color: rgba(255, 246, 224, 0.05);
+}
+
+.palco .fala-do-botao {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: 520px;
+    padding: 10px 20px 12px 20px;
+    font-size: var(--p-recado);
+    -unity-font-definition: var(--fonte-forte);
+    -unity-text-align: middle-center;
+    color: #2a1726;
+}
+
+/* ---------- janelinha */
+.janelinha {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--p-janelinha);
+}
+
+.palco .janelinha-titulo {
+    height: 54px;
+    padding: 0 66px 0 20px;
+    font-size: var(--p-titulo);
+    -unity-font-definition: var(--fonte-forte);
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+    color: #ffffff;
+}
+
+.palco .janelinha--email .janelinha-titulo {
+    height: 62px;
+    color: #2a1726;
+}
+
+.palco .janelinha--camera .janelinha-titulo {
+    height: 42px;
+    font-size: var(--p-aviso-menor);
+    color: #2a1726;
+}
+
+/* O rodapé cinza da moldura do chat fica livre. */
+.janelinha--chat {
+    padding-bottom: 38px;
+}
+
+.janelinha-x {
+    position: absolute;
+    right: 8px;
+    top: 5px;
+    width: 44px;
+    height: 44px;
+    background-image: url("../Arte/Interface/aviso_fechar_normal.png");
+}
+
+.janelinha--email .janelinha-x {
+    top: 9px;
+    right: 14px;
+}
+
+.janelinha--camera .janelinha-x {
+    top: 3px;
+    width: 36px;
+    height: 36px;
+}
+
+.janelinha-x.sob-o-mouse {
+    background-image: url("../Arte/Interface/aviso_fechar_sobre.png");
+}
+
+.janelinha-corpo {
+    padding: 14px 24px 18px 24px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.janelinha-imagem {
+    width: 120px;
+    height: 120px;
+    margin-right: 20px;
+    flex-shrink: 0;
+    border-width: 3px;
+    border-radius: 12px;
+    border-color: #2a1726;
+    background-color: #26304f; /* termômetro e bateria são desenhados para fundo escuro */
+}
+
+.palco .janelinha-texto {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    font-size: var(--p-recado);
+}
+
+.palco .janelinha-recado {
+    min-height: 74px;
+    padding: 12px 24px 6px 24px;
+    font-size: var(--p-recado);
+}
+
+.palco .janelinha--camera .janelinha-texto, .palco .janelinha--camera .janelinha-recado {
+    color: #fff6e0;
+}
+
+.janelinha-pe {
+    padding: 0 20px 18px 20px;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.palco .janelinha-botao {
+    position: relative;
+    height: 62px;
+    margin-left: 12px;
+    padding: 0 28px 6px 28px;
+    -unity-font-definition: var(--fonte-forte);
+    white-space: nowrap;
+    color: #2a1726;
+}
+
+.janelinha-botao.sob-o-mouse {
+    background-image: url("../Mesa/Arte/Interface/botao_neutro_sobre.png");
+}
+
+/* ---------- formulário */
+.janelinha-linha {
+    margin: 12px 24px 0 24px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.palco .janelinha-rotulo {
+    flex-shrink: 1;
+    margin-right: 14px;
+    font-size: var(--p-aviso-menor);
+}
+
+.palco .janelinha-campo {
+    flex-shrink: 0;
+    font-size: var(--p-aviso-menor);
+    white-space: nowrap;
+}
+
+.palco .janelinha-campo.sob-o-mouse {
+    color: #3f78b5;
+}
+
+/* ---------- barra */
+/* Verde e fina: não pode parecer o travamento. */
+.janelinha-trilho {
+    height: 34px;
+    margin: 6px 24px 24px 24px;
+    background-image: url("../Mesa/Arte/Interface/andamento_trilho.png");
+    -unity-slice-left: 10;
+    -unity-slice-top: 11;
+    -unity-slice-right: 10;
+    -unity-slice-bottom: 11;
+    -unity-slice-scale: 1px;
+}
+
+.janelinha-cheio {
+    flex-grow: 1;
+    background-image: url("../Mesa/Arte/Interface/andamento_cheio.png");
+    -unity-slice-left: 5;
+    -unity-slice-top: 0;
+    -unity-slice-right: 5;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 1px;
+}
+
+/* ---------- menu */
+.janelinha--menu {
+    width: auto;
+    min-width: 260px;
+    padding: 8px;
+    background-image: url("../Arte/Interface/lista_aberta.png");
+    -unity-slice-left: 14;
+    -unity-slice-top: 14;
+    -unity-slice-right: 14;
+    -unity-slice-bottom: 14;
+    -unity-slice-scale: 1px;
+}
+
+.palco .janelinha-item {
+    padding: 7px 20px 9px 16px;
+    border-radius: 6px;
+    font-size: var(--p-aviso-menor);
+    -unity-font-definition: var(--fonte-forte);
+    white-space: nowrap;
+    color: #2a1726;
+}
+
+.palco .janelinha-item.sob-o-mouse {
+    background-color: #9cc9e3;
+}

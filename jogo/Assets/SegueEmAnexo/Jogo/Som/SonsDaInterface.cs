@@ -32,12 +32,15 @@ namespace SegueEmAnexo
         }
 
         public void Voltar() => _tocar("ui_voltar");
+        // Os botões da mesa não são Button: quem os clica avisa aqui.
+        public void Clicar() => _tocar("ui_clicar");
+        public void Passar() => _tocar("ui_passar");
 
         private void Confirmar(Button botao)
         {
             if (botao == null || !botao.enabledInHierarchy) return;
             if (Array.IndexOf(QueVoltam, botao.name) >= 0) Voltar();
-            else _tocar("ui_clicar");
+            else Clicar();
         }
 
         private static Button Botao(IEventHandler alvo) => alvo as Button ?? (alvo as VisualElement)?.GetFirstAncestorOfType<Button>();
