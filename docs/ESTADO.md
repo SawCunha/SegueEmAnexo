@@ -48,6 +48,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | Abertura e final 7 Com RH aprovados. O aviso de IA cita também sons e parte dos textos | Delegada; quadros, som e duração conferidos por medida |
 | 2026-12-28 | Vídeos em lotes de até três, na ordem das entregas | Delegada; poupa o limite do plano e a máquina |
 | 2026-12-28 | Fechados os sete pontos que restavam em "Falta decidir", do roteiro | Delegada; seguem as sugestões da validação |
+| 2026-12-28 | Vídeo do final 1, Sem RH, aprovado; o placar vira 1 x 1 no fim | Delegada; a virada fecha a piada da azeitona |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

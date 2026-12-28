@@ -453,7 +453,7 @@ Só dizem o que pisca: metade da combinação. A mesma frase fica na moldura vaz
 | v108 | papel, ordem oficial | Até 2030: só arroz, feijão e couve. | adaptado |
 | v109 | legenda | Final da Copa. 49 do segundo tempo. Uma azeitona. | adaptado |
 | v110 | fala, Seu Geraldão | Produto de Portugal. | roteiro |
-| v111 | placar | Brasil 1 x 0 Portugal | adaptado |
+| v111 | placar | Brasil 1 x 0 Portugal; vira 1 x 1 depois da azeitona | adaptado |
 
 ---
 

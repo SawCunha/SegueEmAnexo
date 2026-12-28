@@ -77,7 +77,8 @@ Pessoa real, marca real, logotipo, ícone, som ou papel de parede de sistema rea
 | Ala, plantão, corredor, sala do chefe | Servem ao final 7; ala e plantão são os mais reusados |
 | Final 7, Sem RH | Pronto, com som, e aprovado como modelo |
 | Tela e 21 ícones | Alvo visual, não importar |
-| Final 7, Com RH, e os outros 23 vídeos | A fazer, seguindo o modelo |
+| Final 7, Com RH; final 1, Sem RH | Prontos, com som |
+| Os outros vídeos | A fazer, seguindo o modelo |
 
 ## Origem e licença
 Tudo desenhado por IA (Claude), em vetor, com VectorCraft 0.27.0 e AniCraft 0.4.0, em 28/12/2026. Sem gerador de imagem, sem peça de terceiros. Fontes IBM Plex e Lato, SIL OFL 1.1. **O uso de IA precisa ser declarado na loja**, conforme a regra de cada uma.
