@@ -38,7 +38,7 @@ O jogador nunca aparece: é só o cursor.
 
 A piada tem de sobreviver ao efeito. Se a foto ficar ilegível, diminua a compressão, não o enquadramento torto.
 
-**Duração aprovada: 25 a 30 s por vídeo.** Tempo da cena-modelo, de 15 s: o fato, 4,7 s; plantão, 2,2 s; papel, 1,2 s; duas fotos, 3,2 s; cara do chefe, 3,7 s.
+**Duração aprovada: 25 a 30 s por vídeo.** O modelo é o final 7, Sem RH (30 s, aprovado em 2026-12-28); o tempo de cada plano e o passo a passo estão em `arte/videos/final-07/COMO-FAZER.md`.
 
 ## Interface: o pior de cada um
 O computador é moderno e junta os defeitos de três sistemas. Nome: **TremOS**, aprovado em 2026-12-28. Cada janela parece de um sistema:
@@ -72,11 +72,11 @@ Pessoa real, marca real, logotipo, ícone, som ou papel de parede de sistema rea
 ## Peças
 | Peça | Estado |
 |---|---|
-| 7 personagens | Prontos para aprovar. Só Geraldão e Tõezim têm expressões extras |
+| 7 personagens | Aprovados. Só Geraldão e Tõezim têm expressões extras |
 | Ala, plantão, corredor, sala do chefe | Servem ao final 7; ala e plantão são os mais reusados |
-| Final 7, Sem RH | Cena-modelo de 15 s. Faltam o viúvo, o enterro e o caminhão de toner |
+| Final 7, Sem RH | Pronto, com som, e aprovado como modelo |
 | Tela e 21 ícones | Alvo visual, não importar |
-| Final 7, Com RH, e os outros 23 vídeos | A fazer, depois da aprovação do estilo |
+| Final 7, Com RH, e os outros 23 vídeos | A fazer, seguindo o modelo |
 
 ## Origem e licença
 Tudo desenhado por IA (Claude), em vetor, com VectorCraft 0.27.0 e AniCraft 0.4.0, em 28/12/2026. Sem gerador de imagem, sem peça de terceiros. Fontes IBM Plex e Lato, SIL OFL 1.1. **O uso de IA precisa ser declarado na loja**, conforme a regra de cada uma.

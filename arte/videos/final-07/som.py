@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Som do final 7, no SoundCraft (soundcraft-cli). So sintetizadores dele: nenhuma amostra, nada de terceiros.
 Os tempos sao os QUADROS de monta.py (24 por segundo). Mudou um plano la? Mude os inicios aqui tambem.
-Grava final-07-som.scraft (abre no SoundCraft), final-07-som.ogg e, com WAV=1, tambem o .wav de 24 bits."""
+Grava final-07-som.scraft (abre no SoundCraft), para-unity/final-07-som.ogg e, com WAV=1, tambem o .wav de 24 bits."""
 import json, os, random, shutil, subprocess, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); os.chdir(AQUI)
 N = 718; A0, B0, C0, D0, D1, E0, F0, F1, G0, H0 = 0, 108, 154, 208, 260, 310, 390, 442, 496, 626
@@ -109,6 +109,6 @@ if r.returncode: sys.exit(r.stderr[-800:])
 ids = [json.loads(l.split(': ', 1)[1])['clip'] for l in r.stdout.splitlines() if l.startswith('midi.new_clip')]
 if ids != [len(nomes) + 2 + k for k in range(len(nomes))]: sys.exit(f'clipes com numero inesperado: {ids}')
 print('notas', sum(map(len, notas.values())))
-subprocess.run('ffmpeg -v error -y -i final-07-som.wav -c:a libvorbis -q:a 7 final-07-som.ogg'.split(), check=True)
+subprocess.run('ffmpeg -v error -y -i final-07-som.wav -c:a libvorbis -q:a 7 para-unity/final-07-som.ogg'.split(), check=True)
 if not os.environ.get('WAV'): os.remove('final-07-som.wav')     # 9 MB; o .ogg e o que fica
 shutil.rmtree('Backups', ignore_errors=True)                    # copia que o SoundCraft faz ao salvar por cima

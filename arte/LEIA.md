@@ -19,7 +19,7 @@ Regras visuais em `docs/design/arte.md`. O original é sempre o SVG (ou o `.anic
 | `videos/final-07/pecas/*.svg` | Peças do final 7. `*_extras` são expressões e braços | Editar no VectorCraft. `foto1` e `foto2` vêm de `moldes/` |
 | `videos/final-07/monta.py` | O tempo e as poses, por número de quadro | Editar e rodar `refaz.sh` |
 | `videos/final-07/final-07.anicraft` | Animação editável | Sai do `monta.py`. **Mexeu nele à mão? O `refaz.sh` apaga: salve com outro nome** |
-| `videos/final-07/final-07-limpo.mp4` | Matriz sem sujeira | `refaz.sh` |
+| `videos/final-07/matriz/final-07-limpo.mp4` | Matriz sem sujeira | `refaz.sh` |
 | `videos/final-07/final-07-previa.mp4` | A versão para ver | `refaz.sh` |
 | `videos/final-07/folha-de-quadros.png` | 25 quadros do clipe, numerados | Montada uma vez, à parte; com `QUADROS=/pasta bash refaz.sh` saem os 360 PNG |
 

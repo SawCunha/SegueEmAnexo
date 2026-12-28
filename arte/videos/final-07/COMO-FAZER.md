@@ -44,7 +44,9 @@ Texto que precisa ser lido fica parado 2 s ou mais. A última piada precisa de 1
 - Muitos arquivos pequenos: neste disco, cada um ocupa 128 KB.
 
 ## Arquivos
-`final-07-previa.mp4` (com som, para ver) · `final-07-limpo.mp4` (matriz sem sujeira nem som) · `final-07.webm` (Unity: VP8, 30 quadros/s, sem áudio) · `final-07-som.ogg` (som, para a Unity) · `final-07-som.scraft` e `final-07.anicraft` (editáveis) · `folha-de-quadros.png`. O WAV sai com `WAV=1 python3 som.py`.
+**Na raiz da pasta só fica um vídeo: a prévia com som.** Os outros não têm som, e quem abre acha que é defeito.
+
+`final-07-previa.mp4` (com som, para ver) · `matriz/final-07-limpo.mp4` (matriz sem sujeira nem som) · `para-unity/final-07.webm` (Unity: VP8, 30 quadros/s, sem áudio) · `para-unity/final-07-som.ogg` (som, para a Unity) · `final-07-som.scraft` e `final-07.anicraft` (editáveis) · `folha-de-quadros.png`. O WAV sai com `WAV=1 python3 som.py`.
 
 ## Trabalho real deste final (28/12/2026)
 - **Já existia:** 15 s e as peças dos planos A a E.

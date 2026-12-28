@@ -41,6 +41,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | No feriado do final 9, a Cadeira 7 fica encostada no botão do Seu Tião | Escolha do usuário |
 | 2026-12-28 | Final 7: a última página tem o obituário na frente e o convite de casamento no verso | Escolha do usuário |
 | 2026-12-28 | Textos da partida aprovados (`design/textos.md`), com os nomes Uaindows, Queijintosh e Trenux | Escolha do usuário |
+| 2026-12-28 | Vídeo do final 7 aprovado como modelo dos outros, com som e com as piadas novas | Escolha do usuário |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
