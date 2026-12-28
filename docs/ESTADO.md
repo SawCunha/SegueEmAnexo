@@ -42,6 +42,8 @@ versao_publicada: nenhuma
 | 2026-12-28 | Final 7: a última página tem o obituário na frente e o convite de casamento no verso | Escolha do usuário |
 | 2026-12-28 | Textos da partida aprovados (`design/textos.md`), com os nomes Uaindows, Queijintosh e Trenux | Escolha do usuário |
 | 2026-12-28 | Vídeo do final 7 aprovado como modelo dos outros, com som e com as piadas novas | Escolha do usuário |
+| 2026-12-28 | Câmera da ala aprovada, com as reações de `design/camera-e-atualizacao.md` | Escolha do usuário |
+| 2026-12-28 | Atualização do sistema: tudo para, menos o relógio; até 2 por sexta, nenhuma na primeira; não conta como caos aberto nem como arremesso | Escolha do usuário; parar tudo evita derrota sem poder agir |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)

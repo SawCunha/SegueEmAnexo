@@ -76,7 +76,9 @@ Contagem feita por script a partir da tabela acima. O final 23 usa todos os íco
 | Área de trabalho: janelas, arrastar, soltar, arremessar, quicar | sistema | Essencial | 1 | G | Estimado |
 | E-mail com palavras, buracos, peça e assunto vencedor | sistema | Essencial | 1 | G | Estimado |
 | Dia: relógio, sorteio de caos, travamento, vitória, empate e derrota | sistema | Essencial | 1 | M | Estimado |
-| Chat da ala, câmera da ala e cursor do chefe | sistema | Essencial | 3 | M | Estimado |
+| Chat da ala e cursor do chefe | sistema | Essencial | 3 | M | Estimado |
+| Câmera da ala ao vivo e reativa | sistema | Essencial | 3 | G | Estimado |
+| Atualização dos três sistemas do TremOS, depois da E02 | sistema | Importante | 2 | M | Estimado |
 | Déjà vu, pista e memória de cada modo | sistema | Essencial | 1 | M | Estimado |
 | Janela de vídeo das 18h | sistema | Essencial | 1 | M | Estimado |
 | Álbum, salvamento e menu inicial | interface | Essencial | 3 | P a M | Estimado |

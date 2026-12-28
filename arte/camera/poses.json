@@ -1,0 +1,843 @@
+{
+ "nota": "giros: r em graus, x e y em unidades da cena, sx e sy em escala; valem sobre o parado. pecas: null esconde. olhar: coisa, tela ou direção",
+ "mola": {
+  "rigidez": 260,
+  "amortecimento": 19
+ },
+ "alcance_dos_olhos": {
+  "toezim": [
+   6,
+   5
+  ],
+  "minino": [
+   7,
+   8
+  ],
+  "cidinha": [
+   5,
+   2.5
+  ],
+  "seu-geraldao": [
+   6,
+   3
+  ],
+  "seu-tiao": [
+   7,
+   2.5
+  ],
+  "mimosa": [
+   6,
+   2.5
+  ],
+  "cadeira-7": [
+   4,
+   3
+  ]
+ },
+ "poses": {
+  "toezim": {
+   "parado": {
+    "olhar": [
+     -0.3,
+     0.5
+    ],
+    "mov": null,
+    "pecas": {
+     "braco_E": "braco_dedo",
+     "boca": "boca_parado"
+    },
+    "giros": {
+     "cabeca": {
+      "r": -3
+     }
+    }
+   },
+   "acompanha": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {
+     "boca": "boca_reta"
+    },
+    "giros": {
+     "cabeca": {
+      "r": -6
+     }
+    }
+   },
+   "susto": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_susto",
+     "boca": "boca_o",
+     "braco_E": "braco_alto"
+    },
+    "giros": {
+     "braco_D": {
+      "r": 30
+     },
+     "cabeca": {
+      "r": -8
+     },
+     "bone": {
+      "y": -13,
+      "r": -9
+     },
+     "corpo": {
+      "r": 5,
+      "sy": 1.05
+     },
+     "pupilas": {
+      "sx": 0.7,
+      "sy": 0.7
+     }
+    }
+   },
+   "alegria": {
+    "olhar": "tela",
+    "mov": "pula",
+    "pecas": {
+     "olhos": "olhos_alegria",
+     "pupilas": null,
+     "boca": "boca_alegria",
+     "braco_E": "braco_alto"
+    },
+    "giros": {
+     "braco_D": {
+      "r": 118
+     },
+     "cabeca": {
+      "r": 5
+     }
+    }
+   },
+   "medo": {
+    "olhar": "coisa",
+    "mov": "treme",
+    "pecas": {
+     "olhos": "olhos_susto",
+     "boca": "boca_medo",
+     "braco_E": "braco_alto"
+    },
+    "giros": {
+     "braco_D": {
+      "r": 96
+     },
+     "corpo": {
+      "r": 6
+     },
+     "cabeca": {
+      "r": -6
+     },
+     "pupilas": {
+      "sx": 0.75,
+      "sy": 0.75
+     }
+    }
+   },
+   "tedio": {
+    "olhar": [
+     0.1,
+     1
+    ],
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_tedio",
+     "boca": "boca_reta"
+    },
+    "giros": {
+     "corpo": {
+      "r": -3,
+      "sy": 0.97
+     },
+     "cabeca": {
+      "r": -12
+     }
+    }
+   },
+   "tela": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_base",
+     "boca": "boca_reta"
+    },
+    "giros": {
+     "cabeca": {
+      "r": 6,
+      "sx": 1.06,
+      "sy": 1.06
+     }
+    }
+   },
+   "exibe": {
+    "olhar": "tela",
+    "mov": "mostra",
+    "pecas": {
+     "olhos": "olhos_base",
+     "boca": "boca_alegria",
+     "braco_E": "braco_alto",
+     "caneca_pro": "caneca_pro",
+     "brilho": "brilho"
+    },
+    "giros": {
+     "braco_E": {
+      "r": 12
+     },
+     "caneca_pro": {
+      "x": -8,
+      "y": -92,
+      "r": -12,
+      "sx": 1.35,
+      "sy": 1.35
+     },
+     "corpo": {
+      "r": -4
+     },
+     "cabeca": {
+      "r": 8
+     }
+    }
+   }
+  },
+  "minino": {
+   "parado": {
+    "olhar": [
+     0,
+     0.4
+    ],
+    "mov": null,
+    "pecas": {
+     "boca": "boca_parado"
+    },
+    "giros": {
+     "fogo": {
+      "sx": 0.5,
+      "sy": 0.45
+     }
+    }
+   },
+   "acompanha": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {
+     "boca": "boca_o"
+    },
+    "giros": {
+     "cabeca": {
+      "r": -5
+     },
+     "fogo": {
+      "sx": 0.5,
+      "sy": 0.5
+     }
+    }
+   },
+   "susto": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_susto",
+     "boca": "boca_o",
+     "braco_D": "braco_D_alto",
+     "braco_E": "braco_E_alto"
+    },
+    "giros": {
+     "corpo": {
+      "sy": 1.05
+     },
+     "fogo": {
+      "sx": 0.6,
+      "sy": 1.05
+     },
+     "pupilas": {
+      "sx": 0.6,
+      "sy": 0.6
+     }
+    }
+   },
+   "alegria": {
+    "olhar": "tela",
+    "mov": "pula",
+    "pecas": {
+     "olhos": "olhos_alegria",
+     "pupilas": null,
+     "boca": "boca_alegria",
+     "braco_D": "braco_D_alto",
+     "braco_E": "braco_E_alto"
+    },
+    "giros": {
+     "fogo": {
+      "sx": 0.35,
+      "sy": 0.3
+     }
+    }
+   },
+   "medo": {
+    "olhar": "coisa",
+    "mov": "corre",
+    "pecas": {
+     "olhos": "olhos_susto",
+     "boca": "boca_grito",
+     "braco_D": "braco_D_alto",
+     "braco_E": "braco_E_alto"
+    },
+    "giros": {
+     "fogo": {
+      "sx": 1.25,
+      "sy": 1.35
+     },
+     "pupilas": {
+      "sx": 0.7,
+      "sy": 0.7
+     }
+    }
+   },
+   "tedio": {
+    "olhar": [
+     0,
+     1
+    ],
+    "mov": "cochila",
+    "pecas": {
+     "olhos": "olhos_dormindo",
+     "pupilas": null,
+     "boca": "boca_dormindo"
+    },
+    "giros": {
+     "cabeca": {
+      "r": 13,
+      "y": 6
+     },
+     "fogo": {
+      "sx": 0.4,
+      "sy": 0.3
+     }
+    }
+   },
+   "tela": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_base",
+     "boca": "boca_reta"
+    },
+    "giros": {
+     "cabeca": {
+      "sx": 1.05,
+      "sy": 1.05
+     },
+     "fogo": {
+      "sx": 0.45,
+      "sy": 0.4
+     }
+    }
+   },
+   "pergunta": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_base",
+     "boca": "boca_medo",
+     "braco_E": "braco_E_dedo"
+    },
+    "giros": {
+     "fogo": {
+      "sx": 1,
+      "sy": 1
+     }
+    }
+   }
+  },
+  "cidinha": {
+   "parado": {
+    "olhar": [
+     -0.4,
+     1
+    ],
+    "mov": "anota",
+    "pecas": {
+     "boca": "boca_parado"
+    },
+    "giros": {
+     "cabeca": {
+      "r": -6
+     }
+    }
+   },
+   "acompanha": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {
+     "boca": "boca_reta",
+     "braco_E": "braco_E_baixo"
+    },
+    "giros": {
+     "cabeca": {
+      "r": -4
+     }
+    }
+   },
+   "susto": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_susto",
+     "boca": "boca_o",
+     "braco_E": "braco_E_rosto"
+    },
+    "giros": {
+     "cabeca": {
+      "r": 5
+     },
+     "cabelo_tras": {
+      "sy": 1.05
+     },
+     "pupilas": {
+      "sx": 0.75,
+      "sy": 0.75
+     }
+    }
+   },
+   "alegria": {
+    "olhar": "tela",
+    "mov": "acena",
+    "pecas": {
+     "olhos": "olhos_alegria",
+     "pupilas": null,
+     "boca": "boca_alegria",
+     "braco_E": "braco_E_aceno"
+    },
+    "giros": {
+     "cabeca": {
+      "r": 5
+     }
+    }
+   },
+   "medo": {
+    "olhar": "coisa",
+    "mov": "anota_rapido",
+    "pecas": {
+     "olhos": "olhos_susto",
+     "boca": "boca_reta",
+     "braco_E": "braco_E_anota"
+    },
+    "giros": {
+     "cabeca": {
+      "r": -8
+     },
+     "corpo": {
+      "r": -2
+     }
+    }
+   },
+   "tedio": {
+    "olhar": [
+     0,
+     1
+    ],
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_tedio",
+     "boca": "boca_reta",
+     "braco_E": "braco_E_rosto"
+    },
+    "giros": {
+     "cabeca": {
+      "r": 9
+     }
+    }
+   },
+   "tela": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_base",
+     "boca": "boca_reta",
+     "braco_E": "braco_E_baixo"
+    },
+    "giros": {
+     "cabeca": {
+      "sx": 1.05,
+      "sy": 1.05
+     }
+    }
+   }
+  },
+  "seu-geraldao": {
+   "parado": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_base",
+     "boca": "boca_manda",
+     "braco_E": "braco_E_baixo"
+    },
+    "giros": {}
+   },
+   "acompanha": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {
+     "braco_E": "braco_E_baixo"
+    },
+    "giros": {}
+   },
+   "susto": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_susto",
+     "sobrancelhas": "sobrancelhas_medo",
+     "boca": "boca_o",
+     "braco_E": "braco_E_baixo"
+    },
+    "giros": {
+     "corpo": {
+      "sy": 1.05
+     },
+     "pupilas": {
+      "sx": 0.7,
+      "sy": 0.7
+     }
+    }
+   },
+   "alegria": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_alegria",
+     "pupilas": null,
+     "boca": "boca_alegria",
+     "braco_E": "braco_E_baixo"
+    },
+    "giros": {
+     "cabeca": {
+      "r": -5
+     }
+    }
+   },
+   "medo": {
+    "olhar": "coisa",
+    "mov": "treme",
+    "pecas": {
+     "olhos": "olhos_susto",
+     "sobrancelhas": "sobrancelhas_medo",
+     "boca": "boca_tremida",
+     "braco_E": "braco_E_baixo"
+    },
+    "giros": {
+     "corpo": {
+      "sy": 0.96
+     }
+    }
+   },
+   "tedio": {
+    "olhar": [
+     0,
+     1
+    ],
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_base",
+     "boca": "boca_tremida",
+     "braco_E": "braco_E_baixo"
+    },
+    "giros": {
+     "cabeca": {
+      "r": 8
+     }
+    }
+   },
+   "tela": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_base",
+     "braco_E": "braco_E_baixo"
+    },
+    "giros": {
+     "cabeca": {
+      "sx": 1.05,
+      "sy": 1.05
+     }
+    }
+   },
+   "puxa": {
+    "olhar": [
+     -1,
+     0.7
+    ],
+    "mov": "puxa",
+    "pecas": {
+     "olhos": "olhos_base",
+     "boca": "boca_manda",
+     "braco_E": "braco_E_mouse"
+    },
+    "giros": {
+     "braco_E": {
+      "y": -34
+     },
+     "cabeca": {
+      "r": -7
+     }
+    }
+   }
+  },
+  "seu-tiao": {
+   "parado": {
+    "olhar": [
+     0.5,
+     0.5
+    ],
+    "mov": null,
+    "pecas": {},
+    "giros": {}
+   },
+   "acompanha": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {},
+    "giros": {}
+   },
+   "susto": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_abertos"
+    },
+    "giros": {
+     "sobrancelhas": {
+      "y": -9
+     }
+    }
+   },
+   "alegria": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "boca": "boca_alegria"
+    },
+    "giros": {
+     "sobrancelhas": {
+      "y": -5
+     }
+    }
+   },
+   "medo": {
+    "olhar": "coisa",
+    "mov": "esquenta",
+    "pecas": {},
+    "giros": {
+     "braco_D": {
+      "r": -12,
+      "x": -6
+     }
+    }
+   },
+   "tedio": {
+    "olhar": [
+     0,
+     1
+    ],
+    "mov": "cochila",
+    "pecas": {
+     "olhos": "olhos_fechados",
+     "pupilas": null
+    },
+    "giros": {
+     "cabeca": {
+      "r": 9
+     }
+    }
+   },
+   "tela": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {},
+    "giros": {
+     "sobrancelhas": {
+      "y": -3
+     }
+    }
+   },
+   "gole": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_base",
+     "boca": "boca_gole",
+     "braco_D": "braco_D_gole"
+    },
+    "giros": {
+     "cabeca": {
+      "r": -5
+     }
+    }
+   }
+  },
+  "mimosa": {
+   "parado": {
+    "olhar": [
+     -0.4,
+     0.3
+    ],
+    "mov": "mastiga",
+    "pecas": {},
+    "giros": {}
+   },
+   "acompanha": {
+    "olhar": "coisa",
+    "mov": "mastiga",
+    "pecas": {},
+    "giros": {
+     "cabeca": {
+      "r": -3
+     }
+    }
+   },
+   "susto": {
+    "olhar": "coisa",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_abertos"
+    },
+    "giros": {
+     "cabeca": {
+      "r": -5,
+      "y": -6
+     }
+    }
+   },
+   "alegria": {
+    "olhar": "tela",
+    "mov": "mastiga",
+    "pecas": {
+     "olhos": "olhos_fechados",
+     "pupilas": null
+    },
+    "giros": {
+     "cabeca": {
+      "r": 4
+     }
+    }
+   },
+   "medo": {
+    "olhar": "coisa",
+    "mov": "mastiga",
+    "pecas": {},
+    "giros": {
+     "cabeca": {
+      "r": 6
+     }
+    }
+   },
+   "tedio": {
+    "olhar": [
+     0,
+     1
+    ],
+    "mov": "mastiga",
+    "pecas": {
+     "olhos": "olhos_fechados",
+     "pupilas": null
+    },
+    "giros": {}
+   },
+   "tela": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_base"
+    },
+    "giros": {
+     "cabeca": {
+      "sx": 1.05,
+      "sy": 1.05
+     }
+    }
+   },
+   "muuu": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "olhos": "olhos_base",
+     "boca": "boca_muuu",
+     "samambaia": null
+    },
+    "giros": {
+     "cabeca": {
+      "r": 8,
+      "y": -8
+     }
+    }
+   }
+  },
+  "cadeira-7": {
+   "parado": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {},
+    "giros": {}
+   },
+   "acompanha": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {},
+    "giros": {
+     "encosto": {
+      "r": -4
+     }
+    }
+   },
+   "susto": {
+    "olhar": "tela",
+    "mov": "treme",
+    "pecas": {},
+    "giros": {
+     "encosto": {
+      "r": 5
+     }
+    }
+   },
+   "alegria": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "encosto": "frente",
+     "olhos": "olhos_base",
+     "pupilas": "pupilas",
+     "boca": "boca_alegria"
+    },
+    "giros": {}
+   },
+   "medo": {
+    "olhar": "tela",
+    "mov": "treme",
+    "pecas": {},
+    "giros": {}
+   },
+   "tedio": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {},
+    "giros": {
+     "encosto": {
+      "r": 7
+     }
+    }
+   },
+   "tela": {
+    "olhar": "tela",
+    "mov": null,
+    "pecas": {
+     "encosto": "frente",
+     "olhos": "olhos_base",
+     "pupilas": "pupilas",
+     "boca": "boca_rancor"
+    },
+    "giros": {}
+   }
+  }
+ }
+}

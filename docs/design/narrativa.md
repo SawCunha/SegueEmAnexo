@@ -35,7 +35,7 @@ O essencial fica no que se faz e se vê: arremessar, e-mail estragado, relógio 
 | O mundo paga | Primeiro final | Assiste | Como todo final funciona | Vídeo |
 | De novo | Segunda sexta | Começa igual | O dia voltou, e o chefe cobra de novo | Relógio, chat |
 | Já vi pior | Primeiro déjà vu | Refaz uma receita | Seu Tião lembra de tudo | Chat, "ok" |
-| Foram embora | Feriado do minuto 5 | Não arremessa nada | Dá para acertar, e ninguém acredita | Câmera vazia |
+| Foram embora | Feriado do minuto 5 | Não arremessa nada | Dá para acertar, e ninguém acredita | Câmera só com a cadeira 7, encostada na mesa do Seu Tião |
 | Cidinha | Segundo modo | Refaz a receita com uma defesa nova | O absurdo vira formulário | Pop-up, vídeo |
 | Não é nada | 20 molduras | Abre a pasta e escolhe uma moldura | Ainda falta escutar a ala | Pasta |
 | Sexta de alguém | Finais 21 a 24 | Espera, protege, resiste, é julgado | O que cada um queria dizer | Chat, câmera, vídeo |
@@ -81,7 +81,7 @@ Todas aparecem na câmera ou na área de trabalho, sem legenda.
 | Parede | Taparam um buraco | Quadro "Aqui somos uma família", torto | A família é o quadro |
 | Mesa do Seu Tião | Ele conta os dias | Risquinhos novos a cada sexta; a mão esquerda nunca aparece | Ele lembra, e esconde algo |
 | Crachá do Minino | Nunca preencheram | "NOME" | Ninguém perguntou |
-| Sua mesa (PROPOSTA) | Ninguém senta ali há anos | Caneca "Melhor Gerente" com poeira; cadeira de costas, sem mostrar o 7 | Cadê o gerente? |
+| Sua mesa (PROPOSTA) | Ninguém senta ali há anos | Caneca "Melhor Gerente" com poeira; cadeira de costas, sem mostrar o 7. No feriado, a cadeira sai dali | Cadê o gerente? |
 | Status do chefe no chat (PROPOSTA) | Ele não lê | "Visto por último: 2020" | Vai ver nem leu |
 
 ## Escolhas

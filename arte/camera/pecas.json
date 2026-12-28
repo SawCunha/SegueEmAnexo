@@ -1,0 +1,2812 @@
+{
+ "cena": [
+  1220,
+  540
+ ],
+ "nota": "pivo em pixels do PNG, a partir do canto de cima à esquerda; pos relativa ao pivo do pai, em unidades da cena",
+ "pecas": {
+  "cena": {
+   "parede": {
+    "arquivo": "pecas/cena/parede.png",
+    "tamanho": [
+     1284,
+     605
+    ],
+    "pivo": [
+     642.0,
+     302.0
+    ],
+    "pos": [
+     610,
+     270
+    ]
+   },
+   "ceu_manha": {
+    "arquivo": "pecas/cena/ceu_manha.png",
+    "tamanho": [
+     220,
+     176
+    ],
+    "pivo": [
+     110.0,
+     88.0
+    ],
+    "pos": [
+     142,
+     114
+    ]
+   },
+   "ceu_tarde": {
+    "arquivo": "pecas/cena/ceu_tarde.png",
+    "tamanho": [
+     220,
+     176
+    ],
+    "pivo": [
+     110.0,
+     88.0
+    ],
+    "pos": [
+     142,
+     114
+    ]
+   },
+   "ceu_noite": {
+    "arquivo": "pecas/cena/ceu_noite.png",
+    "tamanho": [
+     220,
+     176
+    ],
+    "pivo": [
+     110.0,
+     88.0
+    ],
+    "pos": [
+     142,
+     114
+    ]
+   },
+   "janela": {
+    "arquivo": "pecas/cena/janela.png",
+    "tamanho": [
+     254,
+     188
+    ],
+    "pivo": [
+     127.0,
+     91.0
+    ],
+    "pos": [
+     142,
+     114
+    ]
+   },
+   "folhinha": {
+    "arquivo": "pecas/cena/folhinha.png",
+    "tamanho": [
+     82,
+     120
+    ],
+    "pivo": [
+     41.0,
+     9.0
+    ],
+    "pos": [
+     320,
+     50
+    ]
+   },
+   "buraco": {
+    "arquivo": "pecas/cena/buraco.png",
+    "tamanho": [
+     192,
+     116
+    ],
+    "pivo": [
+     86.0,
+     53.0
+    ],
+    "pos": [
+     505,
+     90
+    ]
+   },
+   "quadro": {
+    "arquivo": "pecas/cena/quadro.png",
+    "tamanho": [
+     236,
+     114
+    ],
+    "pivo": [
+     118.0,
+     1.0
+    ],
+    "pos": [
+     505,
+     36
+    ]
+   },
+   "tv": {
+    "arquivo": "pecas/cena/tv.png",
+    "tamanho": [
+     170,
+     141
+    ],
+    "pivo": [
+     85.0,
+     8.0
+    ],
+    "pos": [
+     738,
+     6
+    ]
+   },
+   "tv_apagada": {
+    "arquivo": "pecas/cena/tv_apagada.png",
+    "tamanho": [
+     140,
+     84
+    ],
+    "pivo": [
+     70.0,
+     42.0
+    ],
+    "pos": [
+     738,
+     82
+    ]
+   },
+   "tv_jogo": {
+    "arquivo": "pecas/cena/tv_jogo.png",
+    "tamanho": [
+     140,
+     84
+    ],
+    "pivo": [
+     70.0,
+     42.0
+    ],
+    "pos": [
+     738,
+     82
+    ]
+   },
+   "ar": {
+    "arquivo": "pecas/cena/ar.png",
+    "tamanho": [
+     200,
+     82
+    ],
+    "pivo": [
+     100.0,
+     5.0
+    ],
+    "pos": [
+     945,
+     36
+    ]
+   },
+   "ar_el_nino": {
+    "arquivo": "pecas/cena/ar_el_nino.png",
+    "tamanho": [
+     150,
+     132
+    ],
+    "pivo": [
+     83.0,
+     -10.0
+    ],
+    "pos": [
+     945,
+     36
+    ]
+   },
+   "ar_la_nina": {
+    "arquivo": "pecas/cena/ar_la_nina.png",
+    "tamanho": [
+     162,
+     117
+    ],
+    "pivo": [
+     86.0,
+     -10.0
+    ],
+    "pos": [
+     945,
+     36
+    ]
+   },
+   "vao": {
+    "arquivo": "pecas/cena/vao.png",
+    "tamanho": [
+     140,
+     326
+    ],
+    "pivo": [
+     70.0,
+     321.0
+    ],
+    "pos": [
+     1135,
+     398
+    ]
+   },
+   "porta": {
+    "arquivo": "pecas/cena/porta.png",
+    "tamanho": [
+     140,
+     326
+    ],
+    "pivo": [
+     135.0,
+     163.0
+    ],
+    "pos": [
+     1200,
+     240
+    ]
+   },
+   "sua_mesa": {
+    "arquivo": "pecas/cena/sua_mesa.png",
+    "tamanho": [
+     310,
+     106
+    ],
+    "pivo": [
+     155.0,
+     101.0
+    ],
+    "pos": [
+     1066,
+     548
+    ]
+   },
+   "sua_caneca": {
+    "arquivo": "pecas/cena/sua_caneca.png",
+    "tamanho": [
+     89,
+     70
+    ],
+    "pivo": [
+     36.0,
+     65.0
+    ],
+    "pos": [
+     1162,
+     456
+    ]
+   },
+   "chamas_a": {
+    "arquivo": "pecas/cena/chamas_a.png",
+    "tamanho": [
+     1272,
+     148
+    ],
+    "pivo": [
+     636.0,
+     142.0
+    ],
+    "pos": [
+     610,
+     560
+    ]
+   },
+   "chamas_b": {
+    "arquivo": "pecas/cena/chamas_b.png",
+    "tamanho": [
+     1272,
+     158
+    ],
+    "pivo": [
+     636.0,
+     152.0
+    ],
+    "pos": [
+     610,
+     560
+    ]
+   },
+   "luz_fogo": {
+    "arquivo": "pecas/cena/luz_fogo.png",
+    "tamanho": [
+     1284,
+     604
+    ],
+    "pivo": [
+     642.0,
+     302.0
+    ],
+    "pos": [
+     610,
+     270
+    ]
+   },
+   "escuro": {
+    "arquivo": "pecas/cena/escuro.png",
+    "tamanho": [
+     1284,
+     604
+    ],
+    "pivo": [
+     642.0,
+     302.0
+    ],
+    "pos": [
+     610,
+     270
+    ]
+   },
+   "susto": {
+    "arquivo": "pecas/cena/susto.png",
+    "tamanho": [
+     142,
+     72
+    ],
+    "pivo": [
+     71.0,
+     69.0
+    ],
+    "pos": [
+     0,
+     0
+    ]
+   },
+   "zzz": {
+    "arquivo": "pecas/cena/zzz.png",
+    "tamanho": [
+     80,
+     86
+    ],
+    "pivo": [
+     20.0,
+     50.0
+    ],
+    "pos": [
+     0,
+     0
+    ]
+   },
+   "suor": {
+    "arquivo": "pecas/cena/suor.png",
+    "tamanho": [
+     32,
+     46
+    ],
+    "pivo": [
+     15.0,
+     25.0
+    ],
+    "pos": [
+     0,
+     0
+    ]
+   },
+   "fumaca": {
+    "arquivo": "pecas/cena/fumaca.png",
+    "tamanho": [
+     146,
+     114
+    ],
+    "pivo": [
+     80.0,
+     60.0
+    ],
+    "pos": [
+     0,
+     0
+    ]
+   }
+  },
+  "mimosa": {
+   "sombra": {
+    "arquivo": "pecas/mimosa/sombra.png",
+    "tamanho": [
+     276,
+     20
+    ],
+    "pivo": [
+     138.0,
+     10.0
+    ]
+   },
+   "rabo": {
+    "arquivo": "pecas/mimosa/rabo.png",
+    "tamanho": [
+     48,
+     123
+    ],
+    "pivo": [
+     9.0,
+     10.0
+    ]
+   },
+   "corpo": {
+    "arquivo": "pecas/mimosa/corpo.png",
+    "tamanho": [
+     254,
+     216
+    ],
+    "pivo": [
+     124.0,
+     209.0
+    ]
+   },
+   "cabeca": {
+    "arquivo": "pecas/mimosa/cabeca.png",
+    "tamanho": [
+     160,
+     204
+    ],
+    "pivo": [
+     107.0,
+     114.0
+    ]
+   },
+   "olhos_base": {
+    "arquivo": "pecas/mimosa/olhos_base.png",
+    "tamanho": [
+     77,
+     37
+    ],
+    "pivo": [
+     38.0,
+     20.0
+    ]
+   },
+   "olhos_abertos": {
+    "arquivo": "pecas/mimosa/olhos_abertos.png",
+    "tamanho": [
+     76,
+     38
+    ],
+    "pivo": [
+     38.0,
+     21.0
+    ]
+   },
+   "olhos_fechados": {
+    "arquivo": "pecas/mimosa/olhos_fechados.png",
+    "tamanho": [
+     78,
+     15
+    ],
+    "pivo": [
+     39.0,
+     4.0
+    ]
+   },
+   "pupilas": {
+    "arquivo": "pecas/mimosa/pupilas.png",
+    "tamanho": [
+     56,
+     16
+    ],
+    "pivo": [
+     28.0,
+     8.0
+    ]
+   },
+   "boca_parado": {
+    "arquivo": "pecas/mimosa/boca_parado.png",
+    "tamanho": [
+     74,
+     19
+    ],
+    "pivo": [
+     36.0,
+     11.0
+    ]
+   },
+   "boca_rumina": {
+    "arquivo": "pecas/mimosa/boca_rumina.png",
+    "tamanho": [
+     71,
+     19
+    ],
+    "pivo": [
+     38.0,
+     10.0
+    ]
+   },
+   "boca_muuu": {
+    "arquivo": "pecas/mimosa/boca_muuu.png",
+    "tamanho": [
+     46,
+     33
+    ],
+    "pivo": [
+     23.0,
+     14.0
+    ]
+   },
+   "samambaia": {
+    "arquivo": "pecas/mimosa/samambaia.png",
+    "tamanho": [
+     62,
+     65
+    ],
+    "pivo": [
+     56.0,
+     13.0
+    ]
+   }
+  },
+  "cidinha": {
+   "sombra": {
+    "arquivo": "pecas/cidinha/sombra.png",
+    "tamanho": [
+     132,
+     18
+    ],
+    "pivo": [
+     66.0,
+     9.0
+    ]
+   },
+   "cabelo_tras": {
+    "arquivo": "pecas/cidinha/cabelo_tras.png",
+    "tamanho": [
+     135,
+     164
+    ],
+    "pivo": [
+     67.0,
+     178.0
+    ]
+   },
+   "pernas": {
+    "arquivo": "pecas/cidinha/pernas.png",
+    "tamanho": [
+     82,
+     55
+    ],
+    "pivo": [
+     41.0,
+     50.0
+    ]
+   },
+   "corpo": {
+    "arquivo": "pecas/cidinha/corpo.png",
+    "tamanho": [
+     108,
+     151
+    ],
+    "pivo": [
+     54.0,
+     141.0
+    ]
+   },
+   "braco_D": {
+    "arquivo": "pecas/cidinha/braco_D.png",
+    "tamanho": [
+     93,
+     98
+    ],
+    "pivo": [
+     35.0,
+     10.0
+    ]
+   },
+   "braco_E_aceno": {
+    "arquivo": "pecas/cidinha/braco_E_aceno.png",
+    "tamanho": [
+     79,
+     79
+    ],
+    "pivo": [
+     12.0,
+     52.0
+    ]
+   },
+   "braco_E_anota": {
+    "arquivo": "pecas/cidinha/braco_E_anota.png",
+    "tamanho": [
+     64,
+     76
+    ],
+    "pivo": [
+     28.0,
+     10.0
+    ]
+   },
+   "braco_E_rosto": {
+    "arquivo": "pecas/cidinha/braco_E_rosto.png",
+    "tamanho": [
+     62,
+     69
+    ],
+    "pivo": [
+     12.0,
+     44.0
+    ]
+   },
+   "braco_E_baixo": {
+    "arquivo": "pecas/cidinha/braco_E_baixo.png",
+    "tamanho": [
+     51,
+     91
+    ],
+    "pivo": [
+     12.0,
+     10.0
+    ]
+   },
+   "cabeca": {
+    "arquivo": "pecas/cidinha/cabeca.png",
+    "tamanho": [
+     156,
+     187
+    ],
+    "pivo": [
+     67.0,
+     181.0
+    ]
+   },
+   "olhos_base": {
+    "arquivo": "pecas/cidinha/olhos_base.png",
+    "tamanho": [
+     63,
+     29
+    ],
+    "pivo": [
+     32.0,
+     15.0
+    ]
+   },
+   "olhos_tedio": {
+    "arquivo": "pecas/cidinha/olhos_tedio.png",
+    "tamanho": [
+     63,
+     29
+    ],
+    "pivo": [
+     32.0,
+     15.0
+    ]
+   },
+   "olhos_susto": {
+    "arquivo": "pecas/cidinha/olhos_susto.png",
+    "tamanho": [
+     67,
+     34
+    ],
+    "pivo": [
+     34.0,
+     18.0
+    ]
+   },
+   "olhos_alegria": {
+    "arquivo": "pecas/cidinha/olhos_alegria.png",
+    "tamanho": [
+     63,
+     29
+    ],
+    "pivo": [
+     32.0,
+     15.0
+    ]
+   },
+   "pupilas": {
+    "arquivo": "pecas/cidinha/pupilas.png",
+    "tamanho": [
+     44,
+     16
+    ],
+    "pivo": [
+     22.0,
+     8.0
+    ]
+   },
+   "oculos": {
+    "arquivo": "pecas/cidinha/oculos.png",
+    "tamanho": [
+     105,
+     87
+    ],
+    "pivo": [
+     52.0,
+     24.0
+    ]
+   },
+   "boca_parado": {
+    "arquivo": "pecas/cidinha/boca_parado.png",
+    "tamanho": [
+     37,
+     18
+    ],
+    "pivo": [
+     19.0,
+     9.0
+    ]
+   },
+   "boca_reta": {
+    "arquivo": "pecas/cidinha/boca_reta.png",
+    "tamanho": [
+     30,
+     10
+    ],
+    "pivo": [
+     15.0,
+     5.0
+    ]
+   },
+   "boca_alegria": {
+    "arquivo": "pecas/cidinha/boca_alegria.png",
+    "tamanho": [
+     45,
+     25
+    ],
+    "pivo": [
+     23.0,
+     12.0
+    ]
+   },
+   "boca_o": {
+    "arquivo": "pecas/cidinha/boca_o.png",
+    "tamanho": [
+     22,
+     23
+    ],
+    "pivo": [
+     11.0,
+     10.0
+    ]
+   }
+  },
+  "seu-geraldao": {
+   "pernas": {
+    "arquivo": "pecas/seu-geraldao/pernas.png",
+    "tamanho": [
+     122,
+     49
+    ],
+    "pivo": [
+     61.0,
+     45.0
+    ]
+   },
+   "corpo": {
+    "arquivo": "pecas/seu-geraldao/corpo.png",
+    "tamanho": [
+     208,
+     148
+    ],
+    "pivo": [
+     104.0,
+     137.0
+    ]
+   },
+   "braco_D": {
+    "arquivo": "pecas/seu-geraldao/braco_D.png",
+    "tamanho": [
+     86,
+     104
+    ],
+    "pivo": [
+     47.0,
+     17.0
+    ]
+   },
+   "braco_E_dedo": {
+    "arquivo": "pecas/seu-geraldao/braco_E_dedo.png",
+    "tamanho": [
+     74,
+     147
+    ],
+    "pivo": [
+     20.0,
+     123.0
+    ]
+   },
+   "braco_E_baixo": {
+    "arquivo": "pecas/seu-geraldao/braco_E_baixo.png",
+    "tamanho": [
+     86,
+     104
+    ],
+    "pivo": [
+     39.0,
+     17.0
+    ]
+   },
+   "braco_E_mouse": {
+    "arquivo": "pecas/seu-geraldao/braco_E_mouse.png",
+    "tamanho": [
+     152,
+     127
+    ],
+    "pivo": [
+     126.0,
+     17.0
+    ]
+   },
+   "cabeca": {
+    "arquivo": "pecas/seu-geraldao/cabeca.png",
+    "tamanho": [
+     131,
+     141
+    ],
+    "pivo": [
+     65.0,
+     133.0
+    ]
+   },
+   "boca_manda": {
+    "arquivo": "pecas/seu-geraldao/boca_manda.png",
+    "tamanho": [
+     43,
+     24
+    ],
+    "pivo": [
+     22.0,
+     10.0
+    ]
+   },
+   "boca_tremida": {
+    "arquivo": "pecas/seu-geraldao/boca_tremida.png",
+    "tamanho": [
+     44,
+     13
+    ],
+    "pivo": [
+     23.0,
+     3.0
+    ]
+   },
+   "boca_alegria": {
+    "arquivo": "pecas/seu-geraldao/boca_alegria.png",
+    "tamanho": [
+     56,
+     25
+    ],
+    "pivo": [
+     28.0,
+     10.0
+    ]
+   },
+   "boca_o": {
+    "arquivo": "pecas/seu-geraldao/boca_o.png",
+    "tamanho": [
+     30,
+     28
+    ],
+    "pivo": [
+     15.0,
+     10.0
+    ]
+   },
+   "olhos_base": {
+    "arquivo": "pecas/seu-geraldao/olhos_base.png",
+    "tamanho": [
+     66,
+     36
+    ],
+    "pivo": [
+     34.0,
+     18.0
+    ]
+   },
+   "olhos_susto": {
+    "arquivo": "pecas/seu-geraldao/olhos_susto.png",
+    "tamanho": [
+     74,
+     43
+    ],
+    "pivo": [
+     38.0,
+     23.0
+    ]
+   },
+   "olhos_alegria": {
+    "arquivo": "pecas/seu-geraldao/olhos_alegria.png",
+    "tamanho": [
+     69,
+     20
+    ],
+    "pivo": [
+     35.0,
+     9.0
+    ]
+   },
+   "pupilas": {
+    "arquivo": "pecas/seu-geraldao/pupilas.png",
+    "tamanho": [
+     44,
+     14
+    ],
+    "pivo": [
+     23.0,
+     7.0
+    ]
+   },
+   "sobrancelhas_bravo": {
+    "arquivo": "pecas/seu-geraldao/sobrancelhas_bravo.png",
+    "tamanho": [
+     75,
+     21
+    ],
+    "pivo": [
+     37.0,
+     11.0
+    ]
+   },
+   "sobrancelhas_medo": {
+    "arquivo": "pecas/seu-geraldao/sobrancelhas_medo.png",
+    "tamanho": [
+     80,
+     26
+    ],
+    "pivo": [
+     40.0,
+     19.0
+    ]
+   },
+   "bigode": {
+    "arquivo": "pecas/seu-geraldao/bigode.png",
+    "tamanho": [
+     113,
+     54
+    ],
+    "pivo": [
+     56.0,
+     39.0
+    ]
+   }
+  },
+  "toezim": {
+   "sombra": {
+    "arquivo": "pecas/toezim/sombra.png",
+    "tamanho": [
+     164,
+     18
+    ],
+    "pivo": [
+     82.0,
+     9.0
+    ]
+   },
+   "pernas": {
+    "arquivo": "pecas/toezim/pernas.png",
+    "tamanho": [
+     135,
+     109
+    ],
+    "pivo": [
+     65.0,
+     105.0
+    ]
+   },
+   "corpo": {
+    "arquivo": "pecas/toezim/corpo.png",
+    "tamanho": [
+     81,
+     171
+    ],
+    "pivo": [
+     40.0,
+     159.0
+    ]
+   },
+   "braco_D": {
+    "arquivo": "pecas/toezim/braco_D.png",
+    "tamanho": [
+     87,
+     121
+    ],
+    "pivo": [
+     53.0,
+     11.0
+    ]
+   },
+   "cabeca": {
+    "arquivo": "pecas/toezim/cabeca.png",
+    "tamanho": [
+     142,
+     106
+    ],
+    "pivo": [
+     71.0,
+     99.0
+    ]
+   },
+   "olhos_base": {
+    "arquivo": "pecas/toezim/olhos_base.png",
+    "tamanho": [
+     67,
+     40
+    ],
+    "pivo": [
+     34.0,
+     20.0
+    ]
+   },
+   "olhos_susto": {
+    "arquivo": "pecas/toezim/olhos_susto.png",
+    "tamanho": [
+     81,
+     48
+    ],
+    "pivo": [
+     40.0,
+     24.0
+    ]
+   },
+   "olhos_tedio": {
+    "arquivo": "pecas/toezim/olhos_tedio.png",
+    "tamanho": [
+     67,
+     40
+    ],
+    "pivo": [
+     34.0,
+     20.0
+    ]
+   },
+   "olhos_alegria": {
+    "arquivo": "pecas/toezim/olhos_alegria.png",
+    "tamanho": [
+     68,
+     22
+    ],
+    "pivo": [
+     34.0,
+     11.0
+    ]
+   },
+   "pupilas": {
+    "arquivo": "pecas/toezim/pupilas.png",
+    "tamanho": [
+     44,
+     17
+    ],
+    "pivo": [
+     21.0,
+     9.0
+    ]
+   },
+   "nariz": {
+    "arquivo": "pecas/toezim/nariz.png",
+    "tamanho": [
+     23,
+     32
+    ],
+    "pivo": [
+     10.0,
+     14.0
+    ]
+   },
+   "boca_alegria": {
+    "arquivo": "pecas/toezim/boca_alegria.png",
+    "tamanho": [
+     53,
+     34
+    ],
+    "pivo": [
+     27.0,
+     17.0
+    ]
+   },
+   "boca_parado": {
+    "arquivo": "pecas/toezim/boca_parado.png",
+    "tamanho": [
+     54,
+     28
+    ],
+    "pivo": [
+     27.0,
+     13.0
+    ]
+   },
+   "boca_reta": {
+    "arquivo": "pecas/toezim/boca_reta.png",
+    "tamanho": [
+     48,
+     23
+    ],
+    "pivo": [
+     24.0,
+     7.0
+    ]
+   },
+   "boca_o": {
+    "arquivo": "pecas/toezim/boca_o.png",
+    "tamanho": [
+     34,
+     40
+    ],
+    "pivo": [
+     17.0,
+     18.0
+    ]
+   },
+   "boca_medo": {
+    "arquivo": "pecas/toezim/boca_medo.png",
+    "tamanho": [
+     60,
+     32
+    ],
+    "pivo": [
+     30.0,
+     15.0
+    ]
+   },
+   "cabelo": {
+    "arquivo": "pecas/toezim/cabelo.png",
+    "tamanho": [
+     94,
+     71
+    ],
+    "pivo": [
+     48.0,
+     60.0
+    ]
+   },
+   "bone": {
+    "arquivo": "pecas/toezim/bone.png",
+    "tamanho": [
+     152,
+     86
+    ],
+    "pivo": [
+     50.0,
+     66.0
+    ]
+   },
+   "braco_dedo": {
+    "arquivo": "pecas/toezim/braco_dedo.png",
+    "tamanho": [
+     75,
+     127
+    ],
+    "pivo": [
+     9.0,
+     86.0
+    ]
+   },
+   "braco_baixo": {
+    "arquivo": "pecas/toezim/braco_baixo.png",
+    "tamanho": [
+     40,
+     110
+    ],
+    "pivo": [
+     9.0,
+     11.0
+    ]
+   },
+   "braco_meio": {
+    "arquivo": "pecas/toezim/braco_meio.png",
+    "tamanho": [
+     80,
+     98
+    ],
+    "pivo": [
+     9.0,
+     68.0
+    ]
+   },
+   "braco_alto": {
+    "arquivo": "pecas/toezim/braco_alto.png",
+    "tamanho": [
+     74,
+     164
+    ],
+    "pivo": [
+     8.0,
+     144.0
+    ]
+   },
+   "braco_peito": {
+    "arquivo": "pecas/toezim/braco_peito.png",
+    "tamanho": [
+     65,
+     75
+    ],
+    "pivo": [
+     30.0,
+     11.0
+    ]
+   },
+   "caneca_pro": {
+    "arquivo": "pecas/toezim/caneca_pro.png",
+    "tamanho": [
+     76,
+     88
+    ],
+    "pivo": [
+     28.0,
+     27.0
+    ]
+   },
+   "brilho": {
+    "arquivo": "pecas/toezim/brilho.png",
+    "tamanho": [
+     81,
+     25
+    ],
+    "pivo": [
+     34.0,
+     15.0
+    ]
+   }
+  },
+  "minino": {
+   "sombra": {
+    "arquivo": "pecas/minino/sombra.png",
+    "tamanho": [
+     136,
+     18
+    ],
+    "pivo": [
+     68.0,
+     9.0
+    ]
+   },
+   "pernas": {
+    "arquivo": "pecas/minino/pernas.png",
+    "tamanho": [
+     114,
+     59
+    ],
+    "pivo": [
+     56.0,
+     53.0
+    ]
+   },
+   "corpo": {
+    "arquivo": "pecas/minino/corpo.png",
+    "tamanho": [
+     94,
+     131
+    ],
+    "pivo": [
+     47.0,
+     109.0
+    ]
+   },
+   "cracha": {
+    "arquivo": "pecas/minino/cracha.png",
+    "tamanho": [
+     80,
+     88
+    ],
+    "pivo": [
+     40.0,
+     6.0
+    ]
+   },
+   "fogo": {
+    "arquivo": "pecas/minino/fogo.png",
+    "tamanho": [
+     80,
+     79
+    ],
+    "pivo": [
+     40.0,
+     73.0
+    ]
+   },
+   "cabeca": {
+    "arquivo": "pecas/minino/cabeca.png",
+    "tamanho": [
+     168,
+     134
+    ],
+    "pivo": [
+     84.0,
+     131.0
+    ]
+   },
+   "olhos_base": {
+    "arquivo": "pecas/minino/olhos_base.png",
+    "tamanho": [
+     94,
+     49
+    ],
+    "pivo": [
+     47.0,
+     25.0
+    ]
+   },
+   "olhos_susto": {
+    "arquivo": "pecas/minino/olhos_susto.png",
+    "tamanho": [
+     106,
+     59
+    ],
+    "pivo": [
+     53.0,
+     32.0
+    ]
+   },
+   "olhos_tedio": {
+    "arquivo": "pecas/minino/olhos_tedio.png",
+    "tamanho": [
+     94,
+     49
+    ],
+    "pivo": [
+     47.0,
+     25.0
+    ]
+   },
+   "olhos_alegria": {
+    "arquivo": "pecas/minino/olhos_alegria.png",
+    "tamanho": [
+     94,
+     25
+    ],
+    "pivo": [
+     47.0,
+     13.0
+    ]
+   },
+   "olhos_dormindo": {
+    "arquivo": "pecas/minino/olhos_dormindo.png",
+    "tamanho": [
+     94,
+     18
+    ],
+    "pivo": [
+     47.0,
+     5.0
+    ]
+   },
+   "pupilas": {
+    "arquivo": "pecas/minino/pupilas.png",
+    "tamanho": [
+     72,
+     26
+    ],
+    "pivo": [
+     36.0,
+     13.0
+    ]
+   },
+   "boca_medo": {
+    "arquivo": "pecas/minino/boca_medo.png",
+    "tamanho": [
+     35,
+     12
+    ],
+    "pivo": [
+     17.0,
+     7.0
+    ]
+   },
+   "boca_parado": {
+    "arquivo": "pecas/minino/boca_parado.png",
+    "tamanho": [
+     33,
+     13
+    ],
+    "pivo": [
+     16.0,
+     7.0
+    ]
+   },
+   "boca_reta": {
+    "arquivo": "pecas/minino/boca_reta.png",
+    "tamanho": [
+     31,
+     8
+    ],
+    "pivo": [
+     15.0,
+     3.0
+    ]
+   },
+   "boca_alegria": {
+    "arquivo": "pecas/minino/boca_alegria.png",
+    "tamanho": [
+     48,
+     25
+    ],
+    "pivo": [
+     24.0,
+     11.0
+    ]
+   },
+   "boca_o": {
+    "arquivo": "pecas/minino/boca_o.png",
+    "tamanho": [
+     26,
+     30
+    ],
+    "pivo": [
+     13.0,
+     13.0
+    ]
+   },
+   "boca_grito": {
+    "arquivo": "pecas/minino/boca_grito.png",
+    "tamanho": [
+     54,
+     29
+    ],
+    "pivo": [
+     27.0,
+     14.0
+    ]
+   },
+   "boca_dormindo": {
+    "arquivo": "pecas/minino/boca_dormindo.png",
+    "tamanho": [
+     18,
+     19
+    ],
+    "pivo": [
+     9.0,
+     9.0
+    ]
+   },
+   "braco_D_baixo": {
+    "arquivo": "pecas/minino/braco_D_baixo.png",
+    "tamanho": [
+     63,
+     94
+    ],
+    "pivo": [
+     49.0,
+     13.0
+    ]
+   },
+   "braco_D_alto": {
+    "arquivo": "pecas/minino/braco_D_alto.png",
+    "tamanho": [
+     97,
+     139
+    ],
+    "pivo": [
+     83.0,
+     120.0
+    ]
+   },
+   "braco_E_dedo": {
+    "arquivo": "pecas/minino/braco_E_dedo.png",
+    "tamanho": [
+     82,
+     84
+    ],
+    "pivo": [
+     14.0,
+     54.0
+    ]
+   },
+   "braco_E_baixo": {
+    "arquivo": "pecas/minino/braco_E_baixo.png",
+    "tamanho": [
+     63,
+     94
+    ],
+    "pivo": [
+     14.0,
+     13.0
+    ]
+   },
+   "braco_E_alto": {
+    "arquivo": "pecas/minino/braco_E_alto.png",
+    "tamanho": [
+     97,
+     139
+    ],
+    "pivo": [
+     14.0,
+     120.0
+    ]
+   }
+  },
+  "cadeira-7": {
+   "base": {
+    "arquivo": "pecas/cadeira-7/base.png",
+    "tamanho": [
+     160,
+     98
+    ],
+    "pivo": [
+     80.0,
+     87.0
+    ]
+   },
+   "frente": {
+    "arquivo": "pecas/cadeira-7/frente.png",
+    "tamanho": [
+     126,
+     175
+    ],
+    "pivo": [
+     63.0,
+     164.0
+    ]
+   },
+   "costas": {
+    "arquivo": "pecas/cadeira-7/costas.png",
+    "tamanho": [
+     124,
+     174
+    ],
+    "pivo": [
+     62.0,
+     163.0
+    ]
+   },
+   "olhos_base": {
+    "arquivo": "pecas/cadeira-7/olhos_base.png",
+    "tamanho": [
+     104,
+     47
+    ],
+    "pivo": [
+     52.0,
+     25.0
+    ]
+   },
+   "pupilas": {
+    "arquivo": "pecas/cadeira-7/pupilas.png",
+    "tamanho": [
+     56,
+     14
+    ],
+    "pivo": [
+     28.0,
+     7.0
+    ]
+   },
+   "boca_rancor": {
+    "arquivo": "pecas/cadeira-7/boca_rancor.png",
+    "tamanho": [
+     67,
+     24
+    ],
+    "pivo": [
+     33.0,
+     17.0
+    ]
+   },
+   "boca_alegria": {
+    "arquivo": "pecas/cadeira-7/boca_alegria.png",
+    "tamanho": [
+     80,
+     30
+    ],
+    "pivo": [
+     40.0,
+     15.0
+    ]
+   },
+   "assento": {
+    "arquivo": "pecas/cadeira-7/assento.png",
+    "tamanho": [
+     144,
+     46
+    ],
+    "pivo": [
+     72.0,
+     40.0
+    ]
+   },
+   "bracos": {
+    "arquivo": "pecas/cadeira-7/bracos.png",
+    "tamanho": [
+     194,
+     78
+    ],
+    "pivo": [
+     97.0,
+     48.0
+    ]
+   }
+  },
+  "seu-tiao": {
+   "cadeira": {
+    "arquivo": "pecas/seu-tiao/cadeira.png",
+    "tamanho": [
+     159,
+     73
+    ],
+    "pivo": [
+     79.0,
+     69.0
+    ]
+   },
+   "corpo": {
+    "arquivo": "pecas/seu-tiao/corpo.png",
+    "tamanho": [
+     218,
+     130
+    ],
+    "pivo": [
+     92.0,
+     94.0
+    ]
+   },
+   "cabeca": {
+    "arquivo": "pecas/seu-tiao/cabeca.png",
+    "tamanho": [
+     165,
+     170
+    ],
+    "pivo": [
+     83.0,
+     147.0
+    ]
+   },
+   "olhos_base": {
+    "arquivo": "pecas/seu-tiao/olhos_base.png",
+    "tamanho": [
+     95,
+     32
+    ],
+    "pivo": [
+     48.0,
+     17.0
+    ]
+   },
+   "olhos_abertos": {
+    "arquivo": "pecas/seu-tiao/olhos_abertos.png",
+    "tamanho": [
+     93,
+     34
+    ],
+    "pivo": [
+     47.0,
+     19.0
+    ]
+   },
+   "olhos_fechados": {
+    "arquivo": "pecas/seu-tiao/olhos_fechados.png",
+    "tamanho": [
+     94,
+     15
+    ],
+    "pivo": [
+     47.0,
+     3.0
+    ]
+   },
+   "pupilas": {
+    "arquivo": "pecas/seu-tiao/pupilas.png",
+    "tamanho": [
+     61,
+     14
+    ],
+    "pivo": [
+     31.0,
+     7.0
+    ]
+   },
+   "sobrancelhas": {
+    "arquivo": "pecas/seu-tiao/sobrancelhas.png",
+    "tamanho": [
+     103,
+     22
+    ],
+    "pivo": [
+     52.0,
+     12.0
+    ]
+   },
+   "nariz": {
+    "arquivo": "pecas/seu-tiao/nariz.png",
+    "tamanho": [
+     40,
+     42
+    ],
+    "pivo": [
+     20.0,
+     20.0
+    ]
+   },
+   "boca_parado": {
+    "arquivo": "pecas/seu-tiao/boca_parado.png",
+    "tamanho": [
+     103,
+     34
+    ],
+    "pivo": [
+     31.0,
+     26.0
+    ]
+   },
+   "boca_alegria": {
+    "arquivo": "pecas/seu-tiao/boca_alegria.png",
+    "tamanho": [
+     111,
+     37
+    ],
+    "pivo": [
+     39.0,
+     26.0
+    ]
+   },
+   "boca_gole": {
+    "arquivo": "pecas/seu-tiao/boca_gole.png",
+    "tamanho": [
+     40,
+     11
+    ],
+    "pivo": [
+     21.0,
+     1.0
+    ]
+   },
+   "mesa": {
+    "arquivo": "pecas/seu-tiao/mesa.png",
+    "tamanho": [
+     320,
+     85
+    ],
+    "pivo": [
+     160.0,
+     81.0
+    ]
+   },
+   "plaquinha_3": {
+    "arquivo": "pecas/seu-tiao/plaquinha_3.png",
+    "tamanho": [
+     80,
+     54
+    ],
+    "pivo": [
+     39.0,
+     50.0
+    ]
+   },
+   "plaquinha_2": {
+    "arquivo": "pecas/seu-tiao/plaquinha_2.png",
+    "tamanho": [
+     80,
+     54
+    ],
+    "pivo": [
+     39.0,
+     50.0
+    ]
+   },
+   "plaquinha_1": {
+    "arquivo": "pecas/seu-tiao/plaquinha_1.png",
+    "tamanho": [
+     80,
+     54
+    ],
+    "pivo": [
+     39.0,
+     50.0
+    ]
+   },
+   "plaquinha_0": {
+    "arquivo": "pecas/seu-tiao/plaquinha_0.png",
+    "tamanho": [
+     80,
+     54
+    ],
+    "pivo": [
+     39.0,
+     50.0
+    ]
+   },
+   "bolo": {
+    "arquivo": "pecas/seu-tiao/bolo.png",
+    "tamanho": [
+     106,
+     89
+    ],
+    "pivo": [
+     53.0,
+     80.0
+    ]
+   },
+   "braco_D_caneca": {
+    "arquivo": "pecas/seu-tiao/braco_D_caneca.png",
+    "tamanho": [
+     108,
+     134
+    ],
+    "pivo": [
+     87.0,
+     82.0
+    ]
+   },
+   "braco_D_gole": {
+    "arquivo": "pecas/seu-tiao/braco_D_gole.png",
+    "tamanho": [
+     154,
+     105
+    ],
+    "pivo": [
+     53.0,
+     76.0
+    ]
+   }
+  }
+ },
+ "elenco": {
+  "mimosa": {
+   "posicao": [
+    652,
+    466
+   ],
+   "ordem": [
+    {
+     "lugar": "sombra",
+     "pai": null,
+     "pos": [
+      0.0,
+      3.2
+     ],
+     "opcoes": [
+      "sombra"
+     ],
+     "inicial": "sombra"
+    },
+    {
+     "lugar": "rabo",
+     "pai": "corpo",
+     "pos": [
+      120.8,
+      -176.0
+     ],
+     "opcoes": [
+      "rabo"
+     ],
+     "inicial": "rabo"
+    },
+    {
+     "lugar": "corpo",
+     "pai": null,
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "opcoes": [
+      "corpo"
+     ],
+     "inicial": "corpo"
+    },
+    {
+     "lugar": "cabeca",
+     "pai": "corpo",
+     "pos": [
+      -96.0,
+      -160.0
+     ],
+     "opcoes": [
+      "cabeca"
+     ],
+     "inicial": "cabeca"
+    },
+    {
+     "lugar": "olhos",
+     "pai": "cabeca",
+     "pos": [
+      -26.4,
+      -41.6
+     ],
+     "opcoes": [
+      "olhos_base",
+      "olhos_abertos",
+      "olhos_fechados"
+     ],
+     "inicial": "olhos_base"
+    },
+    {
+     "lugar": "pupilas",
+     "pai": "cabeca",
+     "pos": [
+      -26.4,
+      -36.8
+     ],
+     "opcoes": [
+      "pupilas"
+     ],
+     "inicial": "pupilas"
+    },
+    {
+     "lugar": "boca",
+     "pai": "cabeca",
+     "pos": [
+      -28.0,
+      31.2
+     ],
+     "opcoes": [
+      "boca_parado",
+      "boca_rumina",
+      "boca_muuu"
+     ],
+     "inicial": "boca_parado"
+    },
+    {
+     "lugar": "samambaia",
+     "pai": "cabeca",
+     "pos": [
+      -49.6,
+      32.0
+     ],
+     "opcoes": [
+      "samambaia"
+     ],
+     "inicial": "samambaia"
+    }
+   ]
+  },
+  "cidinha": {
+   "posicao": [
+    896,
+    488
+   ],
+   "ordem": [
+    {
+     "lugar": "sombra",
+     "pai": null,
+     "pos": [
+      0.0,
+      3.2
+     ],
+     "opcoes": [
+      "sombra"
+     ],
+     "inicial": "sombra"
+    },
+    {
+     "lugar": "cabelo_tras",
+     "pai": "cabeca",
+     "pos": [
+      0.0,
+      -2.4
+     ],
+     "opcoes": [
+      "cabelo_tras"
+     ],
+     "inicial": "cabelo_tras"
+    },
+    {
+     "lugar": "pernas",
+     "pai": null,
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "opcoes": [
+      "pernas"
+     ],
+     "inicial": "pernas"
+    },
+    {
+     "lugar": "corpo",
+     "pai": null,
+     "pos": [
+      0.0,
+      -40.0
+     ],
+     "opcoes": [
+      "corpo"
+     ],
+     "inicial": "corpo"
+    },
+    {
+     "lugar": "braco_D",
+     "pai": "corpo",
+     "pos": [
+      -24.8,
+      -104.0
+     ],
+     "opcoes": [
+      "braco_D"
+     ],
+     "inicial": "braco_D"
+    },
+    {
+     "lugar": "braco_E",
+     "pai": "corpo",
+     "pos": [
+      24.8,
+      -104.0
+     ],
+     "opcoes": [
+      "braco_E_aceno",
+      "braco_E_anota",
+      "braco_E_rosto",
+      "braco_E_baixo"
+     ],
+     "inicial": "braco_E_anota"
+    },
+    {
+     "lugar": "cabeca",
+     "pai": "corpo",
+     "pos": [
+      -0.8,
+      -125.6
+     ],
+     "opcoes": [
+      "cabeca"
+     ],
+     "inicial": "cabeca"
+    },
+    {
+     "lugar": "olhos",
+     "pai": "cabeca",
+     "pos": [
+      -0.8,
+      -43.2
+     ],
+     "opcoes": [
+      "olhos_base",
+      "olhos_tedio",
+      "olhos_susto",
+      "olhos_alegria"
+     ],
+     "inicial": "olhos_base"
+    },
+    {
+     "lugar": "pupilas",
+     "pai": "cabeca",
+     "pos": [
+      -0.8,
+      -40.4
+     ],
+     "opcoes": [
+      "pupilas"
+     ],
+     "inicial": "pupilas"
+    },
+    {
+     "lugar": "oculos",
+     "pai": "cabeca",
+     "pos": [
+      -0.8,
+      -46.4
+     ],
+     "opcoes": [
+      "oculos"
+     ],
+     "inicial": "oculos"
+    },
+    {
+     "lugar": "boca",
+     "pai": "cabeca",
+     "pos": [
+      0.0,
+      -16.8
+     ],
+     "opcoes": [
+      "boca_parado",
+      "boca_reta",
+      "boca_alegria",
+      "boca_o"
+     ],
+     "inicial": "boca_parado"
+    }
+   ]
+  },
+  "seu-geraldao": {
+   "posicao": [
+    1128,
+    466
+   ],
+   "ordem": [
+    {
+     "lugar": "pernas",
+     "pai": null,
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "opcoes": [
+      "pernas"
+     ],
+     "inicial": "pernas"
+    },
+    {
+     "lugar": "corpo",
+     "pai": null,
+     "pos": [
+      0.0,
+      -25.2
+     ],
+     "opcoes": [
+      "corpo"
+     ],
+     "inicial": "corpo"
+    },
+    {
+     "lugar": "braco_D",
+     "pai": "corpo",
+     "pos": [
+      -74.9,
+      -102.2
+     ],
+     "opcoes": [
+      "braco_D"
+     ],
+     "inicial": "braco_D"
+    },
+    {
+     "lugar": "braco_E",
+     "pai": "corpo",
+     "pos": [
+      75.6,
+      -102.2
+     ],
+     "opcoes": [
+      "braco_E_dedo",
+      "braco_E_baixo",
+      "braco_E_mouse"
+     ],
+     "inicial": "braco_E_dedo"
+    },
+    {
+     "lugar": "cabeca",
+     "pai": "corpo",
+     "pos": [
+      0.7,
+      -122.4
+     ],
+     "opcoes": [
+      "cabeca"
+     ],
+     "inicial": "cabeca"
+    },
+    {
+     "lugar": "boca",
+     "pai": "cabeca",
+     "pos": [
+      0.7,
+      -14.4
+     ],
+     "opcoes": [
+      "boca_manda",
+      "boca_tremida",
+      "boca_alegria",
+      "boca_o"
+     ],
+     "inicial": "boca_manda"
+    },
+    {
+     "lugar": "olhos",
+     "pai": "cabeca",
+     "pos": [
+      -0.7,
+      -64.8
+     ],
+     "opcoes": [
+      "olhos_base",
+      "olhos_susto",
+      "olhos_alegria"
+     ],
+     "inicial": "olhos_base"
+    },
+    {
+     "lugar": "pupilas",
+     "pai": "cabeca",
+     "pos": [
+      -0.7,
+      -61.2
+     ],
+     "opcoes": [
+      "pupilas"
+     ],
+     "inicial": "pupilas"
+    },
+    {
+     "lugar": "sobrancelhas",
+     "pai": "cabeca",
+     "pos": [
+      -0.7,
+      -79.2
+     ],
+     "opcoes": [
+      "sobrancelhas_bravo",
+      "sobrancelhas_medo"
+     ],
+     "inicial": "sobrancelhas_bravo"
+    },
+    {
+     "lugar": "bigode",
+     "pai": "cabeca",
+     "pos": [
+      -0.4,
+      -25.2
+     ],
+     "opcoes": [
+      "bigode"
+     ],
+     "inicial": "bigode"
+    }
+   ]
+  },
+  "toezim": {
+   "posicao": [
+    424,
+    508
+   ],
+   "ordem": [
+    {
+     "lugar": "sombra",
+     "pai": null,
+     "pos": [
+      0.9,
+      2.6
+     ],
+     "opcoes": [
+      "sombra"
+     ],
+     "inicial": "sombra"
+    },
+    {
+     "lugar": "pernas",
+     "pai": null,
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "opcoes": [
+      "pernas"
+     ],
+     "inicial": "pernas"
+    },
+    {
+     "lugar": "corpo",
+     "pai": null,
+     "pos": [
+      0.0,
+      -88.0
+     ],
+     "opcoes": [
+      "corpo"
+     ],
+     "inicial": "corpo"
+    },
+    {
+     "lugar": "braco_D",
+     "pai": "corpo",
+     "pos": [
+      -25.5,
+      -88.0
+     ],
+     "opcoes": [
+      "braco_D"
+     ],
+     "inicial": "braco_D"
+    },
+    {
+     "lugar": "cabeca",
+     "pai": "corpo",
+     "pos": [
+      1.8,
+      -136.4
+     ],
+     "opcoes": [
+      "cabeca"
+     ],
+     "inicial": "cabeca"
+    },
+    {
+     "lugar": "olhos",
+     "pai": "cabeca",
+     "pos": [
+      0.9,
+      -69.5
+     ],
+     "opcoes": [
+      "olhos_base",
+      "olhos_susto",
+      "olhos_tedio",
+      "olhos_alegria"
+     ],
+     "inicial": "olhos_base"
+    },
+    {
+     "lugar": "pupilas",
+     "pai": "cabeca",
+     "pos": [
+      0.9,
+      -68.6
+     ],
+     "opcoes": [
+      "pupilas"
+     ],
+     "inicial": "pupilas"
+    },
+    {
+     "lugar": "nariz",
+     "pai": "cabeca",
+     "pos": [
+      0.9,
+      -52.8
+     ],
+     "opcoes": [
+      "nariz"
+     ],
+     "inicial": "nariz"
+    },
+    {
+     "lugar": "boca",
+     "pai": "cabeca",
+     "pos": [
+      0.9,
+      -17.6
+     ],
+     "opcoes": [
+      "boca_alegria",
+      "boca_parado",
+      "boca_reta",
+      "boca_o",
+      "boca_medo"
+     ],
+     "inicial": "boca_parado"
+    },
+    {
+     "lugar": "cabelo",
+     "pai": "cabeca",
+     "pos": [
+      0.0,
+      -92.4
+     ],
+     "opcoes": [
+      "cabelo"
+     ],
+     "inicial": "cabelo"
+    },
+    {
+     "lugar": "bone",
+     "pai": "cabeca",
+     "pos": [
+      0.0,
+      -92.4
+     ],
+     "opcoes": [
+      "bone"
+     ],
+     "inicial": "bone"
+    },
+    {
+     "lugar": "braco_E",
+     "pai": "corpo",
+     "pos": [
+      29.0,
+      -88.0
+     ],
+     "opcoes": [
+      "braco_dedo",
+      "braco_baixo",
+      "braco_meio",
+      "braco_alto",
+      "braco_peito"
+     ],
+     "inicial": "braco_baixo"
+    },
+    {
+     "lugar": "caneca_pro",
+     "pai": "braco_E",
+     "pos": [
+      59.8,
+      -44.0
+     ],
+     "opcoes": [
+      "caneca_pro"
+     ],
+     "inicial": null
+    },
+    {
+     "lugar": "brilho",
+     "pai": "caneca_pro",
+     "pos": [
+      0.0,
+      -26.4
+     ],
+     "opcoes": [
+      "brilho"
+     ],
+     "inicial": null
+    }
+   ]
+  },
+  "minino": {
+   "posicao": [
+    752,
+    524
+   ],
+   "ordem": [
+    {
+     "lugar": "sombra",
+     "pai": null,
+     "pos": [
+      0.0,
+      3.5
+     ],
+     "opcoes": [
+      "sombra"
+     ],
+     "inicial": "sombra"
+    },
+    {
+     "lugar": "pernas",
+     "pai": null,
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "opcoes": [
+      "pernas"
+     ],
+     "inicial": "pernas"
+    },
+    {
+     "lugar": "corpo",
+     "pai": null,
+     "pos": [
+      0.0,
+      -39.6
+     ],
+     "opcoes": [
+      "corpo"
+     ],
+     "inicial": "corpo"
+    },
+    {
+     "lugar": "cracha",
+     "pai": "corpo",
+     "pos": [
+      0.0,
+      -83.6
+     ],
+     "opcoes": [
+      "cracha"
+     ],
+     "inicial": "cracha"
+    },
+    {
+     "lugar": "fogo",
+     "pai": "cabeca",
+     "pos": [
+      1.8,
+      -112.2
+     ],
+     "opcoes": [
+      "fogo"
+     ],
+     "inicial": "fogo"
+    },
+    {
+     "lugar": "cabeca",
+     "pai": "corpo",
+     "pos": [
+      0.0,
+      -88.0
+     ],
+     "opcoes": [
+      "cabeca"
+     ],
+     "inicial": "cabeca"
+    },
+    {
+     "lugar": "olhos",
+     "pai": "cabeca",
+     "pos": [
+      0.4,
+      -51.0
+     ],
+     "opcoes": [
+      "olhos_base",
+      "olhos_susto",
+      "olhos_tedio",
+      "olhos_alegria",
+      "olhos_dormindo"
+     ],
+     "inicial": "olhos_base"
+    },
+    {
+     "lugar": "pupilas",
+     "pai": "cabeca",
+     "pos": [
+      0.4,
+      -49.3
+     ],
+     "opcoes": [
+      "pupilas"
+     ],
+     "inicial": "pupilas"
+    },
+    {
+     "lugar": "boca",
+     "pai": "cabeca",
+     "pos": [
+      0.0,
+      -19.4
+     ],
+     "opcoes": [
+      "boca_medo",
+      "boca_parado",
+      "boca_reta",
+      "boca_alegria",
+      "boca_o",
+      "boca_grito",
+      "boca_dormindo"
+     ],
+     "inicial": "boca_parado"
+    },
+    {
+     "lugar": "braco_D",
+     "pai": "corpo",
+     "pos": [
+      -27.3,
+      -70.4
+     ],
+     "opcoes": [
+      "braco_D_baixo",
+      "braco_D_alto"
+     ],
+     "inicial": "braco_D_baixo"
+    },
+    {
+     "lugar": "braco_E",
+     "pai": "corpo",
+     "pos": [
+      28.2,
+      -70.4
+     ],
+     "opcoes": [
+      "braco_E_dedo",
+      "braco_E_baixo",
+      "braco_E_alto"
+     ],
+     "inicial": "braco_E_baixo"
+    }
+   ]
+  },
+  "cadeira-7": {
+   "posicao": [
+    1016,
+    524
+   ],
+   "ordem": [
+    {
+     "lugar": "base",
+     "pai": null,
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "opcoes": [
+      "base"
+     ],
+     "inicial": "base"
+    },
+    {
+     "lugar": "encosto",
+     "pai": null,
+     "pos": [
+      0.0,
+      -110.2
+     ],
+     "opcoes": [
+      "frente",
+      "costas"
+     ],
+     "inicial": "costas"
+    },
+    {
+     "lugar": "olhos",
+     "pai": "encosto",
+     "pos": [
+      0.0,
+      -86.4
+     ],
+     "opcoes": [
+      "olhos_base"
+     ],
+     "inicial": null
+    },
+    {
+     "lugar": "pupilas",
+     "pai": "encosto",
+     "pos": [
+      0.0,
+      -79.9
+     ],
+     "opcoes": [
+      "pupilas"
+     ],
+     "inicial": null
+    },
+    {
+     "lugar": "boca",
+     "pai": "encosto",
+     "pos": [
+      0.0,
+      -43.2
+     ],
+     "opcoes": [
+      "boca_rancor",
+      "boca_alegria"
+     ],
+     "inicial": null
+    },
+    {
+     "lugar": "assento",
+     "pai": null,
+     "pos": [
+      0.0,
+      -77.8
+     ],
+     "opcoes": [
+      "assento"
+     ],
+     "inicial": "assento"
+    },
+    {
+     "lugar": "bracos",
+     "pai": null,
+     "pos": [
+      0.0,
+      -110.2
+     ],
+     "opcoes": [
+      "bracos"
+     ],
+     "inicial": "bracos"
+    }
+   ]
+  },
+  "seu-tiao": {
+   "posicao": [
+    188,
+    526
+   ],
+   "ordem": [
+    {
+     "lugar": "cadeira",
+     "pai": null,
+     "pos": [
+      -7.0,
+      -74.8
+     ],
+     "opcoes": [
+      "cadeira"
+     ],
+     "inicial": "cadeira"
+    },
+    {
+     "lugar": "corpo",
+     "pai": null,
+     "pos": [
+      -7.0,
+      -74.8
+     ],
+     "opcoes": [
+      "corpo"
+     ],
+     "inicial": "corpo"
+    },
+    {
+     "lugar": "cabeca",
+     "pai": "corpo",
+     "pos": [
+      -1.8,
+      -79.2
+     ],
+     "opcoes": [
+      "cabeca"
+     ],
+     "inicial": "cabeca"
+    },
+    {
+     "lugar": "olhos",
+     "pai": "cabeca",
+     "pos": [
+      0.0,
+      -69.5
+     ],
+     "opcoes": [
+      "olhos_base",
+      "olhos_abertos",
+      "olhos_fechados"
+     ],
+     "inicial": "olhos_base"
+    },
+    {
+     "lugar": "pupilas",
+     "pai": "cabeca",
+     "pos": [
+      0.0,
+      -64.2
+     ],
+     "opcoes": [
+      "pupilas"
+     ],
+     "inicial": "pupilas"
+    },
+    {
+     "lugar": "sobrancelhas",
+     "pai": "cabeca",
+     "pos": [
+      0.0,
+      -88.0
+     ],
+     "opcoes": [
+      "sobrancelhas"
+     ],
+     "inicial": "sobrancelhas"
+    },
+    {
+     "lugar": "nariz",
+     "pai": "cabeca",
+     "pos": [
+      0.0,
+      -57.2
+     ],
+     "opcoes": [
+      "nariz"
+     ],
+     "inicial": "nariz"
+    },
+    {
+     "lugar": "boca",
+     "pai": "cabeca",
+     "pos": [
+      0.0,
+      -25.5
+     ],
+     "opcoes": [
+      "boca_parado",
+      "boca_alegria",
+      "boca_gole"
+     ],
+     "inicial": "boca_parado"
+    },
+    {
+     "lugar": "mesa",
+     "pai": null,
+     "pos": [
+      0.0,
+      0.0
+     ],
+     "opcoes": [
+      "mesa"
+     ],
+     "inicial": "mesa"
+    },
+    {
+     "lugar": "plaquinha",
+     "pai": "mesa",
+     "pos": [
+      103.4,
+      -74.8
+     ],
+     "opcoes": [
+      "plaquinha_3",
+      "plaquinha_2",
+      "plaquinha_1",
+      "plaquinha_0"
+     ],
+     "inicial": "plaquinha_3"
+    },
+    {
+     "lugar": "bolo",
+     "pai": "mesa",
+     "pos": [
+      0.0,
+      -76.6
+     ],
+     "opcoes": [
+      "bolo"
+     ],
+     "inicial": null
+    },
+    {
+     "lugar": "braco_D",
+     "pai": "corpo",
+     "pos": [
+      -73.9,
+      -48.4
+     ],
+     "opcoes": [
+      "braco_D_caneca",
+      "braco_D_gole"
+     ],
+     "inicial": "braco_D_caneca"
+    }
+   ]
+  }
+ }
+}

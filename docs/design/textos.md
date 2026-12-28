@@ -230,7 +230,7 @@ Um dos três sistemas para tudo e se atualiza, ou pede uma senha que ninguém sa
 | id | Sistema | Onde | Texto | Origem |
 |---|---|---|---|---|
 | at01 | `{SIS_A}` | título | {SIS_A} vai atualizar. Você vai assistir. | |
-| at02 | `{SIS_A}` | andamento | Mãos longe do mouse. Eu vi. | |
+| at02 | `{SIS_A}` | andamento | Puxe a barra. Isso não é um pedido. | |
 | at03 | `{SIS_A}` | andamento | 31%. Você se mexeu. 12%. | |
 | at04 | `{SIS_A}` | andamento | Faltam 2 minutos. Eu decido o que é minuto. | |
 | at05 | `{SIS_A}` | fim | Pronto. Nada mudou. Agradeça. | |
@@ -270,7 +270,7 @@ Na atualização do `{SIS_B}`, ele anuncia a invenção, e os outros dois respon
 | df02 | atualização do `{SIS_B}` | Seu Geraldão | Cê não entende, uai. Olha essa caixa. | |
 | df03 | atualização do `{SIS_B}` | Seu Geraldão | Travou com elegância, sô. Paguei por isso. | |
 | df04 | atualização do `{SIS_B}` | Zé Eficiência | Comprei um suporte para o suporte! Combinou! | |
-| df05 | atualização do `{SIS_B}` | Tõezim | O de três reais faz igual... conto pra ele? | |
+| df05 | atualização do `{SIS_B}` | Minino | O de três reais faz igual. Devo contar? | |
 | df06 | atualização do `{SIS_B}` | Minino | Carreguei a caixa vazia. Ela tem seguro. Eu tenho? | |
 | df07 | atualização do `{SIS_B}` | Seu Tião | Em 92 o caro também travava. | |
 

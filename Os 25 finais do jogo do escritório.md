@@ -68,7 +68,7 @@ O cursor resolve um caos soltando o ícone certo com calma e cria um final arrem
 5. **A combinação chama o resto.** Um ícone arremessado no outro solta a peça e os caos daquele final. Na receita, o primeiro voa e o segundo é o alvo. Dá para combinar até o minuto 8.
 6. **Caos aberto trava o computador.** Cada um soma 1% à barra a cada 4 segundos. Resolver tira 10%.
 7. **Janela pega fogo.** O fogo passa de uma janela para a vizinha. No e-mail, some uma palavra a cada 5 segundos, e fica um buraco. É nele que a peça entra. Qualquer buraco no texto serve: do fogo, do cachorro, da Mimosa ou do antivírus arremessado.
-8. **O sistema se atualiza na pior hora.** O TremOS é a mistura de três sistemas que não se entendem, e cada um tem a própria atualização. Quando ela aparece, impede de usar o PC por um tempo ou pede uma senha que ninguém sabe, várias vezes, até aceitar.
+8. **O sistema se atualiza na pior hora.** O TremOS é a mistura de três sistemas que não se entendem, e cada um tem a própria atualização. Quando ela aparece, impede de usar o PC por um tempo ou pede uma senha que ninguém sabe, várias vezes, até aceitar. Enquanto isso, tudo para, menos o relógio. As regras completas estão em `docs/design/camera-e-atualizacao.md`.
 9. **Quem não arremessa nada cai no feriado.** No minuto 5, a ala vai embora, leva junto os caos abertos e o terceiro do dia, e o caminho do final 9 se abre.
 
 A duração está decidida. Os outros números são ponto de partida, para ajustar no primeiro teste.
@@ -500,7 +500,7 @@ As conquistas são guardadas na hora e não se perdem quando o relógio volta pa
 ## Falta decidir
 
 - [x] Nomes dos três sistemas do TremOS: Uaindows, Queijintosh e Trenux
-- [ ] Atualização e senha: quantas por sexta, quanto duram e em que finais não aparecem. Proposta em `docs/design/camera-e-atualizacao.md`
+- [x] Atualização e senha: quantas por sexta, quanto duram e em que finais não aparecem, em `docs/design/camera-e-atualizacao.md`
 - [x] Vídeo das 18h: animação e fotos de baixa qualidade, tudo caricato
 - [x] O jogador escreve o e-mail no teclado
 - [x] Escrever o e-mail: qualquer tecla escreve a próxima letra de um texto pronto

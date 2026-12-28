@@ -130,10 +130,10 @@ Um lugar só decide, `DonoDaEntrada`, nesta ordem: **telas** (pausa, fim) → **
 ## Atualização do sistema
 É um caos com família própria (`atualizacao`) e dois tipos, `espera` e `senha`. Quantidade, duração, tentativas, sistemas e finais em que não aparece são dados de `atualizacao.json`, com as regras de `docs/design/camera-e-atualizacao.md`.
 
-- **Bloquear:** a camada cobre a mesa e recebe o ponteiro, e o núcleo recusa pegar, soltar e escrever enquanto `Mesa.Bloqueada`. São duas travas: a do núcleo é a que o teste confere. A sexta continua andando por baixo.
-- **Teclas:** na `espera`, são ignoradas. Na `senha`, vão só para ela: tecla de texto põe uma bolinha, Backspace tira uma, Enter ou o botão tenta. Nenhuma escreve no e-mail, nem o Enter que fecha a janela. Só com o mouse também dá: o botão vale com o campo vazio (PROPOSTA).
-- **Ícone na mão:** volta ao lugar e **não** conta como arremesso, como na pausa; senão a atualização tiraria o final 9. Janela e peça ficam onde estavam. O que já voava termina o voo.
-- **Senha descartada na hora:** a camada de entrada passa ao núcleo só "mais uma" ou "menos uma". O campo é desenhado por nós, **não é `TextField`**, que guardaria o texto. Nenhum caractere vai para variável de classe, acontecimento, save, log ou captura de teste. A janela avisa para não usar senha de verdade (PROPOSTA).
+- **Bloquear:** a camada cobre a mesa e recebe o ponteiro, e o núcleo recusa pegar, soltar e escrever enquanto `Mesa.Bloqueada`. São duas travas: a do núcleo é a que o teste confere. Por baixo, só o relógio anda: travamento, fogo, puxão do chefe e caos com tempo param.
+- **Teclas:** na `espera`, são ignoradas. Na `senha`, vão só para ela: qualquer tecla, ou um clique no campo, desenha bolinhas em número sorteado, e a tentativa vai sozinha 0,8 s depois. Aos 12 s, aceita sozinha. Nenhuma tecla escreve no e-mail.
+- **Ícone na mão ou no ar:** a atualização espera para começar. Se a mão perder a captura por outro motivo, o ícone volta ao lugar e **não** conta como arremesso. Janela e peça ficam onde estavam.
+- **Senha descartada na hora:** a camada de entrada passa ao núcleo só "apertou". O campo é desenhado por nós, **não é `TextField`**, que guardaria o texto. Nenhum caractere vai para variável de classe, acontecimento, save, log ou captura de teste. A janela diz que ninguém sabe a senha e que qualquer tecla serve.
 
 ## Câmera da ala, ao vivo
 1. A cada passo, o núcleo põe na fila o que aconteceu: `Arremessou`, `Acertou`, `PegouFogo`, `JanelaCaiu`, `TravamentoSubiu`, `Resolveu`, `Feriado`...

@@ -47,7 +47,8 @@ O computador é moderno e junta os defeitos de três sistemas. Nome: **TremOS**,
 - **Chat:** chapado, quadrado, fechar à direita, com anúncio no rodapé.
 - **Câmera:** barra cinza antiga, letra de máquina, fechar à esquerda.
 - **Doca:** transparente, ícones de tamanhos diferentes. Guarda os cinco alvos (aprovado). Ícones misturam três temas de propósito.
-- **Terminal, atualização eterna, três lojas:** cenário, sem função.
+- **Terminal e três lojas:** cenário, sem função. A atualização é um caos de verdade, em `camera-e-atualizacao.md`.
+- **Câmera da ala:** peças, poses e prévia em `arte/camera/`. Falta animar quem anda.
 
 Enfeite sem função não pode parecer botão (`telas.md`). Na amostra, as bolinhas do e-mail e o "Começar" ainda parecem: ao fazer a interface, ou funcionam, ou ficam apagados.
 
