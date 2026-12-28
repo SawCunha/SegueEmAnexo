@@ -784,6 +784,13 @@ O QR Code é desenho: nenhum celular pode conseguir ler, como o da tela azul.
 | v808 | legenda | Estava todo mundo filmando. | roteiro |
 | v809 | rádio, da Lua | Que senha que tá? | roteiro |
 | v810 | fala, Seu Geraldão | Enfim alguém objetivo. | roteiro |
+| v811 | fala, no escuro | Desliga o chuveiro! | roteiro |
+| v812 | legenda | O prédio não tem chuveiro. | roteiro |
+| v813 | plantão, linha pequena | Especialistas já leram duas vezes. | |
+| v814 | tela do supercomputador | 100% BRANCO | |
+| v815 | fala, general | É guerra! | adaptado |
+| v816 | fala, Dona Fiota | 67! 67? | |
+| v817 | senha do astronauta | 8.000.000.012 | |
 
 ## Final 9
 Este e-mail tem **24 palavras e 7 vírgulas**, para os especialistas contarem ao vivo. Palavra queimada antes do feriado pode ser reescrita (decidido em 2026-12-28).

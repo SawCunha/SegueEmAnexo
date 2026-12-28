@@ -59,6 +59,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | Vídeo do final 10 aprovado, com as piadas novas; legendas curtas abaixo de 2 s aceitas | Delegada; quadros, som e duração conferidos por medida. São frases de até seis palavras |
 | 2026-12-28 | Vídeo do final 2 aprovado, com a velhinha dos R$ 12 e o painel da economia | Delegada; quadros, som e duração conferidos por medida |
 | 2026-12-28 | Câmera da ala, atualização do sistema e teste de desempenho começam antes do teste com pessoas, cada um em uma cópia do projeto | Pedido do usuário por três agentes de código; são as partes que não dependem do gesto |
+| 2026-12-28 | Vídeo do final 8 aprovado. O painel mostra o 67 antes do 68, e o silêncio do papel em branco fica | Delegada; quadros, som e duração conferidos por medida |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
