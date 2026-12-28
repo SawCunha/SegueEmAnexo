@@ -53,10 +53,11 @@ namespace Arremesso.Tela
         }
     }
 
-    /// <summary>Tela apagada: preta, com um buraco de luz em volta do cursor.</summary>
+    /// <summary>Tela apagada: escura, com um buraco de luz em volta do cursor e outro em volta da chama.</summary>
     sealed class Escuro : VisualElement
     {
-        Vector2 _luz;
+        Vector2 _a, _b;
+        float _raioA, _raioB;
 
         public Escuro()
         {
@@ -66,10 +67,10 @@ namespace Arremesso.Tela
             generateVisualContent += Desenhar;
         }
 
-        public void Apagar(bool apagada, Vector2 luz)
+        public void Apagar(bool apagada, Vector2 cursor, float raioDoCursor, Vector2 chama, float raioDaChama)
         {
             style.display = apagada ? DisplayStyle.Flex : DisplayStyle.None;
-            _luz = luz;
+            (_a, _raioA, _b, _raioB) = (cursor, raioDoCursor, chama, raioDaChama);
             if (apagada) MarkDirtyRepaint();
         }
 
@@ -80,7 +81,7 @@ namespace Arremesso.Tela
             var p = contexto.painter2D;
             p.fillColor = new Color(0f, 0f, 0f, 0.6f);
             // Três camadas: a borda da luz fica macia, e fora dela sobra só um vulto.
-            for (float raio = 190f; raio <= 240f; raio += 25f)
+            for (int camada = 0; camada < 3; camada++)
             {
                 p.BeginPath();
                 p.MoveTo(new Vector2(-400f, -400f));
@@ -88,11 +89,32 @@ namespace Arremesso.Tela
                 p.LineTo(new Vector2(r.width + 400f, r.height + 400f));
                 p.LineTo(new Vector2(-400f, r.height + 400f));
                 p.ClosePath();
-                p.MoveTo(_luz + new Vector2(raio, 0f));
-                p.Arc(_luz, raio, 0f, 360f);
-                p.ClosePath();
+                Luzes(p, _raioA * (1f + camada * 0.13f), _raioB * (1f + camada * 0.13f));
                 p.Fill(FillRule.OddEven);
             }
+        }
+
+        /// <summary>O contorno das duas luzes juntas. Dois círculos soltos escureceriam a parte em comum.</summary>
+        void Luzes(Painter2D p, float ra, float rb)
+        {
+            float d = Vector2.Distance(_a, _b);
+            if (d >= ra + rb) { Circulo(p, _a, ra); Circulo(p, _b, rb); return; }
+            if (d <= Mathf.Abs(ra - rb) + 0.5f) { if (ra > rb) Circulo(p, _a, ra); else Circulo(p, _b, rb); return; }
+            float rumo = Mathf.Atan2(_b.y - _a.y, _b.x - _a.x) * Mathf.Rad2Deg;
+            float corteA = Mathf.Acos(Mathf.Clamp((d * d + ra * ra - rb * rb) / (2f * d * ra), -1f, 1f)) * Mathf.Rad2Deg;
+            float corteB = Mathf.Acos(Mathf.Clamp((d * d + rb * rb - ra * ra) / (2f * d * rb), -1f, 1f)) * Mathf.Rad2Deg;
+            float inicio = (rumo + corteA) * Mathf.Deg2Rad;
+            p.MoveTo(_a + new Vector2(Mathf.Cos(inicio), Mathf.Sin(inicio)) * ra);
+            p.Arc(_a, ra, rumo + corteA, rumo + 360f - corteA);
+            p.Arc(_b, rb, rumo + 180f + corteB, rumo + 540f - corteB);
+            p.ClosePath();
+        }
+
+        static void Circulo(Painter2D p, Vector2 centro, float raio)
+        {
+            p.MoveTo(centro + new Vector2(raio, 0f));
+            p.Arc(centro, raio, 0f, 360f);
+            p.ClosePath();
         }
     }
 

@@ -10,13 +10,14 @@ namespace Arremesso.Tela
     /// <summary>O verbo: segurar, arrastar, soltar com calma ou arremessar.</summary>
     public sealed partial class TelaDoComputador
     {
-        enum Estado { EmCasa, NaMao, Voando, Ricochete, Voltando }
+        enum Estado { EmCasa, NaMao, Voando, Ricochete, Voltando, Caindo }
 
         sealed class Objeto
         {
             public Icone Tipo;
             public string Nome;
             public VisualElement Elemento, Glifo;
+            public Label Rotulo;
             public Vector2 Casa, Pos, Velocidade, VoltaDe;
             public Estado Estado;
             public float Tempo, Giro;
@@ -83,7 +84,7 @@ namespace Arremesso.Tela
             texto.style.unityTextAlign = TextAnchor.MiddleCenter;
             o.Glifo.Add(texto);
             o.Elemento.Add(o.Glifo);
-            o.Elemento.Add(Texto(nome, "icone-nome"));
+            o.Elemento.Add(o.Rotulo = Texto(nome, "icone-nome"));
             o.Elemento.RegisterCallback<PointerDownEvent>(e => PegarIcone(o, e));
             _objetos.Add(o);
             _camadaDeIcones.Add(o.Elemento);
@@ -108,6 +109,7 @@ namespace Arremesso.Tela
             if (!Pegar(e)) return;
             RegistrarVoo(o, Alvo.Nenhum); // pego no ar
             _iconeNaMao = o;
+            _sexta.Segurar(o.Tipo);
             _pega = o.Pos - _ponteiro;
             o.Estado = Estado.NaMao;
             o.Giro = 0f;
@@ -175,6 +177,7 @@ namespace Arremesso.Tela
             _iconeNaMao?.Elemento.RemoveFromClassList("mira-uso");
             _iconeNaMao?.Elemento.RemoveFromClassList("mira-arremesso");
             _iconeNaMao = null;
+            _sexta?.Largar();
             _janelaNaMao = null;
             _pecaNaMao = false;
             _mira?.Esconder();
@@ -227,7 +230,8 @@ namespace Arremesso.Tela
             _miraRotulo.EnableInClassList("arremesso", arremesso);
             _miraRotulo.text = arremesso ? "SOLTAR AGORA: ARREMESSA!"
                 : naPeca ? "Soltar: usa na peça"
-                : alvo == Alvo.Nenhum ? "Soltar: guarda o ícone"
+                : _iconeNaMao == _chama ? "Soltar: deixa a chama aqui"
+                : alvo == Alvo.Nenhum || _sexta.Caindo.Contains(_iconeNaMao.Tipo) ? "Soltar: guarda o ícone"
                 : "Soltar: usa em " + NomeDe(alvo);
             float y = _iconeNaMao.Pos.y > Tamanho.y - 180f ? -140f : 84f;
             _miraRotulo.style.translate = new Translate(Mathf.Clamp(_iconeNaMao.Pos.x - 220f, 8f, Tamanho.x - 448f), _iconeNaMao.Pos.y + y);
@@ -264,6 +268,7 @@ namespace Arremesso.Tela
         /// <summary>A janela da frente sob o ícone. A bateria é pequena, então basta encostar nela.</summary>
         Alvo AlvoDoUso(Objeto o)
         {
+            if (o == _chama) return Alvo.Nenhum; // fica onde for solta
             if (AreaDaBateria.Overlaps(Corpo(o.Pos))) return Alvo.Bateria;
             if (o.Tipo == Icone.Clipe && _popups.Any(p => AreaDoPopup(p).Contains(o.Pos))) return Alvo.Impressora;
             for (int i = _janelas.Count - 1; i >= 0; i--)
@@ -285,6 +290,25 @@ namespace Arremesso.Tela
 
         void SoltarComCalma(Objeto o)
         {
+            if (_sexta.Devolver(o.Tipo))
+            {
+                Registrar(o, "uso", _sexta.Tempo, _ultimaVelocidade, "Lugar");
+                _usosCertos++;
+                Flutuar("de volta", o.Pos, true);
+                _conquistas.Conferir(_sexta);
+                Voltar(o);
+                return;
+            }
+            if (o == _chama)
+            {
+                Registrar(o, "uso", _sexta.Tempo, _ultimaVelocidade, "Tela");
+                o.Casa = o.Pos = new Vector2(Mathf.Clamp(o.Pos.x, 60f, Tamanho.x - 60f), Mathf.Clamp(o.Pos.y, 110f, Tamanho.y - 120f));
+                o.Estado = Estado.EmCasa;
+                if (_sexta.AcenderLanterna()) { _usosCertos++; Flutuar("Resolvido!", o.Pos, true); }
+                _conquistas.Conferir(_sexta);
+                Desenhar(o);
+                return;
+            }
             bool certo = false, naPeca = o.Tipo == Icone.Clipe && SobreAPeca(o.Pos);
             var alvo = AlvoDoUso(o);
             Registrar(o, "uso", _sexta.Tempo, _ultimaVelocidade, naPeca ? "Peca" : NoLog(alvo));
@@ -300,7 +324,7 @@ namespace Arremesso.Tela
             {
                 _usosSemEfeito++;
                 Flutuar("nada...", o.Pos, null);
-                AoAvisar($"{o.Nome} com calma em {NomeDe(alvo)}: agora não faz nada.");
+                AoAvisar($"{o.Nome} em {NomeDe(alvo)}: agora não faz nada.");
             }
             _conquistas.Conferir(_sexta);
             Voltar(o);
@@ -309,7 +333,7 @@ namespace Arremesso.Tela
         void Arremessar(Objeto o, Vector2 velocidade)
         {
             if (_sexta.Arremessos == 0) _primeiroArremesso = _sexta.Tempo;
-            _sexta.Lancar();
+            _sexta.Lancar(o.Tipo);
             _conquistas.Conferir(_sexta);
             o.Velocidade = Vector2.ClampMagnitude(velocidade * ImpulsoDoArremesso, VelocidadeMaxima);
             o.Estado = Estado.Voando;
@@ -324,8 +348,17 @@ namespace Arremesso.Tela
         {
             foreach (var o in _objetos)
             {
+                if (o.Estado is not (Estado.NaMao or Estado.Caindo) && _sexta.Caindo.Contains(o.Tipo))
+                {
+                    o.Estado = Estado.Caindo;
+                    o.Elemento.BringToFront(); // senão o clique pega o ícone que está no caminho
+                }
+                o.Elemento.EnableInClassList("caindo", o.Estado == Estado.Caindo);
                 switch (o.Estado)
                 {
+                    case Estado.Caindo:
+                        Cair(o);
+                        break;
                     case Estado.Voando:
                         Voar(o, dt);
                         break;

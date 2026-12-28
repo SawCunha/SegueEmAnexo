@@ -31,14 +31,32 @@ namespace Arremesso.Tela
             _pasta = argumentos[i + 1];
             Directory.CreateDirectory(_pasta);
             _setaDoRoteiro = new Setinha(Color.black);
+            // Só no roteiro: o mouse e o teclado simulados valem mesmo com a janela sem foco.
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
             StartCoroutine(Roteiro());
         }
 
+        /// <summary>Sem "-parte", joga tudo. Com "-parte N", só aquele trecho: as partes podem rodar ao mesmo tempo.</summary>
         IEnumerator Roteiro()
         {
             Debug.Log($"ROTEIRO em {SystemInfo.graphicsDeviceType} {Screen.width}x{Screen.height}, {SystemInfo.graphicsDeviceName}");
+            var argumentos = Environment.GetCommandLineArgs();
+            int i = Array.IndexOf(argumentos, "-parte");
+            int parte = i >= 0 && i + 1 < argumentos.Length ? int.Parse(argumentos[i + 1]) : 0;
             yield return new WaitForSecondsRealtime(1f);
+            if (parte is 0 or 1) yield return ParteDasCombinacoes();
+            if (parte is 0 or 2) yield return ParteDoEscuro();
+            if (parte is 0 or 3) yield return ParteDoFeriado();
+            if (parte is 0 or 4) yield return ParteDoSistema();
+            Debug.Log($"ROTEIRO terminou com {_falhas} falhas, {_naoVerificados} não verificados, {_captura} capturas, conquistas {_conquistas.Ganhas}/{_conquistas.Todas.Count}");
+            _roteiro = false; // devolve as teclas de teste
+            if (_falhas == 0 && (parte is 0 or 4)) yield return Teclar(Key.Escape);
+            yield return new WaitForSecondsRealtime(1f);
+            Application.Quit(_falhas);
+        }
 
+        IEnumerator ParteDasCombinacoes()
+        {
             // 1. Churrasco, com o verbo mostrado passo a passo.
             yield return Capturar("comeco");
             yield return Usar(Icone.Cooler, Alvo.Email, "mira-de-uso");
@@ -91,32 +109,77 @@ namespace Arremesso.Tela
             Conferir("a última página entra", _sexta.PecaNoEmail);
             yield return Cuidar(TempoAcelerado);
             yield return VerFim(Fim.Impressora);
+        }
 
-            // 3. E-mail em branco: El Niño, café na bateria e fogo no texto.
+        IEnumerator ParteDoEscuro()
+        {
+            // 3. E-mail em branco: El Niño, café na bateria, lanterna e fogo no texto.
             _aceleracao = TempoAcelerado;
             while (_sexta.Tempo < 200f && _sexta.Fim == Fim.EmAndamento) yield return CuidarUmaVez(false);
             _aceleracao = 1f;
             yield return Lancar(Icone.Temperatura, CentroDe(Alvo.Camera));
             yield return Lancar(Icone.Cafe, AreaDaBateria.center);
-            Conferir("café apaga a tela", _sexta.CaosAbertos.Contains(Caos.TelaApagada));
+            Conferir("café apaga a tela", _sexta.CaosAbertos.Contains(Caos.TelaApagada) && _chama.Elemento.style.display == DisplayStyle.Flex);
             yield return Mirar(CentroDe(Alvo.Email) + new Vector2(60f, -20f), 0.3f);
-            yield return Capturar("tela-apagada");
+            yield return Capturar("tela-apagada-e-chama");
+            int resolvidos = _sexta.Resolvidos;
+            yield return Arrastar(_chama.Casa, new Vector2(1180f, 560f), 0.5f, 0.2f, "chama-na-mao");
+            Conferir("chama solta com calma vira lanterna", _sexta.LanternaAcesa && _sexta.Resolvidos == resolvidos + 1 && !_sexta.CaosAbertos.Contains(Caos.TelaApagada));
+            yield return Mirar(new Vector2(850f, 560f), 0.3f);
+            yield return new WaitForSecondsRealtime(1.2f);
+            yield return Capturar("lanterna-e-cursor");
+            yield return Usar(Icone.Player, Alvo.Chat);
+            Conferir("jogo ao vivo entra em espera", _sexta.EsperaDoPlayer > 30f);
+            yield return Mirar(new Vector2(200f, 700f), 0.3f);
+            yield return Capturar("jogo-ao-vivo-em-espera");
+            while (_sexta.EmChamas.Contains(Alvo.Chat)) yield return Usar(Icone.Bombeirim, Alvo.Chat);
+            yield return Lancar(Icone.Chama, CentroDe(Alvo.Chat));
+            Conferir("chama arremessada põe fogo", _sexta.EmChamas.Count > 0 && _sexta.LanternaAcesa);
             yield return Cuidar(TempoAcelerado, deixarQueimarEmail: true);
             yield return VerFim(Fim.EmBranco);
+        }
 
-            // 4. Só resolvendo com calma, sem arremessar: feriado e e-mail perfeito.
+        IEnumerator ParteDoFeriado()
+        {
+            // 4. Só com calma: silêncio, ícones caindo, prova, webcam e o e-mail perfeito.
             _aceleracao = TempoAcelerado;
             while (!_sexta.Feriado && _sexta.Fim == Fim.EmAndamento) yield return CuidarUmaVez(false);
             _aceleracao = 1f;
             yield return new WaitForSecondsRealtime(3f);
-            yield return Capturar("feriado");
-            _aceleracao = 40f;
-            while (_sexta.Fim == Fim.EmAndamento) yield return null;
+            yield return Capturar("feriado-silencio");
+            _aceleracao = TempoAcelerado;
+            while (!_sexta.CaosAbertos.Contains(Caos.IconesCaindo)) yield return null;
+            _aceleracao = 1f;
+            while (!_sexta.Caindo.Any(i => _sexta.Queda(i) > 0.68f)) yield return null;
+            yield return Capturar("icones-caindo");
+            yield return Cuidar(TempoAcelerado, ate: Sexta.HoraDaProva);
+            Conferir("todos os ícones devolvidos", _sexta.Quedas == 0 && !_sexta.CaosAbertos.Contains(Caos.IconesCaindo));
+            while (!_sexta.CaosAbertos.Contains(Caos.ProvaDeGente)) yield return null;
+            _aceleracao = 1f;
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return ClicarNaProva(1);
+            yield return ClicarNaProva(3);
+            Conferir("prova marca as figuras", _sexta.Marcados.Count == 2);
+            yield return Capturar("prova-de-gente");
+            yield return ClicarNaProva(0);
+            Conferir("erro recomeça a prova", _sexta.Marcados.Count == 0 && _sexta.CaosAbertos.Contains(Caos.ProvaDeGente));
+            yield return Cuidar(TempoAcelerado, ate: Sexta.HoraDaWebcam);
+            while (!_sexta.CaosAbertos.Contains(Caos.Webcam)) yield return null;
+            _aceleracao = 1f;
+            yield return new WaitForSecondsRealtime(2.5f);
+            yield return Capturar("webcam");
+            yield return Cuidar(TempoAcelerado);
             yield return VerFim(Fim.Perfeito);
 
-            // 5. Tudo visto: resolver e receber "ok". 6. Largar tudo aceso: travar.
+            // 5. Final 9 já visto: não há feriado, e a sexta acaba em "ok".
             yield return Cuidar(TempoAcelerado);
+            Conferir("sem feriado no déjà vu do 9", !_sexta.Feriado && _sexta.Quedas == 0);
             yield return VerFim(Fim.Ok);
+        }
+
+        IEnumerator ParteDoSistema()
+        {
+            // 6. Largar tudo aceso: travar.
             yield return Lancar(Icone.Temperatura, CentroDe(Alvo.Camera));
             _aceleracao = 40f;
             while (_sexta.Fim == Fim.EmAndamento) yield return null;
@@ -126,39 +189,52 @@ namespace Arremesso.Tela
             _eventoDoRoteiro = true; // solta o filtro
             var clipe = ObjetoDe(Icone.Clipe);
             yield return MouseDoSistema(clipe.Casa, CentroDe(Alvo.Chat), 0.4f, 0.25f);
-            Conferir($"mouse do sistema: parar e soltar é uso ({_ultimaVelocidade:0} px/s)", _usosSemEfeito == 1 && _sexta.Arremessos == 0);
+            ConferirSistema($"parar e soltar é uso ({_ultimaVelocidade:0} px/s)", _usosSemEfeito == 1 && _sexta.Arremessos == 0);
             while (clipe.Estado != Estado.EmCasa) yield return null;
             var mudo = ObjetoDe(Icone.Mudo);
             yield return MouseDoSistema(mudo.Casa, mudo.Casa + new Vector2(500f, 0f), 0.2f, 0f);
-            Conferir($"mouse do sistema: soltar no embalo é arremesso ({_ultimaVelocidade:0} px/s)", _sexta.Arremessos == 1);
+            ConferirSistema($"soltar no embalo é arremesso ({_ultimaVelocidade:0} px/s)", _sexta.Arremessos == 1);
             _eventoDoRoteiro = false;
-            _falhasFinais = $"ROTEIRO terminou com {{0}} falhas, {_captura} capturas, conquistas {_conquistas.Ganhas}/{_conquistas.Todas.Count}";
             int antes = _sextasJogadas;
-            _roteiro = false; // devolve as teclas de teste
+            _roteiro = false;
             yield return Teclar(Key.F5);
-            Conferir("F5 recomeça", _sextasJogadas == antes + 1);
-            Debug.Log(string.Format(_falhasFinais, _falhas));
-            if (_falhas > 0) Application.Quit(_falhas);
-            yield return Teclar(Key.Escape);
+            _roteiro = true;
+            ConferirSistema("F5 recomeça", _sextasJogadas == antes + 1);
         }
 
-        string _falhasFinais;
+        int _naoVerificados;
+
+        /// <summary>Mouse e teclado do sistema: sem foco, o que não respondeu fica "não verificado". Com foco, é falha.</summary>
+        void ConferirSistema(string oQue, bool certo)
+        {
+            oQue = $"sistema (foco {Application.isFocused}): {oQue}";
+            if (certo || Application.isFocused) { Conferir(oQue, certo); return; }
+            _naoVerificados++;
+            Debug.Log("ROTEIRO NÃO VERIFICADO: " + oQue);
+        }
+
+        IEnumerator ClicarNaProva(int figura)
+        {
+            yield return Clicar(_palco.WorldToLocal(_figuras[figura].worldBound.center));
+        }
 
         IEnumerator Teclar(Key tecla)
         {
-            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(tecla));
+            var teclado = Keyboard.current ?? InputSystem.AddDevice<Keyboard>();
+            InputSystem.QueueStateEvent(teclado, new KeyboardState(tecla));
             yield return null;
-            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+            InputSystem.QueueStateEvent(teclado, new KeyboardState());
             for (int i = 0; i < 3; i++) yield return null;
         }
 
         IEnumerator MouseDoSistema(Vector2 de, Vector2 ate, float duracao, float pausa)
         {
+            var mouse = Mouse.current ?? InputSystem.AddDevice<Mouse>();
             void Por(Vector2 noPalco, bool apertado)
             {
                 var p = _palco.LocalToWorld(noPalco) * (Screen.width / _raiz.panel.visualTree.layout.width);
                 var estado = new MouseState { position = new Vector2(p.x, Screen.height - p.y) };
-                InputSystem.QueueStateEvent(Mouse.current, apertado ? estado.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left) : estado);
+                InputSystem.QueueStateEvent(mouse, apertado ? estado.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left) : estado);
             }
             Por(de, false);
             for (int i = 0; i < 3; i++) yield return null;
@@ -184,10 +260,13 @@ namespace Arremesso.Tela
         Vector2 CentroDe(Alvo alvo) => JanelaDe(alvo).Area.center;
         Objeto ObjetoDe(Icone tipo) => _objetos.First(o => o.Tipo == tipo);
 
-        IEnumerator Cuidar(float velocidade, bool deixarQueimarEmail = false)
+        IEnumerator Cuidar(float velocidade, bool deixarQueimarEmail = false, float ate = 9999f)
         {
-            _aceleracao = velocidade;
-            while (_sexta.Fim == Fim.EmAndamento) yield return CuidarUmaVez(deixarQueimarEmail);
+            while (_sexta.Fim == Fim.EmAndamento && _sexta.Tempo < ate)
+            {
+                _aceleracao = _sexta.CaosAbertos.Contains(Caos.IconesCaindo) ? 1f : velocidade;
+                yield return CuidarUmaVez(deixarQueimarEmail);
+            }
             _aceleracao = 1f;
         }
 
@@ -195,7 +274,18 @@ namespace Arremesso.Tela
         {
             var caos = _sexta.CaosAbertos;
             var fogo = _sexta.EmChamas.Where(a => a != Alvo.Email || !deixarQueimarEmail).ToArray();
-            if (fogo.Length > 0) yield return Usar(Icone.Bombeirim, fogo[0]);
+            if (_sexta.Caindo.Any())
+            {
+                var o = ObjetoDe(_sexta.Caindo.OrderByDescending(_sexta.Queda).First());
+                if (o.Estado == Estado.Caindo) yield return Arrastar(o.Pos, o.Casa + new Vector2(30f, 0f), 0.25f, 0.14f);
+            }
+            else if (caos.Contains(Caos.ProvaDeGente))
+            {
+                for (int i = 0; i < Sexta.Prova.Count; i++)
+                    if (Sexta.Prova[i] == Sexta.PaoDeQueijo) yield return ClicarNaProva(i);
+            }
+            else if (caos.Contains(Caos.Webcam)) yield return Clicar(_palco.WorldToLocal(_webcam.Q("enviar").worldBound.center));
+            else if (fogo.Length > 0) yield return Usar(Icone.Bombeirim, fogo[0]);
             else if (caos.Contains(Caos.Figurinhas)) yield return Usar(Icone.Cooler, Alvo.Email);
             else if (caos.Contains(Caos.SemCiano)) yield return Usar(Icone.Clipe, Alvo.Impressora);
             else if (caos.Contains(Caos.Valsa)) yield return Usar(Icone.Mudo, Alvo.Chat);

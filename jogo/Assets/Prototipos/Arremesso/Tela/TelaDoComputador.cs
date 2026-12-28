@@ -106,6 +106,7 @@ namespace Arremesso.Tela
             _camadaDePecas = Camada();
             _camadaDeIcones = Camada();
             MontarIcones();
+            MontarFeriado();
             _camadaDePecas.Add(_chefe = NovoChefe());
             _palco.Add(_escuro = new Escuro());
             MontarAvisos();
@@ -238,7 +239,7 @@ namespace Arremesso.Tela
             _trilhoCheio.style.width = Length.Percent(t);
             _trilhoCheio.EnableInClassList("medio", t >= 40f && t < 75f);
             _trilhoCheio.EnableInClassList("alto", t >= 75f);
-            bool apagada = _sexta.CaosAbertos.Contains(Caos.TelaApagada);
+            bool apagada = _sexta.Escura;
             _bateria.EnableInClassList("vazia", apagada);
             _textoDaBateria.text = apagada ? "Bateria: café" : "Bateria 100%";
 

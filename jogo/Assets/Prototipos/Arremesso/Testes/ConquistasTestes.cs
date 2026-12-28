@@ -34,6 +34,7 @@ namespace Arremesso.Testes
             while (s.Tempo < ate && s.Fim == Fim.EmAndamento)
             {
                 s.Passar(1f);
+                Ajuda.UmaDoFeriado(s);
                 s.Usar(Icone.Cooler, Alvo.Email);
                 s.Usar(Icone.Clipe, Alvo.Email);
                 s.Usar(Icone.Mudo, Alvo.Chat);
@@ -271,18 +272,19 @@ namespace Arremesso.Testes
             Assert.IsTrue(_c.Tem("travou"));
         }
 
-        [TestCase(93f, true)]
-        [TestCase(80f, false)]
-        public void PorUmFio_FinalNovoComABarraEm90OuMais(float barra, bool sai)
+        [TestCase(414f, 93f, true)]
+        [TestCase(440f, 80f, false)]
+        public void PorUmFio_FinalNovoComABarraEm90OuMais(float combina, float barra, bool sai)
         {
             var s = Nova();
+            Lancar(s, Icone.Clipe, Alvo.Nenhum); // sem feriado
+            Cuidar(s, combina);
             Combinar(s, Fim.Impressora);
             AnexarPeca(s);
-            // Deixa a valsa e os avisos abertos até a barra chegar lá; depois segura com o jogo ao vivo.
+            // Deixa a valsa e os avisos abertos: 0,5% por segundo até as 18h.
             while (s.Fim == Fim.EmAndamento)
             {
                 foreach (var j in s.EmChamas.ToArray()) s.Usar(Icone.Bombeirim, j);
-                if (s.Travamento >= barra) s.Usar(Icone.Player, Alvo.Chat);
                 s.Passar(0.2f);
                 _c.Conferir(s);
             }

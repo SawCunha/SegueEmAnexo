@@ -4,14 +4,14 @@ using System.Linq;
 
 namespace Arremesso.Regras
 {
-    public enum Icone { Bombeirim, Cooler, Clipe, Mudo, Calculadora, Player, Cafe, Temperatura }
+    public enum Icone { Bombeirim, Cooler, Clipe, Mudo, Calculadora, Player, Cafe, Temperatura, Chama }
     public enum Alvo { Nenhum, Email, Chat, Gravador, Impressora, Camera, Bateria }
-    public enum Caos { Figurinhas, SemCiano, Valsa, CursorDoChefe, TelaApagada, Fogo }
+    public enum Caos { Figurinhas, SemCiano, Valsa, CursorDoChefe, TelaApagada, Fogo, IconesCaindo, ProvaDeGente, Webcam }
     public enum Peca { Nenhuma, Zip, UltimaPagina }
     public enum Fim { EmAndamento, Churrasco = 1, Impressora = 7, EmBranco = 8, Perfeito = 9, Ok = 100, Travou = 101 }
 
     /// <summary>Uma sexta-feira, das 9h às 18h. Protótipo: só os finais 1, 7, 8 e 9.</summary>
-    public sealed class Sexta
+    public sealed partial class Sexta
     {
         // Números do documento, para ajustar no teste.
         public const float Duracao = 600f;
@@ -25,6 +25,7 @@ namespace Arremesso.Regras
         public const float SegundosParaOFogoPassar = 15f;
         public const float SegundosParaOChefePuxar = 45f;
         public const float SegundosDeDistracao = 10f;
+        public const float EsperaDoJogoAoVivo = 30f; // conta depois dos segundos de distração
         public const float EsperaDaLaNina = 60f;
         public const int PalavrasDoAntivirus = 4;
 
@@ -49,7 +50,8 @@ namespace Arremesso.Regras
         readonly SortedSet<Alvo> _fogo = new();
         readonly bool[] _queimadas;
         int _proximoCaos;
-        float _fogoPassa, _comePalavra, _distracao, _esperaLaNina;
+        float _fogoPassa, _comePalavra, _distracao, _esperaLaNina, _esperaDoJogo;
+        bool _elNino, _combinouEmBranco;
 
         public Sexta(int semente, IEnumerable<Fim> vistos = null)
         {
@@ -71,7 +73,7 @@ namespace Arremesso.Regras
         public bool AcertouDeTabela { get; private set; }
         public bool TeveReprise { get; private set; }
         public float PicoDoTravamento { get; private set; }
-        /// <summary>O fogo ia levar a última palavra, mas o final 8 já visto a salvou.</summary>
+        /// <summary>O fogo ia levar a última palavra, mas o jogo a protegeu: faltou a combinação do final 8, ou ele já foi visto.</summary>
         public bool PalavraPoupada { get; private set; }
         /// <summary>Segundos que faltavam para o chefe levar a peça quando ela foi presa.</summary>
         public float FolgaAoPrender { get; private set; } = float.PositiveInfinity;
@@ -81,6 +83,11 @@ namespace Arremesso.Regras
         public float PuxaoDoChefe { get; private set; }
         public Fim Fim { get; private set; }
         public bool Feriado { get; private set; }
+        /// <summary>O café derramou: a tela fica escura até as 18h, mesmo com o caos resolvido pela lanterna.</summary>
+        public bool Escura { get; private set; }
+        public bool LanternaAcesa { get; private set; }
+        /// <summary>Quanto falta para o jogo ao vivo poder ser usado de novo. Arremessar vale sempre.</summary>
+        public float EsperaDoPlayer => _esperaDoJogo;
         public int Buracos => _queimadas.Count(q => q);
 
         public event Action<string> Avisou;
@@ -113,6 +120,7 @@ namespace Arremesso.Regras
             Tempo += dt;
             _distracao = Math.Max(0f, _distracao - dt);
             _esperaLaNina = Math.Max(0f, _esperaLaNina - dt);
+            _esperaDoJogo = Math.Max(0f, _esperaDoJogo - dt);
 
             // Final 9 já visto: ninguém emenda o feriado.
             if (!Feriado && Arremessos == 0 && Tempo >= HoraDoFeriado && !_vistos.Contains(Fim.Perfeito))
@@ -127,6 +135,8 @@ namespace Arremesso.Regras
                 _proximoCaos++;
                 AbrirCaosDoDia();
             }
+
+            if (Feriado) PassarFeriado(dt);
 
             if (_distracao <= 0f)
                 Travamento += _caos.Count * dt / SegundosPorPontoDeTravamento;
@@ -173,17 +183,17 @@ namespace Arremesso.Regras
             }
             if (!_fogo.Contains(Alvo.Email)) { _comePalavra = 0f; return; }
             _comePalavra += dt;
-            if (_comePalavra >= SegundosPorPalavra) { _comePalavra = 0f; Queimar(1); }
+            if (_comePalavra >= SegundosPorPalavra) { _comePalavra = 0f; Queimar(1, protegeUltima: !_combinouEmBranco); }
         }
 
-        void Queimar(int quantas)
+        void Queimar(int quantas, bool protegeUltima = false)
         {
             for (; quantas > 0; quantas--)
             {
                 var vivas = Enumerable.Range(0, _queimadas.Length).Where(i => !_queimadas[i]).ToArray();
                 if (vivas.Length == 0) return;
-                // Final 8 já visto: uma palavra sempre sobrevive ao fogo.
-                if (vivas.Length == 1 && _vistos.Contains(Fim.EmBranco)) { PalavraPoupada = true; return; }
+                // Final 8 já visto, ou fogo sem a combinação dele: uma palavra sempre sobrevive.
+                if (vivas.Length == 1 && (protegeUltima || _vistos.Contains(Fim.EmBranco))) { PalavraPoupada = true; return; }
                 _queimadas[vivas[_sorte.Next(vivas.Length)]] = true;
             }
         }
@@ -204,7 +214,8 @@ namespace Arremesso.Regras
         {
             (Icone.Player, Alvo.Gravador) => true,
             (Icone.Calculadora, Alvo.Impressora) => true,
-            (Icone.Cafe, Alvo.Bateria) => true,
+            (Icone.Cafe, Alvo.Bateria) => !Escura,
+            (Icone.Chama, _) => Escura && alvo != Alvo.Nenhum && alvo != Alvo.Bateria,
             (Icone.Bombeirim, Alvo.Email) => true,
             (Icone.Mudo, Alvo.Chat) => true,
             (Icone.Cooler, _) => _fogo.Contains(alvo),
@@ -229,8 +240,9 @@ namespace Arremesso.Regras
                     return Resolveu("Avisos empilhados e presos.");
                 case Icone.Mudo when alvo != Alvo.Nenhum && _caos.Remove(Caos.Valsa):
                     return Resolveu("Silêncio. As janelas pararam de dançar.");
-                case Icone.Player when alvo != Alvo.Nenhum && _distracao <= 0f:
+                case Icone.Player when alvo != Alvo.Nenhum && _esperaDoJogo <= 0f:
                     _distracao = SegundosDeDistracao;
+                    _esperaDoJogo = SegundosDeDistracao + EsperaDoJogoAoVivo;
                     Avisou?.Invoke("A ala parou para ver o jogo. Dez segundos de paz.");
                     return true;
                 case Icone.Temperatura when alvo != Alvo.Nenhum && _esperaLaNina <= 0f:
@@ -260,10 +272,20 @@ namespace Arremesso.Regras
             return true;
         }
 
-        /// <summary>O ícone saiu da mão voando. Conta mesmo que não acerte nada.</summary>
-        public void Lancar()
+        /// <summary>A chama solta com calma fica acesa onde caiu. A tela continua escura, mas o caos acaba.</summary>
+        public bool AcenderLanterna()
         {
-            if (Fim == Fim.EmAndamento) Arremessos++;
+            if (Fim != Fim.EmAndamento || !_caos.Remove(Caos.TelaApagada)) return false;
+            LanternaAcesa = true;
+            return Resolveu("A chama ficou acesa. Dá para enxergar.");
+        }
+
+        /// <summary>O ícone saiu da mão voando. Conta mesmo que não acerte nada.</summary>
+        public void Lancar(Icone? icone = null)
+        {
+            if (Fim != Fim.EmAndamento) return;
+            Arremessos++;
+            if (icone.HasValue) TirarDaQueda(icone.Value);
         }
 
         /// <summary>O ícone voador bateu numa janela que reage a ele: estraga.</summary>
@@ -283,14 +305,25 @@ namespace Arremesso.Regras
                 case Icone.Cafe:
                     if (Tempo > LimiteDaCombinacao) { Avisou?.Invoke("Tarde demais para combinar."); break; }
                     _caos.Add(Caos.TelaApagada);
+                    Escura = true;
+                    _combinouEmBranco |= _elNino;
                     if (_fogo.Count > 0) Incendiar(Alvo.Email);
                     Avisou?.Invoke("Café na bateria. A tela apagou.");
                     break;
                 case Icone.Temperatura:
                     Incendiar(alvo);
                     Incendiar(Vizinhas[alvo][0]);
-                    if (_caos.Contains(Caos.TelaApagada)) Incendiar(Alvo.Email);
+                    _elNino = true;
+                    if (Escura)
+                    {
+                        Incendiar(Alvo.Email);
+                        _combinouEmBranco |= Tempo <= LimiteDaCombinacao;
+                    }
                     Avisou?.Invoke("El Niño: as janelas estão fumegando.");
+                    break;
+                case Icone.Chama:
+                    Incendiar(alvo);
+                    Avisou?.Invoke("A chama pegou na janela.");
                     break;
                 case Icone.Bombeirim:
                     Queimar(PalavrasDoAntivirus);
@@ -350,7 +383,7 @@ namespace Arremesso.Regras
             var fim = Fim.Ok;
             if (Buracos == _queimadas.Length) fim = Fim.EmBranco;
             else if (PecaNoEmail) fim = Peca == Peca.Zip ? Fim.Churrasco : Fim.Impressora;
-            else if (Arremessos == 0 && Buracos == 0) fim = Fim.Perfeito;
+            else if (Arremessos == 0 && Quedas == 0 && Buracos == 0 && !FaltaNoFeriado) fim = Fim.Perfeito;
             return _vistos.Contains(fim) ? Fim.Ok : fim;
         }
     }

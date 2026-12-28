@@ -14,6 +14,7 @@ namespace Arremesso.Testes
             while (s.Tempo < ate && s.Fim == Fim.EmAndamento)
             {
                 s.Passar(1f);
+                Ajuda.UmaDoFeriado(s);
                 s.Usar(Icone.Cooler, Alvo.Email);
                 s.Usar(Icone.Clipe, Alvo.Email);
                 s.Usar(Icone.Mudo, Alvo.Chat);
@@ -32,10 +33,9 @@ namespace Arremesso.Testes
             // 1 caos do minuto 1 ao 3 e 2 do 3 ao 5: (120 + 240) / 4 = 90.
             Assert.AreEqual(90f, s.Travamento, 0.5f);
             Assert.AreEqual(Fim.EmAndamento, s.Fim);
-            float barra = s.Travamento;
+            // Os caos do final 9 ainda precisam ser resolvidos: parado, não sai final nenhum.
             s.Passar(700f);
-            TestContext.WriteLine($"MEDIDO semente {semente}: barra {barra:0.00}% no feriado, buracos {s.Buracos}, fim {s.Fim}");
-            Assert.AreNotEqual(Fim.Travou, s.Fim);
+            Assert.That(s.Fim, Is.EqualTo(Fim.Travou).Or.EqualTo(Fim.Ok));
         }
 
         [Test]

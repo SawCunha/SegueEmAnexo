@@ -105,3 +105,17 @@
 .conquista.rara { background-color: rgb(58, 26, 92); border-color: rgb(255, 204, 64); border-width: 6px; border-radius: 0; }
 .palco .conquista.rara Label { color: white; }
 .palco .conquista.rara .conquista-selo { color: rgb(255, 214, 90); }
+
+.icone.caindo .glifo { border-color: rgb(255, 226, 90); border-width: 7px; }
+.icone.em-espera .glifo { opacity: 0.35; border-color: rgb(150, 150, 150); }
+.pedido { position: absolute; background-color: rgb(246, 247, 249); border-width: 5px; border-color: rgb(30, 90, 170); border-radius: 6px; padding: 0 18px 16px 18px; }
+.palco .pedido-titulo { height: 42px; margin: 0 -18px 10px -18px; padding-left: 14px; background-color: rgb(30, 90, 170); color: white; font-size: 22px; -unity-font-style: bold; -unity-text-align: middle-left; flex-shrink: 0; }
+.palco .pedido-texto { font-size: 26px; -unity-font-style: bold; white-space: normal; margin-bottom: 10px; flex-shrink: 0; }
+.prova-grade { flex-direction: row; flex-wrap: wrap; flex-grow: 1; }
+.prova-figura { width: 31%; height: 108px; margin: 1%; background-color: rgb(206, 212, 220); border-width: 4px; border-color: rgb(206, 212, 220); border-radius: 4px; align-items: center; justify-content: center; }
+.prova-figura:hover { border-color: rgb(30, 90, 170); }
+.prova-figura.marcada { background-color: rgb(170, 224, 184); border-color: rgb(40, 150, 80); }
+.palco .prova-figura Label { font-size: 20px; -unity-font-style: bold; }
+.webcam-imagem { flex-grow: 1; background-color: rgb(52, 58, 68); border-radius: 4px; }
+.cadeira-encosto { position: absolute; left: 190px; top: 24px; width: 90px; height: 90px; background-color: rgb(120, 130, 146); border-radius: 12px; }
+.cadeira-assento { position: absolute; left: 172px; top: 122px; width: 126px; height: 28px; background-color: rgb(120, 130, 146); border-radius: 8px; }

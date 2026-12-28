@@ -40,7 +40,7 @@ namespace Arremesso.Tela
             _dadosRegistrados = true;
             foreach (var o in _objetos) RegistrarVoo(o, Alvo.Nenhum);
             Debug.Log($"DADOS sexta={_sextasJogadas} fim={(_sexta.Fim == Fim.EmAndamento ? "interrompida" : _sexta.Fim.ToString())} tempo={_sexta.Tempo:0} primeiroArremesso={_primeiroArremesso:0} " +
-                $"arremessos={_sexta.Arremessos} acertos={_sexta.Acertos} usosCertos={_usosCertos} usosSemEfeito={_usosSemEfeito} " +
+                $"arremessos={_sexta.Arremessos} acertos={_sexta.Acertos} quedas={_sexta.Quedas} usosCertos={_usosCertos} usosSemEfeito={_usosSemEfeito} " +
                 $"travamento={_sexta.Travamento:0} conquistas={_conquistas.Ganhas}/{_conquistas.Todas.Count}");
         }
 

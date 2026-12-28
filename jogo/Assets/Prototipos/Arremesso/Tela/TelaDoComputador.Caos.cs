@@ -102,7 +102,7 @@ namespace Arremesso.Tela
             foreach (var j in _janelas) j.Atualizar(dt, _sexta.EmChamas.Contains(j.Alvo));
             MostrarFigurinhas(caos.Contains(Caos.Figurinhas));
             MostrarPopups(caos.Contains(Caos.SemCiano));
-            _escuro.Apagar(caos.Contains(Caos.TelaApagada), _ponteiro);
+            AtualizarFeriado();
             MostrarPeca();
             MostrarEmail();
             MostrarChefe(caos.Contains(Caos.CursorDoChefe));
