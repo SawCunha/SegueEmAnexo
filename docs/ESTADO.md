@@ -81,6 +81,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | Regras dos finais 3, 6 e 4 aceitas: a briga da ala só vem com a combinação, os três abrem um buraco no e-mail, e o cookie espanta o chefe por 10 s | Delegada; sem ela, o robô perdia muito mais no final 1 |
 | 2026-12-28 | Álbum aceito, com as dez histórias do Sem RH | Delegada; histórias lidas e conferidas com os vídeos |
 | 2026-12-28 | Botões sem sentido aceitos: 33, inclusive na barra de baixo, que antes não entrava em piada | Pedido do usuário; textos aprovados por delegação |
+| 2026-12-28 | As janelas da partida seguem as regras de um computador de verdade: clicou, vem para a frente e vira a ativa, inclusive o e-mail | Pedido do usuário; T014 |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
