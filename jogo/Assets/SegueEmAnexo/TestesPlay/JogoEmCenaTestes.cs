@@ -289,17 +289,16 @@ namespace SegueEmAnexo.Testes
         }
 
         [UnityTest]
-        public IEnumerator Jogar_PassaPelaTelaAzul_EParaNaProvisoria()
+        public IEnumerator Jogar_PassaPelaTelaAzul_EAbreASexta()
         {
             yield return IrAoMenu();
             Assert.IsFalse(ServicoDeSaves.Atual.JaJogou);
             yield return _entrada.Teclar(Key.Enter);
             Assert.AreSame(_jogo.TelaAzul, _jogo.Pilha.Topo);
-            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaProvisoria, "a tela provisória");
+            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaDaPartida, "a partida");
             Assert.IsTrue(ServicoDeSaves.Atual.JaJogou);
-            Assert.AreEqual("menu", Selecao);
-            yield return _entrada.Teclar(Key.Enter);
-            Assert.AreSame(_jogo.Menu, _jogo.Pilha.Topo);
+            Assert.IsNotNull(_jogo.TelaDaPartida.Sexta);
+            Assert.AreEqual(1, _jogo.TelaDaPartida.Sexta.Contexto.Numero);
         }
 
         [UnityTest]
@@ -316,9 +315,9 @@ namespace SegueEmAnexo.Testes
             yield return null;
             yield return _entrada.Teclar(Key.Enter);
             yield return _entrada.Teclar(Key.Enter);
-            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaProvisoria, "a tela provisória", 2f);
+            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaDaPartida, "a partida", 2f);
             yield return new WaitForSecondsRealtime(0.3f);
-            Assert.AreSame(_jogo.TelaProvisoria, _jogo.Pilha.Topo, "O toque que pulou apertou um botão da partida.");
+            Assert.AreSame(_jogo.TelaDaPartida, _jogo.Pilha.Topo, "O toque que pulou apertou um botão da partida.");
         }
 
         [UnityTest]
@@ -333,7 +332,7 @@ namespace SegueEmAnexo.Testes
             carga.Falhou = false;
             carga.Andamento = 1f;
             yield return _entrada.Clicar(Achar(_jogo.Pergunta, "outro"));
-            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaProvisoria, "a tela provisória");
+            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaDaPartida, "a partida");
         }
 
         [UnityTest]

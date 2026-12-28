@@ -229,7 +229,7 @@ namespace SegueEmAnexo
             }
             var presas = ala.ChamasPresas || MenosMovimento;
             var segunda = !presas && (int)(_relogio * 7f) % 2 == 1;
-            var altura = Mathf.Max(0.02f, _fogo) * (presas ? 1f : 1f + 0.05f * Mathf.Sin(_relogio * 9f));
+            var altura = _fogo * (presas ? 1f : 1f + 0.05f * Mathf.Sin(_relogio * 9f));
             for (var i = 0; i < 2; i++)
             {
                 _chamasA[i].Aparecer(_fogo > 0f && !segunda);
@@ -256,11 +256,11 @@ namespace SegueEmAnexo
                 else idade += dt;
                 _idadeDaFumaca[i] = idade;
                 var k = Mathf.Clamp01(idade / VidaDaFumaca);
-                if (k >= 1f) _fumacas[i].Aparecer(false);
                 _fumacas[i].Mover(_xDaFumaca + (MenosMovimento ? 0f : 14f * Mathf.Sin(k * 5f)), 200f - 90f * k);
                 _fumacas[i].Girar(40f * k);
                 _fumacas[i].Escalar(0.35f + 0.6f * k, 0.35f + 0.6f * k);
                 _fumacas[i].style.opacity = 0.85f * (1f - k);
+                if (k >= 1f) _fumacas[i].Aparecer(false);
             }
         }
 

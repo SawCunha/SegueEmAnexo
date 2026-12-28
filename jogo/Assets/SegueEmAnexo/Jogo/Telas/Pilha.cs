@@ -19,7 +19,13 @@ namespace SegueEmAnexo
 
         public Tela Topo => _andares.Count == 0 ? null : _andares[_andares.Count - 1].Tela;
 
-        public bool Tem(Tela tela) => _andares.Exists(a => a.Tela == tela);
+        // O menu pergunta a cada quadro: com Exists, cada pergunta criaria memória.
+        public bool Tem(Tela tela)
+        {
+            foreach (var andar in _andares)
+                if (andar.Tela == tela) return true;
+            return false;
+        }
 
         public void Abrir(Tela tela) => Por(tela, _andares.Count);
 

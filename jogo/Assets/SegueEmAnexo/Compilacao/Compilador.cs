@@ -140,6 +140,7 @@ namespace SegueEmAnexo.Compilacao
             {
                 scenes = new[] { cena },
                 target = alvo,
+                options = Array.IndexOf(Environment.GetCommandLineArgs(), "-desenvolvimento") >= 0 ? BuildOptions.Development : BuildOptions.None, // para medir
                 locationPathName = Destino(destino)
             });
             if (relatorio.summary.result != BuildResult.Succeeded)

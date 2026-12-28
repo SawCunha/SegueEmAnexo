@@ -1,0 +1,948 @@
+/* A área de trabalho da partida, em 1920x1080. As imagens e as margens ficam em PecasDaMesa.uss, que é gerado.
+   Posição e tamanho de janela, ícone e peça vêm de Resources/Dados/numeros.json. */
+@import url("PecasDaMesa.uss");
+
+.palco {
+    --p-texto: 34px;
+    --p-email: 26px;
+    --p-titulo: 28px;
+    --p-aviso: 28px;
+    --p-aviso-menor: 24px;
+    --p-recado: 24px;
+    --p-etiqueta: 24px;
+    --p-peca: 25px;
+    --p-mira: 28px;
+    --p-barra: 32px;
+    --p-solto: 44px;
+}
+
+.texto-125 .palco {
+    --p-texto: 40px;
+    --p-email: 30px;
+    --p-titulo: 32px;
+    --p-aviso: 31px;
+    --p-aviso-menor: 27px;
+    --p-recado: 29px;
+    --p-etiqueta: 26px;
+    --p-peca: 28px;
+    --p-mira: 33px;
+    --p-barra: 34px;
+    --p-solto: 52px;
+}
+
+.texto-150 .palco {
+    --p-texto: 46px;
+    --p-email: 34px;
+    --p-titulo: 36px;
+    --p-aviso: 34px;
+    --p-aviso-menor: 30px;
+    --p-recado: 34px;
+    --p-etiqueta: 27px;
+    --p-peca: 31px;
+    --p-mira: 38px;
+    --p-barra: 36px;
+    --p-solto: 60px;
+}
+
+.tudo, .moldura, .corpo-da-janela, .falha, .figurinhas, .peca-queimado {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Um ponto: tudo que fica nele é contado a partir do centro. */
+.ponto {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+}
+
+/* ---------- cenário */
+.menu-do-tremos {
+    position: absolute;
+    left: -1000px;
+    right: -1000px;
+    top: 0;
+    height: 40px;
+    padding: 0 1022px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.menu-do-tremos Label {
+    margin-right: 26px;
+    font-size: 22px;
+    color: #d9d6cf;
+}
+
+.menu-do-tremos .menu-sistema {
+    color: #fff6e0;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.menu-do-tremos .menu-ontem {
+    margin-right: 0;
+}
+
+.palco .terminal {
+    position: absolute;
+    left: 330px;
+    top: 730px;
+    width: 320px;
+    height: 152px;
+    padding: 14px 16px;
+    font-size: 21px;
+    color: #b9d0a8;
+    -unity-font-definition: url("../Caos/Atualizacao/Fontes/IBMPlexMono-Bold.ttf");
+}
+
+.doca {
+    position: absolute;
+    left: 329px;
+    top: 901px;
+    width: 932px;
+    height: 98px;
+}
+
+/* ---------- janela */
+.janela-da-mesa {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.moldura {
+    left: -10px;
+    top: -10px;
+    right: -20px;
+    bottom: -22px;
+}
+
+.palco .titulo-da-janela {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    padding: 0 20px;
+    font-size: var(--p-titulo);
+    -unity-font-definition: var(--fonte-forte);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.palco .titulo--chat {
+    -unity-text-align: middle-left;
+    color: #ffffff;
+}
+
+.palco .titulo--camera {
+    font-size: 25px;
+    -unity-font-definition: url("../Caos/Atualizacao/Fontes/IBMPlexMono-Bold.ttf");
+}
+
+.palco .titulo--caos, .palco .titulo--impressora {
+    padding-left: 78px;
+    -unity-text-align: middle-left;
+    -unity-font-definition: var(--fonte-titulo);
+    color: #ffffff;
+}
+
+.triangulo {
+    position: absolute;
+    left: -14px;
+    top: -26px;
+    width: 80px;
+    height: 72px;
+}
+
+.alvo-foco {
+    position: absolute;
+    left: -18px;
+    top: -18px;
+    right: -18px;
+    bottom: -18px;
+}
+
+.brasa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-width: 7px;
+    border-radius: 10px;
+    border-color: #f58a2b;
+}
+
+.fogo-faixa {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: -5px;
+    transform-origin: 50% 128px;
+}
+
+.fogo-solto {
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    margin-left: -46px;
+    transform-origin: 46px 108px;
+}
+
+.fogo-palavra {
+    position: absolute;
+    left: 50%;
+    top: -50px;
+    margin-left: -28px;
+    transform-origin: 28px 60px;
+}
+
+/* ---------- e-mail */
+.bolinhas {
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    width: 168px;
+    height: 32px;
+}
+
+.janela--email .corpo-da-janela {
+    top: 66px;
+    padding: 6px 4px 0 4px;
+}
+
+.email-linha {
+    height: 56px;
+    padding: 0 26px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.palco .email-rotulo {
+    margin-right: 14px;
+    font-size: var(--p-email);
+    color: #5a5a66;
+}
+
+.palco .campo-email {
+    height: 46px;
+    padding: 0 26px 2px 22px;
+    font-size: var(--p-email);
+    -unity-text-align: middle-left;
+}
+
+.palco .email-assunto {
+    font-size: var(--p-email);
+}
+
+.linha-divisoria {
+    height: 4px;
+    flex-shrink: 0;
+}
+
+.email-texto {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    padding: 12px 32px 0 36px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+}
+
+.palavra {
+    height: 62px;
+    margin-right: 10px;
+    justify-content: center;
+}
+
+.texto-150 .palavra {
+    height: 60px;
+    margin-right: 12px;
+}
+
+.palco .palavra-inteira, .palco .palavra-viva {
+    font-size: var(--p-texto);
+    -unity-font-definition: var(--fonte-forte);
+    white-space: nowrap;
+}
+
+.palavra-inteira {
+    opacity: 0;
+}
+
+.palavra-viva {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    -unity-text-align: middle-left;
+}
+
+.palco .palavra-viva--cursor {
+    margin: 8px 0;
+    border-right-width: 4px;
+    border-color: #2a1726;
+}
+
+.palavra--queimada {
+    min-width: 64px;
+    background-size: 100% 100%;
+}
+
+.palavra--queimada .palavra-viva {
+    left: 12px;
+    color: #fff6e0;
+}
+
+.palavra--queimada .palavra-viva--cursor {
+    border-color: #ffc928;
+    margin: 10px 0;
+}
+
+.email-pe {
+    height: 82px;
+    flex-shrink: 0;
+    padding: 0 20px 4px 28px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.palco .email-anexo {
+    flex-shrink: 1;
+    margin-right: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--p-email);
+    color: #5a5a66;
+}
+
+.palco .enviar {
+    height: 78px;
+    flex-shrink: 0;
+    padding: 0 40px 4px 40px;
+    font-size: var(--p-email);
+    -unity-text-align: middle-center;
+    color: #5a5a66;
+    white-space: nowrap;
+}
+
+/* ---------- figurinhas */
+.placa-das-figurinhas {
+    position: absolute;
+    right: 14px;
+    top: 6px;
+    width: 440px;
+    padding: 12px 16px 14px 76px;
+    border-width: 4px;
+    border-color: #2a1726;
+    background-color: #d8232a;
+}
+
+.placa-das-figurinhas .triangulo {
+    left: -8px;
+    top: 4px;
+}
+
+.palco .placa-titulo {
+    font-size: var(--p-aviso);
+    -unity-font-definition: var(--fonte-titulo);
+    color: #ffffff;
+}
+
+.palco .placa-texto {
+    font-size: var(--p-aviso-menor);
+    color: #ffffff;
+}
+
+/* ---------- chat */
+.chat-enfeite {
+    position: absolute;
+    top: 0;
+    width: 54px;
+    height: 54px;
+    opacity: 0.45;
+}
+
+.chat-enfeite--minimizar {
+    right: 108px;
+}
+
+.chat-enfeite--maximizar {
+    right: 54px;
+}
+
+.chat-enfeite--fechar {
+    right: 0;
+}
+
+.chat-conteudo {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 56px;
+    bottom: 38px;
+    overflow: hidden;
+}
+
+.palco .chat-anuncio {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 2px;
+    height: 34px;
+    font-size: 22px;
+    -unity-font-definition: var(--fonte-aviso);
+    -unity-text-align: middle-left;
+    color: #5a5a66;
+}
+
+/* ---------- avisos */
+.palco .aviso-frase {
+    position: absolute;
+    left: 28px;
+    right: 24px;
+    top: 58px;
+    font-size: var(--p-aviso);
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.palco .aviso-texto {
+    position: absolute;
+    left: 28px;
+    right: 24px;
+    top: 94px;
+    font-size: var(--p-aviso-menor);
+    -unity-font-definition: var(--fonte-titulo);
+    color: #5a5a66;
+}
+
+.texto-150 .aviso-texto {
+    top: 98px;
+}
+
+.palco .aviso-botao {
+    position: absolute;
+    padding-bottom: 4px;
+    font-size: var(--p-aviso-menor);
+    -unity-text-align: middle-center;
+}
+
+.retrato-ze {
+    position: absolute;
+    left: 22px;
+    top: 72px;
+    width: 92px;
+    height: 92px;
+}
+
+.palco .ze-fala {
+    position: absolute;
+    left: 128px;
+    right: 20px;
+    top: 53px;
+    bottom: 5px;
+    font-size: var(--p-aviso-menor);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-left;
+}
+
+/* ---------- peça */
+.peca-solta {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.peca-cartao {
+    flex-grow: 1;
+    padding-right: 16px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.peca-desenho {
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+}
+
+.peca-ponto {
+    left: 40px;
+    top: 38px;
+    scale: 0.85 0.85;
+}
+
+.palco .peca-nome {
+    font-size: var(--p-peca);
+    -unity-font-definition: var(--fonte-titulo);
+    white-space: nowrap;
+}
+
+.peca-queimado {
+    border-radius: 10px;
+    background-color: #2a1726;
+}
+
+.peca-clipe {
+    left: 14px;
+    top: 10px;
+    scale: 0.62 0.62;
+}
+
+.peca-cartao--no-email {
+    height: 60px;
+    flex-grow: 0;
+    margin: 0 12px 2px 0;
+}
+
+.peca-cartao--no-email .peca-desenho {
+    width: 60px;
+    height: 58px;
+}
+
+.peca-cartao--no-email .peca-ponto {
+    left: 32px;
+    top: 29px;
+    scale: 0.62 0.62;
+}
+
+.palco .peca-carimbo {
+    position: absolute;
+    left: 70px;
+    top: 8px;
+    padding: 0 18px;
+    border-width: 6px;
+    border-radius: 8px;
+    border-color: #d8232a;
+    font-size: 50px;
+    -unity-font-definition: var(--fonte-titulo);
+    color: #d8232a;
+    background-color: rgba(255, 246, 224, 0.85);
+    rotate: -9deg;
+}
+
+/* ---------- cursor do chefe */
+.puxao {
+    position: absolute;
+    left: 34px;
+    top: -34px;
+    width: 150px;
+    height: 28px;
+}
+
+.puxao-dentro {
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    top: 5px;
+    bottom: 5px;
+    overflow: hidden;
+}
+
+.puxao-cheio {
+    flex-grow: 1;
+    border-radius: 5px;
+    background-image: none;
+    background-color: #d8232a;
+}
+
+/* ---------- ícone */
+.vaga {
+    position: absolute;
+    left: -80px;
+    top: -80px;
+    width: 160px;
+    height: 160px;
+}
+
+.icone-foco {
+    left: -54px;
+    top: -45px;
+    right: auto;
+    bottom: auto;
+    width: 108px;
+    height: 90px;
+}
+
+.etiqueta-lugar {
+    position: absolute;
+    left: -100px;
+    top: 40px;
+    width: 200px;
+    align-items: center;
+}
+
+.palco .etiqueta {
+    height: 34px;
+    padding: 0 8px;
+    font-size: var(--p-etiqueta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    color: #fff6e0;
+    white-space: nowrap;
+}
+
+.texto-125 .etiqueta, .texto-150 .etiqueta {
+    height: 36px;
+}
+
+.palco .etiqueta--escolhida {
+    color: #2a1726;
+}
+
+.riscos {
+    position: absolute;
+    left: -120px;
+    top: -40px;
+    width: 80px;
+    height: 80px;
+    rotate: 180deg;
+}
+
+/* ---------- mira */
+.mira-traco {
+    position: absolute;
+    left: -8px;
+    top: -5px;
+    width: 16px;
+    height: 10px;
+    border-width: 2px;
+    border-radius: 3px;
+    border-color: #2a1726;
+    background-color: #9cc9e3;
+}
+
+.mira--arremessa .mira-traco, .mira--arremessa .mira-linha {
+    background-color: #f58a2b;
+}
+
+.mira--serve .mira-traco {
+    background-color: #ffc928;
+}
+
+.mira-linha {
+    position: absolute;
+    left: 84px;
+    top: -9px;
+    width: 100px;
+    height: 18px;
+    border-top-width: 4px;
+    border-bottom-width: 4px;
+    border-color: #2a1726;
+    transform-origin: 0 50%;
+}
+
+.mira-ponta {
+    position: absolute;
+    left: -10px;
+    top: -28px;
+    width: 48px;
+    height: 56px;
+}
+
+.palco .mira-placa {
+    position: absolute;
+    left: -260px;
+    top: 0;
+    width: 520px;
+    padding: 6px 10px;
+    border-width: 3px;
+    border-radius: 10px;
+    border-color: #fff6e0;
+    background-color: #2a1726;
+    font-size: var(--p-mira);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    color: #fff6e0;
+}
+
+.palco .mira--serve .mira-placa {
+    border-color: #2a1726;
+    background-color: #ffc928;
+    color: #2a1726;
+}
+
+.palco .mira--arremessa .mira-placa {
+    border-color: #2a1726;
+    background-color: #f58a2b;
+    color: #2a1726;
+}
+
+.flutuante {
+    position: absolute;
+    left: -400px;
+    top: -36px;
+    width: 800px;
+    align-items: center;
+}
+
+.palco .flutuante Label {
+    padding: 2px 18px 4px 18px;
+    border-width: 4px;
+    border-radius: 12px;
+    border-color: #2a1726;
+    background-color: #fff6e0;
+    font-size: var(--p-solto);
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.palco .flutuante--bom Label {
+    background-color: #ffc928;
+}
+
+.palco .flutuante--forte Label {
+    background-color: #f58a2b;
+}
+
+/* ---------- recados */
+.recado {
+    position: absolute;
+    left: 330px;
+    bottom: 196px;
+    width: 520px;
+    min-height: 150px;
+    transform-origin: 0 100%;
+}
+
+.palco .recado-titulo {
+    height: 54px;
+    padding: 0 20px;
+    font-size: var(--p-titulo);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-left;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.recado--caos .recado-titulo {
+    height: 50px;
+    padding-left: 78px;
+}
+
+.palco .recado-texto {
+    padding: 12px 24px 18px 24px;
+    font-size: var(--p-recado);
+}
+
+.palco .recado--conquista .recado-titulo {
+    padding: 14px 24px 0 48px;
+    color: #2a1726;
+}
+
+.recado--conquista .recado-texto {
+    padding-left: 48px;
+}
+
+/* ---------- falha */
+.falha {
+    overflow: hidden;
+}
+
+.falha-faixa {
+    position: absolute;
+    left: -200px;
+    right: -200px;
+    top: 0;
+    height: 54px;
+    background-color: rgba(122, 75, 150, 0.45);
+}
+
+.falha-faixa--clara {
+    background-color: rgba(156, 201, 227, 0.35);
+}
+
+.palco .falha-rebobina {
+    position: absolute;
+    right: 60px;
+    top: 60px;
+    padding: 4px 20px;
+    font-size: 54px;
+    -unity-font-definition: url("../Caos/Atualizacao/Fontes/IBMPlexMono-Bold.ttf");
+    color: #ffffff;
+    background-color: #2a1726;
+}
+
+/* ---------- barra de tarefas */
+.barra-da-partida, .barra-sobra {
+    position: absolute;
+    left: -1000px;
+    right: -1000px;
+    top: 1008px;
+    height: 72px;
+}
+
+.barra-sobra {
+    top: 1076px;
+    height: 600px;
+    background-color: #2a1726;
+}
+
+.barra-da-partida-itens {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 1008px;
+    height: 72px;
+}
+
+.barra-da-partida-itens > * {
+    position: absolute;
+}
+
+.palco .barra-da-partida-itens Label {
+    color: #fff6e0;
+    white-space: nowrap;
+}
+
+.comecar {
+    left: 10px;
+    top: 9px;
+    width: 200px;
+    height: 56px;
+    padding: 0 14px;
+    flex-direction: row;
+    align-items: center;
+    opacity: 0.75;
+}
+
+.trenzinho {
+    width: 48px;
+    height: 40px;
+    margin-right: 10px;
+}
+
+.comecar Label {
+    font-size: 26px;
+    -unity-font-definition: var(--fonte-forte);
+}
+
+.palco .barra-da-partida-itens .barra-ontem {
+    left: 228px;
+    top: 22px;
+    font-size: 24px;
+    color: #a8a39f;
+}
+
+.barra-cara {
+    left: 474px;
+    top: 13px;
+    width: 56px;
+    height: 52px;
+}
+
+.palco .barra-rotulo {
+    left: 536px;
+    top: 17px;
+    font-size: 30px;
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.trilho {
+    left: 730px;
+    top: 16px;
+    width: 424px;
+    height: 44px;
+}
+
+.trilho-dentro {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 6px;
+    bottom: 6px;
+    overflow: hidden;
+}
+
+.cheio {
+    flex-grow: 1;
+}
+
+.marca-60 {
+    position: absolute;
+    left: 246px;
+    top: -9px;
+    width: 14px;
+    height: 12px;
+}
+
+.marca-85 {
+    position: absolute;
+    left: 346px;
+    top: -14px;
+    width: 20px;
+    height: 18px;
+}
+
+.palco .barra-numero {
+    top: 0;
+    height: 72px;
+    padding-top: 4px;
+    font-size: var(--p-barra);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-left;
+}
+
+.barra-porcento {
+    left: 1166px;
+}
+
+.palco .barra-da-partida-itens .porcento--critico {
+    color: #ffc928;
+}
+
+.pausa, .pausa:hover, .pausa:active {
+    position: absolute;
+    left: 1246px;
+    top: 1015px;
+    width: 60px;
+    height: 60px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.barra-termometro {
+    left: 1310px;
+    top: 10px;
+    width: 60px;
+    height: 56px;
+}
+
+.barra-graus {
+    left: 1364px;
+}
+
+.barra-bateria {
+    left: 1482px;
+    top: 13px;
+    width: 76px;
+    height: 52px;
+}
+
+.barra-carga {
+    left: 1562px;
+}
+
+.palco .relogio {
+    right: 8px;
+    top: 9px;
+    width: 256px;
+    height: 56px;
+    font-size: 38px;
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+}
+
+.palco .barra-da-partida-itens .relogio {
+    color: #ffc928;
+}

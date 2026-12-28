@@ -75,6 +75,17 @@ namespace SegueEmAnexo
             yield return Apertar(false);
         }
 
+        /// <summary>Põe o mouse num ponto do painel do elemento, sem esperar. Quem chama solta um quadro por vez: é assim que se faz um gesto rápido.</summary>
+        public void Por(VisualElement alvo, Vector2 ponto, bool apertado)
+        {
+            var antes = _ponto;
+            _ponto = NaTela(alvo, ponto);
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = _ponto, delta = _ponto - antes }.WithButton(MouseButton.Left, apertado));
+        }
+
+        /// <summary>As teclas que estão embaixo a partir de agora, sem esperar. Nenhuma: solta todas.</summary>
+        public void Digitar(params Key[] teclas) => InputSystem.QueueStateEvent(_teclado, new KeyboardState(teclas));
+
         private IEnumerator Mover(Vector2 ponto, bool apertado = false)
         {
             var antes = _ponto;

@@ -1,0 +1,119 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace SegueEmAnexo
+{
+    /// <summary>O que toda janela tem: moldura, título, fogo, marca de alvo e tranco. A posição vem do núcleo e é a mesma da colisão.</summary>
+    internal class JanelaNaMesa
+    {
+        private const float DuracaoDoTranco = 0.3f;
+
+        private readonly VisualElement _foco, _brasa;
+        private readonly Chama _chama;
+        private bool _aberta = true, _marcada, _brasaAcesa;
+        private float _tranco = DuracaoDoTranco, _x = float.NaN, _y, _escala = 1f;
+
+        public JanelaNaMesa(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, string moldura, string titulo, int fase)
+        {
+            Modelo = modelo;
+            Raiz = Montagem.Novo("janela-da-mesa janela--" + modelo.Id, pai, true);
+            Raiz.name = modelo.Id;
+            Raiz.style.width = modelo.Largura;
+            Raiz.style.height = modelo.Altura;
+            if (moldura != null) Montagem.Novo("moldura moldura--" + moldura, Raiz);
+            if (titulo != null)
+            {
+                Titulo = Montagem.Escrito("titulo-da-janela titulo--" + moldura, Raiz, titulo);
+                Titulo.style.height = modelo.Titulo;
+            }
+            Corpo = Montagem.Novo("corpo-da-janela", Raiz);
+            _brasa = Montagem.Novo(modelo.Fixa ? "ponto" : "brasa", Raiz);
+            _brasa.Aparecer(false);
+            Raiz.Add(_chama = new Chama(pecas, modelo.Fixa ? TipoDeChama.Solta : TipoDeChama.Faixa, fase));
+            _foco = Montagem.Novo("alvo-foco", Raiz);
+            _foco.Aparecer(false);
+        }
+
+        public ModeloDeJanela Modelo { get; }
+        public VisualElement Raiz { get; }
+        public VisualElement Corpo { get; }
+        public Label Titulo { get; }
+        /// <summary>A da sexta de agora: cada sexta tem as suas.</summary>
+        public JanelaDaMesa Janela { get; private set; }
+
+        public void Ligar(JanelaDaMesa janela)
+        {
+            Janela = janela;
+            _tranco = DuracaoDoTranco;
+        }
+
+        /// <summary>Levou uma pancada, ou um conserto.</summary>
+        public void Reagir() => _tranco = 0f;
+
+        public virtual void Desenhar(int quadroDoFogo, bool marcada, float dt)
+        {
+            if (Janela.Aberta != _aberta)
+            {
+                _aberta = Janela.Aberta;
+                _escala = _aberta ? 1f : 0f;
+                Raiz.Aparecer(_aberta);
+                if (_aberta && !Modelo.Aberta) Reagir();
+            }
+            if (!_aberta) return;
+            _chama.Mostrar(Janela.EmChamas, quadroDoFogo, dt);
+            if (Janela.EmChamas != _brasaAcesa) _brasa.Aparecer(_brasaAcesa = Janela.EmChamas);
+            if (marcada != _marcada) _foco.Aparecer(_marcada = marcada);
+            var area = Janela.Area;
+            if (area.X != _x || area.Y != _y) Raiz.Mover(_x = area.X, _y = area.Y);
+            if (_tranco >= DuracaoDoTranco && _escala == 1f) return;
+            _tranco += dt;
+            _escala = Opcoes.MenosMovimento || _tranco >= DuracaoDoTranco ? 1f : 1f + (Modelo.Fixa ? 0.16f : 0.025f) * Mathf.Sin(Mathf.PI * _tranco / DuracaoDoTranco);
+            Raiz.Escalar(_escala, _escala);
+        }
+    }
+
+    /// <summary>Um alvo da doca: a imagem é a janela inteira, e queima em cima de si mesma.</summary>
+    internal sealed class AlvoDaDoca : JanelaNaMesa
+    {
+        private readonly VisualElement _imagem;
+        private readonly StyleBackground _normal, _chamas;
+        private bool _queimando;
+
+        public AlvoDaDoca(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, int fase) : base(pecas, pai, modelo, null, null, fase)
+        {
+            _normal = pecas.Fundo(modelo.Id + "_normal");
+            _chamas = pecas.Fundo(modelo.Id + "_chamas");
+            var meio = Montagem.Novo("ponto", Corpo);
+            meio.Mover(modelo.Largura / 2f, modelo.Altura / 2f);
+            _imagem = pecas.Imagem(modelo.Id + "_normal", meio);
+        }
+
+        public override void Desenhar(int quadroDoFogo, bool marcada, float dt)
+        {
+            if (Janela.EmChamas != _queimando) _imagem.style.backgroundImage = (_queimando = Janela.EmChamas) ? _chamas : _normal;
+            base.Desenhar(quadroDoFogo, marcada, dt);
+        }
+    }
+
+    /// <summary>Um aviso de "sem ciano". São doze, com nove textos que se revezam.</summary>
+    internal sealed class AvisoDaImpressora : JanelaNaMesa
+    {
+        private const int TextosDiferentes = 9;
+
+        public AvisoDaImpressora(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, int copia, TabelaDeTextos textos, int fase)
+            : base(pecas, pai, modelo, "impressora", textos.De("janela.impressora.titulo"), fase)
+        {
+            var chave = "caos.sem-ciano." + (1 + copia % TextosDiferentes);
+            Montagem.Novo("triangulo", Raiz);
+            Montagem.Escrito("aviso-frase", Corpo, textos.De(chave + ".titulo"));
+            Montagem.Escrito("aviso-texto", Corpo, textos.De(chave + ".texto"));
+            // Só o desenho: quem sabe que ele foi clicado é o núcleo, pela mesma área de numeros.json. A peça tem 10 px de folga em volta.
+            var botao = Montagem.Escrito("aviso-botao", Corpo, textos.De(chave + ".botao"));
+            botao.pickingMode = PickingMode.Position;
+            botao.style.left = modelo.Botao[0] - 10f;
+            botao.style.top = modelo.Botao[1] - 10f;
+            botao.style.width = modelo.Botao[2] + 20f;
+            botao.style.height = modelo.Botao[3] + 20f;
+        }
+    }
+}

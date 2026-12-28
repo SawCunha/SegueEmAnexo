@@ -99,7 +99,7 @@ namespace SegueEmAnexo.Testes
             var j = Mundo.Jogar();
             j.Arremessar("calculadora", "impressora");
             j.PassarAte(() => j.Peca(7).Estado == EstadoDaPeca.Solta);
-            j.LevarPeca(7, 900, 900); // embaixo do e-mail, na área livre
+            j.LevarPeca(7, 520, 800); // embaixo do e-mail, na área livre
             j.Passar(35);
             Assert.AreEqual(EstadoDaPeca.Solta, j.Peca(7).Estado);
         }
@@ -632,8 +632,9 @@ namespace SegueEmAnexo.Testes
             j.Passar(1.4);
             Assert.AreEqual("concorda", j.Sexta.Ala[Pessoa.SeuTiao].Pose);
             var antes = j.Sexta.Situacao.Janela;
-            j.Apertar(300, 680);
-            j.Levar(400, 700, 0.2f);
+            var titulo = j.Aberta("camera").Area;
+            j.Apertar(titulo.X + 40, titulo.Y + 10);
+            j.Levar(titulo.X + 140, titulo.Y + 30, 0.2f);
             j.Soltar();
             Assert.AreEqual(100, j.Sexta.Situacao.Janela.X - antes.X, 0.5f);
             Assert.AreEqual(20, j.Sexta.Situacao.Janela.Y - antes.Y, 0.5f);

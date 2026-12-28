@@ -107,7 +107,7 @@ def interface():
     print('tinta do cursor', im.getbbox(), 'ponta', (cx, cy)); im.crop((cx - 6, cy - 6, cx + 58, cy + 58)).save(f'{REC}/Interface/cursor.png')
 
 if __name__ == '__main__':
-    for p in ('Abertura', 'Sons', 'Avisos', 'Partida', 'Interface'): pasta(f'{REC}/{p}')
+    for p in ('Abertura', 'Sons', 'Avisos', 'Interface'): pasta(f'{REC}/{p}')
     pasta(JOGO + '/Jogo/Arte')
     avisos(); quadrado(); ventilador(); interface()
     for n in ('tremos', 'logo'):
@@ -116,5 +116,4 @@ if __name__ == '__main__':
     shutil.copyfile(f'{AB}/som/plim.wav', f'{REC}/Sons/plim.wav')
     Image.open(f'{AB}/menu-fundo.png').convert('RGB').crop((0, 0, 1920, 1008)).save(JOGO + '/Jogo/Arte/papel-de-parede.png', optimize=True)
     shutil.copyfile(f'{AB}/logo.png', JOGO + '/Jogo/Arte/logo.png')
-    recortar(f'{ARTE}/personagens/cadeira-7.png', f'{REC}/Partida/cadeira-7.png')
     print('pronto')

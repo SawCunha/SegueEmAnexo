@@ -125,10 +125,11 @@ namespace SegueEmAnexo.Testes
         {
             for (ulong i = 1; i <= 3; i++)
             {
-                var (j, _) = Comecar(i);
+                var (j, partida) = Comecar(i);
                 j.Cuidar(600);
                 Assert.AreEqual(Desfecho.Empate, j.Sexta.Desfecho);
                 Assert.AreEqual(i == 3, _novas.Contains("ok"));
+                Assert.IsNull(partida.Gravacao.Result); // espera: senão a pasta do teste é apagada no meio da gravação
             }
         }
 

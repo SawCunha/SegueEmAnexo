@@ -231,6 +231,8 @@ namespace SegueEmAnexo
         public bool Aberta { get; set; } = true;
         /// <summary>Fica sempre atrás das outras.</summary>
         public bool AoFundo { get; set; }
+        /// <summary>Mora na doca: não se arrasta nem dança.</summary>
+        public bool Fixa { get; set; }
         /// <summary>Para onde o fogo passa, em ordem de preferência.</summary>
         public List<string> Vizinhas { get; set; } = new List<string>();
         /// <summary>O botão de fechar: x, y, largura e altura, a partir do canto da janela.</summary>

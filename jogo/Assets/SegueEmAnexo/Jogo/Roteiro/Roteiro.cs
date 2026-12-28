@@ -11,14 +11,15 @@ namespace SegueEmAnexo
 {
     /// <summary>
     /// "-roteiro PASTA": passa sozinho por todas as telas, com teclado e mouse de mentira, salva capturas e confere o que aconteceu.
-    /// Os saves e as opções dele são descartáveis. Com "-sem-capturas", serve para medir a memória: tirar a foto da tela gasta a dela. O código de saída é o número de falhas.
+    /// Os saves e as opções dele são descartáveis. Com "-so-partida", só joga as sextas. Com "-em-textura", desenha em 1920x1080 numa janela pequena, que é o jeito de medir em tela virtual. Com "-sem-capturas", serve para medir a memória: tirar a foto da tela gasta a dela. O código de saída é o número de falhas.
     /// </summary>
-    public sealed class Roteiro : MonoBehaviour
+    public sealed partial class Roteiro : MonoBehaviour
     {
         private JogoEmCena _jogo;
         private EntradaDeMentira _entrada;
         private string _pasta;
-        private bool _semCapturas;
+        private bool _semCapturas, _soPartida;
+        private RenderTexture _textura;
         private int _capturas, _falhas, _erros, _conferidas;
         private long _maiorMemoria;
 
@@ -31,6 +32,8 @@ namespace SegueEmAnexo
             if (i < 0 || i + 1 >= argumentos.Length) return;
             var roteiro = jogo.gameObject.AddComponent<Roteiro>();
             roteiro._jogo = jogo;
+            roteiro._soPartida = Array.IndexOf(argumentos, "-so-partida") >= 0;
+            if (Array.IndexOf(argumentos, "-em-textura") >= 0) roteiro.DesenharEmTextura();
             roteiro._semCapturas = Array.IndexOf(argumentos, "-sem-capturas") >= 0;
             roteiro._pasta = Path.GetFullPath(argumentos[i + 1]);
             var saves = Path.Combine(roteiro._pasta, "saves");
@@ -63,7 +66,9 @@ namespace SegueEmAnexo
             _entrada = new EntradaDeMentira();
             while (_jogo.Raiz == null) yield return null;
 
-            foreach (var parte in new Func<IEnumerator>[] { Abertura, Menu, OpcoesDoJogo, TrocaDeTela, Saves, Conquistas, Creditos, Partida, TextoGrande, SegundaAbertura })
+            foreach (var parte in _soPartida
+                ? new Func<IEnumerator>[] { PularAbertura, AsSextas }
+                : new Func<IEnumerator>[] { Abertura, Menu, OpcoesDoJogo, TrocaDeTela, Saves, Conquistas, Creditos, Partida, TextoGrande, SegundaAbertura })
             {
                 Debug.Log($"ROTEIRO parte {parte.Method.Name}, {Memoria()} MB");
                 var (quadros, inicio) = (Time.frameCount, Time.realtimeSinceStartup);
@@ -219,18 +224,18 @@ namespace SegueEmAnexo
             Conferir("Jogar abre a tela azul", _jogo.Pilha.Topo == _jogo.TelaAzul);
             yield return Ate(() => _jogo.TelaAzul.Conta == null || _jogo.TelaAzul.Conta.Porcento >= 64, 10f, "a porcentagem sobe");
             yield return Capturar("azul-primeira");
-            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaProvisoria, 10f, "a tela azul some");
+            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaDaPartida, 10f, "a tela azul some");
             Medir("tela azul da primeira partida", Time.realtimeSinceStartup - comeco, 4f);
-            yield return Capturar("provisoria");
+            yield return Capturar("partida");
 
-            yield return _entrada.Clicar(Achar(_jogo.TelaProvisoria, "outra"));
+            yield return SairDaPartida();
+            _jogo.Jogar(true);
             comeco = Time.realtimeSinceStartup;
             yield return Esperar(0.45f);
             yield return Capturar("azul-rapida");
-            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaProvisoria, 5f, "a rápida some");
+            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaDaPartida, 5f, "a rápida some");
             Medir("tela azul rápida", Time.realtimeSinceStartup - comeco, 1f);
-            yield return _entrada.Teclar(Key.Escape);
-            Conferir("Esc volta ao menu", _jogo.Pilha.Topo == _jogo.Menu);
+            yield return SairDaPartida();
 
             var carregar = _jogo.Carregar;
             var lento = new CarregamentoDeMentira { Andamento = 0.4f };
@@ -275,8 +280,8 @@ namespace SegueEmAnexo
             yield return _entrada.Clicar(Achar(_jogo.Menu, "jogar"));
             yield return Esperar(0.9f);
             yield return Capturar("texto150-azul-menos-clarao");
-            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaProvisoria, 5f, "a tela azul some");
-            yield return _entrada.Teclar(Key.Escape);
+            yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaDaPartida, 5f, "a tela azul some");
+            yield return SairDaPartida();
         }
 
         private IEnumerator SegundaAbertura()
@@ -336,7 +341,7 @@ namespace SegueEmAnexo
             if (_semCapturas) yield break;
             yield return new WaitForEndOfFrame();
             var arquivo = Path.Combine(_pasta, $"{++_capturas:00}-{nome}.png");
-            var imagem = ScreenCapture.CaptureScreenshotAsTexture();
+            var imagem = _textura != null ? LerTextura() : ScreenCapture.CaptureScreenshotAsTexture();
             File.WriteAllBytes(arquivo, imagem.EncodeToPNG());
             Destroy(imagem);
             yield return null;

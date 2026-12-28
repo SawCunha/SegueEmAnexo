@@ -137,7 +137,7 @@ namespace SegueEmAnexo
             float x = (float)Math.Cos(_compasso) * amplitude, y = (float)Math.Sin(_compasso) * amplitude * d.Achatada;
             for (var i = 0; i < _janelas.Length; i++)
             {
-                if (_janelas[i].Modelo.Copias > 1) continue;
+                if (_janelas[i].Modelo.Copias > 1 || _janelas[i].Modelo.Fixa) continue;
                 _janelas[i].BalancoX = x;
                 _janelas[i].BalancoY = i % 2 == 0 ? y : -y;
             }

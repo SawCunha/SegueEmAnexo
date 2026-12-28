@@ -7,7 +7,7 @@
     <ui:Template name="Creditos" src="Creditos.uxml" />
     <ui:Template name="Pergunta" src="Pergunta.uxml" />
     <ui:Template name="Azul" src="Azul.uxml" />
-    <ui:Template name="Provisoria" src="Provisoria.uxml" />
+    <ui:Template name="Partida" src="Partida.uxml" />
     <ui:VisualElement name="tela" class="tela">
         <ui:Instance template="Menu" name="menu" class="camada" />
         <ui:Instance template="Abertura" name="abertura" class="camada" />
@@ -17,6 +17,6 @@
         <ui:Instance template="Creditos" name="creditos" class="camada" />
         <ui:Instance template="Pergunta" name="pergunta" class="camada" />
         <ui:Instance template="Azul" name="azul" class="camada" />
-        <ui:Instance template="Provisoria" name="provisoria" class="camada" />
+        <ui:Instance template="Partida" name="partida" class="camada" />
     </ui:VisualElement>
 </ui:UXML>

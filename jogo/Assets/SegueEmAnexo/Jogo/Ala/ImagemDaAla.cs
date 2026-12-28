@@ -44,9 +44,13 @@ namespace SegueEmAnexo
             return imagem != null ? imagem : throw new InvalidOperationException($"Falta a peça Resources/{caminho}.png.");
         }
 
-        /// <summary>Liga ou desliga sem refazer o layout. Ligado segue o pai: some junto com ele.</summary>
-        public static void Aparecer(this VisualElement alvo, bool aparece) =>
-            alvo.style.visibility = aparece ? new StyleEnum<Visibility>(StyleKeyword.Null) : new StyleEnum<Visibility>(Visibility.Hidden);
+        /// <summary>
+        /// Liga ou desliga sem refazer o layout. É pelo tamanho, e não por "visibility", que cria memória e quebra os lotes de desenho (medido).
+        /// Quem também estica o mesmo elemento acerta o tamanho depois.
+        /// </summary>
+        public static void Aparecer(this VisualElement alvo, bool aparece) => alvo.style.scale = aparece ? Inteiro : Sumido;
+
+        private static readonly StyleScale Inteiro = new StyleScale(new Scale(Vector2.one)), Sumido = new StyleScale(new Scale(Vector2.zero));
     }
 
     /// <summary>Posição, giro em graus e tamanho de uma peça.</summary>

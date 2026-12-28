@@ -51,6 +51,8 @@ namespace SegueEmAnexo
         private float _relogio, _pisca, _recuo;
         private bool _presente = true, _primeiraVez = true;
 
+        /// <summary>Onde este boneco desenha a pessoa: na janela da câmera ou andando na mesa. Fora dali, some.</summary>
+        public LugarDaPessoa Onde { get; set; } = LugarDaPessoa.NaCamera;
         public VisualElement Raiz { get; }
         /// <summary>Os sinais ficam por cima da sala inteira.</summary>
         public VisualElement Sinais { get; }
@@ -134,7 +136,7 @@ namespace SegueEmAnexo
 
         public void Passar(PessoaNaAla p, float dt, bool menosMovimento)
         {
-            var presente = p.Lugar == LugarDaPessoa.NaCamera;
+            var presente = p.Lugar == Onde;
             if (presente != _presente)
             {
                 _presente = presente;
@@ -199,7 +201,11 @@ namespace SegueEmAnexo
 
         private void AparecerOuNao()
         {
-            foreach (var lugar in _lugares) lugar.No.Aparecer(_presente || lugar.Fica);
+            foreach (var lugar in _lugares)
+            {
+                lugar.No.Aparecer(_presente || lugar.Fica);
+                lugar.Desenhado.Sx = float.MaxValue; // o tamanho da pose volta no próximo desenho
+            }
             Sinais.Aparecer(_presente);
         }
 
@@ -379,8 +385,11 @@ namespace SegueEmAnexo
             if (sinal == null) return;
             var t = p.TempoNaPose - sinal.Espera;
             var aparece = _presente && t >= 0f && (sinal.Dura <= 0f || t < sinal.Dura);
-            _pose.Sinal.Aparecer(aparece);
-            if (!aparece) return;
+            if (!aparece)
+            {
+                _pose.Sinal.Aparecer(false);
+                return;
+            }
             var tamanho = menosMovimento ? 1f : Mathf.Min(1f, t / 0.1f) * (sinal.Dura <= 0f && !p.Imovel ? 1f + 0.08f * Mathf.Sin(t * 5f) : 1f);
             _pose.Sinal.Mover(_x + p.Desvio.X + sinal.X, Mathf.Max(_y - _topo + sinal.Y, 62f));
             _pose.Sinal.Escalar(tamanho, tamanho);

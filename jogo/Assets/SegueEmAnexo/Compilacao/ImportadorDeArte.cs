@@ -15,7 +15,7 @@ namespace SegueEmAnexo.Compilacao
         {
             if (!assetPath.StartsWith(Raiz, StringComparison.Ordinal)) return;
             var imagem = (TextureImporter)assetImporter;
-            var cursor = assetPath.EndsWith("/Interface/cursor.png", StringComparison.Ordinal);
+            var cursor = assetPath.Contains("/Resources/Interface/cursor");
             // Peças de 9 fatias e o quadrado da tela azul: a compressão sujaria as bordas, e elas são pequenas.
             var nitida = cursor || assetPath.Contains("/Arte/Interface/") || assetPath.EndsWith("/quadrado.png", StringComparison.Ordinal);
             imagem.textureType = cursor ? TextureImporterType.Cursor : TextureImporterType.Default;

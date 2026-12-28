@@ -164,7 +164,7 @@ namespace SegueEmAnexo
                 var janela = _ordem[i];
                 if (!janela.Aberta || !janela.Area.Contem(x, y)) continue;
                 if (janela.NoBotao(x, y)) _regras.Clicou(janela);
-                else if (janela.NoTitulo(x, y))
+                else if (!janela.Modelo.Fixa && janela.NoTitulo(x, y))
                 {
                     _janela = janela;
                     _pegaX = janela.X - x;

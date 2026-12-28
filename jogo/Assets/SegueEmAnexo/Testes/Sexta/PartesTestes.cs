@@ -135,17 +135,35 @@ namespace SegueEmAnexo.Testes
         public void JanelaArrastada_FicaNaFrente_MasOEmailFicaAoFundo()
         {
             var j = Mundo.Jogar();
-            j.Apertar(300, 90);
-            j.Levar(700, 200, 0.2f);
-            j.Soltar();
-            var gravador = j.Aberta("gravador");
-            Assert.AreEqual(560, gravador.X, 1f);
-            Assert.AreEqual("gravador", j.Sexta.Mesa.Ordem.Last(janela => janela.Aberta).Id);
-            j.Apertar(1300, 100);
-            j.Levar(1300, 200, 0.2f);
-            j.Soltar();
+            ArrastarOTitulo(j, "chat", -400, 110);
+            Assert.AreEqual("chat", j.Sexta.Mesa.Ordem.Last(janela => janela.Aberta).Id);
+            ArrastarOTitulo(j, "email", 0, 100);
             Assert.AreEqual("email", j.Sexta.Mesa.Ordem[0].Id);
-            Assert.AreEqual(184, j.Aberta("email").Y, 1f);
+        }
+
+        [Test]
+        public void AlvoDaDoca_NaoSeArrasta_NemDanca()
+        {
+            var j = Mundo.Jogar();
+            var antes = j.Aberta("impressora").Area;
+            j.Apertar(antes.CentroX, antes.Y + 5);
+            j.Levar(900, 500, 0.2f);
+            j.Soltar();
+            j.Caos("valsa").Abrir();
+            j.Passar(3);
+            Assert.AreNotEqual(0, j.Aberta("chat").BalancoX, "a valsa toca");
+            Assert.AreEqual((antes.X, antes.Y), (j.Aberta("impressora").Area.X, j.Aberta("impressora").Area.Y));
+        }
+
+        private static void ArrastarOTitulo(Jogador j, string id, float dx, float dy)
+        {
+            var janela = j.Aberta(id);
+            var antes = janela.Area;
+            j.Apertar(antes.X + 30, antes.Y + 10);
+            j.Levar(antes.X + 30 + dx, antes.Y + 10 + dy, 0.2f);
+            j.Soltar();
+            Assert.AreEqual(antes.X + dx, janela.X, 1f);
+            Assert.AreEqual(antes.Y + dy, janela.Y, 1f);
         }
 
         // ---------------------------------------------------------------- e-mail
@@ -241,7 +259,7 @@ namespace SegueEmAnexo.Testes
             for (var i = 0; i < 9; i++)
             {
                 var aviso = j.Aberta("aviso-ciano");
-                j.Clicar(aviso.X + 220, aviso.Y + 100);
+                j.Clicar(aviso.X + aviso.Modelo.Botao[0] + 10, aviso.Y + aviso.Modelo.Botao[1] + 10);
             }
             j.Arremessar("cooler", "gravador");
             j.Passar(16);

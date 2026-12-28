@@ -16,7 +16,7 @@ namespace SegueEmAnexo
         private bool _abriu;
 
         /// <summary>De onde vem o andamento da tela azul. Os testes e o roteiro trocam, para imitar demora e falha.</summary>
-        public Func<ICarregamento> Carregar { get; set; } = () => new CarregamentoDaPartida(CarregamentoDaPartida.Caminhos);
+        public Func<ICarregamento> Carregar { get; set; }
 
         /// <summary>O jogo pediu para fechar. Os testes trocam.</summary>
         public Action Fechar { get; set; } = Application.Quit;
@@ -33,10 +33,11 @@ namespace SegueEmAnexo
         public JanelaDeCreditos JanelaDeCreditos { get; private set; }
         public Pergunta Pergunta { get; private set; }
         public TelaAzul TelaAzul { get; private set; }
-        public TelaProvisoria TelaProvisoria { get; private set; }
+        public TelaDaPartida TelaDaPartida { get; private set; }
 
         private void Awake()
         {
+            Carregar ??= CarregarPartida;
             Roteiro.PrepararSePedido(this);
             TelaDoJogo.Abrir();
             Som = new Som(gameObject);
@@ -73,7 +74,7 @@ namespace SegueEmAnexo
             JanelaDeCreditos = new JanelaDeCreditos(this, Camada("creditos"));
             Pergunta = new Pergunta(this, Camada("pergunta"));
             TelaAzul = new TelaAzul(this, Camada("azul"));
-            TelaProvisoria = new TelaProvisoria(this, Camada("provisoria"));
+            TelaDaPartida = new TelaDaPartida(this, Camada("partida"));
             AplicarConforto();
             Raiz.RegisterCallback<NavigationCancelEvent>(e =>
             {
@@ -110,10 +111,18 @@ namespace SegueEmAnexo
         private void OnApplicationFocus(bool comFoco)
         {
             if (comFoco) RitmoDeQuadros.TentarDeNovo();
+            else TelaDaPartida?.PerderPonteiro();
             AudioListener.pause = !comFoco && Opcoes.PausarSemFoco && !TelaDoJogo.SempreAndando;
         }
 
-        /// <summary>Passa pela tela azul e abre a partida, que por enquanto é <see cref="TelaProvisoria"/>.</summary>
+        private ICarregamento CarregarPartida()
+        {
+            var carregamento = new CarregamentoDaPartida(CarregamentoDaPartida.Caminhos(), TelaDaPartida.Preparo());
+            StartCoroutine(carregamento.Rodar());
+            return carregamento;
+        }
+
+        /// <summary>Passa pela tela azul e abre uma sexta nova.</summary>
         /// <param name="rapida">"Outra sexta": a versão de 1 s.</param>
         public void Jogar(bool rapida)
         {
@@ -123,14 +132,8 @@ namespace SegueEmAnexo
                 Pilha.Abrir(JanelaDeSaves); // o save em uso não abre: a pessoa escolhe outro
                 return;
             }
-            TelaAzul.Comecar(rapida, !save.JaJogou, Carregar(), AbrirPartida, () => AvisarQueFalhou(rapida));
-        }
-
-        private void AbrirPartida()
-        {
-            Pilha.AbrirPorBaixo(TelaProvisoria);
-            ServicoDeSaves.Atual.ComecarPartida(Modo.SemRh); // PROVISÓRIO: falta a tela que escolhe o modo
-            Gravar();
+            Pilha.VoltarPara(Menu); // a sexta anterior sai antes: a próxima abre do zero
+            TelaAzul.Comecar(rapida, !save.JaJogou, Carregar(), () => Pilha.AbrirPorBaixo(TelaDaPartida), () => AvisarQueFalhou(rapida));
         }
 
         private void AvisarQueFalhou(bool rapida) =>

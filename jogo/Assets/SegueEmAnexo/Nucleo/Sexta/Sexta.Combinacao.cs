@@ -203,7 +203,10 @@ namespace SegueEmAnexo
         private void Sair(Peca peca)
         {
             var janela = Mesa.Janela(peca.Final.Peca.SaiDe).Area;
-            Mesa.Pousar(peca, janela.X + 14, janela.Y + 60);
+            float largura = _numeros.Mesa.PecaLargura, altura = _numeros.Mesa.PecaAltura;
+            // A que queima nasce no meio da janela, dentro do fogo. A outra, logo acima, sem tampar o alvo.
+            if (peca.Final.Peca.QueimaEm > 0) Mesa.Pousar(peca, janela.CentroX - largura / 2, janela.CentroY - altura / 2);
+            else Mesa.Pousar(peca, janela.X, janela.Y - altura - 8);
             peca.Estado = EstadoDaPeca.Solta;
             Contar(Aconteceu.PecaSaiu, peca);
         }

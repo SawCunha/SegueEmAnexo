@@ -56,7 +56,7 @@
     white-space: normal;
 }
 
-.camada, .papel-de-parede, .veu, .avisos, .aviso-fundo, .abertura-fundo, .abertura-video, .abertura-escuro, .azul-fundo, .provisoria-fundo {
+.camada, .papel-de-parede, .veu, .avisos, .aviso-fundo, .abertura-fundo, .abertura-video, .abertura-escuro, .azul-fundo {
     position: absolute;
     left: 0;
     top: 0;
@@ -810,51 +810,4 @@
 .azul-fundo .azul-voltar {
     margin: 44px 0 0 -10px;
     align-self: flex-start;
-}
-
-/* PROVISÓRIO: sai junto com TelaProvisoria.cs */
-.provisoria-fundo {
-    background-color: #a8a39f;
-}
-
-.tela .provisoria-faixa {
-    padding: 14px 0;
-    -unity-text-align: middle-center;
-    font-size: 48px;
-    -unity-font-definition: var(--fonte-titulo);
-    border-bottom-width: 8px;
-    border-color: #2a1726;
-    background-color: #ffc928;
-}
-
-.provisoria-meio {
-    flex-grow: 1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-}
-
-.provisoria-figura {
-    width: 417px;
-    height: 627px;
-    margin-right: 60px;
-}
-
-.provisoria-textos {
-    width: 900px;
-    padding: 36px;
-}
-
-.tela .provisoria-titulo {
-    margin-bottom: 12px;
-    font-size: 48px;
-    -unity-font-definition: var(--fonte-titulo);
-}
-
-.tela .provisoria-texto {
-    margin-bottom: 24px;
-}
-
-.provisoria-textos .botao {
-    margin-top: 4px;
 }

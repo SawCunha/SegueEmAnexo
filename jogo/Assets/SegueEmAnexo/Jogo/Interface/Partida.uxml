@@ -1,0 +1,62 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Mesa/Partida.uss" />
+    <ui:Template name="Atualizacao" src="../Caos/Atualizacao/Atualizacao.uxml" />
+    <ui:VisualElement class="papel-de-parede papel-da-partida" />
+    <ui:VisualElement name="palco" picking-mode="Ignore" class="palco">
+        <!-- De trás para a frente. "mesa" recebe o ponteiro inteiro; "treme" é só desenho. -->
+        <ui:VisualElement name="mesa" class="tudo">
+            <ui:VisualElement name="treme" picking-mode="Ignore" class="tudo">
+                <ui:VisualElement picking-mode="Ignore" class="menu-do-tremos">
+                    <ui:Label text="#mesa.menu.sistema" picking-mode="Ignore" class="menu-sistema" />
+                    <ui:Label text="#mesa.menu.1" picking-mode="Ignore" />
+                    <ui:Label text="#mesa.menu.2" picking-mode="Ignore" />
+                    <ui:Label text="#mesa.menu.3" picking-mode="Ignore" />
+                    <ui:Label text="#mesa.menu.4" picking-mode="Ignore" />
+                    <ui:Label text="#mesa.menu.5" picking-mode="Ignore" />
+                    <ui:Label text="#mesa.menu.6" picking-mode="Ignore" />
+                    <ui:Label text="#mesa.menu.7" picking-mode="Ignore" />
+                    <ui:VisualElement picking-mode="Ignore" class="cresce" />
+                    <ui:Label text="#mesa.menu.ontem" picking-mode="Ignore" class="menu-ontem" />
+                </ui:VisualElement>
+                <ui:Label text="#mesa.terminal" picking-mode="Ignore" class="terminal" />
+                <ui:VisualElement picking-mode="Ignore" class="doca" />
+                <ui:VisualElement name="doca" picking-mode="Ignore" class="ponto" />
+                <ui:VisualElement name="vagas" picking-mode="Ignore" class="ponto" />
+                <ui:VisualElement name="janelas" picking-mode="Ignore" class="tudo" />
+                <ui:VisualElement name="gente" picking-mode="Ignore" class="tudo" />
+                <ui:VisualElement name="recados" picking-mode="Ignore" class="tudo" />
+                <ui:VisualElement name="pecas" picking-mode="Ignore" class="tudo" />
+                <ui:VisualElement name="chefe" picking-mode="Ignore" class="tudo" />
+                <ui:VisualElement name="icones" picking-mode="Ignore" class="ponto" />
+                <ui:VisualElement name="mira" picking-mode="Ignore" class="tudo" />
+            </ui:VisualElement>
+            <ui:VisualElement name="falhas" picking-mode="Ignore" class="tudo" />
+            <ui:VisualElement picking-mode="Ignore" class="barra-sobra" />
+            <ui:VisualElement picking-mode="Ignore" class="barra-da-partida" />
+            <ui:VisualElement name="barra-itens" picking-mode="Ignore" class="barra-da-partida-itens">
+                <ui:VisualElement picking-mode="Ignore" class="comecar">
+                    <ui:VisualElement picking-mode="Ignore" class="trenzinho" />
+                    <ui:Label text="#mesa.barra.comecar" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label text="#mesa.barra.ontem" picking-mode="Ignore" class="barra-ontem" />
+                <ui:VisualElement name="cara" picking-mode="Ignore" class="barra-cara" />
+                <ui:Label text="#mesa.barra.travamento" picking-mode="Ignore" class="barra-rotulo" />
+                <ui:VisualElement name="trilho" picking-mode="Ignore" class="trilho">
+                    <ui:VisualElement picking-mode="Ignore" class="trilho-dentro">
+                        <ui:VisualElement name="cheio" picking-mode="Ignore" class="cheio" />
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" class="marca-60" />
+                    <ui:VisualElement picking-mode="Ignore" class="marca-85" />
+                </ui:VisualElement>
+                <ui:Label name="porcento" picking-mode="Ignore" class="barra-numero barra-porcento" />
+                <ui:VisualElement name="termometro" picking-mode="Ignore" class="barra-termometro" />
+                <ui:Label name="graus" picking-mode="Ignore" class="barra-numero barra-graus" />
+                <ui:VisualElement name="bateria" picking-mode="Ignore" class="barra-bateria" />
+                <ui:Label name="carga" picking-mode="Ignore" class="barra-numero barra-carga" />
+                <ui:Label name="hora" picking-mode="Ignore" class="relogio" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Instance template="Atualizacao" name="atualizacao-do-sistema" picking-mode="Ignore" class="tudo" />
+        <ui:Button name="pausa" class="pausa" />
+    </ui:VisualElement>
+</ui:UXML>

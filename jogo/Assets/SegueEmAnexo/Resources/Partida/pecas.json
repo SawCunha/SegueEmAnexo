@@ -1,0 +1,684 @@
+{
+ "antivirus_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "antivirus_mao": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "antivirus_indisponivel": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "cooler_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "cooler_mao": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "cooler_indisponivel": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "clipe_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "clipe_mao": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "clipe_indisponivel": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "mudo_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "mudo_mao": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "mudo_indisponivel": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "calculadora_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "calculadora_mao": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "calculadora_indisponivel": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "player_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "player_mao": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "player_indisponivel": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "gravador_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "gravador_chamas": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "impressora_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "impressora_chamas": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "planilha_2_indisponivel": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "teclado_indisponivel": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "estreito_indisponivel": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "ze_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "item_zip_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "item_zip_mao": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "item_pagina_normal": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "item_pagina_mao": {
+  "largura": 160,
+  "altura": 160,
+  "pivo": [
+   80.0,
+   80.0
+  ]
+ },
+ "cursor_do_chefe": {
+  "largura": 80,
+  "altura": 80,
+  "pivo": [
+   20,
+   10
+  ]
+ },
+ "travamento_cara_bem": {
+  "largura": 56,
+  "altura": 52,
+  "pivo": [
+   27.0,
+   25.0
+  ]
+ },
+ "travamento_cara_suando": {
+  "largura": 56,
+  "altura": 52,
+  "pivo": [
+   27.0,
+   25.0
+  ]
+ },
+ "travamento_cara_mal": {
+  "largura": 56,
+  "altura": 52,
+  "pivo": [
+   27.0,
+   25.0
+  ]
+ },
+ "travamento_cara_travado": {
+  "largura": 56,
+  "altura": 52,
+  "pivo": [
+   27.0,
+   25.0
+  ]
+ },
+ "termometro_frio": {
+  "largura": 60,
+  "altura": 56,
+  "pivo": [
+   29.0,
+   28.0
+  ]
+ },
+ "termometro_normal": {
+  "largura": 60,
+  "altura": 56,
+  "pivo": [
+   29.0,
+   28.0
+  ]
+ },
+ "termometro_quente": {
+  "largura": 60,
+  "altura": 56,
+  "pivo": [
+   29.0,
+   28.0
+  ]
+ },
+ "bateria_cheia": {
+  "largura": 76,
+  "altura": 52,
+  "pivo": [
+   37.0,
+   25.0
+  ]
+ },
+ "bateria_meia": {
+  "largura": 76,
+  "altura": 52,
+  "pivo": [
+   37.0,
+   25.0
+  ]
+ },
+ "bateria_baixa": {
+  "largura": 76,
+  "altura": 52,
+  "pivo": [
+   37.0,
+   25.0
+  ]
+ },
+ "bateria_critica": {
+  "largura": 76,
+  "altura": 52,
+  "pivo": [
+   37.0,
+   25.0
+  ]
+ },
+ "fogo_faixa_0": {
+  "largura": 256,
+  "altura": 136,
+  "pivo": [
+   128,
+   128
+  ],
+  "folha": "fogo",
+  "x": 4,
+  "y": 4
+ },
+ "fogo_faixa_1": {
+  "largura": 256,
+  "altura": 136,
+  "pivo": [
+   128,
+   128
+  ],
+  "folha": "fogo",
+  "x": 268,
+  "y": 4
+ },
+ "fogo_faixa_2": {
+  "largura": 256,
+  "altura": 136,
+  "pivo": [
+   128,
+   128
+  ],
+  "folha": "fogo",
+  "x": 532,
+  "y": 4
+ },
+ "fogo_faixa_3": {
+  "largura": 256,
+  "altura": 136,
+  "pivo": [
+   128,
+   128
+  ],
+  "folha": "fogo",
+  "x": 796,
+  "y": 4
+ },
+ "fogo_faixa_4": {
+  "largura": 256,
+  "altura": 136,
+  "pivo": [
+   128,
+   128
+  ],
+  "folha": "fogo",
+  "x": 4,
+  "y": 148
+ },
+ "fogo_faixa_5": {
+  "largura": 256,
+  "altura": 136,
+  "pivo": [
+   128,
+   128
+  ],
+  "folha": "fogo",
+  "x": 268,
+  "y": 148
+ },
+ "fogo_faixa_6": {
+  "largura": 256,
+  "altura": 136,
+  "pivo": [
+   128,
+   128
+  ],
+  "folha": "fogo",
+  "x": 532,
+  "y": 148
+ },
+ "fogo_faixa_7": {
+  "largura": 256,
+  "altura": 136,
+  "pivo": [
+   128,
+   128
+  ],
+  "folha": "fogo",
+  "x": 796,
+  "y": 148
+ },
+ "fogo_solto_0": {
+  "largura": 100,
+  "altura": 116,
+  "pivo": [
+   46,
+   108
+  ],
+  "folha": "fogo",
+  "x": 4,
+  "y": 292
+ },
+ "fogo_solto_1": {
+  "largura": 100,
+  "altura": 116,
+  "pivo": [
+   46,
+   108
+  ],
+  "folha": "fogo",
+  "x": 112,
+  "y": 292
+ },
+ "fogo_solto_2": {
+  "largura": 100,
+  "altura": 116,
+  "pivo": [
+   46,
+   108
+  ],
+  "folha": "fogo",
+  "x": 220,
+  "y": 292
+ },
+ "fogo_solto_3": {
+  "largura": 100,
+  "altura": 116,
+  "pivo": [
+   46,
+   108
+  ],
+  "folha": "fogo",
+  "x": 328,
+  "y": 292
+ },
+ "fogo_solto_4": {
+  "largura": 100,
+  "altura": 116,
+  "pivo": [
+   46,
+   108
+  ],
+  "folha": "fogo",
+  "x": 436,
+  "y": 292
+ },
+ "fogo_solto_5": {
+  "largura": 100,
+  "altura": 116,
+  "pivo": [
+   46,
+   108
+  ],
+  "folha": "fogo",
+  "x": 544,
+  "y": 292
+ },
+ "fogo_solto_6": {
+  "largura": 100,
+  "altura": 116,
+  "pivo": [
+   46,
+   108
+  ],
+  "folha": "fogo",
+  "x": 652,
+  "y": 292
+ },
+ "fogo_solto_7": {
+  "largura": 100,
+  "altura": 116,
+  "pivo": [
+   46,
+   108
+  ],
+  "folha": "fogo",
+  "x": 760,
+  "y": 292
+ },
+ "fogo_palavra_0": {
+  "largura": 60,
+  "altura": 66,
+  "pivo": [
+   28,
+   60
+  ],
+  "folha": "fogo",
+  "x": 868,
+  "y": 292
+ },
+ "fogo_palavra_1": {
+  "largura": 60,
+  "altura": 66,
+  "pivo": [
+   28,
+   60
+  ],
+  "folha": "fogo",
+  "x": 936,
+  "y": 292
+ },
+ "fogo_palavra_2": {
+  "largura": 60,
+  "altura": 66,
+  "pivo": [
+   28,
+   60
+  ],
+  "folha": "fogo",
+  "x": 4,
+  "y": 416
+ },
+ "fogo_palavra_3": {
+  "largura": 60,
+  "altura": 66,
+  "pivo": [
+   28,
+   60
+  ],
+  "folha": "fogo",
+  "x": 72,
+  "y": 416
+ },
+ "fogo_palavra_4": {
+  "largura": 60,
+  "altura": 66,
+  "pivo": [
+   28,
+   60
+  ],
+  "folha": "fogo",
+  "x": 140,
+  "y": 416
+ },
+ "fogo_palavra_5": {
+  "largura": 60,
+  "altura": 66,
+  "pivo": [
+   28,
+   60
+  ],
+  "folha": "fogo",
+  "x": 208,
+  "y": 416
+ },
+ "fogo_palavra_6": {
+  "largura": 60,
+  "altura": 66,
+  "pivo": [
+   28,
+   60
+  ],
+  "folha": "fogo",
+  "x": 276,
+  "y": 416
+ },
+ "fogo_palavra_7": {
+  "largura": 60,
+  "altura": 66,
+  "pivo": [
+   28,
+   60
+  ],
+  "folha": "fogo",
+  "x": 344,
+  "y": 416
+ },
+ "fogo": {
+  "largura": 1056,
+  "altura": 488,
+  "pivo": [
+   0,
+   0
+  ]
+ },
+ "figurinha_1": {
+  "largura": 244,
+  "altura": 132,
+  "pivo": [
+   122.0,
+   66.0
+  ],
+  "folha": "figurinhas",
+  "x": 4,
+  "y": 4
+ },
+ "figurinha_2": {
+  "largura": 244,
+  "altura": 124,
+  "pivo": [
+   122.0,
+   62.0
+  ],
+  "folha": "figurinhas",
+  "x": 256,
+  "y": 4
+ },
+ "figurinha_3": {
+  "largura": 240,
+  "altura": 116,
+  "pivo": [
+   120.0,
+   58.0
+  ],
+  "folha": "figurinhas",
+  "x": 508,
+  "y": 4
+ },
+ "figurinha_4": {
+  "largura": 248,
+  "altura": 136,
+  "pivo": [
+   124.0,
+   68.0
+  ],
+  "folha": "figurinhas",
+  "x": 4,
+  "y": 144
+ },
+ "figurinha_5": {
+  "largura": 244,
+  "altura": 124,
+  "pivo": [
+   122.0,
+   62.0
+  ],
+  "folha": "figurinhas",
+  "x": 260,
+  "y": 144
+ },
+ "figurinha_6": {
+  "largura": 240,
+  "altura": 120,
+  "pivo": [
+   120.0,
+   60.0
+  ],
+  "folha": "figurinhas",
+  "x": 512,
+  "y": 144
+ },
+ "figurinhas": {
+  "largura": 768,
+  "altura": 284,
+  "pivo": [
+   0,
+   0
+  ]
+ }
+}
