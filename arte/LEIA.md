@@ -23,7 +23,7 @@ Regras visuais em `docs/design/arte.md`. O original é sempre o SVG (ou o `.anic
 | `videos/final-07/final-07-previa.mp4` | A versão para ver | `refaz.sh` |
 | `videos/final-07/folha-de-quadros.png` | 25 quadros do clipe, numerados | Montada uma vez, à parte; com `QUADROS=/pasta bash refaz.sh` saem os 360 PNG |
 
-**Os outros finais** (`videos/final-*/`) têm a mesma organização e usam peças de `videos/final-07/pecas/`: não mova nem apague aquela pasta.
+**Os outros finais** (`videos/final-*/`) têm a mesma organização e usam peças de `videos/final-07/pecas/`; o final 10 usa também as dos finais 4 e 6. Não mova nem apague essas pastas.
 
 **Vídeo novo:** copie `videos/final-07`, troque peças e números. `ferramentas/partes.py` recorta grupos de um personagem; `ferramentas/anicraft.py` cria camadas e quadros-chave.
 
