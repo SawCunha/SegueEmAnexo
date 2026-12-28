@@ -7,3 +7,4 @@
 | "O mover ficou confuso demais, não segue um padrão, às vezes muda muito rápido as informações" | A mira recalcula a cada quadro, com um limite único de velocidade: o aviso oscila entre usar e arremessar, e o nome do alvo troca a cada janela no caminho | T010 |
 | "Quero todos os botões do sistema clicáveis, com funções fora de sentido ao tentar abrir" | Menus, "Começar", bolinhas e botões de janela eram só desenho | T012 |
 | Quer arrastar as janelas do sistema | Faltavam a atualização e o terminal | T009 |
+| "Quando a tela começa a se mover, os ícones ficam sobre as telas" | Na valsa, o e-mail passa por baixo das colunas de ícones | T009: a faixa dos ícones é só deles, e nenhuma janela entra nela |
