@@ -76,7 +76,7 @@
     -unity-slice-scale: 1px;
 }
 
-.terminal {
+.moldura--terminal {
     background-image: url("Arte/Interface/terminal.png");
     -unity-slice-left: 8;
     -unity-slice-top: 8;

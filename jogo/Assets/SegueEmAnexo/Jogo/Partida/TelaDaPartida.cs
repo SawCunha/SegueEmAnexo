@@ -67,7 +67,7 @@ namespace SegueEmAnexo
         {
             if (_desenho != null) return;
             _desenho = new MesaDaPartida(Raiz, _dados);
-            _atualizacao = new JanelaDaAtualizacao(Raiz.Q("atualizacao-do-sistema"), Raiz);
+            _atualizacao = new JanelaDaAtualizacao(Raiz.Q("atualizacao-do-sistema"), Raiz, _dados.Numeros.Mesa.JanelaDeX);
         }
 
         /// <summary>Uma sexta nova, das 9h. O relógio só anda quando esta tela for a de cima.</summary>

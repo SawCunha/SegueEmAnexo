@@ -105,7 +105,7 @@ namespace SegueEmAnexo
                 _cartao.Pintar(_peca);
                 _salto += dt;
                 var p = Animacao.Salto(Animacao.Parte(_salto, 0f, SegundosDoSalto));
-                Por(_peca.X, _peca.Y, (0.6f + 0.4f * p + 0.15f * Mathf.Sin(p * Mathf.PI)) * (_peca.NaMao ? 1.06f : 1f), _peca.NaMao ? -3f : 0f, 1f);
+                Por(_peca.X, _peca.Y, _peca.NaMao ? 1f : 0.6f + 0.4f * p + 0.15f * Mathf.Sin(p * Mathf.PI), 1f);
             }
         }
 
@@ -113,7 +113,7 @@ namespace SegueEmAnexo
         private void Sair(float andamento)
         {
             var janela = _mesa.Janela(_peca.Final.Peca.SaiDe).Area;
-            Por(janela.CentroX - _largura / 2f, janela.Y - 20f - 60f * andamento, 0.2f + 0.4f * andamento, 0f, 1f);
+            Por(janela.CentroX - _largura / 2f, janela.Y - 20f - 60f * andamento, 0.2f + 0.4f * andamento, 1f);
         }
 
         private void Desfazer(float dt)
@@ -121,14 +121,13 @@ namespace SegueEmAnexo
             _reprise += dt;
             var janela = _mesa.Janela(_peca.Final.Peca.SaiDe).Area;
             var sobe = Animacao.Salto(Animacao.SaidaSuave(Animacao.Parte(_reprise, 0f, 0.4f)));
-            Por(janela.CentroX - _largura / 2f, janela.Y - _altura - 60f * sobe, 0.5f + 0.5f * sobe, 0f, 1f - Animacao.Parte(_reprise, ComecaASumir, DuracaoDaReprise - ComecaASumir));
+            Por(janela.CentroX - _largura / 2f, janela.Y - _altura - 60f * sobe, 0.5f + 0.5f * sobe, 1f - Animacao.Parte(_reprise, ComecaASumir, DuracaoDaReprise - ComecaASumir));
         }
 
-        private void Por(float x, float y, float tamanho, float giro, float opacidade)
+        private void Por(float x, float y, float tamanho, float opacidade)
         {
             _raiz.Mover(x, y);
             _raiz.Escalar(tamanho, tamanho);
-            _raiz.Girar(giro);
             _raiz.style.opacity = opacidade;
         }
     }

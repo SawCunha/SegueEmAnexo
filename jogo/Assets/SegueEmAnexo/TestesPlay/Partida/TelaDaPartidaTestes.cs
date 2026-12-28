@@ -118,7 +118,7 @@ namespace SegueEmAnexo.Testes
         {
             yield return Apertar(Casa(icone));
             yield return Levar(onde, 0.3f);
-            yield return new WaitForSecondsRealtime(0.2f);
+            yield return new WaitForSecondsRealtime(0.5f);
             Por(onde, false);
             yield return Quadros(3);
         }
@@ -180,7 +180,7 @@ namespace SegueEmAnexo.Testes
             var desenho = Tela.Mesa.WorldToLocal(Achar("icone-clipe").worldBound.position);
             Assert.AreEqual(600f, desenho.x, 2f, "O desenho segue a mão.");
             Assert.AreEqual(850f, desenho.y, 2f);
-            yield return new WaitForSecondsRealtime(0.2f);
+            yield return new WaitForSecondsRealtime(0.5f);
             Por(_mao, false);
             yield return Ate(() => Aconteceu(SegueEmAnexo.Aconteceu.NaoServiu), "o uso");
             yield return Ate(() => Sexta.Mesa.Icone("clipe").Estado == EstadoDoIcone.EmCasa, "o clipe em casa");
@@ -249,6 +249,126 @@ namespace SegueEmAnexo.Testes
             var janelas = Achar("janelas");
             Assert.Greater(janelas.IndexOf(Achar("chat")), janelas.IndexOf(Achar("camera")));
             Assert.AreEqual(0, janelas.IndexOf(Achar("email")));
+        }
+
+        [UnityTest]
+        public IEnumerator CadaJanela_SegueOMousePeloTitulo_EMostraAPega()
+        {
+            yield return Arremessar("calculadora", "impressora"); // abre o Zé e os avisos
+            Opcoes.MenosMovimento = true; // sem a valsa, dá para medir
+            yield return new WaitForSecondsRealtime(1f);
+            foreach (var id in new[] { "aviso-ciano", "assistente-ze", "terminal", "camera", "chat", "email" })
+            {
+                var janela = Sexta.Mesa.Ordem.Last(j => j.Id == id && j.Aberta);
+                var desenho = Achar("janelas")[Enumerable.Range(0, Sexta.Mesa.Ordem.Count).First(i => Sexta.Mesa.Ordem[i] == janela)];
+                var titulo = PontoDoTitulo(janela);
+                Por(new Vector2(960f, 1000f), false);
+                yield return Quadros(3);
+                var pega = desenho.Q(className: "pega");
+                Assert.AreEqual(0f, pega.resolvedStyle.scale.value.x, id + ": a pega só aparece com o mouse em cima.");
+                Por(titulo, false);
+                yield return Quadros(3);
+                Assert.AreEqual(1f, pega.resolvedStyle.scale.value.x, id);
+                var antes = janela.Area;
+                yield return Apertar(titulo);
+                foreach (var passo in new[] { new Vector2(20f, 15f), new Vector2(60f, 50f), new Vector2(90f, 70f) })
+                {
+                    Por(titulo + passo, true);
+                    yield return Quadros(4);
+                    var canto = Tela.Mesa.WorldToLocal(desenho.worldBound.min);
+                    Assert.AreEqual(antes.X + passo.x, canto.x, 1.5f, id);
+                    Assert.AreEqual(antes.Y + passo.y, canto.y, 1.5f, id);
+                    Assert.IsTrue(pega.ClassListContains("pega--na-mao"), id);
+                }
+                Por(_mao, false);
+                yield return Quadros(3);
+                Assert.IsFalse(pega.ClassListContains("pega--na-mao"), id);
+                Assert.AreEqual(antes.X + 90f, janela.X, 1f, id + " fica onde foi solta.");
+            }
+            Assert.AreEqual(1, Sexta.Arremessos);
+            _jogo.Jogar(true);
+            yield return Ate(() => _jogo.Pilha.Topo == Tela, "outra sexta");
+            foreach (var janela in Sexta.Mesa.Janelas.Where(j => j.Aberta)) Assert.AreEqual((janela.Modelo.X, janela.Modelo.Y), (janela.Area.X, janela.Area.Y), janela.Id);
+        }
+
+        private Vector2 PontoDoTitulo(JanelaDaMesa janela)
+        {
+            for (var x = janela.Area.X + 30f; x < janela.Area.X + janela.Area.Largura; x += 20f)
+                if (Sexta.Mesa.TituloEm(x, janela.Area.Y + 15f) == janela) return new Vector2(x, janela.Area.Y + 15f);
+            throw new InvalidOperationException(janela.Id + ": título coberto.");
+        }
+
+        [UnityTest]
+        public IEnumerator AtualizacaoArrastada_ContinuaBloqueandoAMesa()
+        {
+            ServicoDeSaves.Atual.TerminarSexta(); // na primeira sexta ela não vem
+            Tela.Semente = () => 2;
+            _jogo.Jogar(true);
+            yield return Ate(() => _jogo.Pilha.Topo == Tela, "a segunda sexta");
+            Tela.Passadas = 20;
+            yield return Ate(() => Sexta.Atualizacao.Aberta || Sexta.Acabou, "a atualização", 60f);
+            Tela.Passadas = 1;
+            Assert.IsTrue(Sexta.Atualizacao.Aberta);
+            yield return Quadros(20);
+            var dono = Tela.Raiz.Query(className: "at").ToList().First(j => j.resolvedStyle.display == DisplayStyle.Flex);
+            var antes = Tela.Mesa.WorldToLocal(dono.worldBound.min);
+            Assert.GreaterOrEqual(antes.x, Sexta.Dados.Numeros.Mesa.JanelaDeX - 1f, "Nasceu na faixa dos ícones.");
+            var pega = Tela.Mesa.WorldToLocal(dono.Q("pega").worldBound.center);
+            var tentativas = Sexta.Atualizacao.Tentativas;
+            Por(pega, false);
+            yield return Quadros(2);
+            Por(pega, true);
+            yield return Quadros(2);
+            Por(pega + new Vector2(500f, 100f), true);
+            yield return Quadros(2);
+            Assert.IsFalse(Sexta.Atualizacao.Puxando, "Puxar o título não é puxar a barra.");
+            Por(_mao, false);
+            yield return Quadros(2);
+            var depois = Tela.Mesa.WorldToLocal(dono.worldBound.min);
+            Assert.AreEqual(500f, depois.x - antes.x, 2f);
+            Assert.AreEqual(100f, depois.y - antes.y, 2f);
+            Assert.AreEqual(tentativas, Sexta.Atualizacao.Tentativas);
+            Assert.AreEqual(EstadoDaSenha.Esperando, Sexta.Atualizacao.Senha);
+            Assert.IsTrue(Sexta.Atualizacao.Aberta);
+            foreach (var icone in new[] { "calculadora", "clipe" }) // descobertos agora, e bloqueados do mesmo jeito
+            {
+                yield return Apertar(Casa(icone));
+                Assert.AreEqual(EstadoDoIcone.EmCasa, Sexta.Mesa.Icone(icone).Estado);
+                Por(_mao, false);
+                yield return Quadros(2);
+            }
+            var chat = Sexta.Mesa.Janela("chat").Area;
+            yield return Apertar(new Vector2(chat.X + 30f, chat.Y + 20f));
+            Assert.IsNull(Sexta.Mesa.JanelaNaMao);
+        }
+
+        [UnityTest]
+        public IEnumerator NomeDoAlvo_NaoPiscaNoCaminho_ESoApareceDescansando()
+        {
+            var alvo = Achar("mira").Q(className: "mira-alvo");
+            var focos = Tela.Mesa.Query(className: "alvo-foco").Where(f => !f.ClassListContains("icone-foco") && f.parent.name != "impressora").ToList(); // a impressora já está acesa, pela dica
+            bool Aceso(VisualElement e) => e.resolvedStyle.scale.value.x > 0f;
+            yield return Apertar(Casa("player"));
+            Assert.IsFalse(Aceso(alvo));
+            var (de, inicio) = (_mao, Time.realtimeSinceStartup);
+            for (var p = 0f; p < 1f;)
+            {
+                p = Mathf.Clamp01((Time.realtimeSinceStartup - inicio) / 1.2f);
+                Por(Vector2.Lerp(de, new Vector2(1850f, 500f), p), true);
+                yield return null;
+                Assert.IsFalse(Aceso(alvo), "o nome piscou no caminho");
+                Assert.IsFalse(focos.Any(Aceso), "uma janela piscou no caminho");
+            }
+            yield return Ate(() => Aceso(alvo), "o nome do alvo", 2f);
+            StringAssert.Contains(Textos.De("mesa.alvo.chat"), ((Label)alvo).text);
+            Assert.IsTrue(Aceso(Achar("chat").Q(className: "alvo-foco")));
+            Assert.AreEqual(1, focos.Count(Aceso));
+            var placa = Achar("mira").Q<Label>(className: "mira-placa");
+            Assert.AreEqual(Textos.De("mesa.mira.usa"), placa.text);
+            Assert.Greater(Tela.Mesa.WorldToLocal(placa.worldBound.min).y, _mao.y + 40f, "a placa não tapa a mão");
+            Por(_mao, false);
+            yield return Quadros(3);
+            Assert.AreEqual(0, Sexta.Arremessos);
         }
 
         [UnityTest]

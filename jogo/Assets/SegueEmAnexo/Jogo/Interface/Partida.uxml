@@ -18,7 +18,6 @@
                     <ui:VisualElement picking-mode="Ignore" class="cresce" />
                     <ui:Label text="#mesa.menu.ontem" picking-mode="Ignore" class="menu-ontem" />
                 </ui:VisualElement>
-                <ui:Label text="#mesa.terminal" picking-mode="Ignore" class="terminal" />
                 <ui:VisualElement picking-mode="Ignore" class="doca" />
                 <ui:VisualElement name="doca" picking-mode="Ignore" class="ponto" />
                 <ui:VisualElement name="vagas" picking-mode="Ignore" class="ponto" />
@@ -28,7 +27,6 @@
                 <ui:VisualElement name="pecas" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="chefe" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="icones" picking-mode="Ignore" class="ponto" />
-                <ui:VisualElement name="mira" picking-mode="Ignore" class="tudo" />
             </ui:VisualElement>
             <ui:VisualElement name="falhas" picking-mode="Ignore" class="tudo" />
             <ui:VisualElement picking-mode="Ignore" class="barra-sobra" />
@@ -55,6 +53,7 @@
                 <ui:Label name="carga" picking-mode="Ignore" class="barra-numero barra-carga" />
                 <ui:Label name="hora" picking-mode="Ignore" class="relogio" />
             </ui:VisualElement>
+            <ui:VisualElement name="mira" picking-mode="Ignore" class="tudo" />
         </ui:VisualElement>
         <ui:Instance template="Atualizacao" name="atualizacao-do-sistema" picking-mode="Ignore" class="tudo" />
         <ui:Button name="pausa" class="pausa" />

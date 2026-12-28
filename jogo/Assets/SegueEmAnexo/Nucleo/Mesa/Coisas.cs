@@ -59,6 +59,8 @@ namespace SegueEmAnexo
         public float Y { get; internal set; }
         public float BalancoX { get; internal set; }
         public float BalancoY { get; internal set; }
+        /// <summary>De 0 a 1: quanto já entrou na dança. Na mão, ela para de dançar.</summary>
+        internal float Embalo;
 
         public Area Area => new Area(X + BalancoX, Y + BalancoY, Modelo.Largura, Modelo.Altura);
         internal int Camada => Modelo.AoFundo ? 0 : Modelo.Copias > 1 ? 2 : 1;

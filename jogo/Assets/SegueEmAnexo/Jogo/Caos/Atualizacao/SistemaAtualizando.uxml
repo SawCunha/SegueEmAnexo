@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:VisualElement name="janela" class="at-janela">
         <ui:VisualElement class="at-moldura" picking-mode="Ignore" />
+        <ui:VisualElement name="pega" class="at-pega"><ui:VisualElement class="at-pega-linhas" picking-mode="Ignore" /></ui:VisualElement>
         <ui:VisualElement class="at-nome" picking-mode="Ignore" />
         <ui:VisualElement class="at-marca" picking-mode="Ignore" />
         <ui:VisualElement class="at-corpo" picking-mode="Ignore">

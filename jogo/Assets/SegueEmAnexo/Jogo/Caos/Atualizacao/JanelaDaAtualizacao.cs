@@ -11,6 +11,7 @@ namespace SegueEmAnexo
     public sealed class JanelaDaAtualizacao : IDisposable
     {
         private const float SegundosDaEntrada = 0.16f, SegundosDoTranco = 0.3f;
+        private const float TituloAVista = 200f, AlturaDaBarra = 72f;
 
         private readonly VisualElement _tela, _balao, _tampa;
         private readonly Label _aviso;
@@ -19,12 +20,15 @@ namespace SegueEmAnexo
         private AtualizacaoMarcada _mostrada;
         private Sistema _dono;
         private string _noBalao;
+        private readonly float _esquerda;
         private float _desdeQueAbriu;
 
         /// <param name="camada">A instância de Atualizacao.uxml.</param>
         /// <param name="tela">O elemento que contém tudo: com a janela aberta, nenhuma tecla passa dele para baixo.</param>
-        public JanelaDaAtualizacao(VisualElement camada, VisualElement tela)
+        /// <param name="esquerda">Até onde uma janela arrastada pode ir: antes disso é a faixa dos ícones.</param>
+        public JanelaDaAtualizacao(VisualElement camada, VisualElement tela, float esquerda = 0f)
         {
+            _esquerda = esquerda;
             _tela = tela;
             camada = camada.Q("atualizacao");
             _balao = camada.Q("balao");
@@ -137,6 +141,8 @@ namespace SegueEmAnexo
             private readonly VisualElement[] _frases, _bolinhas;
             private string _classe;
             private bool _dono;
+            private readonly VisualElement _pega;
+            private Vector2 _desvio, _pegou;
             private int _frasesNaTela, _bolinhasNaTela;
             private EstadoDaSenha _senhaNaTela;
             private float _barraNaTela, _tranco;
@@ -170,6 +176,24 @@ namespace SegueEmAnexo
                     bolinhas.Add(_bolinhas[i] = new VisualElement { pickingMode = PickingMode.Ignore });
                     _bolinhas[i].AddToClassList("at-bolinha");
                 }
+                _pega = raiz.Q("pega");
+                _pega.RegisterCallback<PointerDownEvent>(e =>
+                {
+                    if (e.button != 0) return;
+                    Raiz.BringToFront(); // na rara, a de trás vem para a frente
+                    _pegou = _desvio - NoPai(e.position);
+                    _pega.AddToClassList("at-pega--na-mao");
+                    _pega.CapturePointer(e.pointerId);
+                });
+                _pega.RegisterCallback<PointerMoveEvent>(e =>
+                {
+                    if (_pega.HasPointerCapture(e.pointerId)) Arrastar(_pegou + NoPai(e.position));
+                });
+                _pega.RegisterCallback<PointerUpEvent>(e =>
+                {
+                    if (e.button == 0) _pega.ReleasePointer(e.pointerId);
+                });
+                _pega.RegisterCallback<PointerCaptureOutEvent>(_ => _pega.RemoveFromClassList("at-pega--na-mao"));
                 _campo.RegisterCallback<PointerDownEvent>(_ => _janela._nucleo.Apertar());
                 _barra.RegisterCallback<PointerDownEvent>(e =>
                 {
@@ -188,6 +212,18 @@ namespace SegueEmAnexo
             public VisualElement Raiz { get; }
             public bool NaTela { get; private set; }
 
+            private Vector2 NoPai(Vector2 ponto) => Raiz.parent.WorldToLocal(ponto);
+
+            // Só desenho: a mesa continua coberta e bloqueada em qualquer posição. O título nunca sai da tela.
+            private void Arrastar(Vector2 desvio)
+            {
+                var casa = Raiz.layout;
+                var tela = Raiz.parent.layout;
+                _desvio.x = Mathf.Clamp(desvio.x, _janela._esquerda - casa.x, tela.width - TituloAVista - casa.x);
+                _desvio.y = Mathf.Clamp(desvio.y, -casa.y, tela.height - AlturaDaBarra - _pega.layout.yMax - casa.y);
+                Raiz.Mover(_desvio.x, _desvio.y);
+            }
+
             private void Puxar(Vector2 ponto) => _janela._nucleo.Puxar((_barra.WorldToLocal(ponto).x - _carro.layout.x) / _carro.layout.width);
 
             public void Abrir(bool dono, string classe)
@@ -199,6 +235,8 @@ namespace SegueEmAnexo
                 _dono = dono;
                 _classe = classe;
                 if (classe != null) Raiz.AddToClassList(classe);
+                _desvio = Vector2.zero; // cada uma abre no lugar dela
+                Raiz.Mover(0f, 0f);
                 _titulo.text = espera ? textos.Titulo : textos.TituloDaSenha;
                 _preco.text = textos.Etiqueta ?? "";
                 foreach (var frase in _frases) frase.Mostrar(false);

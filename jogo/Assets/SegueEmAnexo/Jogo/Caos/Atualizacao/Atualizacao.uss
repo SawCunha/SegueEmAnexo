@@ -52,7 +52,7 @@
 /* ---------- a janela */
 .at {
     position: absolute;
-    left: 180px;
+    left: 320px;
     top: 200px;
     width: 940px;
     height: 640px;
@@ -78,6 +78,65 @@
 
 .at-nome, .at-marca {
     position: absolute;
+}
+
+/* Por onde a janela se arrasta. Clareia e mostra a pega com o mouse em cima, como nas janelas da mesa. */
+.at-pega {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 18px;
+    height: 56px;
+    align-items: center;
+}
+
+.at--trenux .at-pega {
+    top: 8px;
+    height: 46px;
+}
+
+.at-pega:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.at-pega--na-mao, .at-pega--na-mao:hover {
+    background-color: rgba(255, 255, 255, 0.38);
+}
+
+/* A janela dele já é branca. */
+.at--queijintosh .at-pega:hover {
+    background-color: rgba(156, 201, 227, 0.3);
+}
+
+.at--queijintosh .at-pega--na-mao, .at--queijintosh .at-pega--na-mao:hover {
+    background-color: rgba(156, 201, 227, 0.55);
+}
+
+.at-pega-linhas {
+    width: 52px;
+    height: 8px;
+    margin-top: 2px;
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+    border-color: #2a1726;
+    opacity: 0;
+}
+
+/* Letra clara em fundo escuro: clarear demais apagaria o nome. */
+.at--trenux .at-pega:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.at--trenux .at-pega--na-mao, .at--trenux .at-pega--na-mao:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.at--trenux .at-pega-linhas {
+    border-color: #fff6e0;
+}
+
+.at-pega:hover .at-pega-linhas, .at-pega--na-mao .at-pega-linhas {
+    opacity: 1;
 }
 
 .at-corpo {
@@ -408,14 +467,14 @@
 }
 
 .at--esquerda, .at--direita {
-    left: 34px;
+    left: 320px;
     top: 58px;
     width: 594px;
     height: 316px;
 }
 
 .at--direita {
-    left: 652px;
+    left: 926px;
 }
 
 .at--esquerda .at-espera, .at--esquerda .at-senha, .at--esquerda .at-marca, .at--direita .at-espera, .at--direita .at-senha, .at--direita .at-marca,

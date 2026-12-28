@@ -86,14 +86,14 @@ namespace SegueEmAnexo.Testes
 
         private void Ouvir(string mensagem, string pilha, LogType tipo) => _log.AppendLine(mensagem);
 
-        private void Marcar(FormaDaAtualizacao forma, bool rara = false)
+        private void Marcar(FormaDaAtualizacao forma, bool rara = false, SistemaDoPc sistema = default)
         {
             _situacao = new Situacao();
             _memoria = new MemoriaDaAtualizacao();
             _acontecimentos.Clear();
             _teclasQuePassaram = 0;
             _nucleo = new AtualizacaoDoSistema(DadosDaAtualizacao.Ler(Resources.Load<TextAsset>("Dados/atualizacao").text), _memoria, _situacao,
-                new[] { new AtualizacaoMarcada { Forma = forma, Rara = rara, Hora = 0, Prazo = 60 } }, 7);
+                new[] { new AtualizacaoMarcada { Sistema = sistema, Forma = forma, Rara = rara, Hora = 0, Prazo = 60 } }, 7);
             _janela.Ligar(_nucleo);
         }
 
@@ -240,6 +240,71 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual(EstadoDaSenha.Esperando, _nucleo.Senha);
             yield return Junto(_entrada.Clicar(_janela.Dono.Q("campo")));
             Assert.AreEqual(EstadoDaSenha.Enviando, _nucleo.Senha);
+        }
+
+        [UnityTest]
+        public IEnumerator TituloArrastaAJanela_EBarraESenhaFuncionamNoLugarNovo([Values] SistemaDoPc sistema)
+        {
+            Marcar(FormaDaAtualizacao.Espera, sistema: sistema);
+            yield return Quadros(230);
+            var dono = _janela.Dono;
+            var casa = dono.worldBound.min;
+            yield return Junto(Puxar(dono, new Vector2(300f, 60f)));
+            Assert.AreEqual(300f, dono.worldBound.x - casa.x, 1.5f);
+            Assert.AreEqual(60f, dono.worldBound.y - casa.y, 1.5f);
+            Assert.IsFalse(_nucleo.Puxando);
+            var area = dono.Q("barra").worldBound;
+            var arrasto = _entrada.Arrastar(dono.Q("barra"), new Vector2(area.x + 100f, area.center.y), new Vector2(area.xMax, area.center.y));
+            var puxou = false;
+            while (arrasto.MoveNext())
+            {
+                yield return Junto((IEnumerator)arrasto.Current);
+                puxou |= _nucleo.Puxando;
+            }
+            Assert.IsTrue(puxou, "A barra não respondeu no lugar novo.");
+            // Bem para fora, nos dois cantos: o título continua ao alcance.
+            foreach (var longe in new[] { new Vector2(-3000f, -3000f), new Vector2(3000f, 3000f) })
+            {
+                yield return Junto(Puxar(dono, longe));
+                var pega = dono.Q("pega").worldBound;
+                Assert.GreaterOrEqual(Mathf.Min(1920f, pega.xMax) - Mathf.Max(0f, pega.x), 150f);
+                Assert.GreaterOrEqual(pega.y, 0f);
+                Assert.LessOrEqual(pega.yMax, 1080f - 72f + 1f);
+            }
+
+            Marcar(FormaDaAtualizacao.Senha, sistema: sistema);
+            yield return Quadros(230);
+            Assert.AreEqual(casa.x, dono.worldBound.x, 1.5f, "Cada uma abre no lugar dela.");
+            yield return Junto(Puxar(dono, new Vector2(-100f, 40f)));
+            Assert.AreEqual(EstadoDaSenha.Esperando, _nucleo.Senha, "Arrastar não é tentativa.");
+            yield return Junto(_entrada.Clicar(dono.Q("campo")));
+            Assert.AreEqual(EstadoDaSenha.Enviando, _nucleo.Senha);
+        }
+
+        [UnityTest]
+        public IEnumerator NaRara_AsTresSeArrastam_EAPuxadaVemParaAFrente()
+        {
+            Marcar(FormaDaAtualizacao.Espera, true);
+            yield return Quadros(240);
+            var tres = _raiz.Query(className: "at").ToList();
+            Assert.AreEqual(3, tres.Count);
+            foreach (var janela in tres)
+            {
+                var antes = janela.worldBound.min;
+                Assert.GreaterOrEqual(janela.layout.x, 320f, janela.name + " nasce na faixa dos ícones.");
+                yield return Junto(Puxar(janela, new Vector2(40f, 30f)));
+                Assert.AreEqual(40f, janela.worldBound.x - antes.x, 1.5f, janela.name);
+                Assert.AreEqual(30f, janela.worldBound.y - antes.y, 1.5f, janela.name);
+                Assert.AreEqual(janela.parent.childCount - 1, janela.parent.IndexOf(janela), janela.name);
+            }
+        }
+
+        // Pega o título perto do canto, que na rara nunca fica coberto.
+        private IEnumerator Puxar(VisualElement janela, Vector2 quanto)
+        {
+            var pega = janela.Q("pega").worldBound;
+            var x = Mathf.Clamp(pega.x + 60f, 20f, 1900f);
+            yield return _entrada.Arrastar(janela, new Vector2(x, pega.center.y), new Vector2(x, pega.center.y) + quanto);
         }
 
         [UnityTest]

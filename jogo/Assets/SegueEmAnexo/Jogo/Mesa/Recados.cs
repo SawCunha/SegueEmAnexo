@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace SegueEmAnexo
@@ -8,8 +9,8 @@ namespace SegueEmAnexo
     /// <summary>Os recados do sistema e as conquistas, um por vez, embaixo do e-mail. Não recebem clique: o que passa por cima vale para a mesa.</summary>
     internal sealed class Recados
     {
-        private const float Dura = 5f, ComFila = 2.5f, Entrada = 0.2f;
-        private const int Maximo = 4;
+        private const float Dura = 5f, ComFila = 3.5f, Entrada = 0.2f, Atras = 0.3f;
+        private const int Maximo = 3;
 
         private readonly struct Recado
         {
@@ -28,7 +29,7 @@ namespace SegueEmAnexo
         private readonly VisualElement _raiz, _triangulo;
         private readonly VisualElement[] _molduras;
         private readonly Label _titulo, _texto;
-        private bool _aberto;
+        private bool _aberto, _atras;
         private float _idade;
 
         public Recados(VisualElement pai)
@@ -59,8 +60,12 @@ namespace SegueEmAnexo
             _raiz.Aparecer(_aberto = false);
         }
 
-        public void Desenhar(float dt)
+        /// <param name="mao">Onde está a mão que arrasta algo, no painel; ou null.</param>
+        public void Desenhar(Vector2? mao, float dt)
         {
+            // O que se arrasta por aqui precisa continuar à vista.
+            var atras = _aberto && mao != null && _raiz.worldBound.Contains(mao.Value);
+            if (atras != _atras) _raiz.style.opacity = (_atras = atras) ? Atras : 1f;
             if (_aberto)
             {
                 _idade += dt;

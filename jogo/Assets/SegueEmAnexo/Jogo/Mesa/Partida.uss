@@ -25,7 +25,7 @@
     --p-recado: 29px;
     --p-etiqueta: 26px;
     --p-peca: 28px;
-    --p-mira: 33px;
+    --p-mira: 31px;
     --p-barra: 34px;
     --p-solto: 52px;
 }
@@ -39,7 +39,7 @@
     --p-recado: 34px;
     --p-etiqueta: 27px;
     --p-peca: 31px;
-    --p-mira: 38px;
+    --p-mira: 33px;
     --p-barra: 36px;
     --p-solto: 60px;
 }
@@ -88,13 +88,13 @@
     margin-right: 0;
 }
 
-.palco .terminal {
+.palco .terminal-texto {
     position: absolute;
-    left: 330px;
-    top: 730px;
-    width: 320px;
-    height: 152px;
-    padding: 14px 16px;
+    left: 0;
+    right: 0;
+    top: 36px;
+    bottom: 0;
+    padding: 12px 16px;
     font-size: 21px;
     color: #b9d0a8;
     -unity-font-definition: url("../Caos/Atualizacao/Fontes/IBMPlexMono-Bold.ttf");
@@ -149,6 +149,67 @@
     -unity-text-align: middle-left;
     -unity-font-definition: var(--fonte-titulo);
     color: #ffffff;
+}
+
+/* A peça dele é translúcida: em cima de outra janela, precisa de um fundo. */
+.moldura--terminal {
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #2a1726;
+}
+
+.palco .titulo--terminal {
+    left: 4px;
+    right: 4px;
+    top: 4px;
+    padding: 0 12px;
+    font-size: 21px;
+    -unity-font-definition: url("../Caos/Atualizacao/Fontes/IBMPlexMono-Bold.ttf");
+    -unity-text-align: middle-left;
+    color: #d9d6cf;
+}
+
+.janela--terminal .pega {
+    left: 4px;
+    right: 4px;
+    top: 4px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.janela--terminal .pega--na-mao {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.janela--terminal .pega-linhas {
+    border-color: #fff6e0;
+}
+
+/* Aparece com o mouse em cima do título: é o sinal de que a janela se arrasta. */
+.pega {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 2px;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+.pega--na-mao {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.pega-linhas {
+    width: 52px;
+    height: 8px;
+    margin-top: 2px;
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+    border-color: #2a1726;
 }
 
 .triangulo {
@@ -609,72 +670,63 @@
 }
 
 /* ---------- mira */
-.mira-traco {
-    position: absolute;
-    left: -8px;
-    top: -5px;
-    width: 16px;
-    height: 10px;
-    border-width: 2px;
-    border-radius: 3px;
-    border-color: #2a1726;
-    background-color: #9cc9e3;
-}
-
-.mira--arremessa .mira-traco, .mira--arremessa .mira-linha {
-    background-color: #f58a2b;
-}
-
-.mira--serve .mira-traco {
-    background-color: #ffc928;
-}
-
 .mira-linha {
     position: absolute;
-    left: 84px;
-    top: -9px;
-    width: 100px;
-    height: 18px;
+    left: 66px;
+    top: -10px;
+    width: 96px;
+    height: 20px;
     border-top-width: 4px;
     border-bottom-width: 4px;
+    border-left-width: 4px;
     border-color: #2a1726;
-    transform-origin: 0 50%;
+    background-color: #f58a2b;
 }
 
 .mira-ponta {
     position: absolute;
-    left: -10px;
+    left: 158px;
     top: -28px;
     width: 48px;
     height: 56px;
 }
 
-.palco .mira-placa {
+.mira-lugar {
     position: absolute;
-    left: -260px;
+    left: -140px;
     top: 0;
-    width: 520px;
-    padding: 6px 10px;
+    width: 280px;
+    align-items: center;
+}
+
+/* Usar: papel, redonda e calma. Arremessar: laranja, reta e grossa. A forma muda junto com a cor. */
+.palco .mira-placa {
+    padding: 4px 18px 6px 18px;
     border-width: 3px;
-    border-radius: 10px;
-    border-color: #fff6e0;
-    background-color: #2a1726;
+    border-radius: 24px;
+    border-color: #2a1726;
+    background-color: #fff6e0;
     font-size: var(--p-mira);
     -unity-font-definition: var(--fonte-titulo);
     -unity-text-align: middle-center;
-    color: #fff6e0;
-}
-
-.palco .mira--serve .mira-placa {
-    border-color: #2a1726;
-    background-color: #ffc928;
-    color: #2a1726;
+    white-space: nowrap;
 }
 
 .palco .mira--arremessa .mira-placa {
-    border-color: #2a1726;
+    padding: 2px 16px 4px 16px;
+    border-width: 5px;
+    border-radius: 0;
     background-color: #f58a2b;
-    color: #2a1726;
+}
+
+.palco .mira-alvo {
+    margin-top: 2px;
+    padding: 0 12px 2px 12px;
+    border-radius: 8px;
+    background-color: #ffc928;
+    font-size: 24px;
+    -unity-font-definition: var(--fonte-titulo);
+    white-space: nowrap;
 }
 
 .flutuante {

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -12,7 +13,7 @@ namespace SegueEmAnexo.Testes
     /// <summary>O gesto, a mesa e o e-mail, cada um sozinho; e o custo de tudo junto.</summary>
     public class PartesTestes
     {
-        private static readonly NumerosDaMao DaMao = new NumerosDaMao { Limiar = 900, Janela = 0.08f, Minimo = 0.02f };
+        private static readonly NumerosDaMao DaMao = new NumerosDaMao { Limiar = 900, Claro = 1440, Calmo = 450, Confirma = 0.05f, Acalma = 0.25f, Firmeza = 0.03f, Janela = 0.08f, Minimo = 0.02f };
 
         // ---------------------------------------------------------------- mão
 
@@ -47,6 +48,199 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual(1600, mao.Avaliar().Rapidez, 5f);
         }
 
+        /// <summary>Uma mão que anda em linha reta, com a velocidade de cada instante.</summary>
+        private static IEnumerable<(double tempo, Soltura soltura)> Andar(Mao mao, int quadros, double segundos, Func<double, double> velocidade)
+        {
+            mao.Pegar(0, 0, 0);
+            double x = 0;
+            for (var i = 1; i <= segundos * quadros; i++)
+            {
+                var tempo = i / (double)quadros;
+                x += velocidade(tempo) / quadros;
+                mao.Mover(tempo, (float)x, 0);
+                yield return (tempo, mao.Avaliar());
+            }
+        }
+
+        [Test]
+        public void Mao_TremendoEmVoltaDoLimiar_NaoTrocaMaisDeUmaVezACadaQuartoDeSegundo([Values(30, 60, 144)] int quadros, [Values(2, 5, 9)] double tremores, [Values(150, 450, 900)] double tamanho)
+        {
+            var trocas = new List<double>();
+            var antes = false;
+            foreach (var (tempo, soltura) in Andar(new Mao(DaMao), quadros, 6, t => 900 + tamanho * Math.Sin(t * tremores * Math.PI * 2)))
+            {
+                if (soltura.Arremessa != antes) trocas.Add(tempo);
+                antes = soltura.Arremessa;
+            }
+            for (var i = 1; i < trocas.Count; i++) Assert.GreaterOrEqual(trocas[i] - trocas[i - 1], 0.249, $"trocas em {string.Join(" ", trocas)}");
+            Assert.Less(trocas.Count, 24);
+        }
+
+        [Test]
+        public void Mao_PuxaoDeUmGestoSo_Arremessa([Values(30, 60, 144)] int quadros, [Values(1600, 2500, 4000)] int rapidez)
+        {
+            var ultima = Andar(new Mao(DaMao), quadros, 0.1, _ => rapidez).Last().soltura;
+            Assert.IsTrue(ultima.Arremessa);
+            Assert.IsTrue(ultima.Clara);
+            Assert.AreEqual(rapidez, ultima.Rapidez, rapidez * 0.02f);
+        }
+
+        [Test]
+        public void Mao_CorreEPara_SoVoltaAUsarDepoisDaCalma([Values(30, 60, 144)] int quadros)
+        {
+            var voltou = 0.0;
+            foreach (var (tempo, soltura) in Andar(new Mao(DaMao), quadros, 1.5, t => t <= 0.3 ? 2000 : 0))
+                if (tempo > 0.3 && !soltura.Arremessa && voltou == 0) voltou = tempo;
+            Assert.That(voltou - 0.3, NUnit.Framework.Is.InRange(0.25, 0.4));
+        }
+
+        [Test]
+        public void Mao_ADirecaoFicaFirme_ComAMaoFreandoOuTremendo()
+        {
+            var mao = new Mao(DaMao);
+            mao.Pegar(0, 0, 0);
+            var antes = 0.0;
+            for (var i = 1; i <= 60; i++)
+            {
+                mao.Mover(i / 60.0, i * 30, 6 * (i % 2)); // 1800 px/s para a direita, com 6 px de tremor a cada quadro
+                var soltura = mao.Avaliar();
+                var angulo = Math.Atan2(soltura.VelocidadeY, soltura.VelocidadeX) * 180 / Math.PI;
+                if (i > 10) Assert.Less(Math.Abs(angulo - antes), 3, "a seta tremeu");
+                antes = angulo;
+            }
+            for (var i = 1; i <= 10; i++) mao.Mover(1 + i / 60.0, 1800, i * 3); // freou, escorregando para baixo
+            var parada = mao.Avaliar();
+            Assert.IsTrue(parada.Arremessa);
+            Assert.Less(Math.Abs(Math.Atan2(parada.VelocidadeY, parada.VelocidadeX) * 180 / Math.PI), 8);
+            Assert.GreaterOrEqual(parada.Rapidez, 899.9f);
+        }
+
+        [Test]
+        public void OQueMostra_EhOQueFaz()
+        {
+            var numeros = Mundo.Calmo().Numeros;
+            var sorte = new Sorteio(5);
+            int usos = 0, arremessos = 0;
+            for (var vez = 0; vez < 60; vez++)
+            {
+                var j = Mundo.Jogar((ulong)vez + 1);
+                j.PegarIcone("cooler");
+                // Um passeio aos trancos, que acaba no meio de qualquer movimento.
+                for (var trecho = sorte.Inteiro(1, 5); trecho > 0; trecho--)
+                    j.Levar((float)sorte.Entre(400, 1700), (float)sorte.Entre(100, 900), (float)sorte.Entre(0.05, 1.2));
+                var mira = j.Sexta.Mesa.Mira;
+                j.Soltar();
+                Assert.AreEqual(mira.Arremessa ? 1 : 0, j.Sexta.Arremessos, $"vez {vez}: mostrava {mira.Arremessa}, a {mira.DaMao} px/s");
+                if (!mira.Arremessa)
+                {
+                    usos++;
+                    continue;
+                }
+                arremessos++;
+                var solto = j.Icone("cooler");
+                if (solto.Estado != EstadoDoIcone.Voando || solto.Quicou) continue;
+                Assert.AreEqual(Math.Atan2(mira.VelocidadeY, mira.VelocidadeX), Math.Atan2(solto.VelocidadeY, solto.VelocidadeX), 0.02, "saiu para onde a seta apontava");
+            }
+            Assert.Greater(usos, 5);
+            Assert.Greater(arremessos, 5);
+            Assert.Greater(numeros.Mao.Claro, numeros.Mao.Limiar);
+        }
+
+        [Test]
+        public void AlvoSoAcende_QuandoOIconeDescansa()
+        {
+            var j = Mundo.Jogar();
+            var acesos = 0;
+            j.AoPassar = () => acesos += j.Sexta.Mesa.MiraDescansa ? 1 : 0;
+            j.PegarIcone("player"); // serve em qualquer janela
+            j.Levar(1890, 500, 1.2f); // por cima do e-mail e do chat, sem parar
+            Assert.AreEqual(0, acesos);
+            j.Passar(0.6);
+            Assert.IsTrue(j.Sexta.Mesa.MiraDescansa);
+            Assert.AreEqual("chat", j.Sexta.Mesa.AlvoDaMira.Id);
+            j.Levar(1600, 520, 1.2f); // devagar, dentro do mesmo alvo
+            Assert.IsTrue(j.Sexta.Mesa.MiraDescansa, "não apaga enquanto está nele");
+        }
+
+        // ---------------------------------------------------------------- dança e faixa dos ícones
+
+        [Test]
+        public void ValsaInteira_NenhumaJanelaEntraNaFaixaDosIcones_NemCobreAlvoDaDoca([Values("casa", "esquerda", "direita", "embaixo")] string onde)
+        {
+            var j = Mundo.Jogar();
+            var mesa = j.Sexta.Mesa;
+            var numeros = j.Sexta.Dados.Numeros;
+            var faixa = numeros.Mesa.JanelaDeX;
+            foreach (var icone in mesa.Icones) Assert.Greater(faixa, icone.Modelo.Casa[0] + 70, "a faixa cobre o desenho e o nome");
+            if (onde != "casa")
+                foreach (var id in new[] { "chat", "camera", "email" })
+                {
+                    var area = j.Aberta(id).Area;
+                    var titulo = PontoDoTitulo(j, j.Aberta(id));
+                    j.Apertar(titulo.x, titulo.y);
+                    j.Levar(onde == "esquerda" ? -2000 : onde == "direita" ? 1900 : area.X, onde == "embaixo" ? 2000 : 60, 0.2f);
+                    j.Soltar();
+                }
+            j.Caos("valsa").Abrir();
+            var antes = mesa.Janelas.ToDictionary(janela => janela, janela => janela.Area);
+            var menor = mesa.Janelas.ToDictionary(janela => janela, janela => float.MaxValue);
+            var maior = mesa.Janelas.ToDictionary(janela => janela, janela => float.MinValue);
+            var maiorPasso = 0f;
+            j.AoPassar = () =>
+            {
+                foreach (var janela in mesa.Janelas)
+                {
+                    if (!janela.Aberta || janela.Modelo.Fixa) continue;
+                    var area = janela.Area;
+                    Assert.GreaterOrEqual(area.X, faixa - 0.01f, janela.Id);
+                    maiorPasso = Math.Max(maiorPasso, Math.Abs(area.X - antes[janela].X) + Math.Abs(area.Y - antes[janela].Y));
+                    antes[janela] = area;
+                    menor[janela] = Math.Min(menor[janela], area.X);
+                    maior[janela] = Math.Max(maior[janela], area.X);
+                    if (onde != "casa") continue;
+                    foreach (var alvo in mesa.Janelas)
+                        if (alvo.Modelo.Fixa) Assert.IsFalse(area.X < alvo.Area.X + alvo.Area.Largura && alvo.Area.X < area.X + area.Largura && area.Y < alvo.Area.Y + alvo.Area.Altura && alvo.Area.Y < area.Y + area.Altura, $"{janela.Id} cobre {alvo.Id}");
+                }
+            };
+            j.Passar(1 / numeros.Danca.VoltasPorSegundo + 2);
+            Assert.Less(maiorPasso, 4f, "sem tranco");
+            Assert.Greater(maior[j.Aberta("email")] - menor[j.Aberta("email")], 150f, "a volta não encolhe: só muda de lugar");
+        }
+
+        [Test]
+        public void JanelaNaMao_ParaDeDancar_SemPulo()
+        {
+            var j = Mundo.Jogar();
+            j.Caos("valsa").Abrir();
+            j.Passar(2);
+            var chat = j.Aberta("chat");
+            var antes = chat.Area;
+            j.Apertar(antes.X + 30, antes.Y + 10);
+            Assert.AreEqual(antes.X, chat.Area.X, 1.5f);
+            Assert.AreEqual(antes.Y, chat.Area.Y, 1.5f);
+            var pega = chat.Area;
+            j.Levar(antes.X - 170, antes.Y + 110, 0.5f);
+            j.Passar(1);
+            Assert.AreEqual(pega.X - 200, chat.Area.X, 1f);
+            Assert.AreEqual(pega.Y + 100, chat.Area.Y, 1f);
+        }
+
+        [Test]
+        public void PecaSolta_NaoParaEmbaixoDosIcones()
+        {
+            var j = Mundo.Jogar();
+            var faixa = j.Sexta.Dados.Numeros.Mesa.JanelaDeX;
+            j.Arremessar("player", "gravador");
+            j.Arremessar("calculadora", "impressora");
+            j.PassarAte(() => j.Peca(7).Estado == EstadoDaPeca.Solta);
+            foreach (var final in new[] { 1, 7 })
+            {
+                Assert.GreaterOrEqual(j.Peca(final).X, faixa);
+                j.LevarPeca(final, 100, 500);
+                Assert.AreEqual(faixa, j.Peca(final).X);
+            }
+        }
+
         private sealed class SempreArremessa : IMao
         {
             public void Pegar(double tempo, float x, float y) { }
@@ -76,6 +270,8 @@ namespace SegueEmAnexo.Testes
             j.Levar(j.Aberta("gravador").Area.CentroX, j.Aberta("gravador").Area.CentroY, 0.15f);
             Assert.IsTrue(j.Sexta.Mesa.Mira.Arremessa);
             j.Passar(0.15);
+            Assert.IsTrue(j.Sexta.Mesa.Mira.Arremessa, "uma parada curta ainda não muda a decisão");
+            j.Passar(0.25);
             Assert.IsFalse(j.Sexta.Mesa.Mira.Arremessa);
             Assert.AreEqual("gravador", j.Sexta.Mesa.AlvoDaMira.Id);
             Assert.IsTrue(j.Sexta.Mesa.MiraServe);
@@ -153,6 +349,75 @@ namespace SegueEmAnexo.Testes
             j.Passar(3);
             Assert.AreNotEqual(0, j.Aberta("chat").BalancoX, "a valsa toca");
             Assert.AreEqual((antes.X, antes.Y), (j.Aberta("impressora").Area.X, j.Aberta("impressora").Area.Y));
+        }
+
+        [Test]
+        public void Terminal_SeArrasta_MasNaoEhAlvo_NemQueima_NemDanca()
+        {
+            var j = Mundo.Jogar();
+            var terminal = j.Aberta("terminal");
+            ArrastarOTitulo(j, "terminal", 300, -300);
+            Assert.AreSame(terminal, j.Sexta.Mesa.Ordem.Last(janela => janela.Aberta && janela.Modelo.Copias == 1));
+            // Em cima do e-mail, o que cai nele vale para o e-mail.
+            j.Caos("figurinhas").Abrir();
+            j.Usar("cooler", terminal.Area.CentroX, terminal.Area.CentroY);
+            Assert.IsFalse(j.Caos("figurinhas").Aberto);
+            j.EscreverTudo();
+            j.Arremessar("antivirus", terminal.Area.CentroX, terminal.Area.CentroY);
+            Assert.AreEqual("email", j.Diario.Last(a => a.Tipo == Aconteceu.Acertou).Alvo);
+            var antes = terminal.Area;
+            j.Caos("valsa").Abrir();
+            j.Arremessar("calculadora", "impressora");
+            j.Passar(40);
+            Assert.IsFalse(terminal.EmChamas);
+            Assert.AreEqual((antes.X, antes.Y), (terminal.Area.X, terminal.Area.Y));
+        }
+
+        [TestCase("email")]
+        [TestCase("chat")]
+        [TestCase("camera")]
+        [TestCase("terminal")]
+        [TestCase("assistente-ze")]
+        [TestCase("aviso-ciano")]
+        public void JanelaLevadaParaFora_DeixaOTituloAoAlcance(string id)
+        {
+            var j = Mundo.Jogar();
+            if (id == "assistente-ze") j.Caos("valsa").Abrir();
+            if (id == "aviso-ciano") j.Caos("sem-ciano").Abrir();
+            j.Sexta.Mesa.SemDanca = true;
+            var janela = j.Aberta(id);
+            foreach (var (x, y) in new[] { (-3000f, -3000f), (3000f, 3000f), (-3000f, 3000f), (3000f, -3000f) })
+            {
+                j.Apertar(PontoDoTitulo(j, janela).x, PontoDoTitulo(j, janela).y);
+                Assert.AreSame(janela, j.Sexta.Mesa.JanelaNaMao, $"{id} em {janela.X}, {janela.Y}");
+                j.Levar(x, y, 0.2f);
+                j.Soltar();
+            }
+            PontoDoTitulo(j, janela);
+        }
+
+        // Um ponto do título dentro da tela e acima da barra de tarefas, por onde uma pessoa o pegaria.
+        private static (float x, float y) PontoDoTitulo(Jogador j, JanelaDaMesa janela)
+        {
+            for (var y = Mathf.Max(0, janela.Area.Y) + 4; y < Mathf.Min(1008, janela.Area.Y + janela.Modelo.Titulo); y += 8)
+                for (var x = Mathf.Max(0, janela.Area.X) + 4; x < Mathf.Min(1920, janela.Area.X + janela.Area.Largura); x += 8)
+                    if (j.Sexta.Mesa.TituloEm(x, y) == janela) return (x, y);
+            Assert.Fail($"{janela.Id} em {janela.X}, {janela.Y}: nenhum pedaço do título ao alcance.");
+            return default;
+        }
+
+        [Test]
+        public void ClicarNoCorpo_TrazParaAFrente_SemMover()
+        {
+            var j = Mundo.Jogar();
+            var chat = j.Aberta("chat");
+            Assert.AreNotSame(chat, j.Sexta.Mesa.Ordem.Last(janela => janela.Aberta));
+            j.Apertar(chat.Area.CentroX, chat.Area.CentroY);
+            Assert.IsNull(j.Sexta.Mesa.JanelaNaMao);
+            j.Levar(300, 800, 0.1f);
+            j.Soltar();
+            Assert.AreSame(chat, j.Sexta.Mesa.Ordem.Last(janela => janela.Aberta));
+            Assert.AreEqual(chat.Modelo.X, chat.X);
         }
 
         private static void ArrastarOTitulo(Jogador j, string id, float dx, float dy)
@@ -265,7 +530,7 @@ namespace SegueEmAnexo.Testes
             j.Passar(16);
             Assert.AreEqual(5, j.Sexta.CaosAbertos);
             Assert.GreaterOrEqual(j.Sexta.Mesa.Janelas.Count(janela => janela.EmChamas), 4);
-            Assert.AreEqual(17, j.Sexta.Mesa.Janelas.Count(janela => janela.Aberta) - 1);
+            Assert.AreEqual(17, j.Sexta.Mesa.Janelas.Count(janela => janela.Aberta && !janela.Modelo.Enfeite) - 1);
             return j;
         }
 

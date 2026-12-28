@@ -41,6 +41,7 @@ namespace SegueEmAnexo
             Exigir(Travamento.SegundosPorPonto > 0 && Travamento.Avisos != null, "confira \"travamento\"");
             Exigir(Fogo.PassaEm > 0 && Fogo.PorPalavra > 0, "confira \"fogo\"");
             Exigir(Mao.Janela > 0 && Mao.Limiar > 0, "confira \"mao\"");
+            Exigir(Mao.Calmo > 0 && Mao.Calmo < Mao.Limiar && Mao.Limiar <= Mao.Claro && Mao.Acalma > 0 && Mao.Firmeza > 0, "confira \"mao\": calmo < limiar <= claro");
             Exigir(Voo.Raio > 0 && Voo.Volta > 0 && Voo.DuracaoMaxima > 0, "confira \"voo\"");
             var ids = new HashSet<string>();
             foreach (var icone in Icones)
@@ -124,8 +125,18 @@ namespace SegueEmAnexo
     /// <summary>O gesto. É o que o teste com pessoas mais deve mudar.</summary>
     public sealed class NumerosDaMao
     {
-        /// <summary>Em pixels por segundo: abaixo é uso, daqui para cima é arremesso.</summary>
+        /// <summary>Em pixels por segundo: acima disto, por <see cref="Confirma"/> segundos, soltar passa a arremessar.</summary>
         public float Limiar { get; set; }
+        /// <summary>Acima disto, arremessa na hora: é o puxão de um gesto só.</summary>
+        public float Claro { get; set; }
+        /// <summary>Abaixo disto, por <see cref="Acalma"/> segundos, soltar volta a usar.</summary>
+        public float Calmo { get; set; }
+        public float Confirma { get; set; }
+        public float Acalma { get; set; }
+        /// <summary>Quanto a direção do arremesso demora a seguir a mão, em segundos: sem isso, a seta treme.</summary>
+        public float Firmeza { get; set; }
+        /// <summary>Quanto o ícone descansa em cima do alvo até a tela dizer o nome dele.</summary>
+        public float Repouso { get; set; }
         /// <summary>Quanto do passado recente conta ao soltar, em segundos.</summary>
         public float Janela { get; set; }
         /// <summary>A menor duração usada na conta, contra duas amostras quase juntas.</summary>
@@ -154,7 +165,9 @@ namespace SegueEmAnexo
     {
         public float Largura { get; set; }
         public float Altura { get; set; }
-        /// <summary>Até onde o canto de uma janela arrastada pode ir.</summary>
+        /// <summary>Onde começa a barra de tarefas.</summary>
+        public float Chao { get; set; }
+        /// <summary>Até onde o canto de uma janela pode ir. À esquerda fica a faixa dos ícones: janela e peça nunca entram nela.</summary>
         public float JanelaDeX { get; set; }
         public float JanelaDeY { get; set; }
         public float JanelaAteX { get; set; }
@@ -233,6 +246,8 @@ namespace SegueEmAnexo
         public bool AoFundo { get; set; }
         /// <summary>Mora na doca: não se arrasta nem dança.</summary>
         public bool Fixa { get; set; }
+        /// <summary>Cenário: arrasta-se como as outras, mas não é alvo, não queima e não dança.</summary>
+        public bool Enfeite { get; set; }
         /// <summary>Para onde o fogo passa, em ordem de preferência.</summary>
         public List<string> Vizinhas { get; set; } = new List<string>();
         /// <summary>O botão de fechar: x, y, largura e altura, a partir do canto da janela.</summary>

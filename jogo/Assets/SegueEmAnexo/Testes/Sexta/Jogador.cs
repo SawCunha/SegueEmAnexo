@@ -151,7 +151,7 @@ namespace SegueEmAnexo.Testes
         {
             PegarIcone(icone);
             Levar(x, y, 0.35f);
-            Passar(0.12);
+            Passar(0.4); // 0,08 s da média e 0,25 s de calma, com folga
             Soltar();
         }
 

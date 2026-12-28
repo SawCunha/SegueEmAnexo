@@ -8,9 +8,9 @@ namespace SegueEmAnexo
     {
         private const float DuracaoDoTranco = 0.3f;
 
-        private readonly VisualElement _foco, _brasa;
+        private readonly VisualElement _foco, _brasa, _pega;
         private readonly Chama _chama;
-        private bool _aberta = true, _marcada, _brasaAcesa;
+        private bool _aberta = true, _marcada, _brasaAcesa, _pegavel, _pegada;
         private float _tranco = DuracaoDoTranco, _x = float.NaN, _y, _escala = 1f;
 
         public JanelaNaMesa(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, string moldura, string titulo, int fase)
@@ -21,6 +21,13 @@ namespace SegueEmAnexo
             Raiz.style.width = modelo.Largura;
             Raiz.style.height = modelo.Altura;
             if (moldura != null) Montagem.Novo("moldura moldura--" + moldura, Raiz);
+            if (!modelo.Fixa)
+            {
+                _pega = Montagem.Novo("pega", Raiz);
+                _pega.style.height = modelo.Titulo;
+                Montagem.Novo("pega-linhas", _pega);
+                _pega.Aparecer(false);
+            }
             if (titulo != null)
             {
                 Titulo = Montagem.Escrito("titulo-da-janela titulo--" + moldura, Raiz, titulo);
@@ -49,6 +56,14 @@ namespace SegueEmAnexo
 
         /// <summary>Levou uma pancada, ou um conserto.</summary>
         public void Reagir() => _tranco = 0f;
+
+        /// <summary>O título clareia e mostra a pega: com o mouse em cima e, mais forte, enquanto a janela é arrastada.</summary>
+        public void MostrarPega(bool sim, bool naMao)
+        {
+            if (_pega == null) return;
+            if (sim != _pegavel) _pega.Aparecer(_pegavel = sim);
+            if (naMao != _pegada) _pega.EnableInClassList("pega--na-mao", _pegada = naMao);
+        }
 
         public virtual void Desenhar(int quadroDoFogo, bool marcada, float dt)
         {

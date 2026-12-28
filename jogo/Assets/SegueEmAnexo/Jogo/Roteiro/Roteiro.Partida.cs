@@ -81,7 +81,7 @@ namespace SegueEmAnexo
 
         private IEnumerator Final(int final)
         {
-            Fotografar("mira-de-uso", () => Sexta.Mesa.MiraServe);
+            Fotografar("mira-de-uso", () => Sexta.Mesa.MiraDescansa);
             Fotografar("mira-de-arremesso", () => Sexta.Mesa.Mira.Arremessa);
             Fotografar("voo", () => Sexta.Mesa.Icone(Peca(final).Final.Combinacao[0].Icone).Estado == EstadoDoIcone.Voando);
             Fotografar("fogo", () => Queimando() > 0);
@@ -193,7 +193,7 @@ namespace SegueEmAnexo
             yield return Escrever();
             yield return Capturar("texto150-escrito");
             yield return Arremessar("player", "gravador");
-            Fotografar("texto150-mira", () => Sexta.Mesa.MiraServe);
+            Fotografar("texto150-mira", () => Sexta.Mesa.MiraDescansa);
             yield return Passar(4);
             yield return Capturar("texto150-chefe-e-chuva");
             yield return Usar("clipe", CentroDa(Peca(1)));
@@ -342,7 +342,7 @@ namespace SegueEmAnexo
         {
             yield return Pegar(Casa(icone));
             yield return Levar(onde, 0.3f);
-            for (var fim = Sexta.Hora + 0.15; Sexta.Hora < fim && Jogando;) yield return Quadro(); // a mão para
+            for (var fim = Sexta.Hora + 0.5; Sexta.Hora < fim && Jogando;) yield return Quadro(); // a mão para
             Por(onde, false);
             yield return Ate(icone, EstadoDoIcone.EmCasa);
         }

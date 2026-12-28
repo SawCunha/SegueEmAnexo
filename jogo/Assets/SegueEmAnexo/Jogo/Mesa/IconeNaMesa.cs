@@ -6,7 +6,7 @@ namespace SegueEmAnexo
     /// <summary>Um ícone e a vaga dele. A vaga e o nome ficam parados; o desenho segue a mão ou o voo.</summary>
     internal sealed class IconeNaMesa
     {
-        private const float NaMao = 1.12f, GirosNoRicochete = 900f, InclinacaoMaxima = 28f;
+        private const float NaMao = 1.12f, GirosNoRicochete = 900f;
 
         private enum Cara { Normal, Mao, Esperando }
 
@@ -74,9 +74,8 @@ namespace SegueEmAnexo
             }
             var cara = naMao || solto ? Cara.Mao : esperando ? Cara.Esperando : Cara.Normal;
             if (cara != _cara) _imagem.style.backgroundImage = _caras[(int)(_cara = cara)];
-            var arremessa = naMao && mesa.Mira.Arremessa;
-            Riscar(arremessa || voando, naMao ? new Vector2(mesa.Mira.VelocidadeX, mesa.Mira.VelocidadeY) : new Vector2(_icone.VelocidadeX, _icone.VelocidadeY));
-            Girar(arremessa, mesa.Mira.VelocidadeX, dt);
+            Riscar(voando, new Vector2(_icone.VelocidadeX, _icone.VelocidadeY));
+            Girar(dt);
             Piscar(pisca, naMao || solto, dt);
         }
 
@@ -86,14 +85,14 @@ namespace SegueEmAnexo
             if (sim != _riscado) _riscos.Aparecer(_riscado = sim);
         }
 
-        private void Girar(bool arremessa, float velocidadeX, float dt)
+        // Na mão ele não gira: quem fala do gesto é a placa.
+        private void Girar(float dt)
         {
             var giro = 0f;
             if (!Opcoes.MenosMovimento)
             {
                 if (_icone.Estado == EstadoDoIcone.Voando) giro = _giro + new Vector2(_icone.VelocidadeX, _icone.VelocidadeY).magnitude * 0.4f * dt * (_icone.VelocidadeX < 0f ? -1f : 1f);
                 else if (_icone.Estado == EstadoDoIcone.Ricochete) giro = _giro + GirosNoRicochete * dt;
-                else if (arremessa) giro = Mathf.Clamp(velocidadeX * 0.012f, -InclinacaoMaxima, InclinacaoMaxima);
             }
             if (giro != _giro) _imagem.Girar(_giro = giro);
         }

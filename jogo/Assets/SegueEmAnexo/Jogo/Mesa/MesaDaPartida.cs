@@ -30,7 +30,6 @@ namespace SegueEmAnexo
         private readonly Recados _recados;
         private readonly Flutuantes _flutuantes;
         private readonly FalhaDaTela _falha;
-        private readonly SetaDoMouse _seta = new SetaDoMouse();
         private readonly RelogioDoFogo _fogo = new RelogioDoFogo();
         private readonly string _aoVivo, _ninguem;
 
@@ -71,7 +70,7 @@ namespace SegueEmAnexo
 
             var chuva = AcharChuva(out var textosDaChuva);
             var email = numeros.Janela(Alvo.Email);
-            _figurinhas = new Figurinhas(pecas, chuva.Teto, new Area(60f, 120f, email.Largura - 120f, email.Altura - 170f));
+            _figurinhas = new Figurinhas(pecas, chuva.Teto, new Area(112f, 120f, email.Largura - 224f, email.Altura - 170f));
             _email.Corpo.Add(_figurinhas);
             _placaDasFigurinhas = Montagem.Novo("placa-das-figurinhas", _email.Corpo);
             Montagem.Novo("triangulo", _placaDasFigurinhas);
@@ -124,6 +123,10 @@ namespace SegueEmAnexo
                 case "chat": return MontarChat(new JanelaNaMesa(pecas, _janelas, modelo, "chat", Textos.De("mesa.alvo.chat"), fase));
                 case Alvo.Camera: return new JanelaNaMesa(pecas, _janelas, modelo, "camera", Textos.De("mesa.camera.titulo"), fase);
                 case "assistente-ze": return MontarZe(new JanelaNaMesa(pecas, _janelas, modelo, "caos", _dados.Finais.TextosDe(7).De("caos.valsa.1.titulo"), fase));
+                case "terminal":
+                    var terminal = new JanelaNaMesa(pecas, _janelas, modelo, "terminal", Textos.De("mesa.menu.sistema"), fase);
+                    Montagem.Escrito("terminal-texto", terminal.Corpo, Textos.De("mesa.terminal"));
+                    return terminal;
                 case "aviso-ciano": return new AvisoDaImpressora(pecas, _janelas, modelo, copia, _dados.Finais.TextosDe(7), fase);
                 default: throw new InvalidOperationException($"A janela \"{modelo.Id}\" de numeros.json ainda não tem desenho.");
             }
@@ -171,8 +174,8 @@ namespace SegueEmAnexo
             _tremor = 0f;
         }
 
-        /// <summary>A tela saiu: a seta volta a ser a comum.</summary>
-        public void Largar() => _seta.Usar(Seta.Comum);
+        /// <summary>A tela saiu: nenhum título fica marcado.</summary>
+        public void Largar() => MostrarPega(null, false);
 
         /// <param name="ponteiro">Onde o ponteiro está agora, no palco.</param>
         public void Desenhar(Vector2 ponteiro, float dt)
@@ -181,7 +184,7 @@ namespace SegueEmAnexo
             var parada = _sexta.Atualizacao != null && _sexta.Atualizacao.Aberta;
             if (!parada) _fogo.Passar(dt);
             if (mesa.VersaoDaOrdem != _versaoDaOrdem) Ordenar(mesa);
-            var marcada = mesa.IconeNaMao != null && mesa.MiraServe ? mesa.AlvoDaMira.Janela : null;
+            var marcada = mesa.MiraDescansa ? mesa.AlvoDaMira.Janela : null;
             var dica = _sexta.Dica?.Alvo;
             foreach (var janela in _todas)
             {
@@ -189,6 +192,9 @@ namespace SegueEmAnexo
                 if (janela == _email) _email.Desenhar(mesa, _fogo.Quadro, alvo, dt);
                 else janela.Desenhar(_fogo.Quadro, alvo, dt);
             }
+            // Com um ícone ou uma peça na mão, o título embaixo não promete nada.
+            var ocupada = parada || _sexta.Acabou || mesa.IconeNaMao != null || mesa.PecaNaMao != null;
+            MostrarPega(mesa.JanelaNaMao ?? (ocupada ? null : mesa.TituloEm(ponteiro.x, ponteiro.y)), mesa.JanelaNaMao != null);
             DesenharAla(dt);
             DesenharChuva(dt);
             foreach (var peca in _pecas) peca.Desenhar(dt);
@@ -198,10 +204,10 @@ namespace SegueEmAnexo
             if (_caosDoChefe != null) _chefe.Desenhar(_caosDoChefe, CantoDaPeca(mesa), dt);
             _barra.Desenhar(_sexta);
             _flutuantes.Desenhar(dt);
-            if (!parada) _recados.Desenhar(dt);
+            var arrasta = mesa.IconeNaMao != null || mesa.PecaNaMao != null || mesa.JanelaNaMao != null;
+            if (!parada) _recados.Desenhar(arrasta ? _janelas.LocalToWorld(ponteiro) : (Vector2?)null, dt);
             Tremer(dt);
             _falha.Desenhar(_sexta.TelaFalhando, dt);
-            _seta.Usar(parada || _sexta.Acabou ? Seta.Comum : QualSeta(mesa, ponteiro));
             _semRecusa -= dt;
         }
 
@@ -258,15 +264,9 @@ namespace SegueEmAnexo
             if (forca == 0f) _treme.Mover(0f, 0f);
         }
 
-        private Seta QualSeta(Mesa mesa, Vector2 ponteiro)
+        private void MostrarPega(JanelaDaMesa qual, bool naMao)
         {
-            if (mesa.IconeNaMao != null || mesa.PecaNaMao != null || mesa.JanelaNaMao != null) return Seta.MaoFechada;
-            var raio = _dados.Numeros.Mao.RaioDePegar;
-            for (var i = 0; i < mesa.Icones.Count; i++)
-                if ((new Vector2(mesa.Icones[i].X, mesa.Icones[i].Y) - ponteiro).sqrMagnitude <= raio * raio) return Seta.MaoAberta;
-            for (var i = 0; i < mesa.Pecas.Count; i++)
-                if (mesa.Pecas[i].Estado == EstadoDaPeca.Solta && mesa.AreaDa(mesa.Pecas[i]).Contem(ponteiro.x, ponteiro.y)) return Seta.MaoAberta;
-            return Seta.Comum;
+            foreach (var janela in _todas) janela.MostrarPega(qual != null && janela.Janela == qual, naMao && janela.Janela == qual);
         }
 
         // ---------------------------------------------------------------- o que aconteceu

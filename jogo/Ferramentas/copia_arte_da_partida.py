@@ -18,7 +18,7 @@ def corta(nome):
 # Classe do USS -> peça.
 USOS = [('.moldura--email', 'janela_email'), ('.moldura--chat', 'janela_chat'), ('.moldura--camera', 'janela_camera'), ('.moldura--impressora', 'janela_impressora'),
         ('.moldura--caos', 'aviso_caos'), ('.moldura--serio', 'aviso_serio'), ('.moldura--conquista', 'aviso_conquista'), ('.triangulo', 'triangulo_aviso'),
-        ('.balao', 'balao_fala'), ('.terminal', 'terminal'), ('.bolinhas', 'bolinhas_apagadas'), ('.campo-email', 'campo_email'), ('.linha-divisoria', 'linha_divisoria'),
+        ('.balao', 'balao_fala'), ('.moldura--terminal', 'terminal'), ('.bolinhas', 'bolinhas_apagadas'), ('.campo-email', 'campo_email'), ('.linha-divisoria', 'linha_divisoria'),
         ('.queimada--curta', 'palavra_queimada_curta'), ('.queimada--media', 'palavra_queimada_media'), ('.queimada--longa', 'palavra_queimada_longa'), ('.peca-cartao', 'bolha_do_chefe'),
         ('.enviar', 'botao_email_indisponivel'), ('.aviso-botao', 'botao_neutro_normal'), ('.aviso-botao:hover', 'botao_neutro_sobre'), ('.mesa--apertada .aviso-botao:hover', 'botao_neutro_apertado'),
         ('.chat-enfeite--minimizar', 'chat_minimizar_normal'), ('.chat-enfeite--maximizar', 'chat_maximizar_normal'), ('.chat-enfeite--fechar', 'chat_fechar_normal'),
@@ -107,11 +107,6 @@ def ponta():
     d.polygon([(0, 0), (48 * G - 1, 28 * G), (0, 56 * G - 1)], '#2a1726'); d.polygon([(4 * G, 7 * G), (39 * G, 28 * G), (4 * G, 49 * G)], '#f58a2b')
     im.resize((48, 56), Image.LANCZOS).save(MESA + '/Arte/Interface/mira_ponta.png')
 
-def cursores():
-    """64x64 com a ponta em (6, 6) na seta e no meio nas mãos: maior que isso, o Windows não aceita."""
-    for nome in ('cursor_mao_aberta', 'cursor_mao_fechada'):
-        p, im = corta(nome); im.crop((8, 8, 72, 72)).save(f'{JOGO}/Resources/Interface/{nome}.png')
-
 if __name__ == '__main__':
-    uss(); lista = trocam(); figurinhas(lista); ponta(); cursores()
+    uss(); lista = trocam(); figurinhas(lista); ponta()
     json.dump(lista, open(REC + '/pecas.json', 'w'), indent=1); print(len(USOS), 'classes,', len(lista), 'peças')

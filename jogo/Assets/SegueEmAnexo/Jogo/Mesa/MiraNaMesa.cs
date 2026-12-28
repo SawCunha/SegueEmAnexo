@@ -5,49 +5,42 @@ using UnityEngine.UIElements;
 namespace SegueEmAnexo
 {
     /// <summary>
-    /// O que acontece se soltar agora. O anel em volta do ícone enche com a velocidade da mão: cheio, é arremesso, e a seta mostra para onde.
-    /// A conta é a do núcleo, a mesma que decide.
+    /// O que acontece se soltar agora: uma placa embaixo do ícone, com dois estados e texto fixo. No arremesso, uma seta mostra a direção.
+    /// O nome do alvo só entra quando o ícone descansa em cima dele. Tudo vem do núcleo, que decide pela mesma conta.
     /// </summary>
     internal sealed class MiraNaMesa
     {
-        private const int Tracos = 24;
-        private const float Raio = 74f, SetaMaxima = 280f, MeiaPlaca = 260f;
+        private const float Embaixo = 64f, MeiaPlaca = 140f, AlturaDaPlaca = 92f, Margem = 6f;
 
-        private readonly VisualElement _raiz, _seta, _linha, _ponta;
-        private readonly VisualElement[] _tracos = new VisualElement[Tracos];
-        private readonly Label _placa;
-        private readonly Dictionary<string, string> _usos = new Dictionary<string, string>();
-        private readonly string _arremessa, _guarda;
-        private readonly float _limiar, _largura, _altura;
-        private int _acesos;
-        private bool _aparece = true, _arremessando, _serve;
+        private readonly VisualElement _raiz, _seta, _placa;
+        private readonly Label _acao, _alvo;
+        private readonly Dictionary<string, string> _nomes = new Dictionary<string, string>();
+        private readonly string _arremessa, _usa;
+        private readonly float _largura, _altura;
+        private bool _aparece = true, _arremessando, _descansa;
         private string _escrito;
 
         public MiraNaMesa(VisualElement pai, Numeros numeros)
         {
-            _limiar = numeros.Mao.Limiar;
             _largura = numeros.Mesa.Largura;
             _altura = numeros.Mesa.Altura;
             _arremessa = Textos.De("mesa.mira.arremessa");
-            _guarda = Textos.De("mesa.mira.guarda");
-            foreach (var janela in numeros.Janelas) _usos[janela.Id] = Textos.De("mesa.mira.usa", Textos.De("mesa.alvo." + janela.Id));
-            foreach (var lugar in numeros.Lugares) _usos[lugar.Id] = Textos.De("mesa.mira.usa", Textos.De("mesa.alvo." + lugar.Id));
-            _usos[Alvo.DaPeca] = Textos.De("mesa.mira.peca");
+            _usa = Textos.De("mesa.mira.usa");
+            foreach (var janela in numeros.Janelas)
+                if (!janela.Enfeite) _nomes[janela.Id] = Textos.De("mesa.mira.em", Textos.De("mesa.alvo." + janela.Id));
+            foreach (var lugar in numeros.Lugares) _nomes[lugar.Id] = Textos.De("mesa.mira.em", Textos.De("mesa.alvo." + lugar.Id));
+            _nomes[Alvo.DaPeca] = Textos.De("mesa.mira.peca");
 
             _raiz = Montagem.Novo("ponto mira", pai, true);
+            _raiz.name = "mira";
             _seta = Montagem.Novo("ponto", _raiz, true);
-            _linha = Montagem.Novo("mira-linha", _seta, true);
-            _ponta = Montagem.Novo("mira-ponta", _seta, true);
+            Montagem.Novo("mira-linha", _seta);
+            Montagem.Novo("mira-ponta", _seta);
             _seta.Aparecer(false);
-            for (var i = 0; i < Tracos; i++)
-            {
-                var angulo = i * 360f / Tracos - 90f;
-                var traco = _tracos[i] = Montagem.Novo("mira-traco", _raiz);
-                traco.Mover(Raio * Mathf.Cos(angulo * Mathf.Deg2Rad), Raio * Mathf.Sin(angulo * Mathf.Deg2Rad));
-                traco.Girar(angulo + 90f);
-                traco.Aparecer(false);
-            }
-            _placa = Montagem.Escrito("mira-placa", _raiz, "", true);
+            _placa = Montagem.Novo("mira-lugar", _raiz, true);
+            _acao = Montagem.Escrito("mira-placa", _placa, _usa);
+            _alvo = Montagem.Escrito("mira-alvo", _placa);
+            _alvo.Aparecer(false);
         }
 
         /// <param name="onde">O centro do ícone na mão.</param>
@@ -57,34 +50,24 @@ namespace SegueEmAnexo
             if (aparece != _aparece) _raiz.Aparecer(_aparece = aparece);
             if (!aparece) return;
             _raiz.Mover(onde.x, onde.y);
+            // Sempre embaixo do ícone. Só encosta na borda da tela, aos poucos, em vez de trocar de lado.
+            _placa.Mover(Mathf.Clamp(0f, MeiaPlaca + Margem - onde.x, _largura - MeiaPlaca - Margem - onde.x), Mathf.Min(Embaixo, _altura - AlturaDaPlaca - Margem - onde.y));
 
-            var mira = mesa.Mira;
-            var acesos = mira.Arremessa ? Tracos : Mathf.Min(Tracos - 1, (int)(Tracos * mira.Rapidez / _limiar));
-            for (; _acesos < acesos; _acesos++) _tracos[_acesos].Aparecer(true);
-            for (; _acesos > acesos; _acesos--) _tracos[_acesos - 1].Aparecer(false);
-            if (mira.Arremessa != _arremessando)
+            if (mesa.Mira.Arremessa != _arremessando)
             {
-                _arremessando = mira.Arremessa;
+                _arremessando = mesa.Mira.Arremessa;
                 _raiz.EnableInClassList("mira--arremessa", _arremessando);
                 _seta.Aparecer(_arremessando);
+                _acao.text = _arremessando ? _arremessa : _usa;
             }
-            if (mesa.MiraServe != _serve) _raiz.EnableInClassList("mira--serve", _serve = mesa.MiraServe);
-            if (_arremessando)
+            if (_arremessando) _seta.Girar(Mathf.Atan2(mesa.Mira.VelocidadeY, mesa.Mira.VelocidadeX) * Mathf.Rad2Deg);
+            if (mesa.MiraDescansa)
             {
-                _seta.Girar(Mathf.Atan2(mira.VelocidadeY, mira.VelocidadeX) * Mathf.Rad2Deg);
-                var comprimento = Mathf.Min(mira.Rapidez * 0.1f, SetaMaxima);
-                _linha.Escalar(comprimento / 100f, 1f);
-                _ponta.Mover(Raio + 10f + comprimento, 0f);
+                var alvo = mesa.AlvoDaMira;
+                var nome = _nomes[alvo.Peca != null ? Alvo.DaPeca : alvo.Id];
+                if (!ReferenceEquals(nome, _escrito)) _alvo.text = _escrito = nome;
             }
-            var alvo = mesa.AlvoDaMira;
-            Escrever(_arremessando ? _arremessa : !_serve ? _guarda : _usos[alvo.Peca != null ? Alvo.DaPeca : alvo.Id]);
-            // Embaixo do ícone; perto da barra, ou com a seta para baixo, em cima. Sem sair pelos lados.
-            _placa.Mover(Mathf.Max(MeiaPlaca + 8f - onde.x, Mathf.Min(0f, _largura - 8f - MeiaPlaca - onde.x)), onde.y > _altura - 200f || _arremessando && mira.VelocidadeY > 0f && onde.y > 180f ? -150f : 96f);
-        }
-
-        private void Escrever(string texto)
-        {
-            if (!ReferenceEquals(texto, _escrito)) _placa.text = _escrito = texto;
+            if (mesa.MiraDescansa != _descansa) _alvo.Aparecer(_descansa = mesa.MiraDescansa);
         }
     }
 }

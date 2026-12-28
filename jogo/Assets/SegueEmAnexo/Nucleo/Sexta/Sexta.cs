@@ -187,7 +187,7 @@ namespace SegueEmAnexo
             if (Pausada || Acabou) return;
             _pedido += Math.Min(segundos, MaiorQuadro);
             for (var ate = (long)Math.Floor(_pedido * PassosPorSegundo + Sobra); _passos < ate && !Acabou;) UmPasso();
-            Mesa.AtualizarMira();
+            Mesa.AtualizarMira(_pedido);
         }
 
         // ---------------------------------------------------------------- um passo

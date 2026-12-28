@@ -1,6 +1,6 @@
 ---
 id: T010
-estado: fazendo
+estado: feita
 entrega: E01
 skills: codigo-testes-unity, create-ui
 criada: 2026-12-28
@@ -11,9 +11,12 @@ criada: 2026-12-28
 Quem segura um ícone sabe o tempo todo o que vai acontecer ao soltar, sem o aviso piscar.
 
 ## Pronto quando
-- [ ] Dada a mão tremendo perto do limite, quando seguro o ícone, então o aviso não troca mais de uma vez a cada 0,25 s
-- [ ] Dado o que o aviso mostra, quando solto, então é exatamente o que acontece
-- [ ] Dado o ícone passando por várias janelas, quando não paro em nenhuma, então nenhum nome de alvo pisca
+- [x] Dada a mão tremendo perto do limite, quando seguro o ícone, então o aviso não troca mais de uma vez a cada 0,25 s
+- [x] Dado o que o aviso mostra, quando solto, então é exatamente o que acontece
+- [x] Dado o ícone passando por várias janelas, quando não paro em nenhuma, então nenhum nome de alvo pisca
 
 ## Contexto
 `docs/design/playtests/2026-12-28-autor-primeira-versao.md`.
+
+## Evidência
+2026-12-28, repetido depois de juntar ao jogo: 487 testes EditMode (20 só rodam a pedido) e 44 PlayMode, nenhuma falha; capturas da dança no ponto mais à esquerda e dos dois estados da placa. **Falta** o autor confirmar jogando: para usar, agora é preciso parar a mão por uns 0,3 s (`acalma`, em `numeros.json`).

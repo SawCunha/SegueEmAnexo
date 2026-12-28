@@ -17,7 +17,18 @@
   },
   "travamento": {"segundosPorPonto": 4, "alivio": 10, "avisos": [60, 85]},
   "fogo": {"passaEm": 15, "porPalavra": 5},
-  "mao": {"limiar": 900, "janela": 0.08, "minimo": 0.02, "raioDePegar": 56},
+  "mao": {
+    "limiar": 900,
+    "claro": 1440,
+    "calmo": 450,
+    "confirma": 0.05,
+    "acalma": 0.25,
+    "firmeza": 0.03,
+    "repouso": 0.15,
+    "janela": 0.08,
+    "minimo": 0.02,
+    "raioDePegar": 56
+  },
   "voo": {
     "impulso": 1.15,
     "velocidadeMaxima": 4500,
@@ -33,10 +44,11 @@
   "mesa": {
     "largura": 1920,
     "altura": 1080,
-    "janelaDeX": -200,
+    "chao": 1008,
+    "janelaDeX": 320,
     "janelaDeY": 44,
     "janelaAteX": 1720,
-    "janelaAteY": 950,
+    "janelaAteY": 930,
     "pecaLargura": 420,
     "pecaAltura": 84,
     "pecaDeY": 44,
@@ -68,7 +80,8 @@
     {"id": "impressora", "x": 700, "y": 862, "largura": 140, "altura": 124, "fixa": true, "vizinhas": ["gravador", "email"]},
     {"id": "camera", "x": 1288, "y": 680, "largura": 612, "altura": 316, "titulo": 42, "vizinhas": ["chat", "email"]},
     {"id": "assistente-ze", "x": 868, "y": 712, "largura": 392, "altura": 180, "titulo": 50, "aberta": false},
-    {"id": "aviso-ciano", "largura": 460, "altura": 240, "titulo": 50, "copias": 12, "aberta": false, "botao": [300, 180, 140, 46]}
+    {"id": "aviso-ciano", "largura": 460, "altura": 240, "titulo": 50, "copias": 12, "aberta": false, "botao": [300, 180, 140, 46]},
+    {"id": "terminal", "x": 330, "y": 712, "largura": 320, "altura": 180, "titulo": 34, "enfeite": true}
   ],
   "lugares": [{"id": "bateria", "x": 1484, "y": 1019, "largura": 156, "altura": 54}],
   "camera": {"x": 8, "y": 44, "escala": 0.4885}

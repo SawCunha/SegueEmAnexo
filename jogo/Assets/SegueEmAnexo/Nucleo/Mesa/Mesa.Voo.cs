@@ -5,8 +5,9 @@ namespace SegueEmAnexo
     // O que se mexe sozinho: ícones no ar e janelas dançando.
     public sealed partial class Mesa
     {
+        private const float Respiro = 8; // entre a janela que dança e um alvo da doca
         private readonly float _freio;
-        private float _danca;
+        private bool _dancando;
         private double _compasso;
 
         /// <summary>Com "Menos movimento", a valsa toca e trava igual, mas as janelas ficam paradas.</summary>
@@ -120,7 +121,7 @@ namespace SegueEmAnexo
             {
                 var janela = _ordem[i];
                 alvo = new Alvo(janela);
-                if (janela.Aberta && janela.Area.Encosta(icone.X, icone.Y, raio) && _regras.Reage(icone, alvo)) return true;
+                if (janela.Aberta && !janela.Modelo.Enfeite && janela.Area.Encosta(icone.X, icone.Y, raio) && _regras.Reage(icone, alvo)) return true;
             }
             alvo = default;
             return false;
@@ -130,17 +131,61 @@ namespace SegueEmAnexo
         internal void Dancar(float dt)
         {
             var d = _numeros.Danca;
-            if (Dancas == 0 && _danca <= 0) return;
-            _danca = Entre(_danca + (Dancas > 0 ? dt : -dt) / d.Entrada, 0, 1);
+            var toca = Dancas > 0 && !SemDanca;
+            if (!toca && !_dancando) return;
+            _dancando = false;
             _compasso += d.VoltasPorSegundo * dt * Math.PI * 2;
-            var amplitude = SemDanca ? 0 : d.Amplitude * _danca;
-            float x = (float)Math.Cos(_compasso) * amplitude, y = (float)Math.Sin(_compasso) * amplitude * d.Achatada;
+            float cos = (float)Math.Cos(_compasso), sen = (float)Math.Sin(_compasso);
             for (var i = 0; i < _janelas.Length; i++)
             {
-                if (_janelas[i].Modelo.Copias > 1 || _janelas[i].Modelo.Fixa) continue;
-                _janelas[i].BalancoX = x;
-                _janelas[i].BalancoY = i % 2 == 0 ? y : -y;
+                var janela = _janelas[i];
+                if (janela.Modelo.Copias > 1 || janela.Modelo.Fixa || janela.Modelo.Enfeite) continue;
+                janela.Embalo = janela.Aberta ? Entre(janela.Embalo + (toca && janela != _janela ? dt : -dt) / d.Entrada, 0, 1) : 0;
+                janela.BalancoX = janela.BalancoY = 0;
+                if (janela.Embalo <= 0) continue;
+                _dancando = true;
+                var p = PercursoDa(janela);
+                janela.BalancoX = janela.Embalo * (p.X + p.LadoX * cos - janela.X);
+                janela.BalancoY = janela.Embalo * (p.Y + p.LadoY * (i % 2 == 0 ? sen : -sen) - janela.Y);
             }
+        }
+
+        private struct Percurso
+        {
+            /// <summary>O meio da volta, e quanto ela anda para cada lado.</summary>
+            public float X, Y, LadoX, LadoY;
+        }
+
+        // A volta inteira cabe na área livre: perto da borda, o meio dela se afasta, e o passo só encolhe se não houver espaço.
+        // Quem foi arrastada para fora da área não é puxada de volta.
+        private Percurso PercursoDa(JanelaDaMesa janela)
+        {
+            var m = _numeros.Mesa;
+            float x = janela.X, y = janela.Y, largura = janela.Modelo.Largura, altura = janela.Modelo.Altura;
+            float deX = Math.Min(m.JanelaDeX, x), ateX = Math.Max(m.Largura - largura, x), deY = Math.Min(m.JanelaDeY, y), ateY = Math.Max(m.Chao - altura, y);
+            var p = Encaixar(janela, deX, ateX, deY, ateY);
+            foreach (var alvo in _janelas)
+            {
+                if (!alvo.Modelo.Fixa) continue;
+                float esquerda = alvo.X - Respiro, direita = alvo.X + alvo.Modelo.Largura + Respiro, cima = alvo.Y - Respiro, baixo = alvo.Y + alvo.Modelo.Altura + Respiro;
+                if (p.X + p.LadoX + largura <= esquerda || p.X - p.LadoX >= direita || p.Y + p.LadoY + altura <= cima || p.Y - p.LadoY >= baixo) continue;
+                // Passaria por cima de um alvo da doca: a volta fica do lado em que a janela já está. Se já o cobre, foi a pessoa que quis.
+                if (y + altura <= cima) ateY = Math.Min(ateY, cima - altura);
+                else if (x >= direita) deX = Math.Max(deX, direita);
+                else if (x + largura <= esquerda) ateX = Math.Min(ateX, esquerda - largura);
+                else continue;
+                p = Encaixar(janela, deX, ateX, deY, ateY);
+            }
+            return p;
+        }
+
+        private Percurso Encaixar(JanelaDaMesa janela, float deX, float ateX, float deY, float ateY)
+        {
+            var d = _numeros.Danca;
+            var p = new Percurso { LadoX = Math.Min(d.Amplitude, (ateX - deX) / 2), LadoY = Math.Min(d.Amplitude * d.Achatada, (ateY - deY) / 2) };
+            p.X = Entre(janela.X, deX + p.LadoX, ateX - p.LadoX);
+            p.Y = Entre(janela.Y, deY + p.LadoY, ateY - p.LadoY);
+            return p;
         }
     }
 }

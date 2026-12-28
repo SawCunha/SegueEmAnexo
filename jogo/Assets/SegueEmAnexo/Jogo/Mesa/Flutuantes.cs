@@ -8,7 +8,7 @@ namespace SegueEmAnexo
     /// <summary>As palavras que sobem de onde algo aconteceu: "PÁ!", "Resolvido!", "errou!". São poucas, criadas na carga e reusadas.</summary>
     internal sealed class Flutuantes
     {
-        private const float Dura = 1.1f, Sobe = 70f;
+        private const float Dura = 1.6f, Sobe = 40f, DaMao = 130f, Entre = 72f;
 
         private sealed class Um
         {
@@ -34,7 +34,12 @@ namespace SegueEmAnexo
         public void Soltar(string texto, float x, float y, Tom tom)
         {
             var um = _todos[_vez = (_vez + 1) % _todos.Length];
-            um.Onde = new Vector2(Mathf.Clamp(x, 200f, 1720f), Mathf.Clamp(y - 50f, 110f, 960f));
+            // Acima do que aconteceu, para não tapar a mão. Sem espaço em cima, embaixo.
+            var onde = new Vector2(Mathf.Clamp(x, 200f, 1720f), y - DaMao < 100f ? y + DaMao + Sobe : y - DaMao);
+            // Uma palavra que ainda está na tela não é coberta pela nova.
+            foreach (var outro in _todos)
+                if (outro != um && outro.Idade < Dura && Mathf.Abs(outro.Onde.x - onde.x) < 300f && Mathf.Abs(outro.Onde.y - onde.y) < Entre) onde.y = outro.Onde.y + (outro.Onde.y > 200f ? -Entre : Entre);
+            um.Onde = new Vector2(onde.x, Mathf.Clamp(onde.y, 100f, 960f));
             um.Idade = 0f;
             um.Texto.text = texto;
             um.Raiz.EnableInClassList("flutuante--bom", tom == Tom.Bom);
