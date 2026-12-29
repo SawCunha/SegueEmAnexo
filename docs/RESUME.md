@@ -1,27 +1,18 @@
 # Retomada
-Parada pedida pelo usuário em 2026-12-28, às 21h04, para desligar o computador. Apague este arquivo quando tudo abaixo estiver junto no `main`.
+Parada em 2026-12-29, por pedido do usuário: os agentes em curso terminaram e nenhum novo foi aberto.
 
 ## Situação
-- **`main`** está íntegro e testado: base, partida com os finais 1 e 7, 18h, chat, som, álbum, 33 botões e as regras (sem tela) dos finais 3, 6 e 4. O build dele está em `dist/jogo-linux`.
-- **Três agentes foram parados no meio.** O trabalho deles não foi revisto nem entregue. Está em ramos no GitHub e nas cópias em `~/.cache/segue-em-anexo/`. Leia antes de juntar.
-
-| Tarefa | Ramo | Cópia | Onde parou |
-|---|---|---|---|
-| T013 Tela dos finais 3, 6 e 4 | | | **No `main` desde 2026-12-29**, com a T011 |
-| T014 Janelas como num PC | `wip/t014-janelas-de-pc` | `botoes` | Desde 2026-12-29, um agente a termina, já sobre a T013 e a T011. Antes: pilha única e janela ativa funcionando. A parte ampliada (livre por cima dos ícones, minimizar, maximizar, tamanho, barra) está pela metade: 10 testes EditMode falham. A cópia `botoes-b` tem a versão anterior, só com a pilha |
-| T015 Interrupções | | | **No `main` desde 2026-12-29** |
-| T016 Área de trabalho nova | desenho no `main` | | Desenho aprovado pelo usuário, em `arte/interface/area-de-trabalho/`. Falta aplicar no jogo |
+- **No jogo:** janelas como num PC (T014), finais na sorte (T018), painel F8 (T017) e os consertos C001 e C002. Todos em `review`: falta o usuário jogar e dizer se ficou bom.
+- **Planejado, sem código:** almoço das 12h às 13h (T019) e menos repetição com acasos (T020). Planos em `versions/v0.1.0/plans/`, desenho em `M001.md`, dados prontos em `M001-dados/`.
+- **Desenhado, sem código:** área de trabalho nova (T016), em `arte/interface/area-de-trabalho/`.
 
 ## Como continuar
-1. Terminar a T013, a T014 e a T015, cada uma na cópia dela, com um agente por tarefa. O pedido de cada uma está em `docs/versions/v0.1.0/tasks/`; as regras comuns, em `retomada/pedidos/regras-unity.md` (ramo `wip/retomada`). Os caminhos `/tmp/claude-1000/...` dali não existem mais: o rascunho foi copiado para `~/.cache/segue-em-anexo/retomada/rascunho/`.
-2. Juntar no `main`, nesta ordem, testando a cada uma: T014 (T013, T011 e T015 já entraram). Use `retomada/scripts/junta.py` e `testa.sh`; acerte neles as pastas de rascunho.
-3. Aplicar o desenho da T016 e comparar com as provas.
-4. Pendências pequenas: história rolando no painel do álbum; easter eggs que disputam clique com os botões; opções de qualidade (T005); som da valsa.
-5. Gerar o build com `faz_build.sh`, que só troca `dist/` se o robô passar e o jogo estiver fechado.
+1. Ler o que o usuário anotou com o F8 e o que disse da partida.
+2. T019-P1; depois T019-P2, T020-P1 e T020-P2 lado a lado; depois T019-P3 e T020-P3. A ordem e as regras estão em `M001.md`, "Ondas".
+3. Aplicar o desenho da T016.
+4. Pendências pequenas: a peça ou uma placa cobre parte do recado; história rolando no álbum; easter eggs que disputam clique com os botões; opções de qualidade (T005); som da valsa; o build de Windows ainda é o de 28/12.
 
-**Nomes dos documentos:** desde 2026-12-29, os arquivos de `docs/` têm nome em inglês, no padrão da 1.2.1 das skills. Os ramos `wip/` ainda citam os antigos (`docs/design/telas.md` é `screens.md`, `textos.md` é `texts.md`, `docs/tecnico/` é `docs/technical/`). Traga o `main` para o ramo antes de continuar.
-
-## O que o usuário quer nesta versão
-Sexta agitada; tela que funciona como a de um PC, com o desenho aprovado; os cinco finais. O teste com outras pessoas fica por último. Nada pago.
-
-Registros dos agentes: `~/.claude/projects/-run-media-mateusfragag-SSD-Projs-projetoslove-SegueEmAnexo/29a81373-558b-4335-8f7a-695c5e635d79/subagents/` (`agent-ae6084e9e7da42aae` T013, `agent-a9ccc9b3957e372e7` T014, `agent-a28005c1ff5b8e4f9` T015).
+## Cuidados
+- Se `SubirAjuda()` (T020) for chamado fora de `Passar`, o evento se apaga e o alvo não vai para o save.
+- PlayMode roda na conversa principal, em partes ao mesmo tempo; agentes não rodam.
+- Cópias de trabalho em `~/.cache/segue-em-anexo/`: as da T014 e da T018 já foram juntadas.

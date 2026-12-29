@@ -19,6 +19,9 @@ namespace SegueEmAnexo.Testes
         {
             var receita = j.Peca(final).Final.Combinacao[0];
             j.Arremessar(receita.Icone, receita.Alvo);
+            // A combinação solta um caos só, e o chefe: os outros do final abrem à mão, para cada placa ter o que testar.
+            foreach (var caos in j.Sexta.TodosOsCaos)
+                if (caos.Final.Id == final) caos.Abrir();
         }
 
         private static Jogador Com(params string[] caos)
@@ -230,6 +233,7 @@ namespace SegueEmAnexo.Testes
         {
             var j = Mundo.Jogar();
             j.Arremessar("calculadora", "impressora");
+            j.Caos("sem-ciano").Abrir();
             for (var i = 0; i < 10; i++)
             {
                 var aviso = j.Aberta("aviso-ciano");
@@ -250,13 +254,97 @@ namespace SegueEmAnexo.Testes
             email.X = 1720;
             email.Y = 930;
             j.Arremessar("calculadora", "impressora");
+            j.Caos("sem-ciano").Abrir();
             var avisos = j.Sexta.Mesa.Janelas.Where(janela => janela.Id == "aviso-ciano" && janela.Aberta).ToList();
             Assert.AreEqual(3, avisos.Count);
             foreach (var aviso in avisos)
             {
                 Assert.LessOrEqual(aviso.X + aviso.Modelo.Largura, 1920f);
-                Assert.LessOrEqual(aviso.Y + aviso.Modelo.Altura, 1008f);
+                Assert.LessOrEqual(aviso.Y + aviso.Modelo.Altura, 980f);
             }
+        }
+
+        // ---------------------------------------------------------------- o que se vê é o que resolve
+
+        private static JanelaDaMesa Janela(Jogador j, string id) => j.Sexta.Mesa.Janela(id);
+        private static bool NaBarra(Jogador j, string id) => j.Sexta.Mesa.Barra.Single(b => b.Id == id).Destino;
+
+        private static void ClicarNaBarra(Jogador j, string id)
+        {
+            var area = j.Sexta.Mesa.Barra.Single(b => b.Id == id).Area;
+            j.Clicar(area.CentroX, area.CentroY);
+        }
+
+        [Test]
+        public void PlacaDoEmailCobertaPorOutraJanela_NaoResolve_ADaFrenteSim()
+        {
+            var j = Com("santinhos");
+            var placa = j.Sexta.PlacaDe(j.Caos("santinhos"));
+            ClicarNaBarra(j, "chat"); // na frente
+            (Janela(j, "chat").X, Janela(j, "chat").Y) = (placa.X - 20, placa.Y - 20);
+            j.Usar("cooler", placa.CentroX, placa.CentroY);
+            Assert.IsTrue(j.Caos("santinhos").Aberto, "a placa está atrás do chat");
+            ClicarNaBarra(j, "email");
+            j.Usar("cooler", placa.CentroX, placa.CentroY);
+            Assert.IsFalse(j.Caos("santinhos").Aberto);
+        }
+
+        [TestCase(3, "santinhos")]
+        [TestCase(6, "crachas")]
+        public void EmailGuardado_APlacaSomeJunto_EOBotaoDaBarraEMarcado(int final, string caos)
+        {
+            var j = Com(caos);
+            var placa = j.Sexta.PlacaDe(j.Caos(caos));
+            Assert.Greater(placa.Largura, 0f);
+            ClicarNaBarra(j, "email"); // é a ativa: o clique guarda
+            Assert.IsFalse(Janela(j, "email").NaTela);
+            Assert.AreEqual(0f, j.Sexta.PlacaDe(j.Caos(caos)).Largura);
+            j.Usar("cooler", placa.CentroX, placa.CentroY);
+            Assert.IsTrue(j.Caos(caos).Aberto, "não sobrou placa invisível");
+
+            Assert.IsFalse(NaBarra(j, "email"), "sem ícone, sem marca");
+            j.PegarIcone("cooler");
+            j.Passar(0.1);
+            Assert.AreEqual("email", Levar(j));
+            Assert.IsTrue(NaBarra(j, "email"));
+            j.Soltar();
+            ClicarNaBarra(j, "email");
+            Assert.Greater(j.Sexta.PlacaDe(j.Caos(caos)).Largura, 0f, "voltou com a janela");
+        }
+
+        [Test]
+        public void JanelaQueResolveTodaCoberta_MarcaOBotao_ComUmPedacoAVista_Nao()
+        {
+            var j = Com("santinhos");
+            var (email, chat) = (Janela(j, "email"), Janela(j, "chat"));
+            ClicarNaBarra(j, "chat");
+            (chat.X, chat.Y, chat.Largura, chat.Altura) = (email.X, email.Y, email.Largura, email.Altura - 40);
+            j.PegarIcone("cooler");
+            j.Passar(0.1);
+            Assert.IsFalse(NaBarra(j, "email"), "o pé do e-mail aparece");
+            chat.Altura = email.Altura;
+            j.Passar(0.1);
+            Assert.IsTrue(NaBarra(j, "email"));
+            Assert.IsFalse(NaBarra(j, "chat"), "o chat não resolve os santinhos");
+            j.Soltar();
+            j.Passar(0.1);
+            Assert.IsFalse(NaBarra(j, "email"));
+        }
+
+        [TestCase(1, "fogo-gravador")]
+        [TestCase(7, "fogo-impressora")]
+        public void SeloDoBombeirim_NaDoca_NaoCobreJanelaNemOndeOAnexoNasce(int final, string caos)
+        {
+            var j = Jogar();
+            j.EscreverTudo();
+            Combinar(j, final);
+            j.Passar(12); // o anexo do 7 demora a sair
+            var selo = j.Sexta.PlacaDe(j.Caos(caos));
+            foreach (var janela in j.Sexta.Mesa.Janelas.Where(w => w.NaTela && !w.Modelo.Fixa))
+                Assert.IsFalse(janela.Area.Toca(selo), $"o selo cobre {janela.Id}");
+            Assert.AreEqual(EstadoDaPeca.Solta, j.Peca(final).Estado);
+            Assert.IsFalse(j.Sexta.Mesa.AreaDa(j.Peca(final)).Toca(selo), "o selo cobre o anexo");
+            Assert.GreaterOrEqual(selo.X, j.Sexta.Dados.Numeros.Mesa.JanelaDeX, "em cima dos ícones");
         }
 
         [Test]

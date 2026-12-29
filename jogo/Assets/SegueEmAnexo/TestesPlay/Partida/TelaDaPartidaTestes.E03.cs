@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -13,7 +14,7 @@ namespace SegueEmAnexo.Testes
     // Os finais 3, 4 e 6 pelo mouse: cada caos aparece, diz que ícone o resolve e some com ele.
     public partial class TelaDaPartidaTestes
     {
-        private const float FaixaDosIcones = 320f;
+        private const float FaixaDosIcones = 252f; // as duas colunas da grade
 
         private Caos CaosDe(string id) => Sexta.TodosOsCaos.Single(c => c.Id == id);
 
@@ -26,7 +27,20 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual(EstadoDaPeca.Solta, Peca(final).Estado);
             yield return Quadros(3);
             Assert.IsTrue(Visivel(Achar(Peca(final).Id)), "a peça");
+            yield return AbrirOsCaos(final);
         }
+
+        // A combinação solta um caos só, e o chefe: quem mede a cena cheia abre os outros do final. Abrir é interno do núcleo.
+        private IEnumerator AbrirOsCaos(params int[] finais)
+        {
+            var abrir = typeof(Caos).GetMethod("Abrir", BindingFlags.Instance | BindingFlags.NonPublic);
+            foreach (var caos in Sexta.TodosOsCaos)
+                if (finais.Contains(caos.Final.Id)) abrir.Invoke(caos, null);
+            yield return Quadros(3);
+        }
+
+        // Onde se mede o que há em volta da peça solta, ela não vai sozinha para o e-mail no meio do teste.
+        private void PecaParada() => Sexta.Dados.Numeros.Sexta.Final.AnexaEm = 0;
 
         private IEnumerator Avancar(double segundos)
         {
@@ -40,6 +54,9 @@ namespace SegueEmAnexo.Testes
         private IEnumerator Resolver(Caos caos)
         {
             var uso = caos.Dados.Resolve[0];
+            // Como uma pessoa: a janela do caos vem para a frente pelo botão dela na barra.
+            var alvo = uso.Em == Alvo.DaPeca ? "email" : uso.Em;
+            if (Sexta.Mesa.Ativa?.Id != alvo && Sexta.Mesa.Barra.Any(b => b.Id == alvo && b.Aparece)) yield return Clicar(Meio(NaBarra(alvo).Area));
             var onde = uso.Em == Alvo.DaPeca && Peca(caos.Final.Id).Estado == EstadoDaPeca.Solta
                 ? new Vector2(Sexta.Mesa.AreaDa(Peca(caos.Final.Id)).CentroX, Sexta.Mesa.AreaDa(Peca(caos.Final.Id)).CentroY)
                 : Centro(uso.Em == Alvo.DaPeca ? "email" : uso.Em == Alvo.JanelaEmChamas ? Sexta.Mesa.Janelas.First(j => j.EmChamas).Id : uso.Em);
@@ -51,6 +68,7 @@ namespace SegueEmAnexo.Testes
 
         private string NomeDoQueResolve(string caos) => Textos.De("mesa.icone." + CaosDe(caos).Dados.Resolve[0].Icone);
 
+        // Janela pode passar por cima dos ícones (desktop.md), mas não sair pela esquerda; o que cai e os recados não os cobrem.
         private void ConferirFaixa()
         {
             foreach (var classe in new[] { "janela-da-mesa", "placa-do-caos", "mar", "fora-dos-icones", "recado" })
@@ -58,7 +76,8 @@ namespace SegueEmAnexo.Testes
                 {
                     // Pelo centro, que o tranco não move: a escala passa da faixa por um instante, e o que vale é o lugar da janela.
                     var esquerda = Tela.Mesa.WorldToLocal(e.worldBound.center).x - e.layout.width / 2f;
-                    Assert.GreaterOrEqual(esquerda, FaixaDosIcones - 1f, $"{classe} {e.name} entrou na faixa dos ícones.");
+                    var limite = classe == "fora-dos-icones" || classe == "recado" ? FaixaDosIcones : 0f;
+                    Assert.GreaterOrEqual(esquerda, limite - 1f, $"{classe} {e.name} saiu do lugar.");
                 }
         }
 
@@ -82,6 +101,8 @@ namespace SegueEmAnexo.Testes
                 }
                 else if (peca.Estado == EstadoDaPeca.Solta)
                 {
+                    // Janela coberta não recebe a peça: o e-mail vem para a frente antes.
+                    if (Sexta.Mesa.Ativa?.Id != "email") yield return Clicar(Meio(NaBarra("email").Area));
                     yield return Apertar(new Vector2(Sexta.Mesa.AreaDa(peca).CentroX, Sexta.Mesa.AreaDa(peca).CentroY));
                     yield return Levar(Centro("email"), 0.2f);
                     Por(_mao, false);
@@ -130,7 +151,7 @@ namespace SegueEmAnexo.Testes
             yield return Resolver(CaosDe("briga-da-ala"));
             yield return Quadros(3);
             Assert.IsFalse(CaosDe("briga-da-ala").Aberto);
-            Assert.AreEqual(630f, Achar("chat").layout.width, 1.5f, "O chat não voltou ao tamanho.");
+            Assert.AreEqual(Sexta.Mesa.Janela("chat").Modelo.Largura, Achar("chat").layout.width, 1.5f, "O chat não voltou ao tamanho.");
             yield return Resolver(CaosDe("audio-alto"));
             yield return Quadros(3);
             Assert.IsFalse(Visivel(Achar("player-do-audio")));
@@ -153,7 +174,7 @@ namespace SegueEmAnexo.Testes
             Assert.Greater(Tela.Mesa.WorldToLocal(Achar("email").worldBound.min).x, 500f, "Os navios não empurraram.");
             yield return Resolver(CaosDe("navios"));
             yield return new WaitForSecondsRealtime(1.5f);
-            Assert.AreEqual(330f, Tela.Mesa.WorldToLocal(Achar("email").worldBound.min).x, 1f, "A maré não trouxe o e-mail.");
+            Assert.AreEqual(Sexta.Mesa.Janela("email").Modelo.X, Tela.Mesa.WorldToLocal(Achar("email").worldBound.min).x, 1.5f, "A maré não trouxe o e-mail.");
             Assert.AreEqual(DisplayStyle.None, Achar("mar").resolvedStyle.display);
             yield return Resolver(CaosDe("propagandas"));
             Assert.IsFalse(Tela.Mesa.Query(name: "propaganda").ToList().Any(Visivel));
@@ -170,6 +191,7 @@ namespace SegueEmAnexo.Testes
         [UnityTest]
         public IEnumerator Final6_CrachasEnterram_CookieEspanta_EAlaOfflineCala()
         {
+            PecaParada();
             yield return Combinar(6);
             yield return Avancar(21);
             CollectionAssert.IsSubsetOf(new[] { "Carimbo", "Cooler", "Cookie" }, Selos());
@@ -208,7 +230,7 @@ namespace SegueEmAnexo.Testes
             }
             yield return Quadros(3);
             Assert.AreEqual("relogio", Sexta.Dica.Alvo);
-            Assert.IsTrue(Achar("hora").ClassListContains("relogio--alvo"));
+            Assert.IsTrue(Achar("relogio").ClassListContains("relogio--alvo"));
         }
 
         [UnityTest]
@@ -248,6 +270,7 @@ namespace SegueEmAnexo.Testes
             while (Sexta.Email.PorEscrever > 0) yield return Escrever(20);
             foreach (var final in new[] { 6, 3, 4 }) yield return Arremessar(Peca(final).Final.Combinacao[0].Icone, Peca(final).Final.Combinacao[0].Alvo);
             foreach (var final in new[] { 6, 3, 4 }) Assert.AreNotEqual(EstadoDaPeca.Nenhuma, Peca(final).Estado, "final " + final);
+            yield return AbrirOsCaos(6, 3, 4);
         }
     }
 }

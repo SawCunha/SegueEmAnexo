@@ -37,8 +37,20 @@ if (sexta.Acabou) Terminar(sexta.Desfecho, sexta.Final, sexta.PistaDe);
 - **Voo:** desenhe entre `XAntes, YAntes` e `X, Y`, na parte `sexta.Fracao`. O que está na mão segue o ponteiro direto.
 - **E-mail:** `Email[i]` tem `Texto`, `Letras`, `Queimada` e `Peca`. Refaça o texto só quando `Versao` mudar.
 - **Caos:** `TodosOsCaos`, com `Aberto`, `Quantidade` (avisos, figurinhas) e `Andamento` (de 0 a 1: o puxão do chefe, a pilha, a janela que cresce).
-- **Peça:** `Estado`, `Andamento` ao sair da janela, `Chamuscada`, `Presa` e `Enterrada` (embaixo dos crachás: não dá para pegar).
+- **Peça:** `Estado`, `Andamento` ao sair da janela, `Anexando` (de 0 a 1, até ir sozinha ao e-mail), `Chamuscada`, `Presa` e `Enterrada` (embaixo dos crachás: não dá para pegar).
 - **Câmera:** `Ala` já andou junto. Só desenhe.
+
+## Como se chega a um final
+Os números estão em `numeros.json`, `sexta.final`.
+
+- **Receitas:** 11 arremessos, na `combinacao` e nas `receitas` de cada `final.json`. Uma, sozinha, abre o final que falta; de um final visto, dá reprise. A fala é `ReceitaDe(icone, alvo)`.
+- **Peça:** solta e fora da mão, vai sozinha ao e-mail em `AnexaEm` s, voando nos últimos `VooDaPeca` (`PecaNoEmail` com Icone `"sozinha"`). Sempre entra: no maior buraco; sem buraco, na última palavra escrita; sem texto, na primeira por escrever. Refazer a receita de uma peça do e-mail a põe na frente (`AssuntoMudou`).
+- **Fim:** às 18h ou com a barra cheia, vale a peça do e-mail que entrou, ou foi refeita, por último; sem ela, a que saiu por último e está solta ou na mão. Barra cheia com peça é `Final` com `TravouEnviando`; sem peça, `Derrota`. `ReceitaDoFinal` é o arremesso que a fez.
+- **Hora:** sem peça no dia, combina até `LimiteSemPeca`; depois que uma sai, até `LimiteDaCombinacao` (16h12).
+- **Caos:** a combinação abre um do final, e o chefe, se houver; da segunda em diante, nenhum com `CaosDemais` abertos. O fogo não queima peça.
+- **Chefe:** puxando até o fim, só leva a peça de quem já tem um final, antes das 16h12. No resto, `ChefeDesistiu`, e a peça fica `Presa`.
+- **Ajuda,** enquanto não saiu peça: em cada hora de `Ajuda`, `DegrauDaAjuda` sobe (`AjudaSubiu`): 1, o ícone (`IconePiscando`); 2, também o alvo (`PistaComAlvo`); 3, a rede, para quem viu menos de `RedeAte` finais. Saiu uma peça, o ícone para e `PistaComAlvo` é null; a pista da reprise continua. O degrau e `PistaDe` ficam: o alvo que a ajuda mostrou é `DegrauDaAjuda >= 2 ? PistaDe.Combinacao[0].Alvo : null`.
+- **Rede:** até `LimiteSemPeca`, com a peça da pista ainda por sair, acertar um dos alvos de `Sexta.Ajuda.cs` abre o final dela (`RedeAgiu`).
 
 ## Finais 3, 4 e 6: o que a tela lê de novo
 Uma janela não tem mais tamanho fixo: use `Area.Largura` e `Area.Altura`, não as de `Modelo`. Pode haver duas chuvas e dois chefes ao mesmo tempo: procure o caos pelo id, não pela família.
@@ -49,7 +61,7 @@ Uma janela não tem mais tamanho fixo: use `Area.Largura` e `Area.Altura`, não 
 | `briga-da-ala` (3) | `Area` do chat e das outras, `Andamento` | O chat cresce e empurra as janelas, mas nunca para a faixa dos ícones. A ala briga e atira figurinhas |
 | `audio-alto` (3) | Janela `player-do-audio`, `AvisosAbafados` | O áudio toca. `TravamentoSubiu` não vem; esconda também os outros sinais de perigo da barra |
 | `propagandas` (4) | Janelas `propaganda`, 11 cópias | O X, em `Botao`, abre outra |
-| `tarifa` (4) | `Area` da janela `boleto`, `Andamento` | O valor sobe com o tamanho. Em 1, tampa a tela, menos os ícones, e não dá para escrever |
+| `tarifa` (4) | `Area` da janela `boleto`, `Andamento` | O valor sobe com o tamanho. Em 1, tampa a tela, menos os ícones, e não dá para escrever. Guardado, volta sozinho depois de `voltaGuardada` segundos |
 | `navios` (4) | `Area` de todas, `Andamento` (1: o e-mail saiu da tela) | Navios saindo do `estreito`, para a direita. Resolvido, a maré sobe e as janelas voltam sozinhas |
 | `folgas` (6) | Janelas `folga`, 10 cópias, sem botão; `AlaOffline` | Com as dez, os colegas ficam offline: ninguém escreve no chat, e o jogo ao vivo não distrai |
 | `crachas` (6) | `Quantidade`, até 2000; `Peca.Enterrada` | Pilha na mesa inteira, por cima da peça |
@@ -66,7 +78,7 @@ Coisas curtas que o `Diretor` põe quando nada visível acontece há 9 a 12 s; c
 - **Acontecimentos:** `Interrompeu` ao começar e `InterrupcaoAcabou` ao terminar, com o id em `Alvo`. Quem não os conhece os ignora.
 - **`sexta.Dispensar()`:** a pessoa clicou no desenho dela. Só vale nas de `Clique`. A mesa não sabe onde o desenho está: quem acerta o clique é a tela, sem passá-lo ao `Ponteiro`. Não clicar não custa nada.
 - **Nenhuma janela muda de lugar sozinha** (pedido do usuário). Só `icone-escorrega` mexe na mesa: move `Icone.X, Y`, some sem salto quando a pessoa pega algo e fica parado com "Menos movimento". Os efeitos `pula` e `sopra` continuam no diretor, mas nenhuma entrada os usa.
-- Em `numeros.json`, `ala` diz como a ala reage (com a câmera ocupada, a interrupção espera) e `semJanela`, com qual janela aberta ela não vem.
+- Em `numeros.json`, `ala` diz como a ala reage (com a câmera ocupada, a interrupção espera) `semJanela`, com qual janela aberta ela não vem, e `comJanela`, qual precisa estar à vista (o terminal, na fala dele). As da ala pedem a câmera à vista.
 - O desenho e os sons de cada id ficam em `Dados/interrupcoes.json` e em `Jogo/Interrupcoes/`.
 
 | Id | O que desenhar | Na mesa |

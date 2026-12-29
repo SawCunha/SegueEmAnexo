@@ -1,8 +1,12 @@
 {
   "id": 7,
   "combinacao": [{"icone": "calculadora", "alvo": "impressora"}],
+  "falaDaCombinacao": "Essa conta a impressora não aguentou.",
+  "receitas": [
+    {"icone": "mudo", "alvo": "impressora", "fala": "Mandou a impressora calar a boca. Ela respondeu em 40 páginas."}
+  ],
   "fecha": "peca",
-  "peca": {"id": "ultima-pagina", "saiDe": "impressora", "demora": 8, "queimaEm": 30},
+  "peca": {"id": "ultima-pagina", "saiDe": "impressora", "demora": 8, "queimaEm": 0},
   "caos": [
     {
       "id": "sem-ciano",

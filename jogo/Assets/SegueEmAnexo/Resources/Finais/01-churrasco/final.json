@@ -1,6 +1,11 @@
 {
   "id": 1,
   "combinacao": [{"icone": "player", "alvo": "gravador"}],
+  "falaDaCombinacao": "Queimou o jogo. Literalmente.",
+  "receitas": [
+    {"icone": "cooler", "alvo": "gravador", "fala": "Abanou o gravador. Agora tem brasa."},
+    {"icone": "cookie", "alvo": "gravador", "fala": "Queijo no gravador quente. Alguém trouxe o espeto."}
+  ],
   "fecha": "peca",
   "furaEmail": 1,
   "peca": {"id": "zip-do-churrasco", "saiDe": "gravador"},
@@ -25,7 +30,7 @@
       "id": "cursor-do-chefe",
       "familia": "chefe",
       "abreODia": false,
-      "segundos": 45,
+      "segundos": 60,
       "placa": [400, 56],
       "resolve": [{"icone": "clipe", "em": "peca"}]
     }

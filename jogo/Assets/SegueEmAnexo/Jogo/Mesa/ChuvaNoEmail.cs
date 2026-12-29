@@ -4,6 +4,7 @@ namespace SegueEmAnexo
     internal sealed class ChuvaNoEmail
     {
         private readonly Figurinhas _caindo;
+        private readonly JanelaNaMesa _email;
         private readonly UnityEngine.UIElements.VisualElement _placa;
         private Caos _caos;
         private bool _aparece = true;
@@ -13,6 +14,7 @@ namespace SegueEmAnexo
         public ChuvaNoEmail(PecasDaMesa pecas, JanelaNaMesa email, UnityEngine.UIElements.VisualElement placas, DadosDoCaos dados, TabelaDeTextos textos)
         {
             Id = dados.Id;
+            _email = email;
             var santinhos = dados.Id == "santinhos"; // maiores e em menor número do que as figurinhas
             var (lado, alto) = santinhos ? (190f, 100f) : (112f, 120f);
             var onde = new Area(lado, alto, email.Modelo.Largura - 2f * lado, email.Modelo.Altura - (santinhos ? 220f : 170f));
@@ -34,6 +36,7 @@ namespace SegueEmAnexo
         /// <param name="email">Onde a janela está: a placa é filha dela e anda junto.</param>
         public void Desenhar(Sexta sexta, in Area email, float dt)
         {
+            _caindo.Esticar(_email.Janela.Largura / _email.Modelo.Largura, _email.Janela.Altura / _email.Modelo.Altura);
             _caindo.Mostrar(_caos.Quantidade, _caos.Aberto, dt);
             if (_caos.Aberto != _aparece) Mostrar(_caos.Aberto);
             if (!_aparece) return;

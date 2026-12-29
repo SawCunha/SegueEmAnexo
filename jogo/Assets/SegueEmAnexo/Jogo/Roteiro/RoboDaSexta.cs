@@ -76,20 +76,14 @@ namespace SegueEmAnexo
             switch (peca.Estado)
             {
                 case EstadoDaPeca.Nenhuma when _sexta.Email.PorEscrever == 0 && _sexta.Hora < _sexta.Dados.Numeros.Sexta.LimiteDaCombinacao:
-                case EstadoDaPeca.Saindo when !Janela(peca.Final.Peca.SaiDe).EmChamas:
                     Arremessar(receita.Icone, receita.Alvo);
                     return true;
-                case EstadoDaPeca.Saindo:
-                    return true; // a janela precisa continuar queimando até a peça sair
                 case EstadoDaPeca.Solta when peca.Enterrada || NoCaminho() != null:
                     return false; // primeiro, o que não deixa pegar a peça nem chegar ao e-mail
-                case EstadoDaPeca.Solta when _sexta.Email.Buracos == 0:
-                    Arremessar("antivirus", "email");
-                    return true;
                 case EstadoDaPeca.Solta:
                     var daPeca = _sexta.Mesa.AreaDa(peca);
-                    var email = Janela("email").Area;
-                    Arrastar(daPeca.CentroX, daPeca.CentroY, email.CentroX, email.CentroY, 0.35f);
+                    if (PontoAVista(_sexta.Mesa, Janela("email"), out var x, out var y)) Arrastar(daPeca.CentroX, daPeca.CentroY, x, y, 0.35f);
+                    else Destampar(Janela("email"));
                     return true;
                 default:
                     return false;
@@ -106,7 +100,7 @@ namespace SegueEmAnexo
             foreach (var janela in _sexta.Mesa.Janelas)
             {
                 if (!janela.EmChamas) continue;
-                Usar("antivirus", janela.Area.CentroX, janela.Area.CentroY);
+                Usar("antivirus", janela);
                 return;
             }
             foreach (var caos in _sexta.TodosOsCaos)
@@ -120,8 +114,8 @@ namespace SegueEmAnexo
         private void Resolver(Caos caos)
         {
             var uso = caos.Dados.Resolve[0];
-            var area = uso.Em != "peca" ? Janela(uso.Em).Area : AreaDaPeca(caos.Final);
-            Usar(uso.Icone, area.CentroX, area.CentroY);
+            if (uso.Em != "peca") Usar(uso.Icone, Janela(uso.Em));
+            else UsarNaPeca(uso.Icone, caos.Final);
         }
 
         /// <summary>Os navios que levam o e-mail embora e os crachás em cima da peça, ou null: vêm antes de tudo.</summary>
@@ -133,17 +127,78 @@ namespace SegueEmAnexo
             return achado;
         }
 
-        private Area AreaDaPeca(DadosDoFinal final)
+        private void UsarNaPeca(string icone, DadosDoFinal final)
         {
             foreach (var p in _sexta.Mesa.Pecas)
-                if (p.Final == final && p.Estado == EstadoDaPeca.Solta) return _sexta.Mesa.AreaDa(p);
-            return Janela("email").Area;
+            {
+                if (p.Final != final || p.Estado != EstadoDaPeca.Solta) continue;
+                Usar(icone, _sexta.Mesa.AreaDa(p).CentroX, _sexta.Mesa.AreaDa(p).CentroY);
+                return;
+            }
+            Usar(icone, Janela("email"));
+        }
+
+        // ---------------------------------------------------------------- o que se vê
+
+        /// <summary>Um ponto em que esta janela aparece, de preferência o meio. Falso: está toda coberta.</summary>
+        public static bool PontoAVista(Mesa mesa, JanelaDaMesa janela, out float x, out float y)
+        {
+            const float passo = 24;
+            var a = janela.Area;
+            (x, y) = (a.CentroX, a.CentroY);
+            if (mesa.JanelaEm(x, y) == janela) return true;
+            var perto = float.MaxValue;
+            for (var py = a.Y + passo / 2; py < a.Y + a.Altura; py += passo)
+                for (var px = a.X + passo / 2; px < a.X + a.Largura; px += passo)
+                {
+                    float dx = px - a.CentroX, dy = py - a.CentroY, longe = dx * dx + dy * dy;
+                    if (longe >= perto || px < 0 || px >= 1920 || mesa.JanelaEm(px, py) != janela) continue;
+                    (perto, x, y) = (longe, px, py);
+                }
+            return perto < float.MaxValue;
+        }
+
+        /// <summary>Traz a coberta pelo botão dela na barra; se ela já é a ativa, ou não tem botão, puxa para o lado quem está em cima.</summary>
+        private void Destampar(JanelaDaMesa coberta)
+        {
+            // Na ativa, o clique no botão guardaria a janela.
+            if (_sexta.Mesa.Ativa?.Modelo != coberta.Modelo && BotaoDe(_sexta.Mesa, coberta) is BotaoDaBarra botao)
+                Arrastar(botao.Area.CentroX, botao.Area.CentroY, botao.Area.CentroX, botao.Area.CentroY, 0.1f, false); // um clique
+            else if (PontoDoTitulo(_sexta.Mesa, coberta, out var deX, out var deY, out var ateX, out var ateY)) Arrastar(deX, deY, ateX, ateY, 0.2f, false);
+        }
+
+        /// <summary>O botão desta janela na barra de baixo, ou null.</summary>
+        public static BotaoDaBarra BotaoDe(Mesa mesa, JanelaDaMesa janela)
+        {
+            foreach (var botao in mesa.Barra)
+                if (botao.Aparece && botao.Modelo == janela.Modelo) return botao;
+            return null;
+        }
+
+        /// <summary>Por onde pegar quem está em cima, e até onde levar.</summary>
+        public static bool PontoDoTitulo(Mesa mesa, JanelaDaMesa coberta, out float deX, out float deY, out float ateX, out float ateY)
+        {
+            deX = deY = ateX = ateY = 0;
+            var emCima = mesa.JanelaEm(coberta.Area.CentroX, coberta.Area.CentroY);
+            if (emCima == null || emCima == coberta) return false;
+            var a = emCima.Area;
+            deY = a.Y + emCima.Modelo.Titulo / 2;
+            for (deX = a.X + 10; deX < a.X + a.Largura && mesa.TituloEm(deX, deY) != emCima; deX += 10) { }
+            var paraODireito = a.X < 900;
+            (ateX, ateY) = (deX + (paraODireito ? 1 : -1) * (coberta.Area.Largura / 2 + 200), deY);
+            return deX < a.X + a.Largura;
+        }
+
+        private void Usar(string icone, JanelaDaMesa janela)
+        {
+            if (PontoAVista(_sexta.Mesa, janela, out var x, out var y)) Usar(icone, x, y);
+            else Destampar(janela);
         }
 
         private JanelaDaMesa Janela(string id)
         {
             for (var i = _sexta.Mesa.Ordem.Count - 1; i >= 0; i--)
-                if (_sexta.Mesa.Ordem[i].Aberta && _sexta.Mesa.Ordem[i].Id == id) return _sexta.Mesa.Ordem[i];
+                if (_sexta.Mesa.Ordem[i].NaTela && _sexta.Mesa.Ordem[i].Id == id) return _sexta.Mesa.Ordem[i];
             throw new InvalidOperationException($"\"{id}\" não está aberta.");
         }
 
@@ -160,8 +215,15 @@ namespace SegueEmAnexo
         {
             var i = _sexta.Mesa.Icone(icone);
             if (i.Estado != EstadoDoIcone.EmCasa) return;
-            var area = _sexta.Dados.Numeros.Lugares.Find(l => l.Id == janela)?.Area ?? Janela(janela).Area;
-            float dx = area.CentroX - i.X, dy = area.CentroY - i.Y, anda = 250f / (float)Math.Sqrt(dx * dx + dy * dy);
+            float x, y;
+            var lugar = _sexta.Dados.Numeros.Lugares.Find(l => l.Id == janela);
+            if (lugar != null) (x, y) = (lugar.Area.CentroX, lugar.Area.CentroY);
+            else if (!PontoAVista(_sexta.Mesa, Janela(janela), out x, out y))
+            {
+                Destampar(Janela(janela));
+                return;
+            }
+            float dx = x - i.X, dy = y - i.Y, anda = 250f / (float)Math.Sqrt(dx * dx + dy * dy);
             Arrastar(i.X, i.Y, i.X + dx * anda, i.Y + dy * anda, 0.1f, false);
         }
 

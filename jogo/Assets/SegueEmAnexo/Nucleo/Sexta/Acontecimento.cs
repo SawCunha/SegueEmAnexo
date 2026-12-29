@@ -41,6 +41,8 @@ namespace SegueEmAnexo
         Distraiu,
         /// <summary>Alguém passou a escrever em maiúsculas. (Alvo: a pessoa)</summary>
         Gritou,
+        /// <summary>Uma janela foi minimizada, maximizada, fechada ou trazida de volta. (Alvo, Valor: um <see cref="GestoDeJanela"/>, X, Y do ponteiro)</summary>
+        JanelaMudou,
 
         // O e-mail.
         /// <summary>Entrou uma letra. Qual tecla foi, ninguém sabe.</summary>
@@ -64,14 +66,20 @@ namespace SegueEmAnexo
         DeuPista,
         /// <summary>(Alvo: a peça, X, Y)</summary>
         PecaSaiu,
-        /// <summary>Soltou a peça no e-mail, e não há buraco. (Alvo: a peça, X, Y)</summary>
-        FaltaBuraco,
-        /// <summary>(Alvo: a peça, X, Y)</summary>
+        /// <summary>A peça entrou no e-mail. (Icone: "sozinha" se foi sem a mão, ou null; Alvo: a peça, X, Y)</summary>
         PecaNoEmail,
+        /// <summary>Uma receita trouxe para a frente a peça que já estava no e-mail. (Alvo: a peça, Valor: o final, X, Y)</summary>
+        AssuntoMudou,
         /// <summary>Valor: quantos segundos faltavam para o chefe levar. (Alvo: a peça, Caos, Valor)</summary>
         PecaPresa,
         /// <summary>O chefe levou, ou queimou. (Alvo: a peça, X, Y)</summary>
         PecaPerdida,
+        /// <summary>O chefe puxou até o fim e largou: a peça fica presa. (Alvo: a peça, Caos)</summary>
+        ChefeDesistiu,
+        /// <summary>A ajuda da tarde subiu um degrau. (Icone: o que pisca; Alvo: onde jogar, a partir do degrau 2; Valor: o degrau)</summary>
+        AjudaSubiu,
+        /// <summary>Na última ajuda, um arremesso qualquer serviu; o <see cref="Combinou"/> vem em seguida. (Icone, Alvo, Valor: o final, X, Y)</summary>
+        RedeAgiu,
 
         /// <summary>A hora em que o final já começa a aprontar, com a peça no e-mail; no 3, 17h58. (Alvo: a peça, Valor: o final)</summary>
         Consequencia,

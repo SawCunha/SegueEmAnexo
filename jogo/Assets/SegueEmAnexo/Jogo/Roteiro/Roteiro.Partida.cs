@@ -64,9 +64,12 @@ namespace SegueEmAnexo
 
         private IEnumerator OutraSexta()
         {
-            yield return _entrada.Clicar(Achar(_jogo.TelaDeFim, Sexta.Desfecho == Desfecho.Derrota ? "derrota-outra" : "outra"));
+            yield return _entrada.Clicar(NoFim("outra"));
             yield return Ate(() => _jogo.Pilha.Topo == Tela, 5f, "outra sexta");
         }
+
+        // A tela da derrota tem os botões dela.
+        private VisualElement NoFim(string botao) => Achar(_jogo.TelaDeFim, Sexta.Desfecho == Desfecho.Derrota ? "derrota-" + botao : botao);
 
         private IEnumerator Pausar()
         {
@@ -113,17 +116,16 @@ namespace SegueEmAnexo
         {
             var peca = Peca(final);
             var receita = peca.Final.Combinacao[0];
-            var queimando = Sexta.Mesa.Janela(peca.Final.Peca.SaiDe).EmChamas;
-            if (peca.Estado == EstadoDaPeca.Nenhuma || peca.Estado == EstadoDaPeca.Saindo && !queimando) yield return Arremessar(receita.Icone, receita.Alvo);
+            if (peca.Estado == EstadoDaPeca.Nenhuma) yield return Arremessar(receita.Icone, receita.Alvo);
             // Deixa a chuva encher e o chefe aparecer uma vez, para a foto.
             else if (CaosAberto("figurinhas") is Caos chuva && chuva.Quantidade < 300 && !_tiradas.Contains("figurinhas-300")) yield break;
             else if (CaosAberto("cursor-do-chefe") is Caos chefe && chefe.AbertoHa < 3f) yield break;
             else if (CaosAberto("cursor-do-chefe") != null) yield return Usar("clipe", CentroDa(peca));
-            else if (peca.Estado == EstadoDaPeca.Solta && Sexta.Email.Buracos > 0) yield return LevarPeca(peca);
-            else yield return Resolver(peca.Estado == EstadoDaPeca.Saindo ? peca.Final.Peca.SaiDe : null, peca);
+            else if (peca.Estado == EstadoDaPeca.Solta) yield return LevarPeca(peca);
+            else yield return Resolver();
         }
 
-        private IEnumerator Resolver(string deixa, Peca peca)
+        private IEnumerator Resolver()
         {
             if (NoCaminho() is Caos antes)
             {
@@ -132,17 +134,18 @@ namespace SegueEmAnexo
             }
             foreach (var janela in Sexta.Mesa.Janelas)
             {
-                if (!janela.EmChamas || janela.Id == deixa) continue;
+                if (!janela.EmChamas) continue;
+                yield return NaBarraSeCoberta(janela.Id);
                 yield return Usar("antivirus", Centro(janela));
                 yield break;
             }
             foreach (var caos in Sexta.TodosOsCaos)
             {
                 if (!caos.Aberto || caos.Dados.Familia == "fogo" || caos.Dados.Familia == "chefe") continue;
+                yield return NaBarraSeCoberta(caos.Dados.Resolve[0].Em);
                 yield return Usar(caos.Dados.Resolve[0].Icone, Centro(DaFrente(caos.Dados.Resolve[0].Em)));
                 yield break;
             }
-            if (peca.Estado == EstadoDaPeca.Solta) yield return Arremessar("antivirus", "email"); // abre o buraco que falta
         }
 
         private IEnumerator DejaVu()
@@ -156,7 +159,7 @@ namespace SegueEmAnexo
             while (Jogando)
             {
                 if (Bloqueada) yield return Atualizar();
-                else yield return Resolver(null, Peca(7));
+                else yield return Resolver();
                 yield return Passar(2);
             }
             yield return Fim("sem peça nova, empate", () => Sexta.Desfecho == Desfecho.Empate, "fim-empate");
@@ -170,7 +173,7 @@ namespace SegueEmAnexo
             {
                 if (Bloqueada) yield return Atualizar();
                 // Só cuida do bastante para o dia chegar ao feriado.
-                else if (Sexta.Travamento > 70 && Sexta.Hora < 340) yield return Resolver(null, Peca(7));
+                else if (Sexta.Travamento > 70 && Sexta.Hora < 340) yield return Resolver();
                 yield return Passar(3);
             }
             yield return Fim("quem não arremessa vê o feriado e fica sem final", () => Sexta.Arremessos == 0 && Sexta.Desfecho != Desfecho.Final, "fim-sem-fazer-nada");
@@ -184,6 +187,7 @@ namespace SegueEmAnexo
             Conferir("a sexta acabou e abriu a tela de fim", _jogo.Pilha.Topo == _jogo.TelaDeFim);
             if (Sexta.Desfecho == Desfecho.Final)
             {
+                if (Sexta.TravouEnviando) yield return TravouEnviando(foto);
                 yield return Ate(() => _jogo.TelaDeFim.Tocador?.Hora > 6, 12f, "o vídeo das 18h toca");
                 yield return Capturar(foto + "-video");
                 yield return AcompanharOVideo();
@@ -191,6 +195,17 @@ namespace SegueEmAnexo
             }
             yield return Esperar(1.5f); // a moldura entra, e os botões esperam quem ainda digitava
             yield return Capturar(foto);
+        }
+
+        // A tela da hora, antes do vídeo, diz que travou e a que horas parou.
+        private IEnumerator TravouEnviando(string foto)
+        {
+            var aviso = (Label)Achar(_jogo.TelaDeFim, "hora");
+            var explica = (Label)Achar(_jogo.TelaDeFim, "travou");
+            var hora = Mathf.FloorToInt(Sexta.Relogio);
+            Conferir($"a tela da hora diz que travou enviando: \"{aviso.text}\", \"{explica.text}\"", _jogo.TelaDeFim.Agora == TelaDeFim.Parte.Hora
+                && aviso.text == Textos.De("fim.travou.titulo") && explica.resolvedStyle.display == DisplayStyle.Flex && explica.text.Contains(hora + "h"));
+            yield return Capturar(foto + "-travou");
         }
 
         private IEnumerator AcompanharOVideo()
@@ -213,8 +228,7 @@ namespace SegueEmAnexo
 
         private IEnumerator Conforto()
         {
-            // A derrota tem a janela e os botões dela; clicar nos escondidos não faz nada.
-            yield return _entrada.Clicar(Achar(_jogo.TelaDeFim, Sexta.Desfecho == Desfecho.Derrota ? "derrota-menu" : "menu"));
+            yield return _entrada.Clicar(NoFim("menu"));
             ServicoDeSaves.Apagar(3);
             ServicoDeSaves.Abrir(3); // um save sem finais vistos
             Opcoes.TamanhoDoTexto = 150;
@@ -231,6 +245,13 @@ namespace SegueEmAnexo
             yield return LevarPeca(Peca(1));
             yield return Arremessar("calculadora", "impressora");
             yield return Passar(5);
+            // A combinação solta um caos só: a valsa vem pela agenda do dia.
+            while (CaosAberto("valsa") == null && Jogando)
+            {
+                if (Bloqueada) yield return Atualizar();
+                else if (Sexta.Travamento > 40) yield return Resolver();
+                yield return Passar(3);
+            }
             var antes = Sexta.Mesa.Janela("chat").Area;
             yield return Capturar("texto150-avisos-e-valsa");
             Conferir("com menos movimento, a valsa não anda", CaosAberto("valsa") != null && Sexta.Mesa.Janela("chat").Area.X == antes.X && Sexta.Mesa.Janela("chat").BalancoX == 0f);
@@ -239,7 +260,7 @@ namespace SegueEmAnexo
             Opcoes.MenosClarao = Opcoes.MenosMovimento = false;
         }
 
-        /// <summary>Todos os caos dos dois finais de uma vez, na velocidade do jogo, por 10 s.</summary>
+        /// <summary>Os caos que as combinações dos dois finais soltam, na velocidade do jogo, por 10 s.</summary>
         private IEnumerator PiorCena()
         {
             yield return _entrada.Clicar(Achar(_jogo.Menu, "jogar"));
@@ -254,14 +275,24 @@ namespace SegueEmAnexo
             }
             yield return Arremessar("cooler", "gravador");
             yield return Passar(1);
-            Conferir($"a pior cena tem 5 caos, 12 avisos e fogo em {Queimando()} janelas", Sexta.CaosAbertos == 5 && Queimando() >= 3 && CaosAberto("sem-ciano").Quantidade == 12);
+            Conferir($"a pior cena tem 3 caos, 12 avisos e fogo em {Queimando()} janelas", Sexta.CaosAbertos == 3 && Queimando() >= 3 && CaosAberto("sem-ciano").Quantidade == 12);
             Tela.Passadas = 1;
             yield return Capturar("pior-cena");
             yield return MedirMemoria("pior cena", 10f);
             Fotografar("travamento-85", () => Sexta.Travamento >= 87);
             while (Jogando) yield return Passar(5);
-            yield return Fim("com tudo aberto, a barra enche e o computador trava", () => Sexta.Desfecho == Desfecho.Derrota, "fim-derrota");
-            yield return _entrada.Clicar(Achar(_jogo.TelaDeFim, "derrota-menu"));
+            yield return Fim("com peça no e-mail, a barra enche e sai o final dela", () => Sexta.Desfecho == Desfecho.Final && Sexta.TravouEnviando, "fim-travou");
+            yield return _entrada.Clicar(NoFim("menu"));
+            yield return SemPecaEAteTravar();
+        }
+
+        private IEnumerator SemPecaEAteTravar()
+        {
+            yield return _entrada.Clicar(Achar(_jogo.Menu, "jogar"));
+            yield return Ate(() => _jogo.Pilha.Topo == Tela, 10f, "a sexta sem arremesso abre");
+            while (Jogando) yield return Passar(5);
+            yield return Fim("sem peça, a barra enche e o computador trava", () => Sexta.Desfecho == Desfecho.Derrota, "fim-derrota");
+            yield return _entrada.Clicar(NoFim("menu"));
         }
 
         /// <summary>Quanto cada quadro demora e cria de memória. A memória só aparece em build com "-desenvolvimento".</summary>
@@ -380,18 +411,20 @@ namespace SegueEmAnexo
 
         private IEnumerator Arremessar(string icone, string janela)
         {
+            yield return NaBarraSeCoberta(janela);
             var casa = Casa(icone);
             var rumo = (OndeFica(janela) - casa).normalized;
             yield return Pegar(casa);
             const float rapidez = 2600f;
-            // Dezoito centésimos de puxão, e o botão sobe com a mão ainda andando.
+            // Até dezoito centésimos de puxão, e o botão sobe com a mão ainda andando, antes de chegar: há alvo a um palmo da casa do ícone.
+            var dura = Mathf.Min(0.18f, Vector2.Distance(casa, OndeFica(janela)) * 0.6f / rapidez);
             float inicio = Time.realtimeSinceStartup, tempo;
             do
             {
                 yield return Quadro();
                 tempo = Mathf.Min(0.25f, Time.realtimeSinceStartup - inicio);
-                Por(casa + rumo * (rapidez * tempo), tempo < 0.18f);
-            } while (tempo < 0.18f);
+                Por(casa + rumo * (rapidez * Mathf.Min(tempo, dura + 0.02f)), tempo < dura);
+            } while (tempo < dura);
             yield return Quadro();
             yield return Ate(icone, EstadoDoIcone.EmCasa);
         }
@@ -403,6 +436,7 @@ namespace SegueEmAnexo
 
         private IEnumerator LevarPeca(Peca peca)
         {
+            yield return NaBarraSeCoberta("email");
             yield return Pegar(CentroDa(peca));
             var email = Centro(Sexta.Mesa.Janela("email"));
             yield return Levar(email, 0.3f);
@@ -414,7 +448,12 @@ namespace SegueEmAnexo
         // ---------------------------------------------------------------- o que se vê
 
         private Vector2 Casa(string icone) => new Vector2(Sexta.Mesa.Icone(icone).X, Sexta.Mesa.Icone(icone).Y);
-        private static Vector2 Centro(JanelaDaMesa janela) => new Vector2(janela.Area.CentroX, janela.Area.CentroY);
+        // O meio dela, ou o ponto mais perto dele que aparece.
+        private Vector2 Centro(JanelaDaMesa janela)
+        {
+            RoboDaSexta.PontoAVista(Sexta.Mesa, janela, out var x, out var y);
+            return new Vector2(x, y);
+        }
 
         private Vector2 CentroDa(Peca peca)
         {
@@ -426,7 +465,7 @@ namespace SegueEmAnexo
         private JanelaDaMesa DaFrente(string id)
         {
             for (var i = Sexta.Mesa.Ordem.Count - 1; i >= 0; i--)
-                if (Sexta.Mesa.Ordem[i].Aberta && Sexta.Mesa.Ordem[i].Id == id) return Sexta.Mesa.Ordem[i];
+                if (Sexta.Mesa.Ordem[i].NaTela && Sexta.Mesa.Ordem[i].Id == id) return Sexta.Mesa.Ordem[i];
             return Sexta.Mesa.Janela(id);
         }
 

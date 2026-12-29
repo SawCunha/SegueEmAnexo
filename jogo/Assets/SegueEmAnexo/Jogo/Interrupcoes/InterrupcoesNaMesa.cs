@@ -121,7 +121,7 @@ namespace SegueEmAnexo
         private void PorDeLado()
         {
             var deLado = _sexta.Mesa.IconeNaMao != null || _sexta.Mesa.PecaNaMao != null;
-            if (deLado != _deLado) _camada.EnableInClassList("janelinhas--de-lado", _deLado = deLado);
+            if (deLado != _deLado) _camada.EnableInClassList("janelinha--de-lado", _deLado = deLado);
         }
 
         // Ícone e peça ficam na frente: quem clica neles quer pegar.

@@ -70,6 +70,8 @@ namespace SegueEmAnexo
         public bool PastaAberta => _dados.PastaAberta;
         public int Sextas => _dados.Sextas;
         public IReadOnlyDictionary<string, int> Achados => _dados.Achados;
+        /// <summary>Até onde as últimas sextas chegaram, da mais velha para a mais nova.</summary>
+        public IReadOnlyList<RegistroDaSexta> Historico => _dados.Historico;
         /// <summary>Número da sexta em que o pedido da padaria chega, ou nada.</summary>
         public int? PedidoDaPadaria
         {
@@ -101,12 +103,19 @@ namespace SegueEmAnexo
         /// <summary>A sexta chegou ao fim, com ou sem final.</summary>
         public void TerminarSexta() => _dados.Sextas++;
 
-        /// <summary>Enche a moldura do final. Rever um final não muda a data.</summary>
-        public IReadOnlyList<string> GuardarFinal(int final, Modo modo)
+        /// <summary>Põe uma sexta no histórico; a mais velha sai quando não cabe. O registro continua de quem chamou, que o completa.</summary>
+        internal void Anotar(RegistroDaSexta registro)
+        {
+            _dados.Historico.Add(registro);
+            while (_dados.Historico.Count > DadosDoSave.MaximoDoHistorico) _dados.Historico.RemoveAt(0);
+        }
+
+        /// <summary>Enche a moldura do final. Rever um final não muda a data nem a receita.</summary>
+        public IReadOnlyList<string> GuardarFinal(int final, Modo modo, ArremessoCerto receita = null)
         {
             var album = Finais.AlbumDe(final, modo);
             if (!_dados.Molduras.TryGetValue(album, out var molduras)) _dados.Molduras[album] = molduras = new Dictionary<int, Moldura>();
-            if (!molduras.ContainsKey(final)) molduras[final] = new Moldura { Data = _agora(), Nova = true };
+            if (!molduras.ContainsKey(final)) molduras[final] = new Moldura { Data = _agora(), Nova = true, Icone = receita?.Icone, Alvo = receita?.Alvo };
             return Conceder();
         }
 
@@ -141,6 +150,8 @@ namespace SegueEmAnexo
         {
             var album = Finais.AlbumDe(final, modo);
             if (!_dados.Pistas.TryGetValue(album, out var pistas)) _dados.Pistas[album] = pistas = new Dictionary<int, Pista>();
+            // Uma pista que já chegou ao alvo não volta a ser só o ícone.
+            if (pista.Alvo == null && pistas.TryGetValue(final, out var antes) && antes.Alvo != null) return;
             pistas[final] = pista;
         }
 

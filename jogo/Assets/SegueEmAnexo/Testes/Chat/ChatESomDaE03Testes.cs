@@ -12,16 +12,27 @@ namespace SegueEmAnexo.Testes
         private Chat _chat;
         private EscolhaDeSons _som;
         private readonly List<string> _tocou = new List<string>();
+        private readonly List<string> _abrir = new List<string>();
+
+        // A combinação solta um caos só: os outros deste teste abrem no mesmo quadro, e o chat e o som os ouvem.
+        private void Abrir(string id)
+        {
+            _abrir.Add(id);
+            _j.UmQuadro();
+        }
 
         [SetUp]
         public void Comecar()
         {
             _tocou.Clear();
+            _abrir.Clear();
             _j = new Jogador(new Sexta(Mundo.SemAtualizacao(LeitorDaPartida.Ler()), Mundo.Contexto(1, 3, true)));
             _chat = new Chat(LeitorDaPartida.LerChat(), _j.Sexta, new MemoriaDoChat());
             _som = new EscolhaDeSons(CatalogoDeSons.Ler(Resources.Load<TextAsset>("Dados/sons").text), Mixagem.Ler(Resources.Load<TextAsset>("Dados/mixagem").text), 1);
             _j.AoPassar = () =>
             {
+                foreach (var id in _abrir) _j.Caos(id).Abrir();
+                _abrir.Clear();
                 _chat.Passar(1f / 120);
                 _som.Passar(_j.Sexta, 1f / 120);
                 foreach (var pedido in _som.Pedidos) _tocou.Add(pedido.Som.Nome);
@@ -47,6 +58,7 @@ namespace SegueEmAnexo.Testes
         public void Briga_ComecaLogo_ETemAlguemFalandoEnquantoDura()
         {
             _j.Arremessar("sache", "teclado");
+            Abrir("briga-da-ala");
             _j.Passar(45);
             Assert.GreaterOrEqual(_chat.Mensagens.Count(m => m.Id.StartsWith("k3")), 3, string.Join(" ", _chat.Mensagens.Select(m => m.Id)));
         }
@@ -67,6 +79,7 @@ namespace SegueEmAnexo.Testes
         public void AudioAlto_CalaOsAlarmes_EBaixaAMusica([Values] bool comAudio)
         {
             _j.Arremessar("sache", "teclado");
+            Abrir("audio-alto");
             if (!comAudio) _j.Resolver(_j.Caos("audio-alto"));
             _j.PassarAte(() => _j.Sexta.Travamento >= 87, 300);
             _j.Passar(2);
@@ -81,6 +94,7 @@ namespace SegueEmAnexo.Testes
         {
             _j.Arremessar("previsao", "relogio");
             _tocou.Clear();
+            Abrir("crachas");
             _j.Passar(10);
             var quantas = _tocou.Count(n => n == "figurinha");
             Assert.Greater(quantas, 20);

@@ -140,11 +140,13 @@ namespace SegueEmAnexo
                 }
                 else
                 {
-                    // Em volta e por cima do texto, sem nascer fora da tela com o e-mail arrastado para a borda.
-                    var x = (float)B.Sorteio.Entre(email.X - 60, email.X + email.Largura - 260);
-                    var y = (float)B.Sorteio.Entre(email.Y + 50, email.Y + email.Altura - janela.Modelo.Altura);
-                    janela.X = Math.Min(x, B.Numeros.Mesa.Largura - janela.Modelo.Largura);
-                    janela.Y = Math.Min(y, B.Numeros.Mesa.Chao - janela.Modelo.Altura);
+                    // Em volta e por cima do texto.
+                    janela.X = (float)B.Sorteio.Entre(email.X - 60, email.X + email.Largura - 260);
+                    janela.Y = (float)B.Sorteio.Entre(email.Y + 50, email.Y + email.Altura - janela.Modelo.Altura);
+                    // O e-mail vai a qualquer lugar; o aviso, só até onde se clica nele, e fora da faixa dos ícones.
+                    var mesa = B.Numeros.Mesa;
+                    janela.X = Math.Max(mesa.JanelaDeX, Math.Min(mesa.Largura - janela.Modelo.Largura, janela.X));
+                    janela.Y = Math.Max(mesa.JanelaDeY, Math.Min(mesa.Chao - janela.Modelo.Altura, janela.Y));
                 }
                 B.Mesa.Abrir(janela);
                 B.Diario.Contar(Aconteceu.JanelaAbriu, alvo: janela.Id, caos: Id, x: janela.Area.CentroX, y: janela.Area.CentroY);

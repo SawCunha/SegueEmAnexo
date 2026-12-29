@@ -11,6 +11,8 @@ namespace SegueEmAnexo
     public sealed class DadosDoSave
     {
         public const int VersaoAtual = 1;
+        /// <summary>Quantas sextas o histórico lembra.</summary>
+        public const int MaximoDoHistorico = 50;
 
         public int Versao { get; set; } = VersaoAtual;
         public Dictionary<Album, Dictionary<int, Moldura>> Molduras { get; set; } = new Dictionary<Album, Dictionary<int, Moldura>>();
@@ -42,6 +44,8 @@ namespace SegueEmAnexo
         public Modo UltimoModo { get; set; }
         /// <summary>Já houve a primeira partida.</summary>
         public bool JaJogou { get; set; }
+        /// <summary>Até onde cada sexta chegou, da mais velha para a mais nova. Só fica neste arquivo.</summary>
+        public List<RegistroDaSexta> Historico { get; set; } = new List<RegistroDaSexta>();
 
         /// <summary>Conserta o que um arquivo mexido à mão pode trazer, sem apagar o que foi ganho.</summary>
         internal void Normalizar()
@@ -59,6 +63,7 @@ namespace SegueEmAnexo
             Atualizacao.Normalizar();
             Chat ??= new MemoriaDoChat();
             Chat.Normalizar();
+            Historico = (Historico ?? new List<RegistroDaSexta>()).Where(r => r != null).ToList();
             Sextas = Math.Max(0, Sextas);
             DiasDoTiao = Math.Max(0, DiasDoTiao);
             if (SextaEscolhida is int escolhida && !Finais.EhExtra(escolhida)) SextaEscolhida = null;
@@ -75,12 +80,41 @@ namespace SegueEmAnexo
         public bool VideoVisto { get; set; }
         /// <summary>Ainda não foi aberta no álbum.</summary>
         public bool Nova { get; set; }
+        /// <summary>A receita que a pessoa usou. Null num save antigo e no final ganho pela rede.</summary>
+        public string Icone { get; set; }
+        public string Alvo { get; set; }
     }
 
     public sealed class Pista
     {
         public string Icone { get; set; }
         public string Alvo { get; set; }
+    }
+
+    /// <summary>Uma linha do histórico. Os tempos são segundos de partida, da primeira vez de cada coisa; null, se não houve.</summary>
+    public sealed class RegistroDaSexta
+    {
+        public int Sexta { get; set; }
+        public Modo Modo { get; set; }
+        public int Arremessos { get; set; }
+        public int Acertos { get; set; }
+        public int Resolvidos { get; set; }
+        public int? Combinou { get; set; }
+        public int? PecaSaiu { get; set; }
+        public int? Anexou { get; set; }
+        public int? Perdeu { get; set; }
+        /// <summary>"chefe", ou null.</summary>
+        public string PerdeuPor { get; set; }
+        public bool AnexouSozinha { get; set; }
+        public bool TravouEnviando { get; set; }
+        /// <summary>O degrau da ajuda a que chegou.</summary>
+        public int Ajuda { get; set; }
+        /// <summary>"final", "empate" ou "derrota". Null enquanto não acaba: a sexta foi abandonada.</summary>
+        public string Desfecho { get; set; }
+        /// <summary>O número do final, ou 0.</summary>
+        public int Final { get; set; }
+        /// <summary>O segundo em que acabou, ou 0.</summary>
+        public int Acabou { get; set; }
     }
 
     public sealed class ConquistaGanha

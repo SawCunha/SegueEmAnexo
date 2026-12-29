@@ -35,7 +35,7 @@ namespace SegueEmAnexo
             _sexta = sexta;
             _podem.Clear();
             foreach (var janela in sexta.Mesa.Janelas)
-                if (janela.Aberta && !janela.Modelo.Fixa && !janela.Modelo.AoFundo && janela.Modelo.Copias == 1 && !janela.EmChamas && janela != sexta.Mesa.JanelaNaMao) _podem.Add(janela);
+                if (janela.NaTela && !janela.Maximizada && !janela.Modelo.Fixa && !janela.Modelo.AoFundo && janela.Modelo.Copias == 1 && !janela.EmChamas && janela != sexta.Mesa.JanelaNaMao) _podem.Add(janela);
             _janela = _podem.Count == 0 ? null : _podem[_sorteio.Inteiro(0, _podem.Count - 1)];
             _desenho = _janela == null ? null : _janelas.Q(_janela.Id);
             _fala.text = _falas.Tirar();
@@ -43,10 +43,10 @@ namespace SegueEmAnexo
 
         public override void Desenhar(float t, float dt)
         {
-            if (_janela == null || !_janela.Aberta || _sexta.Mesa.JanelaNaMao == _janela)
+            if (_janela == null || !_janela.NaTela || _janela.Maximizada || _sexta.Mesa.JanelaNaMao == _janela)
             {
                 Sumir();
-                _janela = null; // arrastada ou fechada no meio: o espirro passa
+                _janela = null; // arrastada, guardada ou fechada no meio: o espirro passa
                 return;
             }
             var calma = Opcoes.MenosMovimento;
@@ -72,7 +72,7 @@ namespace SegueEmAnexo
             _jato.Aparecer(false);
             if (_desenho == null) return;
             _desenho.Girar(0f);
-            if (_janela == null || _janela.Aberta) _desenho.Escalar(1f, 1f);
+            if (_janela == null || _janela.NaTela) _desenho.Escalar(1f, 1f); // escondida, a escala é zero
             _desenho = null;
         }
     }

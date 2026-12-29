@@ -9,10 +9,28 @@ namespace SegueEmAnexo
         // Os das chuvas ficam dentro do e-mail, contados do canto dele: empilhados à direita; o dos crachás, à esquerda.
         private const float Borda = 14, AbaixoDoTitulo = 72, EntrePlacas = 8, AbaixoDoCampo = 62;
 
-        /// <summary>Largura 0: este caos não tem placa fora das janelas, ou está fechado.</summary>
+        /// <summary>Largura 0: este caos não tem placa fora das janelas, está fechado, ou a janela dela está guardada.</summary>
         public Area PlacaDe(Caos caos) => AlvoDaPlaca(caos, out var area).Existe ? area : default;
 
         private Alvo AlvoDaPlaca(Caos caos, out Area area)
+        {
+            var alvo = NoLugarDaPlaca(caos, out area);
+            // Janela guardada leva a placa junto.
+            if (alvo.Janela == null || alvo.Janela.NaTela) return alvo;
+            area = default;
+            return default;
+        }
+
+        // A placa que mora dentro do e-mail fica atrás de tudo que estiver na frente dele. As outras são desenhadas por cima.
+        private bool Tampada(Caos caos, JanelaDaMesa dona, float x, float y)
+        {
+            if (!(caos is CaosDeChuva) || caos.Dados.Efeito == CaosDeChuva.EscondePeca) return false;
+            if (Mesa.AcimaDasJanelas(x, y)) return true;
+            var ali = Mesa.JanelaEm(x, y);
+            return ali != null && ali != dona && (ali.Modelo.Fixa || ali.Frente > dona.Frente);
+        }
+
+        private Alvo NoLugarDaPlaca(Caos caos, out Area area)
         {
             area = default;
             if (caos?.Aberto != true || caos.Dados.Placa == null) return default;
@@ -47,9 +65,8 @@ namespace SegueEmAnexo
                     var janela = EmChamas(caos.Dados.Foco);
                     if (janela == null) return default;
                     var onde = janela.Area;
-                    // Na doca, em cima do objeto, deixando livre a faixa onde o anexo nasce; numa janela, dentro dela, ao pé.
-                    var acima = onde.Y - mesa.PecaAltura - altura - 2 * EntrePlacas;
-                    area = NaTela(onde.CentroX - largura / 2, janela.Modelo.Fixa ? acima : onde.Y + onde.Altura - altura - 6, largura, altura);
+                    // Numa janela, dentro dela, ao pé.
+                    area = janela.Modelo.Fixa ? NaDoca(onde, caos.Final.Peca, largura, altura) : NaTela(onde.CentroX - largura / 2, onde.Y + onde.Altura - altura - 6, largura, altura);
                     return new Alvo(janela, caos: caos);
                 }
                 case CaosDoChefe _:
@@ -73,6 +90,32 @@ namespace SegueEmAnexo
                 }
                 default: return default;
             }
+        }
+
+        // O selo de um objeto da doca: o primeiro lugar sem janela embaixo, rente à bandeja ou logo acima do anexo, sem tampar onde ele
+        // nasce. Se não houver, acima do objeto, por cima do que estiver lá.
+        private Area NaDoca(in Area objeto, DadosDaPeca peca, float largura, float altura)
+        {
+            var mesa = _numeros.Mesa;
+            var queima = peca.QueimaEm > 0; // as mesmas contas de quando ela sai
+            var anexo = new Area(queima ? objeto.CentroX - mesa.PecaLargura / 2 : objeto.X,
+                queima ? objeto.CentroY - mesa.PecaAltura / 2 : objeto.Y - mesa.PecaAltura - EntrePlacas, mesa.PecaLargura, mesa.PecaAltura);
+            var centro = objeto.CentroX - largura / 2;
+            for (var linha = 0; linha < 2; linha++)
+                for (var coluna = 0; coluna < 3; coluna++)
+                {
+                    var lugar = NaTela(coluna == 0 ? centro : coluna == 1 ? anexo.X + anexo.Largura + EntrePlacas : anexo.X - EntrePlacas - largura,
+                        (linha == 0 ? mesa.Doca[1] : anexo.Y) - altura - 2, largura, altura);
+                    if (!lugar.Toca(anexo) && SemJanelaEmbaixo(lugar)) return lugar;
+                }
+            return NaTela(centro, objeto.Y - mesa.PecaAltura - altura - 2 * EntrePlacas, largura, altura);
+        }
+
+        private bool SemJanelaEmbaixo(in Area lugar)
+        {
+            foreach (var janela in Mesa.TodasAsJanelas)
+                if (janela.NaTela && !janela.Modelo.Fixa && janela.Area.Toca(lugar)) return false;
+            return true;
         }
 
         // Fora da faixa dos ícones e da barra de tarefas.

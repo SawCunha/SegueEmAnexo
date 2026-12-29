@@ -19,6 +19,7 @@ namespace SegueEmAnexo
             n.Sexta.Agenda.Primeiro = n.Sexta.Agenda.PrimeiroDaEstreia = new[] { 590f, 590f }; // sem caos do dia
             n.Sexta.FimDaDica = 0.5f;
             n.Diretor.MexeACada = 1;
+            n.Sexta.CameraNaEstreia = 0f; // as da ala se veem pela câmera, fechada na primeira sexta
             Tela.Semente = () => 3;
             foreach (var qual in todas)
             {
@@ -45,6 +46,8 @@ namespace SegueEmAnexo
             n.Diretor.Interrupcoes.Add(qual);
             _jogo.Jogar(true);
             yield return Ate(() => _jogo.Pilha.Topo == Tela && Sexta.Interrupcao == null, 10f, $"{qual.Id} {como}: a sexta abre");
+            // A que acontece numa janela só vem com ela à vista, e o terminal começa guardado.
+            if (qual.ComJanela != null) yield return NaBarra(qual.ComJanela);
             yield return Ate(() => Sexta.Interrupcao != null, 10f, $"{qual.Id} {como}: ela vem");
             var nome = como == "" ? qual.Id : qual.Id + "-" + como;
             if (como.EndsWith("clique"))

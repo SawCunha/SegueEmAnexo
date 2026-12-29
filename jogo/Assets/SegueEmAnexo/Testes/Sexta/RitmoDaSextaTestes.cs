@@ -185,7 +185,8 @@ namespace SegueEmAnexo.Testes
             j.Cuidar(600);
             var vieram = j.Diario.Where(a => a.Tipo == Aconteceu.Interrompeu).Select(a => a.Alvo).ToList();
             var leves = vieram.Where(id => todas.Find(i => i.Id == id).Efeito == EfeitoDaInterrupcao.Nenhum).ToList();
-            var quantas = Math.Min(leves.Count, todas.Count(i => i.Efeito == EfeitoDaInterrupcao.Nenhum));
+            // A que pede uma janela à vista não conta: o terminal fica guardado.
+            var quantas = Math.Min(leves.Count, todas.Count(i => i.Efeito == EfeitoDaInterrupcao.Nenhum && i.ComJanela == null));
             Assert.Greater(vieram.Count, 8);
             Assert.AreEqual(quantas, leves.Take(quantas).Distinct().Count());
             for (var i = 1; i < vieram.Count; i++) Assert.AreNotEqual(vieram[i - 1], vieram[i]);
@@ -262,6 +263,71 @@ namespace SegueEmAnexo.Testes
                 if (Math.Abs(depois.X - antes.X) + Math.Abs(depois.Y - antes.Y) > 50) mudaram++;
             }
             Assert.Greater(mudaram, 15);
+        }
+
+        [Test]
+        public void JanelaEspirra_NaoEscolheAGuardadaNemAMaximizada()
+        {
+            var escolhidas = new HashSet<string>();
+            for (ulong semente = 1; semente <= 10; semente++)
+            {
+                var dados = Mundo.SemAtualizacao(LeitorDaPartida.Ler());
+                dados.Numeros.Sexta.Agenda.Primeiro = new[] { 590f, 590f };
+                dados.Numeros.Diretor.Interrupcoes.RemoveAll(i => i.Id != "janela-espirra");
+                dados.Numeros.Diretor.MexeACada = 1;
+                Mexer(dados.Numeros, "janela-espirra", EfeitoDaInterrupcao.Pula, 150);
+                var j = new Jogador(new Sexta(dados, Mundo.Contexto(semente, 3, true)));
+                j.Aberta("camera").Maximizada = true; // o terminal já começa guardado
+                AteInterromper(j);
+                escolhidas.Add(j.Sexta.Interrupcao.Janela?.Id);
+            }
+            CollectionAssert.AreEquivalent(new[] { "chat" }, escolhidas);
+        }
+
+        [Test]
+        public void DaAla_ComACameraGuardada_NaoVem()
+        {
+            var j = So("luz-pisca");
+            j.Aberta("camera").Minimizada = true;
+            j.Passar(16);
+            Assert.IsFalse(j.Diario.Any(a => a.Tipo == Aconteceu.Interrompeu), "ninguém veria");
+        }
+
+        [Test]
+        public void FalaDoTerminal_SoVemComEleAVista()
+        {
+            var j = So("terminal-fala");
+            j.Passar(16);
+            Assert.IsFalse(j.Diario.Any(a => a.Tipo == Aconteceu.Interrompeu), "guardado, ninguém veria");
+            var botao = j.Sexta.Mesa.Barra.Single(b => b.Id == "terminal").Area;
+            j.Clicar(botao.CentroX, botao.CentroY);
+            AteInterromper(j);
+            Assert.AreEqual("terminal-fala", j.Sexta.Interrupcao.Id);
+        }
+
+        [Test]
+        public void UmaQueNaoCabe_NaoSeguraOBaralho()
+        {
+            var dados = Mundo.SemAtualizacao(LeitorDaPartida.Ler());
+            dados.Numeros.Sexta.Agenda.Primeiro = new[] { 590f, 590f };
+            var outras = new[] { "mimosa-passa", "telefone-toca", "aviaozinho" };
+            dados.Numeros.Diretor.Interrupcoes.RemoveAll(i => i.Id != "terminal-fala" && !outras.Contains(i.Id));
+            var j = new Jogador(new Sexta(dados, Mundo.Contexto(1, 3, true)));
+            j.Passar(300);
+            var vieram = j.Diario.Where(a => a.Tipo == Aconteceu.Interrompeu).Select(a => a.Alvo).ToArray();
+            Assert.Greater(vieram.Length, 12);
+            CollectionAssert.DoesNotContain(vieram, "terminal-fala");
+            for (var i = 0; i + 5 <= vieram.Length; i++) CollectionAssert.IsSubsetOf(outras, vieram.Skip(i).Take(5).ToArray(), $"a partir da {i}ª: o baralho recomeça");
+        }
+
+        [Test]
+        public void IconeEscorrega_SoUmQueSeVe()
+        {
+            var j = So("icone-escorrega");
+            var chat = j.Aberta("chat");
+            (chat.X, chat.Y, chat.Largura, chat.Altura) = (0, 36, 140, 944); // em cima da primeira coluna de ícones
+            AteInterromper(j);
+            Assert.AreEqual(192, j.Sexta.Interrupcao.Icone.X, "o coberto ninguém vê");
         }
 
         [Test]

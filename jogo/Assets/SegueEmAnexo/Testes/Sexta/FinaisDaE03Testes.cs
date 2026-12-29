@@ -23,6 +23,13 @@ namespace SegueEmAnexo.Testes
             j.Arremessar(receita.Icone, receita.Alvo);
         }
 
+        // A combinação solta um caos só, e o chefe: quem testa os outros os abre à mão.
+        private static void AbrirOsCaos(Jogador j, int final)
+        {
+            foreach (var caos in j.Sexta.TodosOsCaos)
+                if (caos.Final.Id == final) caos.Abrir();
+        }
+
         private static int Quantos(Jogador j, Aconteceu tipo) => j.Diario.Count(a => a.Tipo == tipo);
         private static Acontecimento Primeiro(Jogador j, Aconteceu tipo) => j.Diario.First(a => a.Tipo == tipo);
         private static List<string> Abertos(Jogador j) => j.Sexta.TodosOsCaos.Where(c => c.Aberto).Select(c => c.Id).ToList();
@@ -37,9 +44,9 @@ namespace SegueEmAnexo.Testes
 
         // ---------------------------------------------------------------- finais
 
-        [TestCase(3, "audio-alto,briga-da-ala,santinhos")]
-        [TestCase(4, "navios,propagandas,tarifa")]
-        [TestCase(6, "crachas,cursor-na-lixeira,folgas")]
+        [TestCase(3, "santinhos")]
+        [TestCase(4, "propagandas")]
+        [TestCase(6, "cursor-na-lixeira,folgas")]
         public void Final_DoComecoAoFim(int final, string caos)
         {
             for (ulong semente = 1; semente <= 3; semente++)
@@ -78,13 +85,13 @@ namespace SegueEmAnexo.Testes
         }
 
         [Test]
-        public void Combinacao_SoAteAs16h12([Values(3, 4, 6)] int final)
+        public void Combinacao_SemPecaHoje_ValeDepoisDas16h12_MasNaoNoFimDaTarde([Values(3, 4, 6)] int final, [Values] bool atrasada)
         {
             var j = Jogar();
-            j.Cuidar(480.5);
+            j.Cuidar(atrasada ? 550.5 : 520);
             Combinar(j, final);
-            Assert.AreEqual(1, Quantos(j, Aconteceu.TardeDemais));
-            Assert.AreEqual(EstadoDaPeca.Nenhuma, j.Peca(final).Estado);
+            Assert.AreEqual(atrasada ? 1 : 0, Quantos(j, Aconteceu.TardeDemais));
+            Assert.AreEqual(atrasada ? EstadoDaPeca.Nenhuma : EstadoDaPeca.Solta, j.Peca(final).Estado);
         }
 
         [Test]
@@ -161,7 +168,6 @@ namespace SegueEmAnexo.Testes
         public void Briga_OChatCresceEEmpurra_EOCafeAcalma()
         {
             var j = ComCaos("briga-da-ala");
-            j.Sexta.Dados.Numeros.Mesa.JanelaDeX = 320; // a faixa dos ícones
             var camera = j.Aberta("camera").Area.Y;
             var antes = (Chat: j.Aberta("chat").Area, Email: j.Aberta("email").Area, Doca: j.Aberta("impressora").Area);
             j.Passar(46);
@@ -170,7 +176,7 @@ namespace SegueEmAnexo.Testes
             Assert.Greater(chat.Largura, antes.Chat.Largura + 350);
             Assert.Greater(chat.Altura, antes.Chat.Altura + 350);
             var email = j.Aberta("email").Area;
-            Assert.AreEqual(320, email.X, 0.01f, "empurrado até a faixa dos ícones, e não mais");
+            Assert.AreEqual(252, email.X, 0.01f, "empurrado até a faixa dos ícones, e não mais");
             Assert.AreEqual(chat.Y + chat.Altura, j.Aberta("camera").Area.Y, 3f, "a câmera desce, encostada nele");
             Assert.AreEqual(antes.Doca.X, j.Aberta("impressora").Area.X, "a doca não sai do lugar");
             j.Usar("cafe", "chat");
@@ -227,7 +233,7 @@ namespace SegueEmAnexo.Testes
             j.Passar(36);
             var area = j.Aberta("boleto").Area;
             Assert.Greater(area.Largura, no10);
-            Assert.AreEqual((330f, 44f, 1590f, 956f), (Arredondar(area.X), Arredondar(area.Y), Arredondar(area.Largura), Arredondar(area.Altura)));
+            Assert.AreEqual((330f, 36f, 1590f, 944f), (Arredondar(area.X), Arredondar(area.Y), Arredondar(area.Largura), Arredondar(area.Altura)));
             j.Tecla();
             j.UmQuadro();
             Assert.AreEqual(1, Quantos(j, Aconteceu.NaoEscreveu));
@@ -241,13 +247,13 @@ namespace SegueEmAnexo.Testes
         private static float Arredondar(float x) => (float)Math.Round(x, 1);
 
         [Test]
-        public void Navios_LevamOEmailParaForaDaTela_LongeDosIcones_EAMareTrazDeVolta()
+        public void Navios_LevamOEmailParaForaDaTela_EAMareTrazDeVolta()
         {
             var j = ComCaos("navios");
             var antes = j.Aberta("email").Area.X;
             j.Passar(20);
             Assert.AreEqual(antes + 700, j.Aberta("email").Area.X, 2f);
-            j.Passar(26);
+            j.Passar(28); // o e-mail nasce em 264: leva 47 s para sair
             var email = j.Aberta("email").Area;
             Assert.GreaterOrEqual(email.X, 1920);
             Assert.AreEqual(1, j.Caos("navios").Andamento, 0.001f);
@@ -264,7 +270,7 @@ namespace SegueEmAnexo.Testes
             var j = ComCaos("navios");
             j.Passar(5);
             var chat = j.Aberta("chat").Area;
-            j.Apertar(chat.X + 40, chat.Y + 10);
+            j.Apertar(chat.X + 40, chat.Y + 30);
             var segura = j.Aberta("chat").Area.X;
             Assert.AreEqual(chat.X, segura, 1f, "pegar não dá salto");
             j.Passar(5);
@@ -307,6 +313,7 @@ namespace SegueEmAnexo.Testes
             var j = Jogar();
             j.EscreverTudo();
             Combinar(j, 6);
+            AbrirOsCaos(j, 6);
             j.Passar(20.1);
             Assert.IsTrue(j.Peca(6).Enterrada);
             j.PorPecaNoEmail(6);
@@ -324,12 +331,12 @@ namespace SegueEmAnexo.Testes
         [Test]
         public void ChefeEsvaziaALixeira_ERefazerTrazOutroCracha()
         {
-            var j = Jogar();
+            var j = Jogar(1, 1); // o chefe só leva de quem já tem um final
             j.EscreverTudo();
             Combinar(j, 6);
             j.PorPecaNoEmail(6);
-            j.PassarAte(() => Quantos(j, Aconteceu.PecaPerdida) == 1, 50);
-            Assert.AreEqual(45, Primeiro(j, Aconteceu.PecaPerdida).Hora - Primeiro(j, Aconteceu.Combinou).Hora, 0.02);
+            j.PassarAte(() => Quantos(j, Aconteceu.PecaPerdida) == 1, 65);
+            Assert.AreEqual(60, Primeiro(j, Aconteceu.PecaPerdida).Hora - Primeiro(j, Aconteceu.Combinou).Hora, 0.02);
             Assert.AreEqual(EstadoDaPeca.Nenhuma, j.Peca(6).Estado);
             Assert.IsFalse(j.Caos("cursor-na-lixeira").Aberto);
             j.Passar(12);
@@ -344,6 +351,7 @@ namespace SegueEmAnexo.Testes
         {
             var j = Jogar();
             Combinar(j, 6);
+            AbrirOsCaos(j, 6);
             j.Resolver(j.Caos("crachas"));
             j.Resolver(j.Caos("folgas"));
             j.Passar(20);
@@ -415,16 +423,19 @@ namespace SegueEmAnexo.Testes
 
         /// <summary>A valsa e as janelas arrastadas são da mesa; aqui, só os caos destes finais, todos ignorados até o fim deles.</summary>
         [Test]
-        public void NenhumCaosNovo_PoeJanelaNaFaixaDosIcones()
+        public void NenhumCaosNovo_PoeJanelaNaFaixaDosIcones_NemAtrasDoMenu()
         {
             var j = Jogar();
-            j.Sexta.Dados.Numeros.Mesa.JanelaDeX = 320;
             foreach (var caos in j.Sexta.TodosOsCaos)
                 if (caos.Final.Id == 3 || caos.Final.Id == 4 || caos.Final.Id == 6 && caos.Id != "cursor-na-lixeira") caos.Abrir();
             j.AoPassar = () =>
             {
                 foreach (var janela in j.Sexta.Mesa.Janelas)
-                    if (janela.Aberta) Assert.GreaterOrEqual(janela.Area.X, 319.9f, janela.Id);
+                {
+                    if (!janela.NaTela) continue;
+                    Assert.GreaterOrEqual(janela.Area.X, 251.9f, janela.Id);
+                    Assert.GreaterOrEqual(janela.Area.Y, 35.9f, janela.Id);
+                }
             };
             j.Passar(40);
             Assert.Greater(j.Caos("tarifa").Andamento, 0.8f);
@@ -439,7 +450,7 @@ namespace SegueEmAnexo.Testes
                 Assert.IsTrue(a.NaMesa, a.Id);
                 foreach (var b in n.Icones.Where(b => b != a))
                     Assert.Greater(Math.Abs(a.Casa[0] - b.Casa[0]) + Math.Abs(a.Casa[1] - b.Casa[1]), n.Mao.RaioDePegar * 2, $"{a.Id} e {b.Id}");
-                foreach (var janela in n.Janelas.Where(x => x.Aberta))
+                foreach (var janela in n.Janelas.Where(x => x.Aberta && !x.Minimizada)) // o terminal abre por cima deles
                     Assert.IsFalse(new Area(janela.X, janela.Y, janela.Largura, janela.Altura).Contem(a.Casa[0], a.Casa[1]), $"{a.Id} e {janela.Id}");
             }
             foreach (var a in n.Janelas.Where(x => x.Fixa))
@@ -479,6 +490,8 @@ namespace SegueEmAnexo.Testes
             var j = Jogar();
             j.EscreverTudo();
             foreach (var final in new[] { 3, 4, 6 }) Combinar(j, final);
+            foreach (var final in new[] { 3, 4, 6 }) AbrirOsCaos(j, final);
+            j.UmQuadro(); // a contagem é do passo
             Assert.AreEqual(9, j.Sexta.CaosAbertos);
             j.Arremessar("antivirus", "email");
             j.Arremessar("cookie", "teclado");
@@ -509,7 +522,7 @@ namespace SegueEmAnexo.Testes
         [TestCase("03-audio", "\"familia\": \"cresce\"", "\"familia\": \"engorda\"", "a família \"engorda\" não existe")]
         [TestCase("03-audio", "\"efeito\": \"empurra\"", "\"efeito\": \"abraca\"", "o efeito \"abraca\" não existe")]
         [TestCase("03-audio", "\"efeito\": \"barulho\"", "\"efeito\": \"silencio\"", "o efeito \"silencio\" não existe")]
-        [TestCase("03-audio", "[870, 44, 1030, 956]", "[870, 44]", "\"espaco\" pede")]
+        [TestCase("03-audio", "[870, 36, 1030, 944]", "[870, 36]", "\"espaco\" pede")]
         [TestCase("03-audio", "\"consequencia\": 17.9667", "\"consequencia\": 1758", "a hora da consequência")]
         [TestCase("03-audio", "\"alvo\": \"teclado\"", "\"alvo\": \"tecrado\"", "o alvo \"tecrado\" não existe")]
         [TestCase("04-estreito", "\"porSegundo\": 35", "\"porSegundo\": 0", "falta \"porSegundo\"")]

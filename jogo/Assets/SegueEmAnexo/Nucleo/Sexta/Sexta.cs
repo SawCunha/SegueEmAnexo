@@ -50,7 +50,7 @@ namespace SegueEmAnexo
         private int _avisosDeHora;
         private float _distracao, _intervalo;
         private double _proximaPergunta, _fimDaFalha;
-        private bool _perguntaNoAr, _saiu, _voltou;
+        private bool _perguntaNoAr, _saiu, _voltou, _cameraPorAbrir;
 
         public Sexta(DadosDaPartida dados, ContextoDaSexta contexto)
         {
@@ -62,6 +62,7 @@ namespace SegueEmAnexo
             var finais = dados.Finais.Todos;
             _pecas = new Peca[finais.Count];
             _feitos = new bool[finais.Count][];
+            _receitas = new ArremessoCerto[finais.Count];
             _aprontou = new bool[finais.Count];
             for (var i = 0; i < finais.Count; i++)
             {
@@ -74,7 +75,7 @@ namespace SegueEmAnexo
             _travamento = new Travamento(_numeros.Travamento, _diario);
             var bancada = new Bancada
             {
-                Numeros = _numeros, Mesa = Mesa, Email = Email, Fogo = _fogo, Sorteio = _sorteio, Diario = _diario, Pecas = _pecas, Perder = PerderPeca
+                Numeros = _numeros, Mesa = Mesa, Email = Email, Fogo = _fogo, Sorteio = _sorteio, Diario = _diario, Pecas = _pecas, Perder = PuxarAteOFim
             };
             var caos = new List<Caos>();
             foreach (var final in finais)
@@ -91,6 +92,12 @@ namespace SegueEmAnexo
             _agenda = new AgendaDoCaos(_numeros.Sexta.Agenda, _sorteio, contexto.Numero == 1);
             _diretor = new Diretor(_numeros, Mesa, _sorteio, _enfeite, _diario);
             if (contexto.Numero == 1) _dica = SortearUmQueFalta()?.Combinacao[0];
+            // Na primeira sexta do save, só o e-mail e o chat: a câmera chega depois.
+            if (contexto.Numero == 1 && Mesa.Janela(Alvo.Camera) is JanelaDaMesa camera)
+            {
+                Mesa.Fechar(camera);
+                _cameraPorAbrir = true;
+            }
             MontarAla();
         }
 
@@ -122,8 +129,14 @@ namespace SegueEmAnexo
         public float PicoDoTravamento => _travamento.Pico;
         public Desfecho Desfecho { get; private set; }
         public bool Acabou => Desfecho != Desfecho.EmAndamento;
-        /// <summary>O final das 18h, ou null.</summary>
+        /// <summary>O final das 18h, ou o da peça que estava no e-mail quando o computador travou. Null sem final.</summary>
         public DadosDoFinal Final { get; private set; }
+        /// <summary>A barra encheu com uma peça: o e-mail saiu assim mesmo.</summary>
+        public bool TravouEnviando { get; private set; }
+        /// <summary>O arremesso com que a pessoa pôs no e-mail a peça do <see cref="Final"/>. Null sem final.</summary>
+        public ArremessoCerto ReceitaDoFinal { get; private set; }
+        /// <summary>"chefe", se ele levou uma peça hoje. Null se não se perdeu nenhuma.</summary>
+        public string PecaPerdidaPor { get; private set; }
         public bool Pausada { get; private set; }
 
         public int Arremessos { get; private set; }
@@ -211,6 +224,17 @@ namespace SegueEmAnexo
             Hora = _diario.Hora = ++_passos / (double)PassosPorSegundo;
             PassarAtualizacao();
             PassarODia();
+            PassarAAjuda();
+            if (_cameraPorAbrir)
+            {
+                var camera = Mesa.Janela(Alvo.Camera);
+                // Quem já a abriu e fechou antes da hora não a vê reabrir sozinha.
+                if (camera.Aberta || Hora >= _numeros.Sexta.CameraNaEstreia)
+                {
+                    _cameraPorAbrir = false;
+                    if (!camera.Aberta) Mesa.Abrir(camera);
+                }
+            }
             if (Anda(ParteDaPartida.CaosComTempo))
             {
                 Mesa.PassarIcones(Passo);
@@ -229,8 +253,8 @@ namespace SegueEmAnexo
             _agenda.Olhar(Hora, CaosAbertos);
             _diretor.Olhar(primeiro);
             if (Anda(ParteDaPartida.Travamento) && _distracao <= 0) _travamento.Subir(CaosAbertos, Passo, AvisosAbafados);
-            if (_travamento.Cheio) Acabar(Desfecho.Derrota);
-            else if (Hora >= _numeros.Sexta.Duracao) FecharODia();
+            if (_travamento.Cheio) FecharODia(travou: true);
+            else if (Hora >= _numeros.Sexta.Duracao) FecharODia(travou: false);
             PassarAla(primeiro);
         }
 
@@ -341,15 +365,31 @@ namespace SegueEmAnexo
 
         // ---------------------------------------------------------------- o fim
 
-        private void FecharODia()
+        // Com peça, há final: às 18h, ou antes, se o computador travar com ela lá.
+        private void FecharODia(bool travou)
         {
-            var vencedora = Email.Vencedora();
-            if (vencedora >= 0)
+            var vencedora = Vencedora();
+            if (vencedora == null)
             {
-                Final = _pecas[vencedora].Final;
-                Acabar(Desfecho.Final);
+                Acabar(travou ? Desfecho.Derrota : Desfecho.Empate);
+                return;
             }
-            else Acabar(Desfecho.Empate);
+            Final = vencedora.Final;
+            ReceitaDoFinal = _receitas[vencedora.Indice];
+            TravouEnviando = travou;
+            Acabar(Desfecho.Final);
+        }
+
+        // A do e-mail; sem ela, a que está solta ou na mão e saiu por último, que entra na hora. A que ainda está saindo não conta.
+        private Peca Vencedora()
+        {
+            var noEmail = Email.Vencedora();
+            if (noEmail >= 0) return _pecas[noEmail];
+            Peca ultima = null;
+            foreach (var peca in _pecas)
+                if (peca.Estado == EstadoDaPeca.Solta && (ultima == null || peca.Saida > ultima.Saida)) ultima = peca;
+            if (ultima != null) Anexar(ultima);
+            return ultima;
         }
 
         private void Acabar(Desfecho desfecho)

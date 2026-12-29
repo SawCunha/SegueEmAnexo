@@ -95,13 +95,17 @@ namespace SegueEmAnexo.Testes
             yield return null;
         }
 
+        private int _ajuda; // o degrau a que chegou a última sexta terminada
+
         /// <summary>Uma sexta inteira, sem tela, entregue à tela de fim. Sem vídeo: vai direto ao resultado.</summary>
-        private IEnumerator TerminarUmaSexta(int final = 0, bool cuida = true)
+        private IEnumerator TerminarUmaSexta(int final = 0, bool cuida = true, Action<DadosDaPartida> ajustar = null)
         {
             _jogo.TelaDeFim.LerVideo = _ => null;
             if (final != 0) LogAssert.Expect(LogType.Warning, new Regex("^Vídeo não tocou"));
             var textos = TabelaDeTextos.Ler(Resources.Load<TextAsset>("Dados/textos.pt-BR").text);
-            var partida = new SextaNoSave(Save, LeitorDaPartida.Ler(), textos, Modo.SemRh, 5);
+            var dados = LeitorDaPartida.Ler();
+            ajustar?.Invoke(dados);
+            var partida = new SextaNoSave(Save, dados, textos, Modo.SemRh, 5);
             var robo = new RoboDaSexta(partida.Sexta) { Final = final, Cuida = cuida };
             var conquistas = new List<string>();
             while (!partida.Sexta.Acabou)
@@ -111,6 +115,7 @@ namespace SegueEmAnexo.Testes
                 conquistas.AddRange(partida.Conferir());
             }
             Assert.AreEqual(final != 0 ? Desfecho.Final : cuida ? Desfecho.Empate : Desfecho.Derrota, partida.Sexta.Desfecho);
+            _ajuda = partida.Sexta.DegrauDaAjuda;
             _jogo.TelaDeFim.Comecar(partida, conquistas);
             yield return Ate(() => _jogo.TelaDeFim.Agora == TelaDeFim.Parte.Resultado, "o resultado");
             yield return new WaitForSecondsRealtime(0.9f); // a espera dos botões
@@ -292,9 +297,12 @@ namespace SegueEmAnexo.Testes
         }
 
         [UnityTest]
-        public IEnumerator Derrota_SoAPrimeiraDoSave_MostraAPista()
+        public IEnumerator Derrota_SemAAjuda_SoAPrimeiraDoSaveMostraAPista_EComElaMostra()
         {
-            yield return TerminarUmaSexta(cuida: false);
+            // A barra enche antes das 13h, quando a ajuda ainda não começou.
+            Action<DadosDaPartida> depressa = dados => dados.Numeros.Travamento.SegundosPorPonto = 0.1f;
+            yield return TerminarUmaSexta(cuida: false, ajustar: depressa);
+            Assert.AreEqual(0, _ajuda);
             Assert.IsTrue(Aparece(Achar(_jogo.TelaDeFim, "derrota-pista")));
             var pista = _jogo.TelaDeFim.Raiz.Q<Label>("derrota-pista-texto").text;
             StringAssert.Contains("pisca", pista);
@@ -304,10 +312,17 @@ namespace SegueEmAnexo.Testes
             Assert.IsTrue(Album.Raiz.Query(className: "album-lupa").ToList().Count == 1, "A pista também está na moldura.");
             yield return _entrada.Teclar(Key.Escape);
 
-            yield return TerminarUmaSexta(cuida: false);
+            yield return TerminarUmaSexta(cuida: false, ajustar: depressa);
+            Assert.AreEqual(0, _ajuda);
             Assert.IsFalse(Aparece(Achar(_jogo.TelaDeFim, "derrota-pista")));
             CollectionAssert.DoesNotContain(NaTela(_jogo.TelaDeFim), "Anotado na moldura.");
             CollectionAssert.DoesNotContain(NaTela(_jogo.TelaDeFim), pista);
+            yield return _entrada.Teclar(Key.Escape);
+
+            yield return TerminarUmaSexta(cuida: false); // no ritmo de verdade, a barra só enche depois que a ajuda começou
+            Assert.Greater(_ajuda, 0);
+            Assert.IsTrue(Aparece(Achar(_jogo.TelaDeFim, "derrota-pista")));
+            CollectionAssert.Contains(NaTela(_jogo.TelaDeFim), "Anotado na moldura.");
         }
 
         [UnityTest]

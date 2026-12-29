@@ -57,6 +57,18 @@ namespace SegueEmAnexo.Testes
             };
             _jogo.Jogar(true);
             yield return Ate(() => _jogo.Pilha.Topo == Tela, "a partida", 30f);
+            yield return AbrirACamera();
+        }
+
+        // Na primeira sexta do save a câmera só abre aos 30 s: aqui ela é aberta pela barra, e o e-mail volta para a frente.
+        private IEnumerator AbrirACamera()
+        {
+            yield return Quadros(3);
+            yield return Clicar(Meio(NaBarra("camera").Area));
+            var email = Sexta.Mesa.Janela("email").Area;
+            yield return Clicar(new Vector2(email.CentroX, email.Y + 30f));
+            yield return Quadros(3);
+            _diario.Clear();
         }
 
         [UnityTearDown]
@@ -131,12 +143,14 @@ namespace SegueEmAnexo.Testes
         {
             var casa = Casa(icone);
             var rumo = (Centro(janela) - casa).normalized;
+            // Solta antes de chegar, como quem atira: há alvo a menos de um palmo da casa do ícone.
+            var dura = Mathf.Min(0.18f, Vector2.Distance(casa, Centro(janela)) * 0.6f / 2600f);
             yield return Apertar(casa);
-            for (float inicio = Time.realtimeSinceStartup, tempo = 0f; tempo < 0.18f;)
+            for (float inicio = Time.realtimeSinceStartup, tempo = 0f; tempo < dura;)
             {
                 yield return null;
                 tempo = Mathf.Min(0.25f, Time.realtimeSinceStartup - inicio);
-                Por(casa + rumo * (2600f * tempo), tempo < 0.18f);
+                Por(casa + rumo * (2600f * Mathf.Min(tempo, dura + 0.02f)), tempo < dura);
             }
             yield return Ate(() => Sexta.Mesa.Icone(icone).Estado == EstadoDoIcone.EmCasa, icone + " de volta");
         }
@@ -160,7 +174,7 @@ namespace SegueEmAnexo.Testes
         public IEnumerator Mesa_DesenhaCadaJanelaNoLugarDaColisao()
         {
             yield return Quadros(3);
-            foreach (var janela in Sexta.Mesa.Janelas.Where(j => j.Aberta))
+            foreach (var janela in Sexta.Mesa.Janelas.Where(j => j.NaTela))
             {
                 var desenho = Achar(janela.Id);
                 var canto = Tela.Mesa.WorldToLocal(desenho.worldBound.min);
@@ -252,19 +266,25 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual(antes.Y + 250f, Sexta.Mesa.Janela("chat").Y, 1f);
             var janelas = Achar("janelas");
             Assert.Greater(janelas.IndexOf(Achar("chat")), janelas.IndexOf(Achar("camera")));
-            Assert.AreEqual(0, janelas.IndexOf(Achar("email")));
+            Assert.Greater(janelas.IndexOf(Achar("email")), janelas.IndexOf(Achar("camera")));
+            Assert.Greater(janelas.IndexOf(Achar("chat")), janelas.IndexOf(Achar("email")));
         }
 
         [UnityTest]
         public IEnumerator CadaJanela_SegueOMousePeloTitulo_EMostraAPega()
         {
-            yield return Arremessar("calculadora", "impressora"); // abre o Zé e os avisos
+            yield return Arremessar("calculadora", "impressora");
+            yield return AbrirOsCaos(7); // o Zé e os avisos
             Opcoes.MenosMovimento = true; // sem a valsa, dá para medir
             yield return new WaitForSecondsRealtime(1f);
+            yield return Clicar(Meio(NaBarra("terminal").Area)); // ele começa guardado
             foreach (var id in new[] { "aviso-ciano", "assistente-ze", "terminal", "camera", "chat", "email" })
             {
                 var janela = Sexta.Mesa.Ordem.Last(j => j.Id == id && j.Aberta);
-                var desenho = Achar("janelas")[Enumerable.Range(0, Sexta.Mesa.Ordem.Count).First(i => Sexta.Mesa.Ordem[i] == janela)];
+                // As abertas aparecem na tela na mesma ordem em que o núcleo as empilha.
+                if (Sexta.Mesa.Ativa?.Id != id) yield return Clicar(Meio(NaBarra(id).Area)); // para a frente, se outra a cobre
+                janela = Sexta.Mesa.Ordem.Last(j => j.Id == id && j.Aberta);
+                var desenho = Achar("janelas").Children().Where(c => c.name == id && c.resolvedStyle.scale.value.x > 0f).Last();
                 var titulo = PontoDoTitulo(janela);
                 Por(new Vector2(960f, 1000f), false);
                 yield return Quadros(3);
@@ -298,7 +318,7 @@ namespace SegueEmAnexo.Testes
         private Vector2 PontoDoTitulo(JanelaDaMesa janela)
         {
             for (var x = janela.Area.X + 30f; x < janela.Area.X + janela.Area.Largura; x += 20f)
-                if (Sexta.Mesa.TituloEm(x, janela.Area.Y + 15f) == janela) return new Vector2(x, janela.Area.Y + 15f);
+                if (Sexta.Mesa.TituloEm(x, janela.Area.Y + Mathf.Max(18f, janela.Modelo.Titulo / 2f)) == janela) return new Vector2(x, janela.Area.Y + Mathf.Max(18f, janela.Modelo.Titulo / 2f));
             throw new InvalidOperationException(janela.Id + ": título coberto.");
         }
 
@@ -316,7 +336,6 @@ namespace SegueEmAnexo.Testes
             yield return Quadros(20);
             var dono = Tela.Raiz.Query(className: "at").ToList().First(j => j.resolvedStyle.display == DisplayStyle.Flex);
             var antes = Tela.Mesa.WorldToLocal(dono.worldBound.min);
-            Assert.GreaterOrEqual(antes.x, Sexta.Dados.Numeros.Mesa.JanelaDeX - 1f, "Nasceu na faixa dos ícones.");
             var pega = Tela.Mesa.WorldToLocal(dono.Q("pega").worldBound.center);
             var tentativas = Sexta.Atualizacao.Tentativas;
             Por(pega, false);
@@ -455,6 +474,7 @@ namespace SegueEmAnexo.Testes
             while (Sexta.Email.PorEscrever > 0) yield return Escrever(20);
             yield return Arremessar("player", "gravador");
             yield return Arremessar("calculadora", "impressora");
+            yield return AbrirOsCaos(1, 7);
             yield return new WaitForSecondsRealtime(4f);
             Assert.AreEqual(5, Sexta.CaosAbertos);
             yield return Apertar(Casa("cooler"));
@@ -479,7 +499,7 @@ namespace SegueEmAnexo.Testes
             Por(_mao, false);
             yield return Quadros(3);
             yield return Arremessar("calculadora", "impressora");
-            yield return Quadros(3);
+            yield return AbrirOsCaos(1, 7);
             var texto = Achar("email").Q(className: "email-texto");
             Assert.LessOrEqual(texto.Children().Where(c => c.resolvedStyle.display == DisplayStyle.Flex).Max(c => c.layout.yMax), texto.layout.height + 1f, "O texto do e-mail passa da janela.");
             Assert.LessOrEqual(texto.Children().Where(c => c.resolvedStyle.display == DisplayStyle.Flex).Max(c => c.layout.xMax), texto.layout.width + 1f, "O anexo passa da linha.");

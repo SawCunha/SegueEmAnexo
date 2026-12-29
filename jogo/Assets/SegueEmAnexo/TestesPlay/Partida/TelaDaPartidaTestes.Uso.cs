@@ -21,7 +21,7 @@ namespace SegueEmAnexo.Testes
             var placa = NaMesa(PlacaDaMira);
             Assert.GreaterOrEqual(placa.xMin, 0f, PlacaDaMira.text);
             Assert.LessOrEqual(placa.xMax, 1920f, PlacaDaMira.text);
-            Assert.LessOrEqual(NaMesa(Achar("mira").Q(className: "mira-lugar")).yMax, 1008f, "a mira entrou na barra de tarefas");
+            Assert.LessOrEqual(NaMesa(Achar("mira").Q(className: "mira-lugar")).yMax, 980f, "a mira entrou na barra de tarefas");
         }
 
         [UnityTest]
@@ -92,8 +92,10 @@ namespace SegueEmAnexo.Testes
             Opcoes.TamanhoDoTexto = tamanho;
             Opcoes.MenosMovimento = true; // sem a valsa
             // Não o Combinar: a peça do final 7 ainda está saindo.
+            PecaParada(); // os selos não mudam de lugar entre ler e soltar
             while (Sexta.Email.PorEscrever > 0) yield return Escrever(20);
             yield return Arremessar(Peca(final).Final.Combinacao[0].Icone, Peca(final).Final.Combinacao[0].Alvo);
+            yield return AbrirOsCaos(final);
             yield return Avancar(4);
             var abertos = Sexta.TodosOsCaos.Where(c => c.Aberto).OrderByDescending(c => c.Dados.Familia == "empurra").ToList();
             Assert.AreEqual(3, abertos.Count, "os três caos do final");
@@ -101,7 +103,7 @@ namespace SegueEmAnexo.Testes
             {
                 var area = Sexta.PlacaDe(caos);
                 var selo = NaMesa(SeloDe(caos));
-                Assert.IsTrue(selo.xMin >= -1f && selo.xMax <= 1921f && selo.yMin >= 0f && selo.yMax <= 1009f, $"{caos.Id}: selo fora da tela {selo}");
+                Assert.IsTrue(selo.xMin >= -1f && selo.xMax <= 1921f && selo.yMin >= 0f && selo.yMax <= 981f, $"{caos.Id}: selo fora da tela {selo}");
                 if (area.Largura > 0f)
                 {
                     var dono = Achar("placa-" + caos.Id) ?? Achar("selo-" + caos.Id);
@@ -153,6 +155,7 @@ namespace SegueEmAnexo.Testes
             Opcoes.MenosMovimento = cheio;
             while (Sexta.Email.PorEscrever > 0) yield return Escrever(20);
             yield return Arremessar(Peca(7).Final.Combinacao[0].Icone, Peca(7).Final.Combinacao[0].Alvo);
+            yield return AbrirOsCaos(7);
             yield return Avancar(4);
             var caos = CaosDe("sem-ciano");
             if (cheio)
@@ -174,7 +177,7 @@ namespace SegueEmAnexo.Testes
             {
                 Assert.AreNotSame(desenho, Avisos().Last(), "o novo nasce na frente");
                 var novo = NaMesa(Avisos().Last());
-                Assert.IsTrue(novo.xMin >= 0f && novo.xMax <= 1921f && novo.yMin >= 0f && novo.yMax <= 1009f, $"o novo nasceu fora da vista: {novo}");
+                Assert.IsTrue(novo.xMin >= 0f && novo.xMax <= 1921f && novo.yMin >= 0f && novo.yMax <= 981f, $"o novo nasceu fora da vista: {novo}");
             }
             yield return new WaitForSecondsRealtime(2f);
             Assert.IsFalse(desenho.Q(className: "selo").ClassListContains("selo--destaque"), "o destaque é breve");

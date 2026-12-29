@@ -96,20 +96,30 @@ namespace SegueEmAnexo.Testes
             for (var i = 0; i < quantos; i++) yield return null;
         }
 
-        /// <summary>Uma sexta sem caos do dia, em que só esta interrupção vem, e logo.</summary>
-        private IEnumerator Jogar(string id, Action<DadosDaPartida> mexe = null)
+        /// <summary>Uma sexta sem caos do dia, em que só esta interrupção vem, e logo. A câmera e, para a fala dele, o terminal ficam à vista.</summary>
+        private IEnumerator Jogar(string id, Action<DadosDaPartida> mexe = null, bool abreOTerminal = true)
         {
             foreach (var parte in Tela.Preparo()) parte();
             var n = Tela.Dados.Numeros;
             n.Sexta.Agenda.Primeiro = n.Sexta.Agenda.PrimeiroDaEstreia = new[] { 590f, 590f };
             n.Diretor.Quietude = new[] { 1f, 1f };
             n.Diretor.MexeACada = 1;
+            n.Sexta.CameraNaEstreia = 0f; // as da ala só vêm com a câmera à vista, e a primeira sexta abre sem ela
             n.Diretor.Interrupcoes.RemoveAll(i => i.Id != id);
             // A mesma nunca vem duas vezes seguidas: esta, que ninguém desenha, faz a vez entre uma e outra.
             n.Diretor.Interrupcoes.Add(new DadosDaInterrupcao { Id = Outra, Duracao = 0.05f });
             mexe?.Invoke(Tela.Dados);
             _jogo.Jogar(true);
             yield return Ate(() => _jogo.Pilha.Topo == Tela, "a partida", 30f);
+            yield return Ate(() => Sexta.Mesa.Janela("camera").NaTela, "a câmera");
+            if (id == "terminal-fala" && abreOTerminal) yield return AbrirOTerminal();
+        }
+
+        // Ele começa guardado na barra.
+        private IEnumerator AbrirOTerminal()
+        {
+            yield return Clicar(MeioDe(Achar("barra-terminal")));
+            yield return Ate(() => Sexta.Mesa.Janela("terminal").NaTela && Mathf.Abs(Achar("terminal").resolvedStyle.scale.value.x - 1f) < 0.001f, "o terminal");
         }
 
         private IEnumerator AteVir(string id, float andamento = 0f)
@@ -147,7 +157,10 @@ namespace SegueEmAnexo.Testes
             foreach (var nome in Janelas)
             {
                 Assert.AreEqual(0f, Achar(nome).resolvedStyle.rotate.angle.value, onde + ": " + nome);
-                Assert.AreEqual(1f, Achar(nome).resolvedStyle.scale.value.x, onde + ": " + nome);
+                // A guardada continua sem aparecer, e a que está na tela, inteira.
+                var naTela = Sexta.Mesa.Janela(nome).NaTela;
+                Assert.AreEqual(naTela ? Visibility.Visible : Visibility.Hidden, Achar(nome).resolvedStyle.visibility, onde + ": " + nome);
+                Assert.AreEqual(naTela ? 1f : 0f, Achar(nome).resolvedStyle.scale.value.x, 0.001f, onde + ": " + nome);
             }
             foreach (var icone in Sexta.Mesa.Icones) Assert.AreEqual(0f, Achar("icone-" + icone.Id).resolvedStyle.rotate.angle.value, onde + ": " + icone.Id);
             Assert.AreEqual(1f, Achar("doca-ze_normal").resolvedStyle.scale.value.x, onde);
@@ -171,6 +184,7 @@ namespace SegueEmAnexo.Testes
             yield return Jogar(id);
             NadaFicou("antes");
             var antes = Janelas.Select(n => MeioDe(Achar(n))).ToArray();
+            var estavam = Janelas.Select(n => Sexta.Mesa.Janela(n).NaTela).ToArray();
             yield return AteVir(id);
             var viu = new HashSet<string>();
             while (Sexta.Interrupcao != null)
@@ -183,7 +197,29 @@ namespace SegueEmAnexo.Testes
             if (id != "cadeira-7-gira" && id != "luz-pisca") Assert.Greater(viu.Count, 0, "ninguém viu");
             yield return Quadros(2);
             NadaFicou("depois");
+            CollectionAssert.AreEqual(estavam, Janelas.Select(n => Sexta.Mesa.Janela(n).NaTela).ToArray(), "cada janela como estava, guardada ou aberta");
             Assert.AreEqual((0, 0, 0f), (Sexta.Arremessos, Sexta.CaosAbertos, Sexta.Travamento));
+        }
+
+        [UnityTest]
+        public IEnumerator FalaDoTerminal_GuardadoNaoVem_AbertoMostraOComando()
+        {
+            yield return Jogar("terminal-fala", abreOTerminal: false);
+            Assert.IsFalse(Sexta.Mesa.Janela("terminal").NaTela, "começa guardado");
+            for (var fim = Sexta.Hora + 3; Sexta.Hora < fim;)
+            {
+                Assert.AreNotEqual("terminal-fala", Sexta.Interrupcao?.Id, "guardado, ninguém veria");
+                yield return null;
+            }
+            NadaFicou("guardado");
+            yield return AbrirOTerminal();
+            yield return AteVir("terminal-fala", 0.7f);
+            Assert.AreEqual(Visibility.Visible, Achar("terminal").resolvedStyle.visibility);
+            Assert.IsTrue(Aparece(Achar("terminal")) && Aparece(Achar("terminal-falando")), "o comando na tela");
+            var linhas = Achar("terminal-falando").Query<Label>().ToList();
+            Assert.IsTrue(Aparece(linhas[1]), "e a resposta");
+            StringAssert.StartsWith("$ ", linhas[0].text);
+            CollectionAssert.Contains(Interrupcoes.Dados.De("terminal-fala").Falas, linhas[0].text.Substring(2) + "\n" + linhas[1].text);
         }
 
         [UnityTest]
@@ -226,6 +262,7 @@ namespace SegueEmAnexo.Testes
         public IEnumerator SemClique_OGestoContinuaDaMesa()
         {
             yield return Jogar("mimosa-passa");
+            yield return AbrirOTerminal(); // é pelo título dele que se prova
             yield return AteVir("mimosa-passa", 0.52f);
             Assert.AreEqual(default(Rect), Interrupcoes.Alvo);
             var titulo = new Vector2(Sexta.Mesa.Janela("terminal").X + 60f, Sexta.Mesa.Janela("terminal").Y + 15f);
@@ -252,7 +289,10 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual(icone, Sexta.Mesa.IconeNaMao);
             var camada = Achar("interrupcoes");
             Assert.Less(camada.resolvedStyle.opacity, 0.5f, "o alvo aparece atrás dele");
-            Assert.Less(camada.parent.IndexOf(camada), camada.parent.IndexOf(Achar("icones")));
+            // Na mão, o ícone sai da mesa para a camada de cima de tudo.
+            var mao = Achar("mao");
+            Assert.AreSame(mao, Achar("icone-clipe").parent);
+            Assert.Greater(mao.parent.IndexOf(mao), mao.parent.IndexOf(Achar("treme")));
             _entrada.Por(Tela.Mesa, Tela.Mesa.LocalToWorld(new Vector2(icone.X, icone.Y)), false);
             yield return Quadros(3);
             Assert.AreEqual(1f, camada.resolvedStyle.opacity);
@@ -281,10 +321,13 @@ namespace SegueEmAnexo.Testes
             NadaFicou("no menu");
         }
 
+        // Sem peça, o fim da sexta não vira final, e sobra uma sexta só com a interrupção.
+        private static void SemCombinacao(Numeros n) => n.Sexta.LimiteDaCombinacao = n.Sexta.Final.LimiteSemPeca = 1f;
+
         [UnityTest]
         public IEnumerator FimDaSexta_LimpaTudo([ValueSource(nameof(Todas))] string id)
         {
-            yield return Jogar(id, dados => dados.Numeros.Sexta.LimiteDaCombinacao = 1f);
+            yield return Jogar(id, dados => SemCombinacao(dados.Numeros));
             yield return AteVir(id);
             // As 18h caem no meio dela, seja qual for a duração.
             Tela.Dados.Numeros.Sexta.Duracao = (float)Sexta.Hora + 0.2f;
@@ -300,17 +343,19 @@ namespace SegueEmAnexo.Testes
             // A primeira sexta do save não tem atualização; a segunda tem uma. Aqui a primeira dura um instante.
             yield return Jogar(id, dados =>
             {
-                dados.Numeros.Sexta.LimiteDaCombinacao = 1f;
+                SemCombinacao(dados.Numeros);
                 dados.Numeros.Sexta.Duracao = 1.5f;
             });
             yield return Ate(() => _jogo.Pilha.Topo == _jogo.TelaDeFim, "o fim da primeira", 20f);
             var n = Tela.Dados.Numeros;
             n.Sexta.LimiteDaCombinacao = 480f;
+            n.Sexta.Final.LimiteSemPeca = 550f;
             n.Sexta.Duracao = 600f;
             n.Diretor.Quietude = new[] { 0.1f, 0.1f }; // quase sempre há uma na tela
             yield return new WaitForSecondsRealtime(1f);
             yield return _entrada.Clicar(_jogo.TelaDeFim.Raiz.Q("outra"));
             yield return Ate(() => _jogo.Pilha.Topo == Tela && Sexta.Contexto.Numero == 2, "a segunda sexta", 30f);
+            if (id == "terminal-fala") yield return AbrirOTerminal();
             var tinha = false;
             Tela.Passadas = 20;
             var fim = Time.realtimeSinceStartup + 90f;
@@ -418,7 +463,14 @@ namespace SegueEmAnexo.Testes
                     Tela.Atualizar(0.016f);
                 }
             }
-            Andar(0.03f); // a primeira vez que cada coisa se mexe
+            // A primeira vez inteira aquece: o que só se cria uma vez, como uma pose que ainda não veio, não é custo por quadro.
+            Andar(1f);
+            while (!Vem())
+            {
+                Sexta.Passar(0.016f);
+                Tela.Atualizar(0.016f);
+            }
+            Andar(0.03f);
             Assert.That(() => new int[8], Is.AllocatingGCMemory(), "a medida funciona");
             Assert.That(() => Andar(0.98f), Is.Not.AllocatingGCMemory());
             if (!Clicaveis.Contains(id)) yield break;

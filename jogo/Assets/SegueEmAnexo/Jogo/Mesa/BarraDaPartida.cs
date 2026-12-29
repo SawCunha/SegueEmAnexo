@@ -12,6 +12,7 @@ namespace SegueEmAnexo
         private const int Minutos = 60;
 
         private readonly Label _porcento, _graus, _carga, _hora;
+        private readonly VisualElement _relogio;
         private readonly VisualElement _cheio, _cara, _termometro, _bateria;
         private readonly StyleBackground[] _caras, _termometros, _baterias;
         private readonly string[] _porcentos = new string[101];
@@ -30,6 +31,7 @@ namespace SegueEmAnexo
             _graus = raiz.Q<Label>("graus");
             _carga = raiz.Q<Label>("carga");
             _hora = raiz.Q<Label>("hora");
+            _relogio = raiz.Q("relogio");
             _cheio = raiz.Q("cheio");
             _cara = raiz.Q("cara");
             _termometro = raiz.Q("termometro");
@@ -46,12 +48,12 @@ namespace SegueEmAnexo
         /// <param name="alvo">O relógio é o alvo da dica: ganha a moldura de alvo.</param>
         public void Desenhar(Sexta sexta, bool alvo, float dt)
         {
-            if (alvo != _alvo) _hora.EnableInClassList("relogio--alvo", _alvo = alvo);
+            if (alvo != _alvo) _relogio.EnableInClassList("relogio--alvo", _alvo = alvo);
             if (_tranco < DuracaoDoTranco)
             {
                 _tranco += dt;
                 var escala = Opcoes.MenosMovimento || _tranco >= DuracaoDoTranco ? 1f : 1f + 0.1f * Mathf.Sin(Mathf.PI * _tranco / DuracaoDoTranco);
-                _hora.Escalar(escala, escala);
+                _relogio.Escalar(escala, escala);
             }
             if (sexta.AvisosAbafados != _abafada)
             {

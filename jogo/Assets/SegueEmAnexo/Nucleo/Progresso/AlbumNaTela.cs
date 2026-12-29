@@ -59,7 +59,9 @@ namespace SegueEmAnexo
             naTela.Historia = historias.De(final, modo);
             if (dados == null) return naTela;
             naTela.Nome = finais.TextosDe(final).De("nome");
-            naTela.Receita = dados.Combinacao;
+            // A receita que a pessoa usou; sem ela (save antigo ou rede), a da combinação.
+            // shortcut: uma combinação de vários passos mostraria só o último; hoje todas têm um.
+            naTela.Receita = moldura.Icone != null && moldura.Alvo != null ? new[] { new ArremessoCerto { Icone = moldura.Icone, Alvo = moldura.Alvo } } : dados.Combinacao;
             naTela.Pasta = finais.PastaDe(final);
             return naTela;
         }

@@ -15,14 +15,17 @@ namespace SegueEmAnexo.Testes
         private const int Sextas = 300;
         private const ulong OutrasSementes = 1_000_001;
         private static readonly int[] ComPista = { 1, 4, 7 };
-        private static readonly string[] Etapas = { "arremessou", "acertou algo que reage", "fez combinação", "a peça saiu", "entrou no e-mail", "chegou às 18h" };
-        private static readonly string[] Tropecos = { "sem buraco", "chefe puxou", "queimou", "tarde demais", "travou" };
+        private static readonly string[] Etapas = { "arremessou", "acertou algo que reage", "fez combinação", "a peça saiu", "entrou no e-mail", "final" };
+        private static readonly string[] Tropecos = { "chefe puxou", "chefe desistiu", "tarde demais", "travou enviando", "travou", "reprise", "rede agiu" };
+        private static readonly int[] Finais = { 1, 3, 4, 6, 7 };
 
         private sealed class Resultado
         {
             public Desfecho Desfecho;
+            public int Final; // 0: nenhum
             public int Etapa; // 0: nada; 6: final
             public string Parou; // null com final
+            public bool FinalJaVisto;
             public readonly HashSet<string> Tropecou = new HashSet<string>();
             public int Arremessos, Acertos, Distintos, Aberturas, MaisRepetido;
             public double Acabou, Combinou; // segundos de partida; Combinou é negativo sem combinação
@@ -31,12 +34,13 @@ namespace SegueEmAnexo.Testes
         // O único lugar que lê uma receita: o ícone que o álbum desenha na moldura com pista, como SextaNoSave o grava.
         private static string IconeDaPista(DadosDoFinal final) => final.Combinacao[0].Icone;
 
-        private static Jogador Sexta(DadosDaPartida dados, TabelaDeTextos textos, PerfilDoNovato perfil, int numero, ulong semente, Action<Jogador> antes = null, double? resolve = null)
+        private static Jogador Sexta(DadosDaPartida dados, TabelaDeTextos textos, PerfilDoNovato perfil, int numero, ulong semente, Action<Jogador> antes = null, double? resolve = null, int vistos = 0)
         {
-            var pistas = numero == 1 ? new int[0] : ComPista;
+            var jaViu = Vistos(vistos, semente);
+            var pistas = numero == 1 ? new int[0] : ComPista.Where(id => !jaViu.Contains(id)).ToArray();
             var j = new Jogador(new Sexta(dados, new ContextoDaSexta
             {
-                Semente = semente, Numero = numero, JaPerdeu = numero > 1, ComPista = new HashSet<int>(pistas), Texto = textos.De(SextaNoSave.ChaveDoEmail(numero))
+                Semente = semente, Numero = numero, JaPerdeu = numero > 1, ComPista = new HashSet<int>(pistas), Vistos = jaViu, Texto = textos.De(SextaNoSave.ChaveDoEmail(numero))
             }));
             antes?.Invoke(j);
             var icones = pistas.ToDictionary(id => id, id => IconeDaPista(dados.Finais.Todos.First(f => f.Id == id)));
@@ -45,24 +49,16 @@ namespace SegueEmAnexo.Testes
             return j;
         }
 
-        private static Resultado Uma(DadosDaPartida dados, TabelaDeTextos textos, PerfilDoNovato perfil, int numero, ulong semente, double? resolve)
+        // Quais já foram vistos muda de semente para semente, para a medida não depender deles.
+        private static HashSet<int> Vistos(int quantos, ulong semente) => new HashSet<int>(Enumerable.Range(0, quantos).Select(i => Finais[(int)((semente + (ulong)i) % (ulong)Finais.Length)]));
+
+        private static Resultado Uma(DadosDaPartida dados, TabelaDeTextos textos, PerfilDoNovato perfil, int numero, ulong semente, double? resolve, int vistos)
         {
             var r = new Resultado { Combinou = -1 };
-            var queimadas = new List<int>(); // os finais cuja peça queimou; as outras perdas são do chefe
-            var j = Sexta(dados, textos, perfil, numero, semente, jogador =>
-            {
-                jogador.GuardaGestos = false;
-                jogador.AoPassar = () =>
-                {
-                    var novos = jogador.Sexta.Acontecimentos;
-                    for (var i = 0; i < novos.Count; i++) // foreach numa lista só de leitura cria memória
-                        if (novos[i].Tipo == Aconteceu.PecaPerdida && jogador.Peca(PecaDe(jogador, novos[i].Alvo)).Chamuscada >= 1) queimadas.Add(PecaDe(jogador, novos[i].Alvo));
-                };
-            }, resolve);
+            var j = Sexta(dados, textos, perfil, numero, semente, jogador => jogador.GuardaGestos = false, resolve, vistos);
 
             var abriu = new Dictionary<string, int>();
             string ultimoNaPeca = null;
-            var queima = 0;
             foreach (var a in j.Diario)
             {
                 switch (a.Tipo)
@@ -75,13 +71,11 @@ namespace SegueEmAnexo.Testes
                         break;
                     case Aconteceu.PecaSaiu: r.Etapa = Math.Max(r.Etapa, 4); break;
                     case Aconteceu.PecaNoEmail: r.Etapa = Math.Max(r.Etapa, 5); break;
-                    case Aconteceu.FaltaBuraco: r.Tropecou.Add(ultimoNaPeca = "sem buraco"); break;
                     case Aconteceu.TardeDemais: r.Tropecou.Add("tarde demais"); break;
-                    case Aconteceu.PecaPerdida:
-                        var queimou = queima < queimadas.Count && queimadas[queima] == PecaDe(j, a.Alvo);
-                        if (queimou) queima++;
-                        r.Tropecou.Add(ultimoNaPeca = queimou ? "queimou" : "chefe puxou");
-                        break;
+                    case Aconteceu.PecaPerdida: r.Tropecou.Add(ultimoNaPeca = "chefe puxou"); break;
+                    case Aconteceu.ChefeDesistiu: r.Tropecou.Add("chefe desistiu"); break;
+                    case Aconteceu.Reprise: r.Tropecou.Add("reprise"); break;
+                    case Aconteceu.RedeAgiu: r.Tropecou.Add("rede agiu"); break;
                     case Aconteceu.CaosAbriu:
                         abriu.TryGetValue(a.Caos, out var vezes);
                         abriu[a.Caos] = vezes + 1;
@@ -91,6 +85,9 @@ namespace SegueEmAnexo.Testes
 
             var s = j.Sexta;
             r.Desfecho = s.Desfecho;
+            r.Final = s.Final?.Id ?? 0;
+            r.FinalJaVisto = s.Contexto.Vistos.Contains(r.Final);
+            if (s.TravouEnviando) r.Tropecou.Add("travou enviando");
             r.Acabou = s.Hora;
             r.Arremessos = s.Arremessos;
             r.Acertos = s.Acertos;
@@ -107,19 +104,17 @@ namespace SegueEmAnexo.Testes
             else if (r.Etapa == 0) r.Parou = "não arremessou";
             else if (r.Etapa == 1) r.Parou = "nada reagiu";
             else if (r.Etapa == 2) r.Parou = r.Tropecou.Contains("tarde demais") ? "tarde demais" : "só bateu em par que não combina";
-            else if (r.Etapa == 3) r.Parou = "apagou o fogo antes de sair";
+            else if (r.Etapa == 3) r.Parou = "a peça não chegou a sair";
             else r.Parou = ultimoNaPeca ?? "ficou solta, ninguém levou";
             r.Parou = $"depois de \"{(r.Etapa == 0 ? "começar" : Etapas[r.Etapa - 1])}\": {r.Parou}";
             return r;
         }
 
-        private static int PecaDe(Jogador j, string id) => j.Sexta.Mesa.Pecas.First(p => p.Id == id).Final.Id;
-
-        private static Resultado[] Medir(DadosDaPartida dados, TabelaDeTextos textos, PerfilDoNovato perfil, int numero, ulong primeira, double? resolve = null)
+        private static Resultado[] Medir(DadosDaPartida dados, TabelaDeTextos textos, PerfilDoNovato perfil, int numero, ulong primeira, double? resolve = null, int vistos = 0)
         {
             var sextas = new Resultado[Sextas];
             // Cada sexta é independente, e os dados só são lidos.
-            Parallel.For(0, Sextas, i => sextas[i] = Uma(dados, textos, perfil, numero, primeira + (ulong)i, resolve));
+            Parallel.For(0, Sextas, i => sextas[i] = Uma(dados, textos, perfil, numero, primeira + (ulong)i, resolve, vistos));
             return sextas;
         }
 
@@ -142,6 +137,8 @@ namespace SegueEmAnexo.Testes
             }
 
             foreach (var desfecho in new[] { Desfecho.Final, Desfecho.Empate, Desfecho.Derrota }) Linha($"% {desfecho}", s => Parte(s, r => r.Desfecho == desfecho));
+            t.Append("-- qual final, % de todas as sextas\n");
+            foreach (var final in Finais) Linha($"final {final}", s => Parte(s, r => r.Final == final));
             t.Append("-- funil, % das sextas que chegaram à etapa\n");
             for (var i = 0; i < Etapas.Length; i++) Linha(Etapas[i], s => Parte(s, r => r.Etapa > i));
             t.Append("-- onde cada sexta sem final parou, % de todas as sextas\n");
@@ -179,6 +176,53 @@ namespace SegueEmAnexo.Testes
                 Assert.AreEqual(Parte(c.a, r => r.Desfecho == Desfecho.Final), Parte(c.b, r => r.Desfecho == Desfecho.Final), 12, c.nome);
         }
 
+        private static readonly (string nome, PerfilDoNovato perfil, double resolve, float meta)[] PerfisDaMeta =
+        {
+            ("resolve 0,25", PerfilDoNovato.AoAcaso, 0.25, 60f), ("resolve 0,5", PerfilDoNovato.AoAcaso, 0.5, 80f), ("cuidadoso", PerfilDoNovato.Cuidadoso, 0.9, 85f)
+        };
+
+        /// <summary>
+        /// A meta da T018: na primeira sexta, quem não conhece receita vê um final em 60% ou mais das vezes (resolve 0,25), 80% ou mais
+        /// (0,5) e 85% ou mais (cuidadoso), e cada um dos cinco fica com 8% ou mais (0,5). A sexta 6 só aparece na tabela.
+        /// </summary>
+        [Test, Explicit]
+        public void Novato_Meta()
+        {
+            var relogio = Stopwatch.StartNew();
+            var dados = LeitorDaPartida.Ler();
+            var textos = Textos();
+            var perfis = PerfisDaMeta;
+            var colunas = new List<(string nome, Resultado[] a, Resultado[] b)>();
+            foreach (var numero in new[] { 1, 6 })
+                foreach (var p in perfis)
+                    colunas.Add(($"{p.nome} s{numero}", Medir(dados, textos, p.perfil, numero, 1, p.resolve), Medir(dados, textos, p.perfil, numero, OutrasSementes, p.resolve)));
+
+            TestContext.WriteLine(Escrever($"{Sextas} sextas por coluna; cada célula: sementes 1.. / sementes {OutrasSementes}..", colunas));
+            TestContext.WriteLine($"tempo: {relogio.Elapsed.TotalSeconds:0} s");
+
+            var abaixo = new List<string>(); // tudo de uma vez, para saber o tamanho do problema
+            for (var i = 0; i < perfis.Length; i++)
+                foreach (var sextas in new[] { colunas[i].a, colunas[i].b })
+                    if (Parte(sextas, r => r.Desfecho == Desfecho.Final) < perfis[i].meta) abaixo.Add(colunas[i].nome);
+            foreach (var final in Finais)
+                foreach (var sextas in new[] { colunas[1].a, colunas[1].b })
+                    if (Parte(sextas, r => r.Final == final) < 8) abaixo.Add($"final {final}");
+            CollectionAssert.IsEmpty(abaixo, "abaixo da meta");
+        }
+
+        /// <summary>A sexta 6 de quem já viu 2 ou 4 finais: quanto ainda sai um novo, e qual. Só mede.</summary>
+        [Test, Explicit]
+        public void Novato_ComVistos([Values(2, 4)] int vistos)
+        {
+            var dados = LeitorDaPartida.Ler();
+            var textos = Textos();
+            var colunas = new List<(string nome, Resultado[] a, Resultado[] b)>();
+            foreach (var p in PerfisDaMeta)
+                colunas.Add(($"{p.nome} s6", Medir(dados, textos, p.perfil, 6, 1, p.resolve, vistos), Medir(dados, textos, p.perfil, 6, OutrasSementes, p.resolve, vistos)));
+            TestContext.WriteLine(Escrever($"Com {vistos} finais vistos", colunas));
+            Assert.IsFalse(colunas.SelectMany(c => c.a.Concat(c.b)).Any(r => r.FinalJaVisto), "um final visto não sai de novo");
+        }
+
         /// <summary>Quanto a medida depende de quantas vezes quem arremessa ao acaso vai ao "Solte aqui".</summary>
         [Test, Explicit]
         public void Novato_Sensibilidade()
@@ -203,7 +247,10 @@ namespace SegueEmAnexo.Testes
             var textos = Textos();
             DadosDaPartida certo = LeitorDaPartida.Ler(), trocado = LeitorDaPartida.Ler();
             foreach (var final in trocado.Finais.Todos)
+            {
                 foreach (var arremesso in final.Combinacao) arremesso.Alvo = "nenhum";
+                final.Receitas.Clear();
+            }
 
             var comparados = 0;
             for (ulong semente = 1; semente <= 20; semente++)

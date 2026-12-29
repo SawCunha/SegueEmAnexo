@@ -1,6 +1,10 @@
 {
   "id": 3,
   "combinacao": [{"icone": "sache", "alvo": "teclado"}],
+  "falaDaCombinacao": "O Enter grudou. Foi com cópia para o Brasil.",
+  "receitas": [
+    {"icone": "cafe", "alvo": "teclado", "fala": "Café com açúcar nas teclas. O Enter grudou."}
+  ],
   "fecha": "peca",
   "furaEmail": 1,
   "consequencia": 17.9667,
@@ -22,7 +26,7 @@
       "janela": "chat",
       "efeito": "empurra",
       "segundos": 45,
-      "espaco": [870, 44, 1030, 956],
+      "espaco": [870, 36, 1030, 944],
       "resolve": [{"icone": "cafe", "em": "chat"}]
     },
     {

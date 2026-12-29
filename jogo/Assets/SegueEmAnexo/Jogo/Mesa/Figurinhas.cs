@@ -21,6 +21,7 @@ namespace SegueEmAnexo
         private readonly Vector2[] _metades;
         private readonly Texture2D _folha;
         private float _relogio, _soprando = -1f;
+        private Vector2 _estica = Vector2.one;
         private int _nasceram, _paradas; // as paradas são sempre as primeiras
 
         /// <param name="folha">A imagem com todos os modelos.</param>
@@ -79,6 +80,14 @@ namespace SegueEmAnexo
             if (antes < _nasceram) MarkDirtyRepaint();
         }
 
+        /// <summary>Os lugares acompanham o tamanho da janela; o desenho de cada uma, não.</summary>
+        public void Esticar(float naLargura, float naAltura)
+        {
+            if (_estica.x == naLargura && _estica.y == naAltura) return;
+            _estica = new Vector2(naLargura, naAltura);
+            MarkDirtyRepaint();
+        }
+
         public void Limpar()
         {
             _nasceram = _paradas = 0;
@@ -119,7 +128,7 @@ namespace SegueEmAnexo
                 var lado = new Vector2(Mathf.Cos(giro), Mathf.Sin(giro));
                 var x = lado * _metades[modelo].x;
                 var y = new Vector2(-lado.y, lado.x) * _metades[modelo].y;
-                var centro = new Vector2(uma.X + uma.VaiX, uma.Y + uma.VaiY);
+                var centro = new Vector2(uma.X * _estica.x + uma.VaiX, uma.Y * _estica.y + uma.VaiY);
                 Montagem.Retangulo(malha, i, centro - x - y, centro + x - y, centro + x + y, centro - x + y, _recortes[modelo]);
             }
         }

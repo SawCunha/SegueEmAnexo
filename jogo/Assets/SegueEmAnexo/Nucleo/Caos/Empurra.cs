@@ -2,7 +2,7 @@ using System;
 
 namespace SegueEmAnexo
 {
-    /// <summary>Coisas saem de uma janela e empurram todas as outras para a direita, até fora da tela: à esquerda fica a faixa dos ícones. Resolvido, elas voltam.</summary>
+    /// <summary>Coisas saem de uma janela e empurram todas as outras para a direita, até fora da tela. Resolvido, elas voltam.</summary>
     internal sealed class CaosQueEmpurra : Caos
     {
         private readonly JanelaDaMesa _origem, _email;
@@ -27,7 +27,7 @@ namespace SegueEmAnexo
         {
             foreach (var janela in B.Mesa.TodasAsJanelas)
             {
-                if (!janela.Aberta || janela == _origem || janela.Modelo.Fixa || janela.Modelo.Copias > 1 || janela == B.Mesa.JanelaNaMao) continue;
+                if (!janela.NaTela || janela == _origem || janela.Modelo.Fixa || janela.Modelo.Copias > 1 || janela == B.Mesa.JanelaNaMao) continue;
                 if (janela.Area.X < B.Numeros.Mesa.Largura) janela.EmpurraoX += Dados.PorSegundo * dt;
             }
         }

@@ -76,15 +76,11 @@ namespace SegueEmAnexo.Testes
                 j.Resolver(antes);
                 return;
             }
-            var origem = peca.Final.Peca.SaiDe;
             var receita = peca.Final.Combinacao[0];
             if (peca.Estado == EstadoDaPeca.Nenhuma && j.Sexta.Hora < 480) j.Arremessar(receita.Icone, receita.Alvo);
-            else if (peca.Estado == EstadoDaPeca.Saindo && !j.Aberta(origem).EmChamas) j.Arremessar(receita.Icone, receita.Alvo);
-            else if (peca.Estado == EstadoDaPeca.Solta && j.Sexta.Email.Buracos > 0) j.PorPecaNoEmail(final);
+            else if (peca.Estado == EstadoDaPeca.Solta) j.PorPecaNoEmail(final);
             else if (peca.Estado != EstadoDaPeca.Nenhuma && !peca.Presa && Chefe(j, final) is Caos chefe) j.Resolver(chefe);
-            // A janela de onde a página sai fica queimando até ela sair.
-            else if (j.ResolverUm(janela => janela.Id == origem && peca.Estado == EstadoDaPeca.Saindo, acaso)) return;
-            else if (peca.Estado == EstadoDaPeca.Solta) j.Arremessar("antivirus", "email");
+            else j.ResolverUm(null, acaso);
         }
     }
 }

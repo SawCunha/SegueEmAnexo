@@ -12,6 +12,14 @@ namespace SegueEmAnexo
         public string Alvo { get; set; }
     }
 
+    /// <summary>Mais um arremesso que abre o final, sozinho, com a fala dele.</summary>
+    public sealed class Receita
+    {
+        public string Icone { get; set; }
+        public string Alvo { get; set; }
+        public string Fala { get; set; }
+    }
+
     public sealed class UsoCerto
     {
         public string Icone { get; set; }
@@ -52,6 +60,8 @@ namespace SegueEmAnexo
         public float[] Placa { get; set; }
         /// <summary>Quanto o chefe demora a voltar. Zero: resolver é de vez.</summary>
         public float Volta { get; set; }
+        /// <summary>Com a janela dele guardada: segundos até ela voltar sozinha. Zero: fica guardada.</summary>
+        public float VoltaGuardada { get; set; }
         public string Som { get; set; }
         public string Efeito { get; set; }
     }
@@ -69,6 +79,10 @@ namespace SegueEmAnexo
         public int Id { get; set; }
         /// <summary>Todos precisam acontecer, em qualquer ordem.</summary>
         public List<ArremessoCerto> Combinacao { get; set; }
+        /// <summary>A fala de quem acertou a <see cref="Combinacao"/>.</summary>
+        public string FalaDaCombinacao { get; set; }
+        /// <summary>Os outros arremessos que também abrem o final.</summary>
+        public List<Receita> Receitas { get; set; } = new List<Receita>();
         public FechoDoFinal Fecha { get; set; }
         /// <summary>Quantas palavras a combinação já queima.</summary>
         public int FuraEmail { get; set; }

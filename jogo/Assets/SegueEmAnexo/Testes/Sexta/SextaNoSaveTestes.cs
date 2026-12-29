@@ -15,6 +15,7 @@ namespace SegueEmAnexo.Testes
         private TabelaDeTextos _textos;
         private CatalogoDeConquistas _conquistas;
         private Progresso _save;
+        private readonly FilaDeGravacao _fila = new FilaDeGravacao();
         private readonly List<string> _novas = new List<string>();
 
         [SetUp]
@@ -30,10 +31,11 @@ namespace SegueEmAnexo.Testes
         [TearDown]
         public void Limpar()
         {
+            _fila.Esperar(); // uma sexta largada no meio deixa gravação pedida
             if (Directory.Exists(_pasta)) Directory.Delete(_pasta, true);
         }
 
-        private Progresso Abrir() => Progresso.Abrir(new RepositorioDeSaves(_pasta), new FilaDeGravacao(), _conquistas, 1, () => new DateTime(2026, 12, 28, 21, 0, 0, DateTimeKind.Utc));
+        private Progresso Abrir() => Progresso.Abrir(new RepositorioDeSaves(_pasta), _fila, _conquistas, 1, () => new DateTime(2026, 12, 28, 21, 0, 0, DateTimeKind.Utc));
 
         private (Jogador, SextaNoSave) Comecar(ulong semente = 1, Modo modo = Modo.SemRh)
         {
@@ -168,12 +170,13 @@ namespace SegueEmAnexo.Testes
             j.PassarAte(40); // o fogo passa para as vizinhas
             while (j.Sexta.Resolvidos < 10)
             {
-                if (!j.ResolverUm()) j.Arremessar(j.Peca(1).Estado == EstadoDaPeca.Nenhuma ? "player" : "calculadora", j.Peca(1).Estado == EstadoDaPeca.Nenhuma ? "gravador" : "impressora");
+                // A combinação solta um caos só: quando não sobra nenhum, um abre à mão.
+                if (!j.ResolverUm()) j.Caos("sem-ciano").Abrir();
                 Assert.IsFalse(j.Sexta.Acabou);
                 if (j.Sexta.Hora > 200) break;
             }
-            Assert.AreEqual(j.Sexta.Resolvidos >= 10, _novas.Contains("bombeiro"));
-            Assert.GreaterOrEqual(j.Sexta.Resolvidos, 8);
+            Assert.AreEqual(10, j.Sexta.Resolvidos);
+            CollectionAssert.Contains(_novas, "bombeiro");
         }
 
         [Test]
@@ -194,6 +197,131 @@ namespace SegueEmAnexo.Testes
             partida.Gravacao.Wait();
             _save = Abrir();
             Assert.AreEqual(partida.Falas.Baralhos.Count, Comecar().Item2.Falas.Baralhos.Count, "Não foram para o disco.");
+        }
+
+        // ---------------------------------------------------------------- receitas e "travou enviando"
+
+        // Todos os finais e as receitas, com o ritmo fixo nos caos do dia.
+        private void TodosOsFinais() => _dados = Mundo.SemAtualizacao(Mundo.RitmoFixo(LeitorDaPartida.Ler()));
+
+        // A barra enche no próximo passo.
+        private static void Travar(Jogador j)
+        {
+            j.Caos("santinhos").Abrir();
+            j.Sexta.Dados.Numeros.Travamento.SegundosPorPonto = 1e-5f;
+            j.UmQuadro();
+        }
+
+        [Test]
+        public void CafeNoTeclado_GravaAReceitaNaMoldura_EOAlbumAMostra()
+        {
+            TodosOsFinais();
+            var (j, partida) = Comecar();
+            j.Arremessar("cafe", "teclado");
+            j.Cuidar(600);
+            Assert.IsNull(partida.Gravacao.Result);
+
+            var lido = Abrir();
+            var moldura = lido.MolduraDe(3, Modo.SemRh);
+            Assert.AreEqual(("cafe", "teclado"), (moldura.Icone, moldura.Alvo));
+            var historias = HistoriasDosFinais.Ler(Resources.Load<TextAsset>("Dados/historias.pt-BR").text);
+            var receita = AlbumNaTela.Montar(lido, _dados.Finais, historias, Modo.SemRh)[2].Receita.Single();
+            Assert.AreEqual(("cafe", "teclado"), (receita.Icone, receita.Alvo));
+        }
+
+        // "player no gravador" é receita, mas do final 1, já visto: o final que sai pela rede é outro.
+        [TestCase("mudo", "bateria")]
+        [TestCase("player", "gravador")]
+        public void FinalPelaRede_NaoGuardaOArremesso_EOAlbumMostraACombinacao(string icone, string alvo)
+        {
+            TodosOsFinais();
+            _dados.Numeros.Sexta.Final.Ajuda = LeitorDaPartida.Ler().Numeros.Sexta.Final.Ajuda;
+            _save.GuardarFinal(1, Modo.SemRh);
+            var (j, partida) = Comecar();
+            j.Cuidar(440);
+            j.Arremessar(icone, alvo);
+            j.Cuidar(600);
+            Assert.IsTrue(j.Diario.Any(a => a.Tipo == Aconteceu.RedeAgiu));
+            // O voo para no primeiro alvo da rede que encontrar: o mudo nem sempre chega à bateria.
+            var usado = j.Sexta.ReceitaDoFinal;
+            Assert.AreEqual(icone, usado.Icone);
+            Assert.AreEqual(icone == "player", j.Sexta.ReceitaDe(usado.Icone, usado.Alvo) != null);
+            Assert.IsNull(partida.Gravacao.Result);
+
+            var final = j.Sexta.Final;
+            Assert.AreNotEqual(1, final.Id);
+            var lido = Abrir();
+            var moldura = lido.MolduraDe(final.Id, Modo.SemRh);
+            Assert.IsNull(moldura.Icone);
+            Assert.IsNull(moldura.Alvo);
+            var historias = HistoriasDosFinais.Ler(Resources.Load<TextAsset>("Dados/historias.pt-BR").text);
+            var receita = AlbumNaTela.Montar(lido, _dados.Finais, historias, Modo.SemRh).Single(m => m.Final == final.Id).Receita.Single();
+            Assert.AreEqual((final.Combinacao[0].Icone, final.Combinacao[0].Alvo), (receita.Icone, receita.Alvo));
+        }
+
+        // O e-mail com uma palavra viva só: travando, "uma-palavra" não sai; às 18h, sai.
+        [Test]
+        public void TravarComPeca_DaMolduraETravou_SemDerrotaNemConquistaDoFim([Values] bool travar)
+        {
+            TodosOsFinais();
+            var (j, partida) = Comecar();
+            j.EscreverTudo();
+            j.Arremessar("cafe", "teclado");
+            j.PassarAte(() => j.Peca(3).Estado == EstadoDaPeca.Solta);
+            j.Cuidar(599);
+            var sorteio = new Sorteio(1);
+            while (j.Sexta.Email.Vivas > 1) j.Sexta.Email.Queimar(sorteio);
+            if (travar) Travar(j);
+            else j.PassarAte(600);
+
+            Assert.AreEqual(Desfecho.Final, j.Sexta.Desfecho);
+            Assert.AreEqual(travar, j.Sexta.TravouEnviando);
+            Assert.AreEqual(travar, _novas.Contains("travou"));
+            Assert.AreEqual(!travar, _novas.Contains("uma-palavra"));
+            CollectionAssert.DoesNotContain(_novas, "por-um-fio");
+            CollectionAssert.Contains(_novas, "primeiro-final");
+            Assert.AreEqual(0, _save.Contador(SextaNoSave.Derrotas));
+            Assert.IsNull(partida.Gravacao.Result);
+            var lido = Abrir();
+            Assert.IsTrue(lido.JaViu(3, Modo.SemRh));
+            var r = lido.Historico.Single();
+            Assert.AreEqual((travar, "final", 3), (r.TravouEnviando, r.Desfecho, r.Final));
+        }
+
+        [Test]
+        public void TravarSemPeca_EhDerrota_SemMoldura()
+        {
+            TodosOsFinais(); // o santinhos é do final 3
+            var (j, partida) = Comecar();
+            Travar(j);
+            Assert.AreEqual(Desfecho.Derrota, j.Sexta.Desfecho);
+            CollectionAssert.Contains(_novas, "travou");
+            Assert.AreEqual(1, _save.Contador(SextaNoSave.Derrotas));
+            Assert.AreEqual(0, _save.Molduras);
+            Assert.IsNull(partida.Gravacao.Result);
+        }
+
+        [Test]
+        public void PistaQueChegouAoAlvo_GuardaOAlvo_MesmoComPecaDepois_ENaoVoltaASerSoOIcone()
+        {
+            TodosOsFinais();
+            _dados.Numeros.Sexta.Final.Ajuda = LeitorDaPartida.Ler().Numeros.Sexta.Final.Ajuda;
+            var (j, partida) = Comecar();
+            j.Cuidar(370);
+            Assert.AreEqual(2, j.Sexta.DegrauDaAjuda);
+            var final = j.Sexta.PistaDe.Id;
+            var certo = j.Sexta.PistaDe.Combinacao[0];
+            Assert.IsNotNull(j.Sexta.PistaComAlvo);
+            if (final == 3) j.Arremessar("player", "gravador");
+            else j.Arremessar("cafe", "teclado");
+            j.Cuidar(600);
+            Assert.IsNull(j.Sexta.PistaComAlvo, "Com uma peça fora, a sexta já não diz o alvo.");
+            Assert.IsNotNull(_save.Historico.Single().PecaSaiu);
+            Assert.IsNull(partida.Gravacao.Result);
+            Assert.AreEqual((certo.Icone, certo.Alvo), (_save.PistaDe(final, Modo.SemRh).Icone, _save.PistaDe(final, Modo.SemRh).Alvo));
+
+            _save.GuardarPista(final, Modo.SemRh, new Pista { Icone = certo.Icone });
+            Assert.AreEqual(certo.Alvo, _save.PistaDe(final, Modo.SemRh).Alvo);
         }
 
         [Test]

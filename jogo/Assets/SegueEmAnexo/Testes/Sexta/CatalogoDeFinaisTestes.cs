@@ -94,7 +94,7 @@ namespace SegueEmAnexo.Testes
             var j = new Jogador(new Sexta(dados, Mundo.Contexto(1, 3, true)));
             j.EscreverTudo();
             j.Arremessar("clipe", "chat");
-            Assert.AreEqual(2, j.Sexta.CaosAbertos);
+            Assert.AreEqual(1, j.Sexta.CaosAbertos, "a combinação solta um caos só");
             j.PorPecaNoEmail(4);
             j.Cuidar(600);
             Assert.AreEqual(4, j.Sexta.Final.Id);

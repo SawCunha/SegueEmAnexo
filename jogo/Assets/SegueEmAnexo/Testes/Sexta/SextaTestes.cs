@@ -23,11 +23,8 @@ namespace SegueEmAnexo.Testes
             j.PassarAte(() => j.Peca(7).Estado == EstadoDaPeca.Solta);
             Assert.AreEqual(8, Primeiro(j, Aconteceu.PecaSaiu).Hora - Primeiro(j, Aconteceu.Combinou).Hora, 0.02);
             j.PorPecaNoEmail(7);
-            Assert.IsTrue(Houve(j, Aconteceu.FaltaBuraco), "o e-mail está inteiro");
-            j.Arremessar("antivirus", "email");
-            Assert.AreEqual(4, j.Sexta.Email.Buracos);
-            j.PorPecaNoEmail(7);
-            Assert.AreEqual(EstadoDaPeca.NoEmail, j.Peca(7).Estado);
+            Assert.AreEqual(EstadoDaPeca.NoEmail, j.Peca(7).Estado, "com o e-mail inteiro, ela entra do mesmo jeito");
+            Assert.AreEqual(1, j.Sexta.Email.EspacoDa(j.Peca(7).Indice), "no lugar da última palavra");
             j.Cuidar(600);
             Assert.AreEqual(Desfecho.Final, j.Sexta.Desfecho);
             Assert.AreEqual(7, j.Sexta.Final.Id);
@@ -64,26 +61,39 @@ namespace SegueEmAnexo.Testes
         // ---------------------------------------------------------------- a última página
 
         [Test]
-        public void FogoApagadoAntes_APaginaParaNoCaminho_EVoltaASairComOutroFogo()
+        public void FogoApagadoAntes_APaginaSaiAssimMesmo()
         {
             var j = Mundo.Jogar();
             j.Arremessar("calculadora", "impressora");
             j.Passar(3);
             j.Usar("antivirus", "impressora");
-            var andou = j.Peca(7).Andamento;
-            Assert.That(andou, Is.InRange(0.3f, 0.8f));
-            j.Passar(20);
-            Assert.AreEqual(EstadoDaPeca.Saindo, j.Peca(7).Estado);
-            Assert.AreEqual(andou, j.Peca(7).Andamento, 0.001f);
-            j.Arremessar("calculadora", "impressora");
-            Assert.AreEqual(1, j.Diario.Count(a => a.Tipo == Aconteceu.Combinou), "é a mesma combinação");
+            Assert.IsFalse(j.Aberta("impressora").EmChamas);
             j.PassarAte(() => j.Peca(7).Estado == EstadoDaPeca.Solta, 6);
+            Assert.AreEqual(8, Primeiro(j, Aconteceu.PecaSaiu).Hora - Primeiro(j, Aconteceu.Combinou).Hora, 0.02);
+        }
+
+        [Test]
+        public void NosDadosDeHoje_APaginaNaoQueima()
+        {
+            var j = Mundo.Jogar();
+            j.Arremessar("calculadora", "impressora");
+            j.Passar(50);
+            Assert.AreEqual(EstadoDaPeca.Solta, j.Peca(7).Estado);
+            Assert.AreEqual(0, j.Peca(7).Chamuscada);
+        }
+
+        // Queimar continua sendo uma regra dos dados, para quem pedir.
+        private static Jogador ComAPaginaQueQueima()
+        {
+            var dados = Mundo.Calmo();
+            dados.Finais.De(7).Peca.QueimaEm = 30;
+            return new Jogador(new Sexta(dados, Mundo.Contexto(1, 3, true)));
         }
 
         [Test]
         public void PaginaEsquecidaNoFogo_Queima_ERefazerTrazOutra()
         {
-            var j = Mundo.Jogar();
+            var j = ComAPaginaQueQueima();
             j.Arremessar("calculadora", "impressora");
             j.PassarAte(() => Houve(j, Aconteceu.PecaPerdida), 45);
             // São 30 s em cima do fogo; dançando, a janela às vezes sai de baixo dela.
@@ -96,10 +106,10 @@ namespace SegueEmAnexo.Testes
         [Test]
         public void PaginaTiradaDoFogo_NaoQueima()
         {
-            var j = Mundo.Jogar();
+            var j = ComAPaginaQueQueima();
             j.Arremessar("calculadora", "impressora");
             j.PassarAte(() => j.Peca(7).Estado == EstadoDaPeca.Solta);
-            j.LevarPeca(7, 520, 800); // embaixo do e-mail, na área livre
+            j.LevarPeca(7, 520, 850); // embaixo do e-mail, na área livre
             j.Passar(35);
             Assert.AreEqual(EstadoDaPeca.Solta, j.Peca(7).Estado);
         }
@@ -109,13 +119,13 @@ namespace SegueEmAnexo.Testes
         [Test]
         public void ChefeLevaAPecaDeDentroDoEmail_EOBuracoFica()
         {
-            var j = Mundo.Jogar();
+            var j = Mundo.Jogar(vistos: 7); // o chefe só leva de quem já tem um final
             j.EscreverTudo();
             j.Arremessar("player", "gravador");
             j.PorPecaNoEmail(1);
             Assert.AreEqual(0, j.Sexta.Email.Buracos);
-            j.PassarAte(() => Houve(j, Aconteceu.PecaPerdida), 50);
-            Assert.AreEqual(45, Primeiro(j, Aconteceu.PecaPerdida).Hora - Primeiro(j, Aconteceu.Combinou).Hora, 0.02);
+            j.PassarAte(() => Houve(j, Aconteceu.PecaPerdida), 65);
+            Assert.AreEqual(60, Primeiro(j, Aconteceu.PecaPerdida).Hora - Primeiro(j, Aconteceu.Combinou).Hora, 0.02);
             Assert.AreEqual(EstadoDaPeca.Nenhuma, j.Peca(1).Estado);
             Assert.GreaterOrEqual(j.Sexta.Email.Buracos, 1);
             Assert.IsFalse(j.Caos("cursor-do-chefe").Aberto);
@@ -131,7 +141,7 @@ namespace SegueEmAnexo.Testes
             j.PassarAte(() => j.Caos("cursor-do-chefe").Andamento > 0.9f);
             j.Resolver(j.Caos("cursor-do-chefe"));
             Assert.IsTrue(j.Peca(1).Presa);
-            Assert.That(Primeiro(j, Aconteceu.PecaPresa).Valor, Is.InRange(1f, 4.5f));
+            Assert.That(Primeiro(j, Aconteceu.PecaPresa).Valor, Is.InRange(1f, 6f));
             j.Passar(20);
             Assert.AreEqual(EstadoDaPeca.Solta, j.Peca(1).Estado);
         }
@@ -156,7 +166,7 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual(90, j.Sexta.Travamento, 0.1f);
             j.Passar(60);
             Assert.AreEqual(Desfecho.Derrota, j.Sexta.Desfecho);
-            Assert.IsNull(j.Sexta.PistaDe, "só a primeira derrota do save dá pista");
+            Assert.IsNull(j.Sexta.PistaDe, "fora a primeira derrota do save, a derrota não dá pista; a da ajuda está desligada no ritmo fixo");
         }
 
         [Test]
@@ -207,8 +217,8 @@ namespace SegueEmAnexo.Testes
         [Test]
         public void SegundaCombinacao_SoAteOMinuto8([Values] bool atrasada)
         {
-            var j = Mundo.Jogar(vistos: 7);
-            j.Arremessar("calculadora", "impressora");
+            var j = Mundo.Jogar();
+            j.Arremessar("calculadora", "impressora"); // com peça hoje, a próxima só até as 16h12
             j.Cuidar(atrasada ? 480.5 : 475);
             j.Arremessar("player", "gravador");
             Assert.AreEqual(atrasada, Houve(j, Aconteceu.TardeDemais));
@@ -325,6 +335,7 @@ namespace SegueEmAnexo.Testes
             var j = Mundo.Jogar();
             j.Arremessar("calculadora", "impressora");
             var ciano = j.Caos("sem-ciano");
+            ciano.Abrir(); // a combinação solta um caos só, o fogo
             Assert.AreEqual(3, ciano.Quantidade);
             for (var i = 0; i < 12; i++)
             {
@@ -345,6 +356,7 @@ namespace SegueEmAnexo.Testes
             var j = Mundo.Jogar();
             j.Sexta.Mesa.SemDanca = semDanca;
             j.Arremessar("calculadora", "impressora");
+            j.Caos("valsa").Abrir();
             j.Passar(3);
             var chat = j.Aberta("chat");
             Assert.AreEqual(!semDanca, Math.Abs(chat.BalancoX) + Math.Abs(chat.BalancoY) > 20);
@@ -359,6 +371,7 @@ namespace SegueEmAnexo.Testes
         {
             var j = Mundo.Jogar();
             j.Arremessar("player", "gravador");
+            j.Caos("figurinhas").Abrir(); // a combinação solta um caos só, o fogo, e o chefe
             j.Passar(16);
             Assert.AreEqual(300, j.Caos("figurinhas").Quantidade);
             j.Tecla();
@@ -420,8 +433,8 @@ namespace SegueEmAnexo.Testes
             var j = Mundo.Jogar();
             j.Arremessar("mudo", "chat");
             Assert.IsNotNull(j.Sexta.QuemGrita);
-            j.Arremessar("cooler", "gravador");
-            Assert.IsTrue(Houve(j, Aconteceu.Errou), "sem fogo, o cooler passa por cima");
+            j.Arremessar("cooler", "impressora");
+            Assert.IsTrue(Houve(j, Aconteceu.Errou), "sem fogo, o cooler passa por cima"); // no gravador, ele agora é receita
             j.Arremessar("player", "gravador");
             j.Arremessar("cooler", "gravador");
             Assert.IsTrue(j.Aberta("impressora").EmChamas);
@@ -431,7 +444,7 @@ namespace SegueEmAnexo.Testes
         // ---------------------------------------------------------------- dois assuntos
 
         [Test]
-        public void DuasPecas_VenceAUltima_SeOcupamOMesmo()
+        public void DuasPecas_NoEmail_VenceAQueEntrouPorUltimo()
         {
             var j = Mundo.Jogar();
             j.EscreverTudo();
@@ -440,10 +453,8 @@ namespace SegueEmAnexo.Testes
             j.Resolver(j.Caos("cursor-do-chefe"));
             j.Arremessar("calculadora", "impressora");
             j.PassarAte(() => j.Peca(7).Estado == EstadoDaPeca.Solta);
-            j.Arremessar("antivirus", "email");
             j.PorPecaNoEmail(7);
             j.Cuidar(600);
-            Assert.GreaterOrEqual(j.Sexta.Email.EspacoDa(j.Peca(7).Indice), j.Sexta.Email.EspacoDa(j.Peca(1).Indice));
             Assert.AreEqual(7, j.Sexta.Final.Id);
         }
 
@@ -633,8 +644,8 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual("concorda", j.Sexta.Ala[Pessoa.SeuTiao].Pose);
             var antes = j.Sexta.Situacao.Janela;
             var titulo = j.Aberta("camera").Area;
-            j.Apertar(titulo.X + 40, titulo.Y + 10);
-            j.Levar(titulo.X + 140, titulo.Y + 30, 0.2f);
+            j.Apertar(titulo.X + 200, titulo.Y + 30);
+            j.Levar(titulo.X + 300, titulo.Y + 50, 0.2f);
             j.Soltar();
             Assert.AreEqual(100, j.Sexta.Situacao.Janela.X - antes.X, 0.5f);
             Assert.AreEqual(20, j.Sexta.Situacao.Janela.Y - antes.Y, 0.5f);

@@ -22,7 +22,7 @@ namespace SegueEmAnexo
         private const float Bocejo = 2.2f, Rebobina = 3f, BatidaDoCarimbo = 0.25f;
 
         private readonly VisualElement _janela, _passando, _video, _resultado, _textos, _moldura, _imagem, _pista, _pistaDaDerrota, _chefe, _figura, _ok, _derrota;
-        private readonly Label _titulo, _hora, _pular, _numero, _nome, _molduraNova, _pistaTexto, _pistaDaDerrotaTexto, _carimbo;
+        private readonly Label _titulo, _hora, _travou, _pular, _numero, _nome, _molduraNova, _pistaTexto, _pistaDaDerrotaTexto, _carimbo;
         private readonly ScrollView _conquistas, _conquistasDaDerrota;
         private readonly Button _outra, _album, _outraDaDerrota;
 
@@ -52,6 +52,14 @@ namespace SegueEmAnexo
             _derrota = raiz.Q("derrota");
             _titulo = raiz.Q<Label>("titulo");
             _hora = raiz.Q<Label>("hora");
+            // Só o fim "travou enviando" a usa, embaixo do aviso grande. O tamanho da letra vem da tela e cresce com a opção de texto.
+            _travou = Montagem.Escrito("fim-travou", _passando);
+            _travou.name = "travou";
+            _travou.style.position = Position.Absolute;
+            _travou.style.left = _travou.style.right = 90f;
+            _travou.style.bottom = 150f;
+            _travou.style.unityTextAlign = TextAnchor.MiddleCenter;
+            _travou.style.color = (Color)new Color32(255, 246, 224, 255); // o papel: o fundo desta parte é preto, nunca azul
             _pular = raiz.Q<Label>("pular");
             _numero = raiz.Q<Label>("numero");
             _nome = raiz.Q<Label>("nome");
@@ -139,10 +147,25 @@ namespace SegueEmAnexo
             Ligar(_derrota, false);
             Ligar(_hora, true);
             Ligar(_pular, false);
-            _titulo.text = Textos.De("fim.titulo");
+            MostrarAHora();
             _tocador = new TocadorDeVideo(Jogo.gameObject, 1280, 720, Volume.Videos);
             _tocador.Terminou += AoTerminarOVideo;
             _tocador.Preparar(LerVideo(pasta + "/video-" + _versao), Resources.Load<AudioClip>(pasta + "/som-" + _versao)); // carrega durante a badalada
+        }
+
+        // "18h00"; ou, se o computador travou com a peça lá, o aviso e a que horas parou.
+        private void MostrarAHora()
+        {
+            var sexta = _partida?.Sexta; // o álbum só revê o vídeo, sem sexta
+            var travou = sexta != null && sexta.TravouEnviando;
+            _titulo.text = _hora.text = Textos.De(travou ? "fim.travou.titulo" : "fim.titulo");
+            // A frase é mais larga que a hora e divide a tela com a explicação.
+            _hora.style.fontSize = travou ? 130f : new StyleLength(StyleKeyword.Null);
+            _hora.style.paddingBottom = travou ? 220f : new StyleLength(StyleKeyword.Null);
+            Ligar(_travou, travou);
+            if (!travou) return;
+            var minuto = Mathf.FloorToInt(sexta.Relogio * 60f + 0.001f);
+            _travou.text = Textos.De("fim.travou.texto", $"{minuto / 60}h{minuto % 60:00}");
         }
 
         private void AoTerminarOVideo(bool tocou)
@@ -203,7 +226,7 @@ namespace SegueEmAnexo
             var pista = sexta.PistaDe == null ? "" : sexta.Dados.Finais.TextosDe(sexta.PistaDe.Id).De("pista");
             if (Derrotada)
             {
-                Ligar(_pistaDaDerrota, sexta.PistaDe != null); // só a primeira do save dá
+                Ligar(_pistaDaDerrota, sexta.PistaDe != null); // a primeira derrota do save dá; as outras mostram a que a sexta já deu
                 _pistaDaDerrotaTexto.text = pista;
                 return;
             }
@@ -286,6 +309,8 @@ namespace SegueEmAnexo
                     _tempo = 0f;
                     _video.style.backgroundImage = Background.FromRenderTexture((RenderTexture)_tocador.Textura);
                     Ligar(_hora, false);
+                    Ligar(_travou, false);
+                    _titulo.text = Textos.De("fim.titulo"); // o e-mail chegou às 18h
                     Ligar(_pular, _podePular);
                     _tocador.Tocar();
                     break;

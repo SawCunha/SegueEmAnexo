@@ -56,3 +56,5 @@ Desenho novo da tela da partida, de 2026-12-28, depois do segundo teste do autor
 
 ## O que não muda
 Regras dos caos, gesto de arremesso, finais, textos aprovados e a atualização modal. Alvos continuam sempre à vista, agora na barra. "Menos movimento", "Menos clarão" e texto a 150% valem em tudo.
+
+Minimizar a janela de um caos que tampa (o boleto), inclusive por "mostrar a área de trabalho", só adia: ela volta sozinha em 5 s, na frente, sem virar a janela ativa.

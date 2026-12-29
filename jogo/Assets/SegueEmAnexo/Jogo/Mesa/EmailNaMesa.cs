@@ -1,9 +1,13 @@
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace SegueEmAnexo
 {
-    /// <summary>A janela do e-mail: o texto, os buracos e a peça que entrou. O texto só é refeito quando <see cref="Email.Versao"/> muda.</summary>
+    /// <summary>
+    /// A janela do e-mail: o texto, os buracos e a peça que entrou. O texto só é refeito quando <see cref="Email.Versao"/> muda.
+    /// Numa janela pequena, o texto rola sozinho para o cursor ficar à vista.
+    /// </summary>
     internal sealed class EmailNaMesa : JanelaNaMesa
     {
         private const float FogoNaPalavra = 5f;
@@ -28,13 +32,17 @@ namespace SegueEmAnexo
         private readonly string[] _anexos;
         private readonly string _semAnexo;
         private Email _email;
-        private int _versao;
+        private int _versao, _proxima;
+        private float _rolagem;
 
         public EmailNaMesa(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, CatalogoDeFinais finais, int fase)
             : base(pecas, pai, modelo, "email", Textos.De("mesa.email.titulo"), fase)
         {
             _pecas = pecas;
-            Montagem.Novo("bolinhas", Raiz);
+            // As três primeiras bolinhas são os botões da janela. Estas duas não fazem nada.
+            var sobra = Montagem.Novo("bolinhas", Raiz);
+            Montagem.Novo("bolinha", sobra);
+            Montagem.Novo("bolinha", sobra);
             var para = Montagem.Novo("email-linha", Corpo);
             Montagem.Escrito("email-rotulo", para, Textos.De("mesa.email.para"));
             Montagem.Escrito("campo-email", para, Textos.De("mesa.email.chefe"));
@@ -68,6 +76,7 @@ namespace SegueEmAnexo
         public void Comecar(Email email)
         {
             _email = email;
+            Rolar(0f);
             foreach (var palavra in _palavras) palavra.Raiz.RemoveFromHierarchy();
             _palavras.Clear();
             for (var i = 0; i < email.Quantas; i++) _palavras.Add(NovaPalavra(email[i].Texto, i));
@@ -94,12 +103,32 @@ namespace SegueEmAnexo
                 palavra.Chama.Mostrar(palavra.Queimada && palavra.Letras == 0 && (palavra.Resta > 0f || Janela.EmChamas), quadroDoFogo, dt);
             }
             for (var i = 0; i < _cartoes.Length; i++) _cartoes[i].Pintar(mesa.Pecas[i]);
+            AcompanharOCursor();
+        }
+
+        private void AcompanharOCursor()
+        {
+            if (_palavras.Count == 0) return;
+            var onde = _palavras[_proxima >= 0 ? _proxima : _palavras.Count - 1].Raiz;
+            // A palavra que a peça tirou do texto não tem lugar; antes do primeiro layout, nenhuma tem.
+            var fim = onde.layout.yMax;
+            if (float.IsNaN(fim) || onde.layout.height <= 0f) return;
+            Rolar(Mathf.Max(0f, Mathf.Ceil(fim - _texto.layout.height)));
+        }
+
+        private void Rolar(float quanto)
+        {
+            // Sem rolagem, nada é cortado: as chamas sobem acima da primeira linha.
+            if (quanto == _rolagem || float.IsNaN(quanto)) return;
+            _rolagem = quanto;
+            _texto.style.overflow = quanto > 0f ? Overflow.Hidden : Overflow.Visible;
+            for (var i = 0; i < _texto.childCount; i++) _texto[i].style.translate = new Translate(0f, -quanto);
         }
 
         private void Refazer()
         {
             _versao = _email.Versao;
-            var proxima = _email.Proxima;
+            var proxima = _proxima = _email.Proxima;
             for (var i = 0; i < _palavras.Count; i++) Refazer(_palavras[i], _email[i], i == proxima);
             for (var peca = 0; peca < _cartoes.Length; peca++)
             {

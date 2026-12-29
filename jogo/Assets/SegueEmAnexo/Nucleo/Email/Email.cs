@@ -118,8 +118,11 @@ namespace SegueEmAnexo
             return -1;
         }
 
-        /// <summary>A peça ocupa o maior buraco livre: palavras queimadas uma ao lado da outra. No empate, o primeiro.</summary>
-        internal bool Por(int peca)
+        /// <summary>
+        /// A peça entra sempre: no maior buraco livre (palavras queimadas uma ao lado da outra; no empate, o primeiro); sem buraco, na
+        /// última palavra escrita; sem texto, na primeira por escrever; por fim, numa palavra de uma peça que ocupa mais de uma.
+        /// </summary>
+        internal void Por(int peca)
         {
             int melhor = 0, tamanho = 0;
             for (var i = 0; i < _palavras.Length; i++)
@@ -133,7 +136,13 @@ namespace SegueEmAnexo
                 }
                 i += n;
             }
-            if (tamanho == 0) return false;
+            if (tamanho == 0)
+            {
+                melhor = Tomar();
+                if (melhor < 0) return;
+                tamanho = 1;
+                _palavras[melhor].Queimada = true;
+            }
             for (var i = melhor; i < melhor + tamanho; i++)
             {
                 _palavras[i].Peca = peca;
@@ -141,7 +150,26 @@ namespace SegueEmAnexo
             }
             _entrada[peca] = ++_ultimaEntrada;
             Versao++;
-            return true;
+        }
+
+        // Sem buraco livre: de que palavra a peça toma o lugar. A protegida, nunca. -1: não há.
+        private int Tomar()
+        {
+            for (var i = _palavras.Length - 1; i >= 0; i--)
+                if (i != _protegida && _palavras[i].Viva) return i;
+            for (var i = 0; i < _palavras.Length; i++)
+                if (i != _protegida && !_palavras[i].Queimada) return i;
+            for (var i = 0; i < _palavras.Length; i++)
+                if (_palavras[i].Peca >= 0 && EspacoDa(_palavras[i].Peca) > 1) return i;
+            return -1;
+        }
+
+        /// <summary>A peça que já está no e-mail passa a ser a última que entrou.</summary>
+        internal void Promover(int peca)
+        {
+            if (_entrada[peca] == 0) return;
+            _entrada[peca] = ++_ultimaEntrada;
+            Versao++;
         }
 
         /// <summary>A peça foi embora e deixou o buraco.</summary>
@@ -162,16 +190,15 @@ namespace SegueEmAnexo
             return espaco;
         }
 
-        /// <summary>O assunto do e-mail: a peça que ocupa mais espaço; no empate, a que entrou por último. -1 sem peça.</summary>
+        /// <summary>O assunto do e-mail: a última peça que entrou, ou foi refeita. -1 sem peça.</summary>
         public int Vencedora()
         {
-            int vencedora = -1, maior = 0;
+            int vencedora = -1, ultima = 0;
             for (var peca = 0; peca < _entrada.Length; peca++)
             {
-                var espaco = EspacoDa(peca);
-                if (espaco == 0 || espaco < maior || espaco == maior && _entrada[peca] < _entrada[vencedora]) continue;
+                if (_entrada[peca] <= ultima) continue;
                 vencedora = peca;
-                maior = espaco;
+                ultima = _entrada[peca];
             }
             return vencedora;
         }

@@ -57,22 +57,28 @@ namespace SegueEmAnexo
     internal sealed class PecaNaMesa
     {
         private const float DuracaoDaReprise = 2.4f, ComecaASumir = 1.5f, SegundosDoSalto = 0.35f;
+        private const float LadoDoAnel = 48f, GrossuraDoAnel = 8f;
+        private const int Degraus = 24, DegrausCalmos = 4;
+        private static readonly Color Fundo = new Color32(42, 23, 38, 255), Cheio = new Color32(255, 201, 40, 255);
 
         private readonly CartaoDaPeca _cartao;
-        private readonly VisualElement _raiz, _carimbo, _foco;
+        private readonly VisualElement _raiz, _carimbo, _foco, _anel, _mesaDasPecas, _mao;
         private readonly float _largura, _altura, _direita;
         private readonly LugarDaMesa _lugar; // de onde sai, quando não é uma janela
         private Mesa _mesa;
         private Peca _peca;
-        private bool _aparece = true, _carimbada = true, _marcada;
-        private float _reprise = DuracaoDaReprise, _salto = SegundosDoSalto;
+        private bool _aparece = true, _carimbada = true, _marcada, _naMao;
+        private float _reprise = DuracaoDaReprise, _salto = SegundosDoSalto, _quantoEnche;
+        private int _degrau;
 
-        public PecaNaMesa(PecasDaMesa pecas, VisualElement pai, DadosDoFinal final, string nome, Numeros numeros)
+        public PecaNaMesa(PecasDaMesa pecas, VisualElement pai, VisualElement mao, DadosDoFinal final, string nome, Numeros numeros)
         {
             _largura = numeros.Mesa.PecaLargura;
             _altura = numeros.Mesa.PecaAltura;
             _direita = numeros.Mesa.Largura - _largura;
             _lugar = numeros.Lugares.Find(l => l.Id == final.Peca.SaiDe);
+            _mesaDasPecas = pai;
+            _mao = mao;
             _raiz = Montagem.Novo("peca-solta", pai, true);
             _raiz.name = final.Peca.Id;
             _raiz.style.width = _largura;
@@ -81,6 +87,14 @@ namespace SegueEmAnexo
             _carimbo = Montagem.Escrito("peca-carimbo", _raiz, Textos.De("mesa.reprise"));
             _foco = Montagem.Novo("alvo-foco", _raiz);
             _foco.Aparecer(false);
+            // O tempo que falta para ela ir sozinha ao e-mail, no canto do cartão. A folha PecasDaMesa.uss é gerada: o lugar fica aqui.
+            _anel = Montagem.Novo("peca-anel", _raiz);
+            _anel.name = "anel";
+            _anel.style.position = Position.Absolute;
+            _anel.style.right = _anel.style.top = -LadoDoAnel / 3f;
+            _anel.style.width = _anel.style.height = LadoDoAnel;
+            _anel.generateVisualContent += PintarOAnel;
+            _anel.Aparecer(false);
         }
 
         public void Ligar(Mesa mesa, Peca peca)
@@ -98,9 +112,11 @@ namespace SegueEmAnexo
 
         public void Desenhar(float dt)
         {
+            if (_peca.NaMao != _naMao) ((_naMao = _peca.NaMao) ? _mao : _mesaDasPecas).Add(_raiz); // na mão, na frente de tudo
             var reprise = _reprise < DuracaoDaReprise;
             var aparece = reprise || _peca.Estado == EstadoDaPeca.Solta || _peca.Estado == EstadoDaPeca.Saindo && _peca.Andamento > 0f;
             if (reprise != _carimbada) _carimbo.Aparecer(_carimbada = reprise);
+            Encher();
             if (!aparece)
             {
                 if (_aparece) _raiz.Aparecer(_aparece = false);
@@ -118,6 +134,33 @@ namespace SegueEmAnexo
                 var p = Animacao.Salto(Animacao.Parte(_salto, 0f, SegundosDoSalto));
                 Por(_peca.X, _peca.Y, _peca.NaMao ? 1f : 0.6f + 0.4f * p + 0.15f * Mathf.Sin(p * Mathf.PI), 1f);
             }
+        }
+
+        // Só se redesenha quando muda de degrau: poucas vezes por segundo, e quatro vezes ao todo com "Menos movimento". Na mão, some.
+        private void Encher()
+        {
+            var degraus = Opcoes.MenosMovimento ? DegrausCalmos : Degraus;
+            var degrau = _peca.Estado == EstadoDaPeca.Solta && !_peca.NaMao ? Mathf.CeilToInt(_peca.Anexando * degraus) : 0;
+            if (degrau == _degrau) return;
+            if (degrau > 0 != _degrau > 0) _anel.Aparecer(degrau > 0);
+            _degrau = degrau;
+            _quantoEnche = degrau / (float)degraus;
+            _anel.MarkDirtyRepaint();
+        }
+
+        private void PintarOAnel(MeshGenerationContext contexto)
+        {
+            var pincel = contexto.painter2D;
+            var meio = new Vector2(LadoDoAnel / 2f, LadoDoAnel / 2f);
+            pincel.fillColor = Fundo;
+            pincel.BeginPath();
+            pincel.Arc(meio, LadoDoAnel / 2f, Angle.Degrees(0f), Angle.Degrees(360f));
+            pincel.Fill();
+            pincel.strokeColor = Cheio;
+            pincel.lineWidth = GrossuraDoAnel;
+            pincel.BeginPath();
+            pincel.Arc(meio, (LadoDoAnel - GrossuraDoAnel) / 2f - 3f, Angle.Degrees(-90f), Angle.Degrees(-90f + 360f * _quantoEnche));
+            pincel.Stroke();
         }
 
         private Area DeOndeSai => _lugar != null ? _lugar.Area : _mesa.Janela(_peca.Final.Peca.SaiDe).Area;

@@ -7,7 +7,8 @@ namespace SegueEmAnexo.Testes
 
     /// <summary>
     /// Joga como quem nunca viu o jogo: só usa o que a tela mostra (ícones, janelas à vista, "Solte aqui", a peça, o que pisca e a
-    /// pista da moldura). Não lê a combinação de final nenhum. Os números abaixo são palpites sobre uma pessoa, não medidas.
+    /// pista da moldura). Janela coberta ou guardada ele não mira: mira no pedaço que aparece, como qualquer um.
+    /// Não lê a combinação de final nenhum. Os números abaixo são palpites sobre uma pessoa, não medidas.
     /// </summary>
     internal static class Novato
     {
@@ -65,9 +66,7 @@ namespace SegueEmAnexo.Testes
             }
             if (soltas.Count > 0 && sorteio.Fracao() < Insiste)
             {
-                var email = j.Aberta(Alvo.Email).Area;
-                // Com o e-mail empurrado para fora, a mão para na borda da tela.
-                j.LevarPeca(Um(soltas, sorteio).Final.Id, Math.Min(email.CentroX, 1900), Math.Min(email.CentroY, 1060));
+                LevarAoEmail(j, Um(soltas, sorteio));
                 return;
             }
             if (sorteio.Fracao() < resolve && ResolverPeloSelo(j, sorteio)) return;
@@ -75,20 +74,34 @@ namespace SegueEmAnexo.Testes
             Arremessar(j, perfil, sorteio, dica, pistas);
         }
 
+        // Coberto ou guardado, a ação vai no botão dele na barra, que o traz. Empurrado para fora, a mão para na borda da tela.
+        private static void LevarAoEmail(Jogador j, Peca peca)
+        {
+            var mesa = j.Sexta.Mesa;
+            var email = mesa.Janela(Alvo.Email);
+            if (email.NaTela && RoboDaSexta.PontoAVista(mesa, email, out var x, out var y)) j.LevarPeca(peca.Final.Id, x, y);
+            else if (mesa.Ativa?.Modelo != email.Modelo && RoboDaSexta.BotaoDe(mesa, email) is BotaoDaBarra botao) j.Clicar(botao.Area.CentroX, botao.Area.CentroY);
+            else j.LevarPeca(peca.Final.Id, Math.Min(email.Area.CentroX, 1900), Math.Min(email.Area.CentroY, 1060));
+        }
+
         /// <summary>Solta com calma, num caos qualquer, o ícone que o "Solte aqui" dele nomeia.</summary>
         private static bool ResolverPeloSelo(Jogador j, Sorteio sorteio)
         {
-            var selos = new List<(string icone, Area area)>();
+            var selos = new List<(string icone, float x, float y)>();
             foreach (var caos in j.Sexta.TodosOsCaos)
             {
                 if (!caos.Aberto) continue;
-                // Sem placa própria, o selo está dentro da janela do caos.
-                var area = caos.Dados.Placa != null ? j.Sexta.PlacaDe(caos) : AreaDe(j, caos.Dados.Janela);
-                if (area.Largura > 0 && NaTela(area)) selos.Add((caos.Dados.Resolve[0].Icone, area));
+                // Sem placa própria, o selo está dentro da janela do caos, e só se vê se ela aparece.
+                if (caos.Dados.Placa != null)
+                {
+                    var area = j.Sexta.PlacaDe(caos);
+                    if (area.Largura > 0 && NaTela(area)) selos.Add((caos.Dados.Resolve[0].Icone, area.CentroX, area.CentroY));
+                }
+                else if (AVista(j, caos.Dados.Janela, out var px, out var py)) selos.Add((caos.Dados.Resolve[0].Icone, px, py));
             }
             if (selos.Count == 0) return false;
-            var (icone, onde) = Um(selos, sorteio);
-            j.Usar(icone, onde.CentroX, onde.CentroY);
+            var (icone, ondeX, ondeY) = Um(selos, sorteio);
+            j.Usar(icone, ondeX, ondeY);
             return true;
         }
 
@@ -99,7 +112,7 @@ namespace SegueEmAnexo.Testes
             // Cada coisa à vista conta uma vez, mesmo que haja doze avisos iguais.
             var alvos = new List<string>();
             foreach (var janela in j.Sexta.Mesa.Ordem)
-                if (janela.Aberta && NaTela(janela.Area) && !alvos.Contains(janela.Id)) alvos.Add(janela.Id);
+                if (!alvos.Contains(janela.Id) && j.Sexta.Mesa.AVista(janela)) alvos.Add(janela.Id);
             foreach (var lugar in j.Sexta.Dados.Numeros.Lugares) alvos.Add(lugar.Id);
             var alvo = Um(alvos, sorteio);
 
@@ -108,7 +121,7 @@ namespace SegueEmAnexo.Testes
                 if (dica != null)
                 {
                     icone = dica.Icone;
-                    if (AreaDe(j, dica.Alvo).Largura > 0) alvo = dica.Alvo;
+                    if (AVista(j, dica.Alvo, out _, out _)) alvo = dica.Alvo;
                 }
                 else
                 {
@@ -120,19 +133,25 @@ namespace SegueEmAnexo.Testes
                 }
             }
 
-            var area = AreaDe(j, alvo);
-            float x = area.CentroX + (float)sorteio.Entre(-ErroDeMira, ErroDeMira), y = area.CentroY + (float)sorteio.Entre(-ErroDeMira, ErroDeMira);
+            AVista(j, alvo, out var meioX, out var meioY);
+            float x = meioX + (float)sorteio.Entre(-ErroDeMira, ErroDeMira), y = meioY + (float)sorteio.Entre(-ErroDeMira, ErroDeMira);
             j.Arremessar(icone, x, y, (float)sorteio.Entre(RapidezDe, RapidezAte));
         }
 
-        /// <summary>O lugar, ou a janela da frente com este id. Largura 0: não está à vista.</summary>
-        private static Area AreaDe(Jogador j, string id)
+        /// <summary>Onde mirar no lugar, ou na janela da frente com este id que aparece: o meio, ou o pedaço à vista mais perto dele.</summary>
+        private static bool AVista(Jogador j, string id, out float x, out float y)
         {
             foreach (var lugar in j.Sexta.Dados.Numeros.Lugares)
-                if (lugar.Id == id) return lugar.Area;
-            for (var i = j.Sexta.Mesa.Ordem.Count - 1; i >= 0; i--)
-                if (j.Sexta.Mesa.Ordem[i].Aberta && j.Sexta.Mesa.Ordem[i].Id == id) return j.Sexta.Mesa.Ordem[i].Area;
-            return default;
+            {
+                if (lugar.Id != id) continue;
+                (x, y) = (lugar.Area.CentroX, lugar.Area.CentroY);
+                return true;
+            }
+            var mesa = j.Sexta.Mesa;
+            for (var i = mesa.Ordem.Count - 1; i >= 0; i--)
+                if (mesa.Ordem[i].Id == id && mesa.Ordem[i].NaTela && RoboDaSexta.PontoAVista(mesa, mesa.Ordem[i], out x, out y)) return true;
+            x = y = 0;
+            return false;
         }
 
         private static bool NaTela(in Area area) => area.CentroX >= 0 && area.CentroX <= 1920 && area.CentroY >= 0 && area.CentroY <= 1080;

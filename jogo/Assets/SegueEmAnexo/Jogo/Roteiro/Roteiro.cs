@@ -11,7 +11,7 @@ namespace SegueEmAnexo
 {
     /// <summary>
     /// "-roteiro PASTA": passa sozinho por todas as telas, com teclado e mouse de mentira, salva capturas e confere o que aconteceu.
-    /// Os saves e as opções dele são descartáveis. Com "-so-partida", só joga as sextas; com "-so-album", só abre o álbum e revê vídeos; com "-so-botoes", clica em cada botão do sistema; com "-finais-novos", só joga os finais 3, 4 e 6; com "-so-interrupcoes", fotografa cada interrupção leve. Com "-em-textura", desenha em 1920x1080 numa janela pequena, que é o jeito de medir em tela virtual. Com "-sem-capturas", serve para medir a memória: tirar a foto da tela gasta a dela. O código de saída é o número de falhas.
+    /// Os saves e as opções dele são descartáveis. Com "-so-partida", só joga as sextas; com "-so-album", só abre o álbum e revê vídeos; com "-so-botoes", clica em cada botão do sistema; com "-finais-novos", só joga os finais 3, 4 e 6; com "-janelas", só mexe nas janelas; com "-so-interrupcoes", fotografa cada interrupção leve. Com "-em-textura", desenha em 1920x1080 numa janela pequena, que é o jeito de medir em tela virtual. Com "-sem-capturas", serve para medir a memória: tirar a foto da tela gasta a dela. O código de saída é o número de falhas.
     /// </summary>
     public sealed partial class Roteiro : MonoBehaviour
     {
@@ -37,6 +37,7 @@ namespace SegueEmAnexo
             roteiro._soBotoes = Array.IndexOf(argumentos, "-so-botoes") >= 0;
             roteiro._finaisNovos = Array.IndexOf(argumentos, "-finais-novos") >= 0;
             roteiro._soInterrupcoes = Array.IndexOf(argumentos, "-so-interrupcoes") >= 0;
+            roteiro._janelas = Array.IndexOf(argumentos, "-janelas") >= 0;
             if (Array.IndexOf(argumentos, "-em-textura") >= 0) roteiro.DesenharEmTextura();
             roteiro._semCapturas = Array.IndexOf(argumentos, "-sem-capturas") >= 0;
             roteiro._pasta = Path.GetFullPath(argumentos[i + 1]);
@@ -76,6 +77,7 @@ namespace SegueEmAnexo
                 : _soBotoes
                 ? new Func<IEnumerator>[] { PularAbertura, OsBotoes }
                 : _finaisNovos ? new Func<IEnumerator>[] { PularAbertura, OsFinaisNovos }
+                : _janelas ? new Func<IEnumerator>[] { PularAbertura, AsJanelas }
                 : _soPartida
                 ? new Func<IEnumerator>[] { PularAbertura, AsSextas }
                 : _soAlbum ? new Func<IEnumerator>[] { PularAbertura, Album, VideosEmSequencia }

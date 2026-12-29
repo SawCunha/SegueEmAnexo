@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using UnityEngine;
 
@@ -18,15 +19,27 @@ namespace SegueEmAnexo.Testes
             tudo.Numeros.Janelas.RemoveAll(j => j.Id == "teclado" || j.Id == "estreito");
             var pastas = new List<PastaDeFinal>();
             foreach (var nome in new[] { "01-churrasco", "07-impressora" })
-                pastas.Add(new PastaDeFinal(nome, Resources.Load<TextAsset>($"Finais/{nome}/final").text, Resources.Load<TextAsset>($"Finais/{nome}/textos.pt-BR").text));
+            {
+                var final = Json.LerArvore(Resources.Load<TextAsset>($"Finais/{nome}/final").text);
+                // Nesta mesa não há cookie: a receita dele fica de fora.
+                foreach (var receita in final["receitas"].Where(r => (string)r["icone"] == "cookie").ToList()) receita.Remove();
+                pastas.Add(new PastaDeFinal(nome, final.ToString(), Resources.Load<TextAsset>($"Finais/{nome}/textos.pt-BR").text));
+            }
             return RitmoFixo(new DadosDaPartida(tudo.Numeros, CatalogoDeFinais.Ler(tudo.Numeros, pastas), tudo.Atualizacao, tudo.Camera));
         }
 
-        /// <summary>Três caos, nos minutos 1, 3 e 5, dez pontos de alívio e nenhuma interrupção: quem testa uma regra só precisa saber a hora de tudo. O ritmo de verdade está em RitmoDaSextaTestes.</summary>
+        /// <summary>
+        /// Três caos, nos minutos 1, 3 e 5, dez pontos de alívio e nenhuma interrupção: quem testa uma regra só precisa saber a hora de tudo.
+        /// O ritmo de verdade está em RitmoDaSextaTestes. A peça também não vai sozinha ao e-mail, a segunda combinação não poupa caos e não
+        /// há ajuda da tarde: essas regras estão em ReceitasTestes.
+        /// </summary>
         public static DadosDaPartida RitmoFixo(DadosDaPartida dados)
         {
             var n = dados.Numeros;
             n.Travamento.Alivio = 10;
+            n.Sexta.Final.AnexaEm = 0;
+            n.Sexta.Final.CaosDemais = 99;
+            n.Sexta.Final.Ajuda = null;
             n.Diretor.Interrupcoes.Clear();
             n.Sexta.Agenda = new NumerosDaAgenda
             {

@@ -76,7 +76,7 @@ namespace SegueEmAnexo
 
         private static void ConferirRepetidos(List<DadosDoFinal> finais, List<string> erros)
         {
-            Repetidos(finais.SelectMany(f => f.Combinacao).Select(c => $"{c.Icone} em {c.Alvo}"), "combinação");
+            Repetidos(finais.SelectMany(f => f.Combinacao).Select(c => $"{c.Icone} em {c.Alvo}").Concat(finais.SelectMany(f => f.Receitas).Select(r => $"{r.Icone} em {r.Alvo}")), "combinação");
             Repetidos(finais.Select(f => f.Peca.Id), "peça");
             Repetidos(finais.SelectMany(f => f.Caos.Concat(f.Cidinha == null ? Enumerable.Empty<DadosDoCaos>() : new[] { f.Cidinha.Entra })).Select(c => c.Id), "caos");
 
@@ -110,11 +110,18 @@ namespace SegueEmAnexo
                 Exigir(_pasta.StartsWith(_final.Id.ToString("00", CultureInfo.InvariantCulture) + "-", StringComparison.Ordinal), $"a pasta não combina com o id {_final.Id}");
                 _final.Combinacao ??= new List<ArremessoCerto>();
                 _final.Caos ??= new List<DadosDoCaos>();
+                _final.Receitas ??= new List<Receita>();
                 Exigir(_final.Combinacao.Count > 0, "falta a combinação");
                 foreach (var arremesso in _final.Combinacao)
                 {
                     ExigirIcone(arremesso.Icone, true, "combinação");
                     ExigirAlvo(arremesso.Alvo, "combinação");
+                }
+                foreach (var receita in _final.Receitas)
+                {
+                    ExigirIcone(receita.Icone, true, "receita");
+                    ExigirAlvo(receita.Alvo, "receita");
+                    Exigir(!string.IsNullOrEmpty(receita.Fala), $"a receita de \"{receita.Icone}\" não tem fala");
                 }
                 if (_final.Peca == null)
                 {

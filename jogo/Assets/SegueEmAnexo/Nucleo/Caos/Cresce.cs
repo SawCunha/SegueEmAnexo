@@ -20,12 +20,14 @@ namespace SegueEmAnexo
         }
 
         public override float Andamento => _quanto;
-        internal override bool ImpedeDeEscrever => Dados.Efeito == Tampa && _quanto >= 1;
+        // Guardada, ela não tampa nem empurra nada: não está na tela.
+        internal override bool ImpedeDeEscrever => Dados.Efeito == Tampa && _quanto >= 1 && _janela.NaTela;
 
         private protected override bool AoAbrir()
         {
             _quanto = 0;
             B.Mesa.Abrir(_janela);
+            _janela.VoltaSozinha = Dados.VoltaGuardada;
             if (Dados.Efeito == Empurra) B.Mesa.Empurroes++;
             return true;
         }
@@ -35,7 +37,7 @@ namespace SegueEmAnexo
             var antes = _janela.Area;
             _quanto = Math.Min(1, _quanto + dt / Dados.Segundos);
             _janela.Crescer(_espaco, _quanto);
-            if (Dados.Efeito == Empurra) Empurrar(antes, _janela.Area);
+            if (Dados.Efeito == Empurra && _janela.NaTela) Empurrar(antes, _janela.Area);
         }
 
         // Cada uma vai para o lado por onde encostou, no mesmo tanto que a borda andou. À esquerda, param na faixa dos ícones.
@@ -48,12 +50,13 @@ namespace SegueEmAnexo
             var cima = Math.Max(0, antes.Y - agora.Y);
             foreach (var janela in B.Mesa.TodasAsJanelas)
             {
-                if (!janela.Aberta || janela == _janela || janela.Modelo.Fixa || janela.Modelo.Copias > 1 || janela == B.Mesa.JanelaNaMao) continue;
+                if (!janela.NaTela || janela == _janela || janela.Modelo.Fixa || janela.Modelo.Copias > 1 || janela == B.Mesa.JanelaNaMao) continue;
                 var area = janela.Area;
                 if (!area.Toca(agora)) continue;
                 var naLargura = Math.Min(area.X + area.Largura, fimX) - Math.Max(area.X, agora.X);
                 var naAltura = Math.Min(area.Y + area.Altura, fimY) - Math.Max(area.Y, agora.Y);
-                if (naLargura >= naAltura) janela.EmpurraoY += area.CentroY < agora.CentroY ? -cima : baixo;
+                // Para cima, o título não passa para trás do menu; é por ele que se arrasta.
+                if (naLargura >= naAltura) janela.EmpurraoY += area.CentroY < agora.CentroY ? -Math.Min(cima, Math.Max(0, area.Y - B.Numeros.Mesa.JanelaDeY)) : baixo;
                 else if (area.CentroX >= agora.CentroX) janela.EmpurraoX += direita;
                 else janela.EmpurraoX -= Math.Min(esquerda, Math.Max(0, area.X - B.Numeros.Mesa.JanelaDeX));
             }
@@ -62,6 +65,7 @@ namespace SegueEmAnexo
         private protected override void AoFechar()
         {
             _quanto = 0;
+            _janela.VoltaSozinha = 0;
             _janela.Crescer(_espaco, 0);
             if (Dados.Efeito == Empurra) B.Mesa.Empurroes--;
             if (!_janela.Modelo.Aberta) B.Mesa.Fechar(_janela);

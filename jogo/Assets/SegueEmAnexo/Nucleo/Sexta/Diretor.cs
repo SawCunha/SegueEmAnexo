@@ -73,6 +73,10 @@ namespace SegueEmAnexo
                 case Aconteceu.PecaPresa:
                 case Aconteceu.PecaPerdida:
                 case Aconteceu.Consequencia:
+                case Aconteceu.AssuntoMudou:
+                case Aconteceu.ChefeDesistiu:
+                case Aconteceu.AjudaSubiu:
+                case Aconteceu.RedeAgiu:
                 case Aconteceu.Feriado:
                 case Aconteceu.FeriadoNaoVingou:
                 case Aconteceu.Atualizacao:
@@ -151,40 +155,40 @@ namespace SegueEmAnexo
             _diario.Contar(Aconteceu.Interrompeu, Atual.Icone?.Id, dados.Id, valor: dados.Duracao, x: x, y: y);
         }
 
-        // Uma que ainda não apareceu. Quando todas já vieram, o baralho recomeça, sem repetir a última. Se as que faltam não cabem agora,
-        // volta uma das outras: melhor repetir do que ficar parado.
+        // Uma que ainda não apareceu. Quando não sobra nenhuma nova que caiba agora, o baralho recomeça, sem repetir a última: a que só
+        // vem com a janela à vista não o segura.
         private int Escolher(bool mexe, Sorteio sorteio)
         {
-            if (!Falta())
+            var podem = Contar();
+            if (podem == 0)
+            {
                 for (var i = 0; i < _usadas.Length; i++)
                     if (Mexe(i) == mexe) _usadas[i] = i == _ultima;
-            for (var volta = 0; volta < 2; volta++)
-            {
-                var repete = volta == 1;
-                var podem = 0;
-                for (var i = 0; i < _usadas.Length; i++)
-                    if (Serve(i, repete)) podem++;
-                if (podem == 0) continue;
-                var qual = sorteio.Inteiro(1, podem);
-                for (var i = 0; i < _usadas.Length; i++)
-                    if (Serve(i, repete) && --qual == 0) return i;
+                podem = Contar();
+                if (podem == 0) return -1;
             }
+            var qual = sorteio.Inteiro(1, podem);
+            for (var i = 0; i < _usadas.Length; i++)
+                if (Serve(i) && --qual == 0) return i;
             return -1;
 
-            bool Serve(int i, bool repete) => (repete ? i != _ultima : !_usadas[i]) && Mexe(i) == mexe && Cabe(i);
+            bool Serve(int i) => !_usadas[i] && Mexe(i) == mexe && Cabe(i);
 
-            bool Falta()
+            int Contar()
             {
+                var quantas = 0;
                 for (var i = 0; i < _usadas.Length; i++)
-                    if (!_usadas[i] && Mexe(i) == mexe) return true;
-                return false;
+                    if (Serve(i)) quantas++;
+                return quantas;
             }
         }
 
         private bool Cabe(int i)
         {
             var dados = _n.Interrupcoes[i];
-            if (dados.Ala != null && _cameraOcupada) return false;
+            // As da ala só se veem pela câmera: ocupada, guardada ou toda coberta, ficam para depois.
+            if (dados.Ala != null && (_cameraOcupada || !_mesa.AVista(_mesa.Janela(Alvo.Camera)))) return false;
+            if (dados.ComJanela != null && !_mesa.AVista(_mesa.Janela(dados.ComJanela))) return false;
             return dados.SemJanela == null || !_mesa.Janela(dados.SemJanela).Aberta;
         }
 
@@ -234,7 +238,8 @@ namespace SegueEmAnexo
                 if (Pode(icone) && --qual == 0) return icone;
             return null;
 
-            bool Pode(Icone icone) => icone.Estado == EstadoDoIcone.EmCasa && icone.Id != piscando;
+            // Atrás de uma janela ninguém vê escorregar, e os riscos apareceriam em cima dela.
+            bool Pode(Icone icone) => icone.Estado == EstadoDoIcone.EmCasa && icone.Id != piscando && _mesa.JanelaEm(icone.X, icone.Y) == null;
         }
 
         // O e-mail nunca: é nele que a pessoa está escrevendo.
@@ -249,7 +254,7 @@ namespace SegueEmAnexo
                 if (Pode(janela) && --qual == 0) return janela;
             return null;
 
-            bool Pode(JanelaDaMesa janela) => janela.Aberta && !janela.Modelo.Fixa && !janela.Modelo.AoFundo && janela.Modelo.Copias == 1;
+            bool Pode(JanelaDaMesa janela) => janela.NaTela && !janela.Maximizada && !janela.Modelo.Fixa && !janela.Modelo.AoFundo && janela.Modelo.Copias == 1;
         }
 
         // Perto, inteira na tela, fora da faixa dos ícones e sem tampar o texto nem a doca. Se não couber, ela só espirra.
@@ -259,10 +264,12 @@ namespace SegueEmAnexo
             var forca = i.Dados.Forca;
             i.DeX = i.ParaX = janela.X;
             i.DeY = i.ParaY = janela.Y;
-            float largura = janela.Modelo.Largura, altura = janela.Modelo.Altura;
+            float largura = janela.Largura, altura = janela.Altura;
+            // Quem a pessoa levou para cima dos ícones pode espirrar ali, mas não ir além.
+            var esquerda = Math.Min(_daMesa.JanelaDeX, i.DeX);
             for (var vez = 0; vez < Tentativas; vez++)
             {
-                var x = (float)_regras.Entre(Math.Max(_daMesa.JanelaDeX, i.DeX - forca), Math.Min(_daMesa.Largura - largura, i.DeX + forca));
+                var x = (float)_regras.Entre(Math.Max(esquerda, i.DeX - forca), Math.Min(_daMesa.Largura - largura, i.DeX + forca));
                 var y = (float)_regras.Entre(Math.Max(_daMesa.JanelaDeY, i.DeY - forca), Math.Min(_daMesa.Chao - altura, i.DeY + forca));
                 if (Math.Abs(x - i.DeX) + Math.Abs(y - i.DeY) < forca * 0.4f || Tampa(janela, new Area(x, y, largura, altura))) continue;
                 i.ParaX = x;

@@ -26,12 +26,12 @@ namespace SegueEmAnexo.Testes
         public readonly Sexta Sexta;
         public readonly List<Acontecimento> Diario = new List<Acontecimento>();
         public readonly List<Gesto> Gestos = new List<Gesto>();
+        /// <summary>Falso em quem joga milhares de sextas sem repetir nenhuma: os gestos não se guardam.</summary>
+        public bool GuardaGestos = true;
         /// <summary>Letras por segundo, enquanto faltar texto. Zero: não escreve.</summary>
         public float Escreve;
         /// <summary>Continua apertando depois do texto pronto, o que reescreve os buracos.</summary>
         public bool Reescreve;
-        /// <summary>Falso em quem joga milhares de sextas sem repetir nenhuma: os gestos não se guardam.</summary>
-        public bool GuardaGestos = true;
         public Action AoPassar;
         private float _letra, _x = 960, _y = 1000;
         private bool _apertado;
@@ -159,8 +159,30 @@ namespace SegueEmAnexo.Testes
 
         public void Usar(string icone, string janela)
         {
-            var area = Aberta(janela).Area;
-            Usar(icone, area.CentroX, area.CentroY);
+            var (x, y) = AVista(Aberta(janela));
+            Usar(icone, x, y);
+        }
+
+        /// <summary>Um ponto em que a janela aparece. Se está toda coberta, tira de cima quem a cobre, como uma pessoa faria.</summary>
+        public (float x, float y) AVista(JanelaDaMesa janela)
+        {
+            for (var vez = 0; vez < 14; vez++)
+            {
+                if (RoboDaSexta.PontoAVista(Sexta.Mesa, janela, out var x, out var y)) return (x, y);
+                // Primeiro o botão dela na barra, que a traz para a frente; depois, puxar de cima quem ainda cobrir.
+                var botao = RoboDaSexta.BotaoDe(Sexta.Mesa, janela);
+                if (botao != null && Sexta.Mesa.Ativa?.Modelo != janela.Modelo)
+                {
+                    Clicar(botao.Area.CentroX, botao.Area.CentroY);
+                    continue;
+                }
+                if (!RoboDaSexta.PontoDoTitulo(Sexta.Mesa, janela, out var deX, out var deY, out var ateX, out var ateY)) break;
+                Apertar(deX, deY);
+                Levar(ateX, ateY, 0.2f);
+                Soltar();
+            }
+            if (Sexta.Acabou || !janela.Aberta || Sexta.Atualizacao != null && Sexta.Atualizacao.Aberta) throw new TimeoutException($"\"{janela.Id}\" sumiu no meio do gesto.");
+            throw new InvalidOperationException($"\"{janela.Id}\" continua coberta.");
         }
 
         /// <summary>Um puxão rápido na direção do ponto, e solta no meio do movimento.</summary>
@@ -178,29 +200,38 @@ namespace SegueEmAnexo.Testes
         public void Arremessar(string icone, string alvo)
         {
             var lugar = Sexta.Dados.Numeros.Lugares.Find(l => l.Id == alvo);
-            var area = lugar?.Area ?? Aberta(alvo).Area;
-            Arremessar(icone, area.CentroX, area.CentroY);
+            var (x, y) = lugar != null ? (lugar.Area.CentroX, lugar.Area.CentroY) : AVista(Aberta(alvo));
+            Arremessar(icone, x, y);
         }
 
         public void LevarPeca(int final, float x, float y)
         {
+            // Um ícone voltando para casa passa por cima de tudo, e a mão o pegaria no lugar da peça: espera passar.
+            PassarAte(() => TodosEmCasa());
             var area = Sexta.Mesa.AreaDa(Peca(final));
             Apertar(area.CentroX, area.CentroY);
             Levar(x, y, 0.35f);
             Soltar();
         }
 
+        private bool TodosEmCasa()
+        {
+            foreach (var icone in Sexta.Mesa.Icones)
+                if (icone.Estado != EstadoDoIcone.EmCasa) return false;
+            return true;
+        }
+
         public void PorPecaNoEmail(int final)
         {
-            var email = Aberta("email").Area;
-            LevarPeca(final, email.CentroX, email.CentroY);
+            var (x, y) = AVista(Aberta("email"));
+            LevarPeca(final, x, y);
         }
 
         /// <summary>A da frente com este id.</summary>
         public JanelaDaMesa Aberta(string id)
         {
             for (var i = Sexta.Mesa.Ordem.Count - 1; i >= 0; i--)
-                if (Sexta.Mesa.Ordem[i].Aberta && Sexta.Mesa.Ordem[i].Id == id) return Sexta.Mesa.Ordem[i];
+                if (Sexta.Mesa.Ordem[i].NaTela && Sexta.Mesa.Ordem[i].Id == id) return Sexta.Mesa.Ordem[i];
             throw new InvalidOperationException($"\"{id}\" não está aberta.");
         }
 
@@ -223,7 +254,8 @@ namespace SegueEmAnexo.Testes
             foreach (var janela in Sexta.Mesa.Janelas)
             {
                 if (!janela.EmChamas || deixaQueimar != null && deixaQueimar(janela)) continue;
-                Usar("antivirus", janela.Area.CentroX, janela.Area.CentroY);
+                var (x, y) = AVista(janela);
+                Usar("antivirus", x, y);
                 return true;
             }
             foreach (var caos in Sexta.TodosOsCaos)
@@ -243,8 +275,9 @@ namespace SegueEmAnexo.Testes
             else
             {
                 var peca = Peca(caos.Final.Id);
-                var area = peca.Estado == EstadoDaPeca.NoEmail ? Aberta("email").Area : Sexta.Mesa.AreaDa(peca);
-                Usar(uso.Icone, area.CentroX, area.CentroY);
+                var area = Sexta.Mesa.AreaDa(peca);
+                var (x, y) = peca.Estado == EstadoDaPeca.NoEmail ? AVista(Aberta("email")) : (area.CentroX, area.CentroY);
+                Usar(uso.Icone, x, y);
             }
         }
 

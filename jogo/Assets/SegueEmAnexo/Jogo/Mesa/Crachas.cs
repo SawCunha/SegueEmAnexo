@@ -32,7 +32,7 @@ namespace SegueEmAnexo
             _esquerda = mesa.JanelaDeX;
             var recorte = Montagem.Novo("fora-dos-icones", pai);
             recorte.style.left = _esquerda;
-            var lugares = Empilhar(_teto, mesa.Largura - mesa.JanelaDeX);
+            var lugares = Empilhar(_teto, mesa.Largura - _esquerda);
             _monte = new Figurinhas[(_teto + PorMalha - 1) / PorMalha];
             for (var i = 0; i < _monte.Length; i++)
             {
@@ -76,8 +76,9 @@ namespace SegueEmAnexo
             _punhado.Mostrar(solta ? quantos * NaPeca / _teto : 0, _caos.Aberto && solta, dt);
             var onde = new Vector2(_peca.X, _peca.Y);
             if (solta && onde != _onde) _punhado.Mover((_onde = onde).x - _esquerda, onde.y);
-            if (_caos.Aberto != _aparece) _placa.Mostrar(_aparece = _caos.Aberto);
-            if (_aparece) Montagem.Encaixar(_placa, sexta.PlacaDe(_caos), ref _ondeAPlaca);
+            var area = sexta.PlacaDe(_caos); // sem área com o e-mail guardado
+            if (area.Largura > 0f != _aparece) _placa.Mostrar(_aparece = !_aparece);
+            if (_aparece) Montagem.Encaixar(_placa, area, ref _ondeAPlaca);
         }
     }
 }

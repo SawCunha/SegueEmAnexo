@@ -54,8 +54,8 @@ namespace SegueEmAnexo
                 else if (NoCaminho() is Caos antes) yield return Resolver(antes);
                 else if (peca.Estado == EstadoDaPeca.Nenhuma && Sexta.Hora < 470) yield return Arremessar(peca.Final.Combinacao[0].Icone, peca.Final.Combinacao[0].Alvo);
                 else if (ChefeAberto() is Caos chefe) yield return Resolver(chefe);
-                else if (peca.Estado == EstadoDaPeca.Solta && Sexta.Email.Buracos > 0) yield return LevarPeca(peca);
-                else yield return Resolver(null, peca);
+                else if (peca.Estado == EstadoDaPeca.Solta) yield return LevarPeca(peca);
+                else yield return Resolver();
                 if (++conta < 5) yield return FotoParada($"final{final}-depois-{conta}");
                 yield return Passar(1.2);
             }
@@ -119,6 +119,7 @@ namespace SegueEmAnexo
         private IEnumerator Resolver(Caos caos)
         {
             var uso = caos.Dados.Resolve[0];
+            yield return NaBarraSeCoberta(uso.Em == "peca" ? "email" : uso.Em);
             yield return Usar(uso.Icone, uso.Em == "peca" ? CentroDa(Peca(caos.Final.Id)) : OndeFica(uso.Em));
         }
 

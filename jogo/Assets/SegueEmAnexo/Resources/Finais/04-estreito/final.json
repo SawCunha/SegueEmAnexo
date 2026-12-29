@@ -1,6 +1,10 @@
 {
   "id": 4,
   "combinacao": [{"icone": "carimbo", "alvo": "estreito"}],
+  "falaDaCombinacao": "TAXADO. O anúncio se ofendeu.",
+  "receitas": [
+    {"icone": "clipe", "alvo": "estreito", "fala": "Prendeu o anúncio. Ele entendeu como reserva."}
+  ],
   "fecha": "peca",
   "furaEmail": 1,
   "peca": {"id": "pop-up-do-estreito", "saiDe": "estreito"},
@@ -22,7 +26,8 @@
       "janela": "boleto",
       "efeito": "tampa",
       "segundos": 45,
-      "espaco": [330, 44, 1590, 956],
+      "voltaGuardada": 5,
+      "espaco": [330, 36, 1590, 944],
       "resolve": [{"icone": "calculadora", "em": "boleto"}]
     },
     {

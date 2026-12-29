@@ -4,6 +4,7 @@
     "abre": 9,
     "fecha": 18,
     "limiteDaCombinacao": 480,
+    "final": {"anexaEm": 6, "vooDaPeca": 0.8, "limiteSemPeca": 550, "caosDemais": 3, "redeAte": 3, "ajuda": [266.67, 366.67, 433.33]},
     "agenda": {
       "primeiro": [20, 25],
       "primeiroDaEstreia": [62, 68],
@@ -25,7 +26,8 @@
     "intervalo": 30,
     "primeiraPergunta": 2,
     "entrePerguntas": 75,
-    "avisosDeHora": [14, 16, 17, 17.5, 17.8333]
+    "avisosDeHora": [14, 16, 17, 17.5, 17.8333],
+    "cameraNaEstreia": 30
   },
   "diretor": {
     "quietude": [9, 12],
@@ -41,7 +43,7 @@
       {"id": "elevador-apita", "duracao": 4, "ala": "elevadorApita"},
       {"id": "aviaozinho", "duracao": 5, "clique": true},
       {"id": "luz-pisca", "duracao": 2, "ala": "luzPisca"},
-      {"id": "terminal-fala", "duracao": 5},
+      {"id": "terminal-fala", "duracao": 5, "comJanela": "terminal"},
       {"id": "icone-escorrega", "duracao": 3, "efeito": "escorrega", "forca": 45},
       {"id": "janela-espirra", "duracao": 1.2},
       {"id": "ventilador", "duracao": 4}
@@ -59,7 +61,8 @@
     "repouso": 0.15,
     "janela": 0.08,
     "minimo": 0.02,
-    "raioDePegar": 56
+    "raioDePegar": 56,
+    "doisCliques": 0.4
   },
   "voo": {
     "impulso": 1.15,
@@ -76,17 +79,19 @@
   "mesa": {
     "largura": 1920,
     "altura": 1080,
-    "chao": 1008,
-    "janelaDeX": 320,
-    "janelaDeY": 44,
-    "janelaAteX": 1720,
-    "janelaAteY": 930,
+    "chao": 980,
+    "doca": [329, 878, 920, 98],
+    "janelaDeX": 252,
+    "janelaDeY": 36,
+    "janelaAteY": 920,
+    "grade": [72, 94, 120, 124],
     "pecaLargura": 420,
     "pecaAltura": 84,
-    "pecaDeY": 44,
-    "pecaAteY": 920,
+    "pecaDeY": 36,
+    "pecaAteY": 892,
     "voltaDoEmpurrao": 900
   },
+  "barra": {"botoes": [348, 992, 902, 76], "largura": 204, "vao": [6, 4], "numaLinha": 4, "mostrar": [1892, 980, 28, 100], "espera": 0.5},
   "danca": {"amplitude": 85, "achatada": 0.6, "voltasPorSegundo": 0.16, "entrada": 0.6667},
   "conquistas": {
     "arremessosDaPontaria": 5,
@@ -97,34 +102,38 @@
     "folgaDoClipe": 5
   },
   "icones": [
-    {"id": "antivirus", "casa": [84, 94], "arremesso": [{"em": "email", "efeito": "apagaPalavras", "quantas": 4}]},
-    {"id": "cooler", "casa": [236, 94], "arremesso": [{"em": "janela-em-chamas", "efeito": "espalhaFogo"}]},
-    {"id": "clipe", "casa": [84, 210]},
-    {"id": "mudo", "casa": [236, 210], "arremesso": [{"em": "chat", "efeito": "grita", "quem": ["toezim", "minino", "seu-geraldao", "seu-tiao"]}]},
-    {"id": "calculadora", "casa": [84, 326]},
-    {"id": "player", "casa": [236, 326], "uso": {"em": "qualquer-janela", "efeito": "distrai"}},
-    {"id": "cafe", "casa": [84, 674]},
-    {"id": "carimbo", "casa": [236, 558]},
-    {"id": "sache", "casa": [84, 558], "uso": {"em": "email", "efeito": "cola"}},
-    {"id": "previsao", "casa": [236, 442]},
-    {"id": "cookie", "casa": [84, 442], "arremesso": [{"em": "teclado", "efeito": "digita", "quantas": 24, "porSegundo": 8}]}
+    {"id": "antivirus", "casa": [72, 94], "arremesso": [{"em": "email", "efeito": "apagaPalavras", "quantas": 4}]},
+    {"id": "cooler", "casa": [72, 218], "arremesso": [{"em": "janela-em-chamas", "efeito": "espalhaFogo"}]},
+    {"id": "clipe", "casa": [72, 342]},
+    {"id": "mudo", "casa": [72, 466], "arremesso": [{"em": "chat", "efeito": "grita", "quem": ["toezim", "minino", "seu-geraldao", "seu-tiao"]}]},
+    {"id": "calculadora", "casa": [72, 590]},
+    {"id": "player", "casa": [72, 714], "uso": {"em": "qualquer-janela", "efeito": "distrai"}},
+    {"id": "cafe", "casa": [72, 838]},
+    {"id": "carimbo", "casa": [192, 94]},
+    {"id": "sache", "casa": [192, 218], "uso": {"em": "email", "efeito": "cola"}},
+    {"id": "previsao", "casa": [192, 342]},
+    {"id": "cookie", "casa": [192, 466], "arremesso": [{"em": "teclado", "efeito": "digita", "quantas": 24, "porSegundo": 8}]}
   ],
   "janelas": [
-    {"id": "email", "x": 330, "y": 62, "largura": 916, "altura": 640, "titulo": 62, "aoFundo": true, "vizinhas": ["chat", "camera"]},
-    {"id": "chat", "x": 1270, "y": 62, "largura": 630, "altura": 594, "titulo": 54, "vizinhas": ["camera", "email"]},
-    {"id": "gravador", "x": 358, "y": 904, "largura": 84, "altura": 92, "fixa": true, "vizinhas": ["impressora", "email"]},
-    {"id": "impressora", "x": 700, "y": 862, "largura": 140, "altura": 124, "fixa": true, "vizinhas": ["gravador", "email"]},
-    {"id": "camera", "x": 1288, "y": 680, "largura": 612, "altura": 316, "titulo": 42, "vizinhas": ["chat", "email"]},
-    {"id": "assistente-ze", "x": 868, "y": 712, "largura": 392, "altura": 180, "titulo": 50, "aberta": false},
+    {"id": "email", "x": 264, "y": 60, "largura": 968, "altura": 740, "titulo": 62, "aoFundo": true, "vizinhas": ["chat", "camera"],
+      "minimo": [640, 420], "minimo150": [860, 540], "controles": {"fechar": [18, 9, 40, 44], "minimizar": [60, 9, 40, 44], "maximizar": [102, 9, 40, 44]}},
+    {"id": "chat", "x": 1256, "y": 156, "largura": 640, "altura": 440, "titulo": 54, "vizinhas": ["camera", "email"],
+      "minimo": [460, 320], "minimo150": [560, 400], "fecha": true, "controles": {"minimizar": [-162, 0, 54, 54], "maximizar": [-108, 0, 54, 54], "fechar": [-54, 0, 54, 54]}},
+    {"id": "gravador", "x": 358, "y": 881, "largura": 84, "altura": 92, "fixa": true, "vizinhas": ["impressora", "email"]},
+    {"id": "impressora", "x": 700, "y": 839, "largura": 140, "altura": 124, "fixa": true, "vizinhas": ["gravador", "email"]},
+    {"id": "camera", "x": 1256, "y": 616, "largura": 640, "altura": 330, "titulo": 46, "vizinhas": ["chat", "email"],
+      "minimo": [500, 270], "minimo150": [620, 326], "fecha": true, "controles": {"fechar": [8, 4, 44, 44], "minimizar": [-92, 4, 44, 44], "maximizar": [-50, 4, 44, 44]}},
+    {"id": "assistente-ze", "x": 868, "y": 690, "largura": 392, "altura": 180, "titulo": 50, "aberta": false},
     {"id": "aviso-ciano", "largura": 460, "altura": 240, "titulo": 50, "copias": 12, "aberta": false, "botao": [300, 180, 140, 46]},
-    {"id": "terminal", "x": 330, "y": 712, "largura": 320, "altura": 180, "titulo": 34, "enfeite": true},
-    {"id": "teclado", "x": 574, "y": 896, "largura": 84, "altura": 84, "fixa": true},
-    {"id": "estreito", "x": 894, "y": 890, "largura": 92, "altura": 92, "fixa": true},
+    {"id": "terminal", "x": 28, "y": 500, "largura": 470, "altura": 300, "titulo": 44, "enfeite": true, "minimizada": true,
+      "minimo": [440, 190], "minimo150": [520, 250], "fecha": true, "controles": {"minimizar": [-152, 2, 48, 42], "maximizar": [-102, 2, 48, 42], "fechar": [-52, 2, 48, 42]}},
+    {"id": "teclado", "x": 574, "y": 873, "largura": 84, "altura": 84, "fixa": true},
+    {"id": "estreito", "x": 894, "y": 867, "largura": 92, "altura": 92, "fixa": true},
     {"id": "player-do-audio", "x": 342, "y": 510, "largura": 520, "altura": 184, "titulo": 50, "aberta": false},
     {"id": "boleto", "x": 872, "y": 586, "largura": 400, "altura": 206, "titulo": 50, "aberta": false},
     {"id": "propaganda", "largura": 460, "altura": 246, "titulo": 50, "copias": 11, "aberta": false, "botao": [404, 5, 48, 40]},
     {"id": "folga", "largura": 460, "altura": 200, "titulo": 50, "copias": 10, "aberta": false}
   ],
-  "lugares": [{"id": "bateria", "x": 1484, "y": 1019, "largura": 156, "altura": 54}, {"id": "relogio", "x": 1656, "y": 1017, "largura": 256, "altura": 54}],
-  "camera": {"x": 8, "y": 44, "escala": 0.4885}
+  "lugares": [{"id": "bateria", "x": 1616, "y": 1032, "largura": 130, "altura": 40}, {"id": "relogio", "x": 1752, "y": 992, "largura": 134, "altura": 76}],
+  "camera": {"x": 10, "y": 48, "escala": 0.507}
 }

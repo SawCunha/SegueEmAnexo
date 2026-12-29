@@ -134,8 +134,7 @@ namespace SegueEmAnexo
                 case Aconteceu.Resolveu: Pedir("caos_resolvido"); break;
                 case Aconteceu.Escreveu: Pedir("tecla"); break;
                 case Aconteceu.CliqueInutil:
-                case Aconteceu.TardeDemais:
-                case Aconteceu.FaltaBuraco: Pedir("ui_erro"); break;
+                case Aconteceu.TardeDemais: Pedir("ui_erro"); break;
                 case Aconteceu.NaoEscreveu:
                     if (sexta.Email.PorEscrever == 0 || _agora < _proximaMuda) break; // com o texto pronto, continuar teclando não é erro
                     _proximaMuda = _agora + _m.EntreTeclasMudas;
@@ -145,7 +144,10 @@ namespace SegueEmAnexo
                 case Aconteceu.Consequencia: Pedir("aviso"); break;
                 case Aconteceu.Reprise: Pedir("deja_vu"); break;
                 case Aconteceu.PecaSaiu: Pedir("aviso"); break;
-                case Aconteceu.PecaNoEmail: Pedir("peca_encaixa"); break;
+                case Aconteceu.PecaNoEmail:
+                case Aconteceu.AssuntoMudou: Pedir("peca_encaixa"); break;
+                case Aconteceu.AjudaSubiu: Pedir("aviso"); break;
+                case Aconteceu.ChefeDesistiu: Pedir("chefe_resmunga"); break;
                 case Aconteceu.PecaPerdida: Pedir("errar"); break;
                 case Aconteceu.Atualizacao: Ouvir(a.DaAtualizacao); break;
                 case Aconteceu.Interrompeu: _somDaInterrupcao = 0; break;
@@ -153,7 +155,7 @@ namespace SegueEmAnexo
                     if (a.Valor > 0 && _interrupcoes?.De(a.Alvo)?.SomDoClique is string clique) Pedir(clique);
                     break;
                 case Aconteceu.Acabou:
-                    if (sexta.Desfecho != Desfecho.Derrota) Pedir("hora_18h");
+                    if (!Desligou(sexta)) Pedir("hora_18h");
                     break;
             }
         }
@@ -260,7 +262,7 @@ namespace SegueEmAnexo
             for (var i = 0; i < _nivel.Length; i++)
             {
                 var laco = (Laco)i;
-                var derrota = laco == Laco.Ventoinha && sexta.Desfecho == Desfecho.Derrota;
+                var derrota = laco == Laco.Ventoinha && Desligou(sexta);
                 var demora = derrota ? _m.Desligar
                     : _desligando || laco > Laco.Feriado ? _m.EntradaDoLaco
                     : sexta.AlaFora || _nivel[(int)Laco.Feriado] > 0 ? _m.TrocaDoFeriado : _m.SubidaDaCamada;
@@ -268,6 +270,9 @@ namespace SegueEmAnexo
                 if (derrota) TomDaVentoinha = 0.2f + 0.8f * _nivel[i]; // o computador desligando
             }
         }
+
+        // O computador travou, com peça ou sem: o som é o da derrota, ele desligando.
+        private static bool Desligou(Sexta sexta) => sexta.Desfecho == Desfecho.Derrota || sexta.TravouEnviando;
 
         private void Alvo(Laco laco, float nivel) => _alvo[(int)laco] = nivel;
         private static float Parte(float valor, float[] faixa) => Math.Max(0, Math.Min(1, (valor - faixa[0]) / (faixa[1] - faixa[0])));

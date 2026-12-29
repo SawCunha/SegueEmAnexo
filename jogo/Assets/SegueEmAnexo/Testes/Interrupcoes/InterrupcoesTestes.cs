@@ -25,8 +25,16 @@ namespace SegueEmAnexo.Testes
             dados.Numeros.Diretor.MexeACada = 1;
             if (repete) dados.Numeros.Diretor.Interrupcoes.Add(Outra);
             var j = new Jogador(new Sexta(dados, Mundo.Contexto(1, 3, true)));
+            if (id == "terminal-fala") AbrirOTerminal(j);
             j.PassarAte(hora);
             return j;
+        }
+
+        // A fala do terminal só vem com ele à vista, e ele começa guardado.
+        private static void AbrirOTerminal(Jogador j)
+        {
+            var botao = j.Sexta.Mesa.Barra.Single(b => b.Id == "terminal").Area;
+            j.Clicar(botao.CentroX, botao.CentroY);
         }
 
         private static void AteInterromper(Jogador j) => j.PassarAte(() => j.Sexta.Interrupcao != null && j.Sexta.Interrupcao.Id != Outra.Id, 30);
@@ -129,6 +137,7 @@ namespace SegueEmAnexo.Testes
             dados.Numeros.Sexta.Agenda.Primeiro = new[] { 590f, 590f };
             dados.Numeros.Diretor.Interrupcoes.RemoveAll(i => i.Id != "ze-palpite" && i.Id != "aviaozinho" && i.Id != "terminal-fala");
             var j = new Jogador(new Sexta(dados, Mundo.Contexto(1, 3, true)));
+            AbrirOTerminal(j);
             j.Caos("valsa").Abrir();
             j.Passar(80);
             var vieram = j.Diario.Where(a => a.Tipo == Aconteceu.Interrompeu).Select(a => a.Alvo).ToList();
