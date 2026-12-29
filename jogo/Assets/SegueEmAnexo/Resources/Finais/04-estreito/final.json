@@ -30,6 +30,7 @@
       "familia": "empurra",
       "janela": "estreito",
       "porSegundo": 35,
+      "placa": [452, 150],
       "resolve": [{"icone": "previsao", "em": "estreito"}]
     }
   ]

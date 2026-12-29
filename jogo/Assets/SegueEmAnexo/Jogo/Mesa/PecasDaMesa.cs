@@ -87,13 +87,24 @@ namespace SegueEmAnexo
         /// <summary>A placa vermelha de um caos que não tem janela própria.</summary>
         public static VisualElement Placa(PecasDaMesa pecas, VisualElement pai, DadosDoCaos caos, TabelaDeTextos textos, bool comSelo)
         {
-            var placa = Novo("placa-do-caos", pai);
+            var placa = Novo("placa-do-caos placa-solta", pai, true);
             placa.name = "placa-" + caos.Id;
             Novo("triangulo", placa);
             Escrito("placa-titulo", placa, textos.De($"caos.{caos.Id}.titulo"));
             if (textos.Tem($"caos.{caos.Id}.texto")) Escrito("placa-texto", placa, textos.De($"caos.{caos.Id}.texto"));
             if (comSelo) Selo(pecas, placa, caos);
             return placa;
+        }
+
+        /// <summary>Põe uma placa ou selo exatamente onde o núcleo aceita o ícone. Só mexe quando a área muda.</summary>
+        public static void Encaixar(VisualElement placa, in Area area, ref Vector4 antes)
+        {
+            var agora = new Vector4(area.X, area.Y, area.Largura, area.Altura);
+            if (agora == antes) return;
+            antes = agora;
+            placa.Mover(area.X, area.Y);
+            placa.style.width = area.Largura;
+            placa.style.height = area.Altura;
         }
 
         /// <summary>Um retângulo da malha, com os cantos em volta: cima-esquerda, cima-direita, baixo-direita, baixo-esquerda.</summary>

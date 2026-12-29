@@ -59,12 +59,12 @@ namespace SegueEmAnexo
         private const float DuracaoDaReprise = 2.4f, ComecaASumir = 1.5f, SegundosDoSalto = 0.35f;
 
         private readonly CartaoDaPeca _cartao;
-        private readonly VisualElement _raiz, _carimbo;
+        private readonly VisualElement _raiz, _carimbo, _foco;
         private readonly float _largura, _altura, _direita;
         private readonly LugarDaMesa _lugar; // de onde sai, quando não é uma janela
         private Mesa _mesa;
         private Peca _peca;
-        private bool _aparece = true, _carimbada = true;
+        private bool _aparece = true, _carimbada = true, _marcada;
         private float _reprise = DuracaoDaReprise, _salto = SegundosDoSalto;
 
         public PecaNaMesa(PecasDaMesa pecas, VisualElement pai, DadosDoFinal final, string nome, Numeros numeros)
@@ -79,6 +79,8 @@ namespace SegueEmAnexo
             _raiz.style.height = _altura;
             _cartao = new CartaoDaPeca(pecas, _raiz, final, nome, umaLinha: false);
             _carimbo = Montagem.Escrito("peca-carimbo", _raiz, Textos.De("mesa.reprise"));
+            _foco = Montagem.Novo("alvo-foco", _raiz);
+            _foco.Aparecer(false);
         }
 
         public void Ligar(Mesa mesa, Peca peca)
@@ -105,6 +107,8 @@ namespace SegueEmAnexo
                 return;
             }
             _aparece = true;
+            var marcada = _peca.Destino && _mesa.IconeNaMao != null;
+            if (marcada != _marcada) _foco.Aparecer(_marcada = marcada);
             if (reprise) Desfazer(dt);
             else if (_peca.Estado == EstadoDaPeca.Saindo) Sair(_peca.Andamento);
             else

@@ -397,17 +397,17 @@
 }
 
 /* ---------- figurinhas */
+/* No canto da janela: quem está dentro se posiciona pela área que o núcleo aceita. */
 .placas-do-email {
     position: absolute;
-    right: 14px;
-    top: 6px;
-    width: 440px;
+    left: 0;
+    top: 0;
 }
 
+/* O tamanho e o lugar vêm do núcleo: é onde o ícone vale. */
 .placa-do-caos {
-    width: 440px;
-    margin-bottom: 8px;
-    padding: 12px 16px 14px 76px;
+    justify-content: center;
+    padding: 8px 16px 8px 76px;
     border-width: 4px;
     border-color: #2a1726;
     background-color: #d8232a;
@@ -418,18 +418,33 @@
     top: 4px;
 }
 
-/* A que não fica dentro do e-mail. */
-.placa-solta {
+.placa-solta, .selo-solto {
     position: absolute;
     left: 0;
     top: 0;
-    margin-bottom: 0;
 }
 
-.placa-do-estreito {
-    top: auto;
-    bottom: 80px;
-    width: 452px;
+.selo-solto {
+    align-items: center;
+    justify-content: center;
+}
+
+.selo-solto .selo {
+    align-self: center;
+    margin-top: 0;
+}
+
+/* No aviso da impressora, ao lado do botão. */
+.aviso-selo {
+    position: absolute;
+    left: 12px;
+    bottom: 8px;
+    padding: 0 8px;
+    transform-origin: 100% 100%; /* o pulo cresce para longe do botão */
+}
+
+.aviso-selo .selo-desenho {
+    width: 48px;
 }
 
 .palco .navio-fala {
@@ -473,6 +488,12 @@
     font-size: var(--p-aviso-menor);
     -unity-font-definition: var(--fonte-titulo);
     white-space: nowrap;
+}
+
+/* Depois de um clique em "Fechar": muda de cor, sem piscar. */
+.selo--destaque {
+    background-color: #f58a2b;
+    border-color: #ffffff;
 }
 
 .selo-desenho {

@@ -7,8 +7,9 @@ namespace SegueEmAnexo
         private readonly UnityEngine.UIElements.VisualElement _placa;
         private Caos _caos;
         private bool _aparece = true;
+        private UnityEngine.Vector4 _onde;
 
-        /// <param name="placas">Onde as placas se empilham, por cima de tudo que cai.</param>
+        /// <param name="placas">A camada das placas, no canto da janela e por cima de tudo que cai.</param>
         public ChuvaNoEmail(PecasDaMesa pecas, JanelaNaMesa email, UnityEngine.UIElements.VisualElement placas, DadosDoCaos dados, TabelaDeTextos textos)
         {
             Id = dados.Id;
@@ -17,8 +18,8 @@ namespace SegueEmAnexo
             var onde = new Area(lado, alto, email.Modelo.Largura - 2f * lado, email.Modelo.Altura - (santinhos ? 220f : 170f));
             _caindo = santinhos ? new Figurinhas(pecas, "santinhos", "santinho_", 4, Figurinhas.Espalhar(dados.Teto, onde))
                 : new Figurinhas(pecas, "figurinhas", "figurinha_", 6, Figurinhas.Espalhar(dados.Teto, onde));
-            email.Corpo.Insert(email.Corpo.IndexOf(placas), _caindo);
-            _placa = Montagem.Placa(pecas, placas, dados, textos, comSelo: santinhos);
+            email.Corpo.Add(_caindo);
+            _placa = Montagem.Placa(pecas, placas, dados, textos, comSelo: true);
             Mostrar(false);
         }
 
@@ -30,10 +31,14 @@ namespace SegueEmAnexo
             _caindo.Limpar();
         }
 
-        public void Desenhar(float dt)
+        /// <param name="email">Onde a janela está: a placa é filha dela e anda junto.</param>
+        public void Desenhar(Sexta sexta, in Area email, float dt)
         {
             _caindo.Mostrar(_caos.Quantidade, _caos.Aberto, dt);
             if (_caos.Aberto != _aparece) Mostrar(_caos.Aberto);
+            if (!_aparece) return;
+            var area = sexta.PlacaDe(_caos);
+            Montagem.Encaixar(_placa, new Area(area.X - email.X, area.Y - email.Y, area.Largura, area.Altura), ref _onde);
         }
 
         private void Mostrar(bool sim) => _placa.Mostrar(_aparece = sim);

@@ -159,6 +159,7 @@ namespace SegueEmAnexo
                         ExigirIcone(uso.Icone, precisaEstarPronto, onde);
                         ExigirAlvo(uso.Em, onde);
                     }
+                Exigir(caos.Placa == null || caos.Placa.Length == 2 && caos.Placa[0] > 0 && caos.Placa[1] > 0, $"{onde}: \"placa\" pede largura e altura");
                 if (Familias.Pronta(caos.Familia))
                 {
                     var falta = Familias.OQueFalta(caos, _numeros);

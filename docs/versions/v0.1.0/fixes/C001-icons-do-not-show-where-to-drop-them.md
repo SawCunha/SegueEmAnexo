@@ -1,6 +1,6 @@
 ---
 id: C001
-status: doing
+status: review
 severity: high
 created: 2026-12-29
 ---
@@ -35,3 +35,10 @@ A tela promete usos que a regra não aceita:
 6. Nunca marcar nem sugerir combinação de arremesso: isso é a descoberta do jogo.
 
 ## Evidência
+- O núcleo calcula onde fica cada placa (`Sexta.PlacaDe`), e a tela desenha no mesmo lugar: regra e desenho não divergem mais.
+- Também estavam errados e foram consertados: o selo do Cookie na lixeira ficava fora do alvo; com vários caos de Cooler, resolvia o primeiro da lista, não o da placa; o aviso da impressora podia nascer fora da tela.
+- Revisão independente: pediu que o ícone da dica da primeira sexta não diga "Agora, sem uso", e que a resposta do "Fechar" não minta. Feito.
+- EditMode: 741 passaram, 80 só a pedido. PlayMode: 213 de 213; `Final3_CadaCaosDizOQueResolve_ESome` falhou uma vez por arredondamento de um pixel na janela pequena do teste, e ganhou essa folga.
+- Robô no build: menu 78 e partida 36 conferidas, sem falha.
+- Capturas a 150% olhadas: navios, figurinhas, "sem uso" e "Fechar" com 3 e com 12 avisos.
+- Limites aceitos: a 150%, a resposta do "Fechar" cobre outros avisos por 1,6 s, e o selo do Bombeirim cobre parte de uma janela junto da doca. Rever com a T014.

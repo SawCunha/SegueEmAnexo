@@ -17,11 +17,12 @@ namespace SegueEmAnexo
         private readonly Figurinhas _punhado;
         private readonly VisualElement _placa;
         private readonly int _teto;
-        private readonly float _esquerda, _largura;
+        private readonly float _esquerda;
         private Caos _caos;
         private Peca _peca;
         private bool _aparece = true;
         private Vector2 _onde;
+        private Vector4 _ondeAPlaca;
 
         /// <param name="pai">A camada logo acima das peças.</param>
         /// <param name="aviso">Acima dela.</param>
@@ -29,7 +30,6 @@ namespace SegueEmAnexo
         {
             _teto = dados.Teto;
             _esquerda = mesa.JanelaDeX;
-            _largura = mesa.Largura;
             var recorte = Montagem.Novo("fora-dos-icones", pai);
             recorte.style.left = _esquerda;
             var lugares = Empilhar(_teto, mesa.Largura - mesa.JanelaDeX);
@@ -43,7 +43,6 @@ namespace SegueEmAnexo
             recorte.Add(_punhado = new Figurinhas(pecas, "crachas", "cracha_", Modelos, Figurinhas.Espalhar(NaPeca, new Area(20f, 0f, mesa.PecaLargura - 40f, mesa.PecaAltura))));
             _punhado.usageHints = UsageHints.DynamicTransform;
             _placa = Montagem.Placa(pecas, aviso, dados, textos, comSelo: true);
-            _placa.AddToClassList("placa-solta");
             _placa.Mostrar(_aparece = false);
         }
 
@@ -69,8 +68,7 @@ namespace SegueEmAnexo
             _punhado.Limpar();
         }
 
-        /// <param name="email">Onde o e-mail está: é nele que o cooler é solto, e a placa fica nele.</param>
-        public void Desenhar(in Area email, float dt)
+        public void Desenhar(Sexta sexta, float dt)
         {
             var quantos = _caos.Quantidade;
             for (var i = 0; i < _monte.Length; i++) _monte[i].Mostrar(quantos - i * PorMalha, _caos.Aberto, dt);
@@ -79,7 +77,7 @@ namespace SegueEmAnexo
             var onde = new Vector2(_peca.X, _peca.Y);
             if (solta && onde != _onde) _punhado.Mover((_onde = onde).x - _esquerda, onde.y);
             if (_caos.Aberto != _aparece) _placa.Mostrar(_aparece = _caos.Aberto);
-            if (_aparece) _placa.Mover(Mathf.Min(email.X + 14f, _largura - 480f), email.Y + 62f);
+            if (_aparece) Montagem.Encaixar(_placa, sexta.PlacaDe(_caos), ref _ondeAPlaca);
         }
     }
 }

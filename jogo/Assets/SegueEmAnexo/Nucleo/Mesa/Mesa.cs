@@ -10,6 +10,12 @@ namespace SegueEmAnexo
         bool Reage(Icone icone, in Alvo alvo);
         /// <summary>Solto com calma aqui, este ícone resolve alguma coisa agora?</summary>
         bool Serve(Icone icone, in Alvo alvo);
+        /// <summary>O ícone está em cima da placa de um caos que ele resolve? O alvo é o que a placa representa.</summary>
+        bool NaPlaca(Icone icone, out Alvo alvo);
+        /// <summary>Solto aqui, resolve um caos aberto?</summary>
+        bool Resolve(Icone icone, in Alvo alvo);
+        /// <summary>Onde ele tem uso agora sem depender de caos, ou null.</summary>
+        string UsoProprio(Icone icone);
         void Pegou(Icone icone);
         void Usou(Icone icone, in Alvo alvo, bool serve);
         void Arremessou(Icone icone);
@@ -36,6 +42,7 @@ namespace SegueEmAnexo
         private Peca _peca;
         private float _pegaX, _pegaY;
         private bool _apertado;
+        private readonly List<string> _levarPara = new List<string>(16);
         private Alvo _emCima; // onde está o ícone na mão, e desde quando sem correr
         private double _emCimaDesde;
 
@@ -82,6 +89,8 @@ namespace SegueEmAnexo
         public bool MiraServe { get; private set; }
         /// <summary>O ícone descansou em cima de um alvo que serve: só agora a tela o destaca. Quem só passa por cima não acende nada.</summary>
         public bool MiraDescansa { get; private set; }
+        /// <summary>Com o ícone na mão, aonde levá-lo: ids de janela, "peca" ou "qualquer-janela". Vazio: agora ele não tem uso.</summary>
+        public IReadOnlyList<string> LevarPara => _levarPara;
 
         /// <summary>A janela que se arrastaria apertando aqui, ou null: o que está na frente do título vem antes.</summary>
         public JanelaDaMesa TituloEm(float x, float y)
@@ -284,7 +293,8 @@ namespace SegueEmAnexo
         /// <returns>Se resolve.</returns>
         private bool AlvoDoUso(Icone icone, out Alvo alvo)
         {
-            alvo = default;
+            // A placa vale antes das janelas, mesmo coberta: as de chuva ficam por baixo das outras, e soltar atravessa.
+            if (_regras.NaPlaca(icone, out alvo)) return true;
             foreach (var peca in _pecas)
                 if (peca.Estado == EstadoDaPeca.Solta && AreaDa(peca).Contem(icone.X, icone.Y) && Tentar(icone, new Alvo(null, peca), ref alvo)) return true;
             for (var i = _ordem.Count - 1; i >= 0; i--)
@@ -314,12 +324,38 @@ namespace SegueEmAnexo
             return serve;
         }
 
+        // Só o que resolve com calma: nunca o que o arremesso ou a combinação fazem.
+        private void MarcarDestinos()
+        {
+            _levarPara.Clear();
+            foreach (var janela in _janelas)
+            {
+                janela.Destino = _icone != null && janela.Aberta && !janela.Modelo.Enfeite && _regras.Resolve(_icone, new Alvo(janela));
+                if (janela.Destino) Levar(janela.Id);
+            }
+            foreach (var peca in _pecas)
+            {
+                var noEmail = peca.Estado == EstadoDaPeca.NoEmail;
+                peca.Destino = _icone != null && (noEmail || peca.Estado == EstadoDaPeca.Solta) && _regras.Resolve(_icone, new Alvo(noEmail ? _email : null, peca));
+                if (!peca.Destino) continue;
+                if (noEmail) _email.Destino = true;
+                Levar(noEmail ? Alvo.Email : Alvo.DaPeca);
+            }
+            if (_icone != null && _regras.UsoProprio(_icone) is string em) Levar(em);
+
+            void Levar(string id)
+            {
+                if (!_levarPara.Contains(id)) _levarPara.Add(id);
+            }
+        }
+
         internal void AtualizarMira(double agora)
         {
             var descansava = MiraDescansa;
             Mira = default;
             AlvoDaMira = default;
             MiraServe = MiraDescansa = false;
+            MarcarDestinos();
             if (_icone == null)
             {
                 _emCima = default;

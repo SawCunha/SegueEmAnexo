@@ -19,12 +19,14 @@
       "janela": "assistente-ze",
       "som": "valsa",
       "efeito": "danca",
+      "placa": [360, 56],
       "resolve": [{"icone": "mudo", "em": "assistente-ze"}]
     },
     {
       "id": "fogo-impressora",
       "familia": "fogo",
       "foco": "impressora",
+      "placa": [420, 56],
       "resolve": [{"icone": "antivirus", "em": "janela-em-chamas"}]
     }
   ],

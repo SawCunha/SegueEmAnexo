@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 namespace SegueEmAnexo
 {
-    /// <summary>O cursor do Seu Geraldão: entra pelo canto, agarra a peça e puxa. A barra mostra quanto falta para ele levar. O que volta sempre leva para a lixeira, e diz o que o espanta.</summary>
+    /// <summary>O cursor do Seu Geraldão: entra pelo canto, agarra a peça e puxa. A barra mostra quanto falta para ele levar. O que volta sempre leva para a lixeira. O selo do que resolve é um <see cref="SeloSolto"/>.</summary>
     internal sealed class CursorDoChefe
     {
         private const float Chegada = 1.2f;
@@ -25,7 +25,6 @@ namespace SegueEmAnexo
             {
                 var lugar = Montagem.Novo("lixeira-lugar", _puxao);
                 pecas.Imagem("lixeira", Montagem.Novo("ponto lixeira-ponto", lugar));
-                Montagem.Selo(pecas, lugar, dados);
             }
             _cheio = Montagem.Novo("puxao-cheio", Montagem.Novo("puxao-dentro", Montagem.Novo("puxao", _puxao)), true);
             pecas.Imagem("cursor_do_chefe", _raiz).Escalar(1.3f, 1.3f);

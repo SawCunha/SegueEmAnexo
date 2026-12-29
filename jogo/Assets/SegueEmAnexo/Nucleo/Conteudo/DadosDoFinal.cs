@@ -48,6 +48,8 @@ namespace SegueEmAnexo
         public float Segundos { get; set; }
         /// <summary>O retângulo que ele toma da tela, fora da faixa dos ícones: x, y, largura e altura.</summary>
         public float[] Espaco { get; set; }
+        /// <summary>Largura e altura da placa ou selo que a mesa desenha fora das janelas, e que vale como alvo; ver <see cref="Sexta.PlacaDe"/>.</summary>
+        public float[] Placa { get; set; }
         /// <summary>Quanto o chefe demora a voltar. Zero: resolver é de vez.</summary>
         public float Volta { get; set; }
         public string Som { get; set; }

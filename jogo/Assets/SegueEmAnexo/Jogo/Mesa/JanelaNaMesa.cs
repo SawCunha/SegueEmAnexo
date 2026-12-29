@@ -6,11 +6,13 @@ namespace SegueEmAnexo
     /// <summary>O que toda janela tem: moldura, título, fogo, marca de alvo e tranco. A posição vem do núcleo e é a mesma da colisão.</summary>
     internal class JanelaNaMesa
     {
-        private const float DuracaoDoTranco = 0.3f;
+        private const float DuracaoDoTranco = 0.3f, DuracaoDoDestaque = 1.5f, DuracaoDoPulo = 0.35f;
 
         private readonly VisualElement _foco, _brasa, _pega;
         private readonly Chama _chama;
         private bool _aberta = true, _marcada, _brasaAcesa, _pegavel, _pegada;
+        private VisualElement _selo;
+        private float _destaque = DuracaoDoDestaque;
         private float _tranco = DuracaoDoTranco, _x = float.NaN, _y, _largura, _altura, _escala = 1f;
 
         public JanelaNaMesa(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, string moldura, string titulo, int fase)
@@ -52,6 +54,24 @@ namespace SegueEmAnexo
         {
             Janela = janela;
             _tranco = DuracaoDoTranco;
+            if (_destaque < DuracaoDoDestaque) Destacando(DuracaoDoDestaque);
+        }
+
+        /// <summary>Chama o olho para o "Solte aqui" desta janela: cor e um pulo só, sem piscar.</summary>
+        public void Destacar()
+        {
+            _selo ??= Raiz.Q(className: "selo");
+            if (_selo == null) return;
+            _selo.AddToClassList("selo--destaque");
+            _destaque = 0f;
+        }
+
+        private void Destacando(float idade)
+        {
+            _destaque = idade;
+            var pulo = Opcoes.MenosMovimento || idade >= DuracaoDoPulo ? 1f : 1f + 0.1f * Mathf.Sin(Mathf.PI * idade / DuracaoDoPulo);
+            _selo.Escalar(pulo, pulo);
+            if (idade >= DuracaoDoDestaque) _selo.RemoveFromClassList("selo--destaque");
         }
 
         /// <summary>Levou uma pancada, ou um conserto.</summary>
@@ -75,6 +95,7 @@ namespace SegueEmAnexo
                 if (_aberta && !Modelo.Aberta) Reagir();
             }
             if (!_aberta) return;
+            if (_destaque < DuracaoDoDestaque) Destacando(_destaque + dt);
             _chama.Mostrar(Janela.EmChamas, quadroDoFogo, dt);
             if (Janela.EmChamas != _brasaAcesa) _brasa.Aparecer(_brasaAcesa = Janela.EmChamas);
             if (marcada != _marcada) _foco.Aparecer(_marcada = marcada);
@@ -123,13 +144,14 @@ namespace SegueEmAnexo
     {
         private const int TextosDiferentes = 9;
 
-        public AvisoDaImpressora(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, int copia, TabelaDeTextos textos, int fase)
+        public AvisoDaImpressora(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, int copia, DadosDoCaos caos, TabelaDeTextos textos, int fase)
             : base(pecas, pai, modelo, "impressora", textos.De("janela.impressora.titulo"), fase)
         {
             var chave = "caos.sem-ciano." + (1 + copia % TextosDiferentes);
             Montagem.Novo("triangulo", Raiz);
             Montagem.Escrito("aviso-frase", Corpo, textos.De(chave + ".titulo"));
             Montagem.Escrito("aviso-texto", Corpo, textos.De(chave + ".texto"));
+            Montagem.Selo(pecas, Corpo, caos).AddToClassList("aviso-selo");
             // Só o desenho: quem sabe que ele foi clicado é o núcleo, pela mesma área de numeros.json. A peça tem 10 px de folga em volta.
             var botao = Montagem.Escrito("aviso-botao", Corpo, textos.De(chave + ".botao"));
             botao.pickingMode = PickingMode.Position;

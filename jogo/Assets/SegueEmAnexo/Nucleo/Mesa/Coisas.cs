@@ -54,6 +54,8 @@ namespace SegueEmAnexo
         public int Copia { get; }
         public bool Aberta { get; internal set; }
         public bool EmChamas { get; internal set; }
+        /// <summary>Com o ícone na mão: soltar aqui resolve um caos aberto.</summary>
+        public bool Destino { get; internal set; }
         /// <summary>Onde foi deixada, sem a dança.</summary>
         public float X { get; internal set; }
         public float Y { get; internal set; }
@@ -114,6 +116,8 @@ namespace SegueEmAnexo
         /// <summary>Presa com o clipe: o chefe não a leva mais.</summary>
         public bool Presa { get; internal set; }
         public bool NaMao { get; internal set; }
+        /// <summary>Com o ícone na mão: soltar nela resolve um caos aberto. No e-mail, quem vale é a janela.</summary>
+        public bool Destino { get; internal set; }
         /// <summary>Embaixo de uma pilha: não dá para pegar.</summary>
         public bool Enterrada { get; internal set; }
         /// <summary>O canto de cima, enquanto está solta.</summary>

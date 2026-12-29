@@ -18,10 +18,11 @@ namespace SegueEmAnexo
         private JanelaDaMesa _email;
         private bool _aparece = true, _aberto = true;
         private float _relogio, _entrou = -1f;
+        private Vector4 _onde;
 
         /// <param name="mar">Atrás das janelas.</param>
         /// <param name="aviso">Na frente delas.</param>
-        public Navios(PecasDaMesa pecas, VisualElement mar, VisualElement aviso, DadosDoCaos dados, TabelaDeTextos textos, ModeloDeJanela estreito)
+        public Navios(PecasDaMesa pecas, VisualElement mar, VisualElement aviso, DadosDoCaos dados, TabelaDeTextos textos)
         {
             _mar = Montagem.Novo("mar", mar);
             _mar.name = "mar";
@@ -51,12 +52,8 @@ namespace SegueEmAnexo
                 pecas.Imagem("navio_" + "abc"[i % 3], _saindo[i]).Escalar(0.3f, 0.3f);
             }
             _placa = Montagem.Placa(pecas, aviso, dados, textos, comSelo: true);
-            _placa.AddToClassList("placa-solta");
-            _placa.AddToClassList("placa-do-estreito");
             _placa.Q(className: "placa-texto").RemoveFromHierarchy(); // quem fala é o navio
             Montagem.Escrito("balao navio-fala", _faixa, textos.De($"caos.{dados.Id}.texto"));
-            // À direita do estreito, onde a câmera já foi empurrada: em cima dele nasce a peça.
-            _placa.style.left = estreito.X + estreito.Largura + 10f;
             Mostrar(false);
             Avisar(false);
         }
@@ -68,9 +65,10 @@ namespace SegueEmAnexo
             Mostrar(false);
         }
 
-        public void Desenhar(float dt)
+        public void Desenhar(Sexta sexta, float dt)
         {
             if (_caos.Aberto != _aberto) Avisar(_caos.Aberto);
+            if (_aberto) Montagem.Encaixar(_placa, sexta.PlacaDe(_caos), ref _onde);
             var aparece = _caos.Aberto || _aparece && _email.EmpurraoX > 1f;
             if (aparece != _aparece) Mostrar(aparece);
             if (!aparece) return;

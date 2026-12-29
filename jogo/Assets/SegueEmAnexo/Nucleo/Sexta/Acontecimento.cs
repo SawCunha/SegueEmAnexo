@@ -29,6 +29,8 @@ namespace SegueEmAnexo
         JanelaAbriu,
         /// <summary>Clicou para fechar, e já não cabe mais aviso. (Alvo, X, Y)</summary>
         CliqueInutil,
+        /// <summary>Clicou em "Fechar" num aviso que volta: ver <see cref="Sexta.FechouEmVao"/>. Valor 1 se já estavam todos abertos. (Alvo, Caos, Valor, X, Y)</summary>
+        FechouEmVao,
         /// <summary>(Alvo, X, Y)</summary>
         PegouFogo,
         /// <summary>(Alvo, X, Y)</summary>

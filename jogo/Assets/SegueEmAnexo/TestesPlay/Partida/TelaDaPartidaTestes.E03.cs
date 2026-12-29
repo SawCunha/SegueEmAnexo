@@ -117,7 +117,10 @@ namespace SegueEmAnexo.Testes
             yield return Quadros(2);
             Assert.AreEqual(Sexta.Mesa.Janela("chat").Area.Largura, Achar("chat").layout.width, 1.5f);
             Tela.Passadas = 1;
-            Assert.AreEqual(miolo.size, Tela.Conteudo.layout.size, "O texto do chat se refez.");
+            // Presa à direita, a conversa arredonda ao pixel da tela: na janela pequena do teste, o tamanho varia um pixel com a posição.
+            var pixel = Tela.Raiz.panel.visualTree.layout.width / Screen.width + 0.01f;
+            Assert.AreEqual(miolo.width, Tela.Conteudo.layout.width, pixel, "O texto do chat se refez.");
+            Assert.AreEqual(miolo.height, Tela.Conteudo.layout.height, pixel, "O texto do chat se refez.");
             Assert.IsTrue(Tela.Volta.Chat.Mensagens.Any(m => m.Id.StartsWith("k3")), "Ninguém brigou.");
             // Cheio de santinho, o texto não anda, e a tela diz por quê.
             Assert.IsTrue(CaosDe("santinhos").Quantidade >= 40 || CaosDe("santinhos").Quantidade > 20);
@@ -172,7 +175,7 @@ namespace SegueEmAnexo.Testes
             CollectionAssert.IsSubsetOf(new[] { "Carimbo", "Cooler", "Cookie" }, Selos());
             Assert.IsTrue(Peca(6).Enterrada);
             Assert.IsTrue(Visivel(Achar("placa-crachas")));
-            var barra = Achar("cursor-na-lixeira").Q(className: "selo").worldBound;
+            var barra = Achar("selo-cursor-na-lixeira").Q(className: "selo").worldBound;
             Assert.LessOrEqual(Tela.Mesa.WorldToLocal(barra.max).x, 1920f, "O aviso do chefe saiu da tela.");
             yield return Resolver(CaosDe("crachas"));
             yield return Quadros(3);

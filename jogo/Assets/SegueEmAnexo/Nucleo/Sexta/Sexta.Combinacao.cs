@@ -14,6 +14,19 @@ namespace SegueEmAnexo
         /// <summary>O ícone que pisca agora, pela dica ou pela pista. Null se nenhum.</summary>
         public string IconePiscando => PistaDe != null ? PistaDe.Combinacao[0].Icone : Dica?.Icone;
 
+        /// <summary>Este ícone pisca e nenhum caos aberto o pede: é para arremessar, e a tela não fala em uso.</summary>
+        public bool SoDaDica(string icone)
+        {
+            if (icone != IconePiscando) return false;
+            foreach (var caos in _caos)
+            {
+                if (!caos.Aberto) continue;
+                foreach (var uso in caos.Dados.Resolve)
+                    if (uso.Icone == icone) return false;
+            }
+            return true;
+        }
+
         // ---------------------------------------------------------------- a mesa pergunta e conta
 
         bool IRegrasDaMesa.Reage(Icone icone, in Alvo alvo)
@@ -27,6 +40,23 @@ namespace SegueEmAnexo
         }
 
         bool IRegrasDaMesa.Serve(Icone icone, in Alvo alvo) => QuemResolve(icone, alvo) != null || FazSozinho(icone, alvo);
+
+        bool IRegrasDaMesa.NaPlaca(Icone icone, out Alvo alvo)
+        {
+            foreach (var caos in _caos)
+            {
+                var daPlaca = AlvoDaPlaca(caos, out var area);
+                if (!daPlaca.Existe || !area.Contem(icone.X, icone.Y) || !caos.Serve(icone.Id, daPlaca)) continue;
+                alvo = daPlaca;
+                return true;
+            }
+            alvo = default;
+            return false;
+        }
+
+        bool IRegrasDaMesa.Resolve(Icone icone, in Alvo alvo) => QuemResolve(icone, alvo) != null;
+
+        string IRegrasDaMesa.UsoProprio(Icone icone) => UsoProprio(icone);
 
         void IRegrasDaMesa.Pegou(Icone icone) => Contar(Aconteceu.Pegou, icone);
         void IRegrasDaMesa.Quicou(Icone icone) => Contar(Aconteceu.Quicou, icone);
@@ -72,12 +102,24 @@ namespace SegueEmAnexo
                 if (alvo.Eh(efeito.Em)) Estragar(efeito, alvo);
         }
 
+        /// <summary>A última janela em que se clicou para fechar sem resolver, para a tela responder nela.</summary>
+        public JanelaDaMesa FechouEmVao { get; private set; }
+
         void IRegrasDaMesa.Clicou(JanelaDaMesa janela)
         {
             var antes = _diario.Lista.Count;
+            Caos volta = null;
             foreach (var caos in _caos)
-                if (caos.Aberto) caos.Clicou(janela);
-            if (_diario.Lista.Count == antes) _diario.Contar(Aconteceu.CliqueInutil, alvo: janela.Id, x: Mesa.PonteiroX, y: Mesa.PonteiroY);
+            {
+                if (!caos.Aberto) continue;
+                caos.Clicou(janela);
+                if (caos is CaosQueMultiplica && caos.Dados.Janela == janela.Id) volta = caos;
+            }
+            var cheio = _diario.Lista.Count == antes;
+            if (cheio) _diario.Contar(Aconteceu.CliqueInutil, alvo: janela.Id, x: Mesa.PonteiroX, y: Mesa.PonteiroY);
+            if (volta == null) return;
+            FechouEmVao = janela;
+            _diario.Contar(Aconteceu.FechouEmVao, alvo: janela.Id, caos: volta.Id, valor: cheio ? 1 : 0, x: Mesa.PonteiroX, y: Mesa.PonteiroY);
         }
 
         void IRegrasDaMesa.SoltouPeca(Peca peca, bool noEmail)
@@ -102,16 +144,20 @@ namespace SegueEmAnexo
 
         private Caos QuemResolve(Icone icone, in Alvo alvo)
         {
+            // Solto na placa de um, é o dela, mesmo que outro aceite o mesmo ícone no mesmo alvo.
+            if (alvo.Caos != null && alvo.Caos.Aberto && alvo.Caos.Serve(icone.Id, alvo)) return alvo.Caos;
             foreach (var caos in _caos)
                 if (caos.Aberto && caos.Serve(icone.Id, alvo)) return caos;
             return null;
         }
 
         // O uso que não depende de caos nenhum.
-        private bool FazSozinho(Icone icone, in Alvo alvo)
+        private bool FazSozinho(Icone icone, in Alvo alvo) => UsoProprio(icone) is string em && alvo.Eh(em);
+
+        private string UsoProprio(Icone icone)
         {
             var uso = icone.Modelo.Uso;
-            return uso != null && alvo.Eh(uso.Em) && (uso.Efeito == EfeitoDoIcone.Cola ? Email.Buracos > 0 : EsperaDoJogo <= 0 && !AlaOffline);
+            return uso != null && (uso.Efeito == EfeitoDoIcone.Cola ? Email.Buracos > 0 : EsperaDoJogo <= 0 && !AlaOffline) ? uso.Em : null;
         }
 
         private void Estragar(EfeitoNoAlvo efeito, in Alvo alvo)

@@ -12,6 +12,7 @@
       "janela": "email",
       "teto": 40,
       "porSegundo": 2,
+      "placa": [440, 150],
       "resolve": [{"icone": "cooler", "em": "email"}]
     },
     {

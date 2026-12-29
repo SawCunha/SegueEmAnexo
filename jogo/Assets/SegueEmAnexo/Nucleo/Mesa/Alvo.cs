@@ -33,12 +33,15 @@ namespace SegueEmAnexo
         public readonly JanelaDaMesa Janela;
         public readonly LugarDaMesa Lugar;
         public readonly Peca Peca;
+        /// <summary>O caos em cuja placa ou selo o ícone foi solto, ou null. Com dois abertos no mesmo alvo, é este que se resolve.</summary>
+        public readonly Caos Caos;
 
-        public Alvo(JanelaDaMesa janela, Peca peca = null)
+        public Alvo(JanelaDaMesa janela, Peca peca = null, Caos caos = null)
         {
             Janela = janela;
             Lugar = null;
             Peca = peca;
+            Caos = caos;
         }
 
         public Alvo(LugarDaMesa lugar)
@@ -46,6 +49,7 @@ namespace SegueEmAnexo
             Janela = null;
             Lugar = lugar;
             Peca = null;
+            Caos = null;
         }
 
         public bool Existe => Janela != null || Lugar != null || Peca != null;

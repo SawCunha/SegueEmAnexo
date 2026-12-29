@@ -11,12 +11,14 @@
       "janela": "email",
       "teto": 300,
       "porSegundo": 20,
-      "resolve": [{"icone": "cooler", "em": "email"}]
+      "placa": [440, 230],
+      "resolve": [{"icone": "cooler", "em": "email"}, {"icone": "cooler", "em": "chat"}]
     },
     {
       "id": "fogo-gravador",
       "familia": "fogo",
       "foco": "gravador",
+      "placa": [420, 56],
       "resolve": [{"icone": "antivirus", "em": "janela-em-chamas"}]
     },
     {
@@ -24,6 +26,7 @@
       "familia": "chefe",
       "abreODia": false,
       "segundos": 45,
+      "placa": [400, 56],
       "resolve": [{"icone": "clipe", "em": "peca"}]
     }
   ],
