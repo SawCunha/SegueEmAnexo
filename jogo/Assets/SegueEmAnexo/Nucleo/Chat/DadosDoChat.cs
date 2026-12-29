@@ -11,6 +11,8 @@ namespace SegueEmAnexo
         /// <summary>O silêncio depois de cada fala: um tanto fixo e mais um pouco por letra, para dar tempo de ler.</summary>
         public float Respiro { get; set; }
         public float PorLetra { get; set; }
+        /// <summary>A pausa de quem digita, entre a resposta do jogador e a reação do Tõezim.</summary>
+        public float Digitando { get; set; }
         /// <summary>Quantas mensagens a janela lembra.</summary>
         public int Guarda { get; set; }
         /// <summary>Um caos aberto há tanto tempo vira assunto, e volta a ser depois.</summary>
@@ -86,7 +88,7 @@ namespace SegueEmAnexo
 
         private void Conferir()
         {
-            Exigir(Numeros?.FimDoDia != null && Numeros.Respiro > 0 && Numeros.Guarda > 0, "confira os números");
+            Exigir(Numeros?.FimDoDia != null && Numeros.Respiro > 0 && Numeros.Digitando > 0 && Numeros.Guarda > 0, "confira os números");
             Exigir(Pessoas?.Count > 0 && Baralhos?.Count > 0, "faltam pessoas ou baralhos");
             var ids = new HashSet<string>();
             foreach (var baralho in Baralhos)
@@ -97,6 +99,7 @@ namespace SegueEmAnexo
                 {
                     Exigir(!string.IsNullOrEmpty(fala.Id) && ids.Add(fala.Id), $"fala sem id ou repetida: \"{fala.Id}\"");
                     Exigir(Pessoas.Exists(p => p.Id == fala.Quem) && !string.IsNullOrEmpty(fala.Texto), $"\"{fala.Id}\": confira quem fala e o texto");
+                    Exigir((fala.Quem == Chat.Jogador) == (baralho.Id == Chat.Responde), $"\"{fala.Id}\": o jogador só fala em \"{Chat.Responde}\", e só ele");
                 }
                 foreach (var id in new[] { baralho.Primeira, baralho.VoltaEm }) Exigir(id == null || baralho.Falas.Exists(f => f.Id == id), $"\"{baralho.Id}\": a fala \"{id}\" não existe");
             }

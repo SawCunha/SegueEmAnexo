@@ -16,19 +16,22 @@ namespace SegueEmAnexo
     /// <summary>
     /// A conversa da ala durante uma sexta. Ouve os acontecimentos e olha o estado; só a resposta ao Tõezim volta para a sexta. Uma fala por
     /// vez: quem quer falar espera a vez no próprio baralho, o mais importante sai primeiro, e o que passou da validade é descartado.
+    /// A exceção é a resposta do jogador, que sai no clique, e a reação do Tõezim a ela, que ninguém passa na frente.
     /// O sorteio é o do enfeite, à parte: nada daqui muda uma regra.
     /// </summary>
     public sealed class Chat
     {
         private const string Primeira = "abertura.primeira", DoGeraldao = "abertura.geraldao", DaAla = "abertura.ala";
         private const string Pergunta = "toezim.primeira", Insiste = "toezim.insiste", Respondeu = "toezim.respondeu";
+        /// <summary>O baralho do que o jogador diz, e quem o diz.</summary>
+        internal const string Responde = "jogador.responde", Jogador = "jogador";
         private const string Errou = "errou", Acertou = "acertou", Tabela = "tabela", Muitos = "muitos", Grito = "grito.";
         private const string Ignorado = "ignorado.", Travando = "ignorado.travamento";
         private const string Saida = "feriado.saida", Volta = "feriado.volta", FimDoDia = "fim-do-dia", DejaVu = "deja-vu", DoTiao = "deja-vu.tiao";
         private const ulong Enfeite = 0x5E60_C4A7_18_00UL;
 
         /// <summary>Os baralhos que o código chama pelo nome.</summary>
-        internal static readonly string[] Precisa = { Primeira, DoGeraldao, DaAla, Pergunta, Insiste, Respondeu, Errou, Acertou, Tabela, Muitos, Travando, Saida, Volta, FimDoDia, DejaVu, DoTiao };
+        internal static readonly string[] Precisa = { Primeira, DoGeraldao, DaAla, Pergunta, Insiste, Responde, Respondeu, Errou, Acertou, Tabela, Muitos, Travando, Saida, Volta, FimDoDia, DejaVu, DoTiao };
 
         /// <summary>Um baralho nesta sexta: se quer falar, até quando espera, e desde quando pode de novo.</summary>
         private sealed class Vez
@@ -48,6 +51,7 @@ namespace SegueEmAnexo
         private readonly Vez _travando, _tiao;
         private readonly List<Mensagem> _mensagens;
         private double _agora, _livre, _proximoTravamento;
+        private double _reage = -1; // quando o Tõezim termina de digitar a reação; negativo: não há resposta sem reação
         private int _faltaAbrir, _doFim;
         private bool _abriu, _perguntou;
         private TextoDaAtualizacao _daAtualizacao;
@@ -85,26 +89,48 @@ namespace SegueEmAnexo
 
         private bool PrimeiraSexta => _sexta.Contexto.Numero == 1;
 
-        /// <summary>Clicou para responder ao Tõezim. Ele esqueceu o que era.</summary>
+        /// <summary>Clicou para responder ao Tõezim: a fala do jogador sai já, e a reação dele, depois de digitar. Ele esqueceu o que era.</summary>
         public void Responder()
         {
             if (!PodeResponder || _sexta.Pausada || _sexta.Acabou) return;
             _sexta.ResponderToezim();
             _perguntou = false;
-            Pedir(Achar(Respondeu));
+            Comprar(Responde);
+            _reage = _agora + _n.Digitando;
         }
 
         /// <summary>Uma vez depois de cada <see cref="Sexta.Passar"/>.</summary>
         public void Passar(float segundos)
         {
-            if (_sexta.Pausada || _sexta.Acabou) return;
+            if (_sexta.Pausada) return;
+            if (_sexta.Acabou)
+            {
+                if (_reage >= 0 && !_sexta.AlaOffline) Reagir(); // o dia acabou com ele digitando: sai agora, ou nunca
+                return;
+            }
             _agora += Math.Min(segundos, Sexta.MaiorQuadro);
             Abrir();
             var acontecimentos = _sexta.Acontecimentos;
             for (var i = 0; i < acontecimentos.Count; i++) Ouvir(acontecimentos[i]);
             if (!_sexta.AlaFora) OlharEmVolta();
             if (_sexta.AlaOffline) Calar();
-            else if (_agora >= _livre) Falar();
+            else if (_reage < 0)
+            {
+                if (_agora >= _livre) Falar();
+            }
+            else if (_agora >= _reage) Reagir(); // nem o silêncio do fim do dia o cala: é a resposta ao clique
+        }
+
+        private void Reagir()
+        {
+            _reage = -1;
+            Comprar(Respondeu);
+        }
+
+        private void Comprar(string baralho)
+        {
+            var fala = _memoria.Comprar(Achar(baralho).Baralho, _sorteio);
+            Publicar(fala.Id, fala.Quem, fala.Texto, false);
         }
 
         private void Calar()

@@ -53,6 +53,27 @@
     margin-right: 6px;
 }
 
+/* A mensagem do jogador: sem retrato, encostada à direita e no verde claro da paleta (#b9d0a8 sobre o balão creme). */
+.fala--sua {
+    justify-content: flex-end;
+}
+
+.fala--sua .fala-retrato {
+    display: none;
+}
+
+.fala--sua .fala-balao {
+    flex-grow: 0;
+    flex-basis: auto;
+    min-width: 0;
+    margin-left: 68px;
+    -unity-background-image-tint-color: rgb(185, 215, 191);
+}
+
+.tela .fala--sua .fala-nome {
+    -unity-text-align: upper-right;
+}
+
 .tela .conversa .chat-responder {
     height: 72px;
     min-width: 0;

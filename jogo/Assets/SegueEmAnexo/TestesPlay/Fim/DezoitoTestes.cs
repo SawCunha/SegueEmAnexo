@@ -521,6 +521,44 @@ namespace SegueEmAnexo.Testes
             Assert.IsFalse(tela.Sexta.Pausada);
         }
 
+        [UnityTest]
+        public IEnumerator NaPartida_ResponderMostraAMensagem_EAReacaoDoToezim([Values(100, 150)] int tamanho)
+        {
+            Opcoes.TamanhoDoTexto = tamanho;
+            var tela = _jogo.TelaDaPartida;
+            _jogo.Partida = tela;
+            _jogo.Jogar(true);
+            yield return Ate(() => _jogo.Pilha.Topo == tela, "a partida");
+            tela.Passadas = 10;
+            yield return Ate(() => tela.Volta.Chat.PodeResponder, "a pergunta");
+            tela.Passadas = 1;
+            yield return null;
+            yield return null;
+            var chat = tela.Volta.Chat;
+            var antes = chat.Versao;
+            yield return _entrada.Clicar(Achar(tela, "chat-responder"));
+            Assert.GreaterOrEqual(chat.Versao, antes + 1);
+            var minha = chat.Mensagens.Single(m => m.Quem.Id == "jogador");
+            yield return Ate(() => chat.Versao >= antes + 2, "a reação");
+            var reacao = chat.Mensagens[chat.Mensagens.Count - 1];
+            Assert.AreEqual("toezim", reacao.Quem.Id);
+            yield return Esperar(0.4f); // a entrada da linha
+            yield return Conferir(tela);
+
+            var linha = tela.Conteudo.Query(className: "fala--sua").ToList().Single(Aparece);
+            var balao = linha.Q(className: "fala-balao");
+            var texto = linha.Q<Label>(className: "fala-texto");
+            Assert.AreEqual(minha.Texto, texto.text);
+            Assert.AreEqual("Você", linha.Q<Label>(className: "fala-nome").text);
+            Assert.AreEqual(DisplayStyle.None, linha.Q(className: "fala-retrato").resolvedStyle.display);
+            Assert.AreEqual(1f, linha.resolvedStyle.scale.value.x, "Cortada no alto da janela.");
+            Assert.IsTrue(tela.Conteudo.worldBound.Contains(balao.worldBound.min) && tela.Conteudo.worldBound.Contains(balao.worldBound.max - Vector2.one), $"{balao.worldBound} fora de {tela.Conteudo.worldBound}");
+            Assert.AreEqual(linha.worldBound.xMax, balao.worldBound.xMax, 1f, "à direita");
+            Assert.Greater(balao.worldBound.xMin, linha.worldBound.xMin + 60f, "recuada");
+            var dele = tela.Conteudo.Query<Label>(className: "fala-texto").ToList().Single(t => Aparece(t) && t.text == reacao.Texto);
+            Assert.Greater(dele.worldBound.yMin, texto.worldBound.yMax, "A reação vem embaixo.");
+        }
+
         private IEnumerator Conferir(Tela tela)
         {
             yield return null;

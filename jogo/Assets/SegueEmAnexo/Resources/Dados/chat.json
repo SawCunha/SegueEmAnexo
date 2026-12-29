@@ -3,6 +3,7 @@
     "comeca": 1,
     "respiro": 1.4,
     "porLetra": 0.045,
+    "digitando": 1.2,
     "guarda": 40,
     "ignorado": 20,
     "outraVezIgnorado": 45,
@@ -22,7 +23,8 @@
     {"id": "minino", "nome": "Minino"},
     {"id": "ze", "nome": "Zé Eficiência"},
     {"id": "cadeira-7", "nome": "Cadeira 7"},
-    {"id": "cidinha", "nome": "Cidinha"}
+    {"id": "cidinha", "nome": "Cidinha"},
+    {"id": "jogador", "nome": "Você"}
   ],
   "baralhos": [
     {
@@ -100,11 +102,32 @@
       ]
     },
     {
-      "id": "toezim.respondeu",
+      "id": "jogador.responde",
       "prioridade": 95,
       "validade": 15,
       "falas": [
-        {"id": "te01", "quem": "toezim", "texto": "Nó, esqueci o que era..."}
+        {"id": "re01", "quem": "jogador", "texto": "Tô. Mas fala."},
+        {"id": "re02", "quem": "jogador", "texto": "Fala logo, Tõezim."},
+        {"id": "re03", "quem": "jogador", "texto": "Pode falar. Já parei mesmo."},
+        {"id": "re04", "quem": "jogador", "texto": "Um minutim. Você já gastou meio."},
+        {"id": "re05", "quem": "jogador", "texto": "Diga. Com calma, que hoje é sexta."},
+        {"id": "re06", "quem": "jogador", "texto": "Oi. Infelizmente, tô aqui."},
+        {"id": "re07", "quem": "jogador", "texto": "Se for rápido, pode."},
+        {"id": "re08", "quem": "jogador", "texto": "Que foi agora, Tõezim?"}
+      ]
+    },
+    {
+      "id": "toezim.respondeu",
+      "prioridade": 95,
+      "validade": 15,
+      "primeira": "te01",
+      "falas": [
+        {"id": "te01", "quem": "toezim", "texto": "Nó, esqueci o que era..."},
+        {"id": "te13", "quem": "toezim", "texto": "Peraí... tava na ponta da língua."},
+        {"id": "te14", "quem": "toezim", "texto": "Deixa... já passou a vontade."},
+        {"id": "te15", "quem": "toezim", "texto": "Anotei pra não esquecer... cadê o papel?"},
+        {"id": "te16", "quem": "toezim", "texto": "Ixi... agora perdi a coragem."},
+        {"id": "te17", "quem": "toezim", "texto": "Era um trem importante... ou não."}
       ]
     },
     {

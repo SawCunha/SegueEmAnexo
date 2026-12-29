@@ -1,6 +1,6 @@
 ---
 id: C002
-status: doing
+status: review
 severity: medium
 created: 2026-12-29
 ---
@@ -24,3 +24,7 @@ A resposta do jogador aparece no chat na hora do clique, e o Tõezim reage em se
 2. A reação do Tõezim vem logo depois, sem se perder na fila.
 
 ## Evidência
+- EditMode: 698 passaram, nenhuma falha, 80 só a pedido. PlayMode: 186 de 186.
+- Com o `Responder()` antigo, 8 dos testes novos falham.
+- Capturas a 100% e 150% olhadas: a mensagem "Você" aparece no clique e o Tõezim reage logo abaixo.
+- Falta ver no jogo compilado.

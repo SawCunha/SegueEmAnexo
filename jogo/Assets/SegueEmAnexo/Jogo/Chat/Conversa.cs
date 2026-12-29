@@ -48,6 +48,7 @@ namespace SegueEmAnexo
             {
                 if (!_chat.PodeResponder) return;
                 _chat.Responder();
+                Atualizar(0f); // a mensagem do jogador aparece no mesmo quadro do clique
                 aoResponder?.Invoke();
             };
             Add(_responder);
@@ -118,6 +119,7 @@ namespace SegueEmAnexo
             linha.Retrato.AddToClassList("fala-retrato--" + linha.Quem);
             linha.Pergunta = mensagem.Pergunta;
             linha.Raiz.EnableInClassList("fala--chefe", linha.Quem == "seu-geraldao");
+            linha.Raiz.EnableInClassList("fala--sua", linha.Quem == "jogador");
             linha.Nome.text = mensagem.Quem.Nome;
             linha.Texto.text = mensagem.Texto.Replace("e-mail", "<nobr>e-mail</nobr>").Replace("E-MAIL", "<nobr>E-MAIL</nobr>"); // senão quebra no hífen
             linha.Raiz.style.display = DisplayStyle.Flex;

@@ -80,7 +80,7 @@ Primeira sexta: `ab01`, `ab02` e `ab03`, nessa ordem. Nas outras: uma do Seu Ger
 | ab28 | Cadeira 7 | (range) | roteiro |
 
 ## Chat: Tõezim insiste
-Depois do `ab03`, uma de tempos em tempos. `te01` só sai se o jogador responder.
+Depois do `ab03`, uma de tempos em tempos. `te01` e `te13` a `te17` só saem se o jogador responder; `te01` é a primeira.
 
 | id | Quem | Fala | Origem |
 |---|---|---|---|
@@ -95,6 +95,24 @@ Depois do `ab03`, uma de tempos em tempos. `te01` só sai se o jogador responder
 | te10 | Tõezim | Deixa... quer dizer, não deixa não. | |
 | te11 | Tõezim | Quando cê desocupar, cê fica ocupado de quê? | |
 | te12 | Tõezim | Posso perguntar se posso perguntar...? | |
+| te13 | Tõezim | Peraí... tava na ponta da língua. | resposta |
+| te14 | Tõezim | Deixa... já passou a vontade. | resposta |
+| te15 | Tõezim | Anotei pra não esquecer... cadê o papel? | resposta |
+| te16 | Tõezim | Ixi... agora perdi a coragem. | resposta |
+| te17 | Tõezim | Era um trem importante... ou não. | resposta |
+
+O que o jogador diz ao clicar em "Responder". Aparece na hora, com o nome "Você"; o Tõezim reage 1,2 s depois.
+
+| id | Quem | Texto | Nota |
+|---|---|---|---|
+| re01 | Você | Tô. Mas fala. | |
+| re02 | Você | Fala logo, Tõezim. | |
+| re03 | Você | Pode falar. Já parei mesmo. | |
+| re04 | Você | Um minutim. Você já gastou meio. | |
+| re05 | Você | Diga. Com calma, que hoje é sexta. | |
+| re06 | Você | Oi. Infelizmente, tô aqui. | |
+| re07 | Você | Se for rápido, pode. | |
+| re08 | Você | Que foi agora, Tõezim? | |
 
 ## Chat: depois de um arremesso
 Só comenta o que já aconteceu. Nenhuma fala diz o que jogar nem onde.

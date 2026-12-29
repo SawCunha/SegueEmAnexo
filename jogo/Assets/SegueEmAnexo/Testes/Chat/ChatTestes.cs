@@ -129,8 +129,8 @@ namespace SegueEmAnexo.Testes
         [Test]
         public void FalaCortadaNumaVersaoNova_SaiDaMemoria()
         {
-            _memoria.Baralhos["toezim.respondeu"] = new List<string> { "te99" };
-            Assert.AreEqual("te01", _memoria.Comprar(_dados.Baralho("toezim.respondeu"), new Sorteio(1)).Id);
+            _memoria.Baralhos["toezim.primeira"] = new List<string> { "te99" };
+            Assert.AreEqual("ab03", _memoria.Comprar(_dados.Baralho("toezim.primeira"), new Sorteio(1)).Id);
         }
 
         [Test]
@@ -152,6 +152,202 @@ namespace SegueEmAnexo.Testes
             Assert.IsFalse(cena.J.Sexta.ToezimEspera);
             cena.J.Passar(12);
             CollectionAssert.Contains(cena.Ids, "te01");
+        }
+
+        /// <summary>Clica em "Responder" e devolve a mensagem do jogador, que já tem de estar no chat.</summary>
+        private static Mensagem Responder(Cena cena)
+        {
+            Assert.IsTrue(cena.Chat.PodeResponder, "Não há pergunta no ar.");
+            var antes = cena.Chat.Versao;
+            cena.Chat.Responder();
+            Assert.AreEqual(antes + 1, cena.Chat.Versao, "A resposta entra no clique.");
+            return cena.Chat.Mensagens[cena.Chat.Mensagens.Count - 1];
+        }
+
+        private static List<(double hora, Mensagem fala)> Desde(Cena cena, Mensagem minha) => cena.Falas.SkipWhile(f => f.fala != minha).ToList();
+
+        // A abertura da ala ainda está na fila quando a pergunta aparece.
+        [Test]
+        public void Responder_AMensagemDoJogadorEntraNaHora_EAReacaoVemLogo()
+        {
+            var cena = Comecar();
+            cena.J.PassarAte(() => cena.Chat.PodeResponder, 30);
+            var clique = cena.J.Sexta.Hora;
+            var minha = Responder(cena);
+            Assert.AreEqual("jogador", minha.Quem.Id);
+            Assert.AreEqual("Você", minha.Quem.Nome);
+            Assert.IsTrue(EhDe("jogador.responde", minha.Id), minha.Id);
+            cena.J.Passar(10);
+            var depois = Desde(cena, minha);
+            Assert.IsTrue(EhDe("toezim.respondeu", depois[1].fala.Id), string.Join(" ", cena.Ids));
+            Assert.That(depois[1].hora - clique, Is.InRange(1.0, 1.5), "a pausa de quem digita");
+            Assert.IsTrue(EhDe("abertura.ala", depois[2].fala.Id), "A fala que esperava a vez sai depois.");
+        }
+
+        // Em seis cliques saem seis reações e seis respostas diferentes, e a do roteiro abre o baralho.
+        [Test]
+        public void Responder_NaoRepeteEnquantoHouverNovo_EComecaPeloRoteiro()
+        {
+            var respostas = new List<string>();
+            var reacoes = new List<string>();
+            for (ulong semente = 1; semente <= 6; semente++)
+            {
+                var cena = Comecar(semente: semente);
+                cena.J.PassarAte(() => cena.Chat.PodeResponder, 30);
+                var minha = Responder(cena);
+                cena.J.Passar(3);
+                respostas.Add(minha.Id);
+                reacoes.Add(Desde(cena, minha)[1].fala.Id);
+            }
+            CollectionAssert.AllItemsAreUnique(respostas);
+            CollectionAssert.AreEquivalent(_dados.Baralho("toezim.respondeu").Falas.Select(f => f.Id), reacoes);
+            Assert.AreEqual("te01", reacoes[0]);
+        }
+
+        [Test]
+        public void Responder_ComOFeriadoEmCima_AReacaoSaiAntesDaDespedida()
+        {
+            var cena = Comecar();
+            var n = cena.J.Sexta.Dados.Numeros.Sexta;
+            cena.J.Cuidar(n.Feriado - 2);
+            cena.J.PassarAte(n.Feriado - 0.3);
+            var minha = Responder(cena);
+            cena.J.Passar(10);
+            Assert.IsTrue(cena.J.Sexta.AlaFora);
+            var depois = Desde(cena, minha);
+            Assert.IsTrue(EhDe("toezim.respondeu", depois[1].fala.Id), string.Join(" ", cena.Ids));
+            Assert.IsTrue(EhDe("feriado.saida", depois[2].fala.Id), string.Join(" ", cena.Ids));
+        }
+
+        [Test]
+        public void Responder_ComAAlaOfflineNoMeio_AReacaoEsperaElaVoltar()
+        {
+            _dados.Numeros.Digitando = 30; // tempo de a ala cair enquanto ele digita
+            var j = new Jogador(new Sexta(Mundo.SemAtualizacao(LeitorDaPartida.Ler()), Mundo.Contexto(1, 3, true)));
+            var cena = new Cena { J = j, Chat = new Chat(_dados, j.Sexta, _memoria) };
+            j.AoPassar = cena.Ouvir;
+            j.PassarAte(() => cena.Chat.PodeResponder, 30);
+            var minha = Responder(cena);
+            j.Arremessar("previsao", "relogio");
+            j.PassarAte(() => j.Sexta.AlaOffline);
+            j.Passar(1f / 60);
+            var versao = cena.Chat.Versao;
+            Assert.IsFalse(Desde(cena, minha).Any(f => EhDe("toezim.respondeu", f.fala.Id)), "Saiu antes de a ala cair.");
+            j.Passar(40);
+            Assert.IsTrue(j.Sexta.AlaOffline);
+            Assert.AreEqual(versao, cena.Chat.Versao, "Offline não escreve.");
+            j.Resolver(j.Caos("folgas"));
+            j.Passar(10);
+            Assert.IsTrue(EhDe("toezim.respondeu", cena.Falas[versao].fala.Id), "É a primeira a sair na volta: " + string.Join(" ", cena.Ids));
+        }
+
+        [Test]
+        public void Responder_NaPausaNaoVale_EAPausaSoAdiaAReacao()
+        {
+            var cena = Comecar();
+            cena.J.PassarAte(() => cena.Chat.PodeResponder, 30);
+            cena.J.Sexta.Pausar();
+            var antes = cena.Chat.Versao;
+            cena.Chat.Responder();
+            Assert.AreEqual(antes, cena.Chat.Versao);
+            Assert.IsTrue(cena.J.Sexta.ToezimEspera);
+            cena.J.Sexta.Continuar();
+
+            var minha = Responder(cena);
+            cena.J.Sexta.Pausar();
+            for (var i = 0; i < 600; i++) cena.Chat.Passar(1f / 60);
+            Assert.AreEqual(antes + 1, cena.Chat.Versao);
+            cena.J.Sexta.Continuar();
+            cena.J.Passar(2);
+            Assert.IsTrue(EhDe("toezim.respondeu", Desde(cena, minha)[1].fala.Id), string.Join(" ", cena.Ids));
+        }
+
+        [Test]
+        public void Responder_DepoisDeTodosSeCalarem_AindaTemReacao()
+        {
+            var cena = Comecar();
+            cena.J.Cuidar(595);
+            Assert.GreaterOrEqual(cena.J.Sexta.Relogio, _dados.Numeros.CalaNoFim);
+            var minha = Responder(cena);
+            cena.J.Passar(3);
+            Assert.IsFalse(cena.J.Sexta.Acabou);
+            var depois = Desde(cena, minha);
+            Assert.AreEqual(2, depois.Count, string.Join(" ", cena.Ids));
+            Assert.IsTrue(EhDe("toezim.respondeu", depois[1].fala.Id));
+        }
+
+        [Test]
+        public void Responder_ComODiaAcabandoEmSeguida_AReacaoSaiNoUltimoQuadro()
+        {
+            var cena = Comecar();
+            cena.J.Cuidar(599);
+            cena.J.PassarAte(599.6);
+            var minha = Responder(cena);
+            cena.J.Passar(3);
+            Assert.IsTrue(cena.J.Sexta.Acabou);
+            var depois = Desde(cena, minha);
+            Assert.AreEqual(2, depois.Count, string.Join(" ", cena.Ids));
+            Assert.IsTrue(EhDe("toezim.respondeu", depois[1].fala.Id));
+        }
+
+        // O clique cai no mesmo quadro da pergunta seguinte: a reação vem primeiro, e a pergunta nova não se perde.
+        [Test]
+        public void Responder_NaHoraEmQueEleInsiste_NaoEngoleAPerguntaNova()
+        {
+            var ensaio = Comecar();
+            var quadros = 0;
+            for (; ensaio.J.Diario.Count(a => a.Tipo == Aconteceu.ToezimPerguntou) < 2; quadros++) ensaio.J.UmQuadro();
+
+            _memoria = new MemoriaDoChat();
+            var cena = Comecar();
+            for (var i = 1; i < quadros; i++) cena.J.UmQuadro();
+            var minha = Responder(cena);
+            cena.J.UmQuadro();
+            Assert.AreEqual(2, cena.J.Diario.Count(a => a.Tipo == Aconteceu.ToezimPerguntou), "A pergunta nova é deste quadro.");
+            cena.J.Passar(10);
+            var depois = Desde(cena, minha);
+            Assert.IsTrue(EhDe("toezim.respondeu", depois[1].fala.Id), string.Join(" ", cena.Ids));
+            Assert.IsTrue(EhDe("toezim.insiste", depois[2].fala.Id), string.Join(" ", cena.Ids));
+            Assert.IsTrue(cena.Chat.PodeResponder);
+            Assert.IsTrue(cena.J.Sexta.ToezimEspera);
+        }
+
+        [Test]
+        public void Responder_NaoMudaASexta_EMesmaSementeDaAMesmaConversa()
+        {
+            var cliques = 0;
+            string Rodar(bool responde, out string conversa)
+            {
+                _memoria = new MemoriaDoChat();
+                var cena = Comecar(semente: 8, comAtualizacao: true);
+                cena.J.AoPassar = () =>
+                {
+                    cena.Ouvir();
+                    if (!responde || !cena.Chat.PodeResponder) return;
+                    cena.Chat.Responder();
+                    cliques++;
+                };
+                cena.J.Escreve = 4;
+                cena.J.Cuidar(600);
+                conversa = string.Join(" ", cena.Ids);
+                return Mundo.Retrato(cena.J.Sexta, cena.J.Diario);
+            }
+
+            var sem = Rodar(false, out _);
+            Assert.AreEqual(sem, Rodar(true, out var uma));
+            Assert.Greater(cliques, 3);
+            Rodar(true, out var outra);
+            Assert.AreEqual(uma, outra);
+            TestContext.WriteLine(uma);
+        }
+
+        [Test]
+        public void Dados_SemRespostasDoJogador_OuComElasForaDoLugar_NaoSaoAceitos()
+        {
+            var json = UnityEngine.Resources.Load<UnityEngine.TextAsset>("Dados/chat").text;
+            Assert.Throws<FormatException>(() => DadosDoChat.Ler(json.Replace("\"jogador.responde\"", "\"jogador.outro\"")));
+            Assert.Throws<FormatException>(() => DadosDoChat.Ler(json.Replace("\"te14\", \"quem\": \"toezim\"", "\"te14\", \"quem\": \"jogador\"")));
+            Assert.Throws<FormatException>(() => DadosDoChat.Ler(json.Replace("\"re01\", \"quem\": \"jogador\"", "\"re01\", \"quem\": \"toezim\"")));
         }
 
         [Test]
