@@ -66,6 +66,10 @@ namespace SegueEmAnexo
         public float TrocaDoFeriado { get; set; }
         /// <summary>Quanto da música fica durante a atualização do sistema.</summary>
         public float MusicaNaAtualizacao { get; set; }
+        /// <summary>Quanto da música fica enquanto o áudio de três horas toca por cima.</summary>
+        public float MusicaComBarulho { get; set; }
+        /// <summary>De uma chuva, quantas peças por segundo se ouvem, no máximo.</summary>
+        public float CaemPorSegundo { get; set; }
         /// <summary>O travamento de cada alarme. O primeiro repete de tempos em tempos; o segundo não para.</summary>
         public float Alarme1 { get; set; }
         public float Alarme2 { get; set; }
@@ -84,7 +88,7 @@ namespace SegueEmAnexo
         {
             var m = Json.LerSemSobras<Mixagem>(json);
             var certo = m?.EntreIguais != null && m.EntreIguais.ContainsKey("") && m.Tom != null && m.PorQuadro > 0 && m.Camada2?.Length == 2 && m.Camada3?.Length == 2
-                && m.TomDaVentoinha?.Length == 2 && m.SubidaDaCamada > 0 && m.TrocaDoFeriado > 0 && m.EntradaDoLaco > 0 && m.Desligar > 0 && m.EntreAlarmes > 0;
+                && m.TomDaVentoinha?.Length == 2 && m.SubidaDaCamada > 0 && m.TrocaDoFeriado > 0 && m.EntradaDoLaco > 0 && m.Desligar > 0 && m.EntreAlarmes > 0 && m.CaemPorSegundo > 0;
             return certo ? m : throw new FormatException("mixagem.json: falta algum número.");
         }
     }

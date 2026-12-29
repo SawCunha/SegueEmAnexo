@@ -1,6 +1,6 @@
 ---
 id: E03
-status: doing
+status: done
 created: 2026-12-28
 ---
 # E03 A firma cobra

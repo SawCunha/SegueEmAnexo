@@ -8,6 +8,8 @@
   "subidaDaCamada": 2,
   "trocaDoFeriado": 3,
   "musicaNaAtualizacao": 0.5,
+  "musicaComBarulho": 0.35,
+  "caemPorSegundo": 20,
   "alarme1": 60,
   "alarme2": 85,
   "entreAlarmes": 10,

@@ -13,6 +13,7 @@ namespace SegueEmAnexo
         public NumerosDoVoo Voo { get; set; }
         public NumerosDaMesa Mesa { get; set; }
         public NumerosDaDanca Danca { get; set; }
+        public NumerosDoDiretor Diretor { get; set; }
         public NumerosDasConquistas Conquistas { get; set; }
         /// <summary>Todos os que algum final cita. Só os da mesa aparecem na partida.</summary>
         public List<ModeloDeIcone> Icones { get; set; }
@@ -37,7 +38,9 @@ namespace SegueEmAnexo
         {
             Exigir(Sexta != null && Travamento != null && Fogo != null && Mao != null && Voo != null && Mesa != null && Danca != null && Conquistas != null && Camera != null, "falta uma parte");
             Exigir(Icones?.Count > 0 && Janelas?.Count > 0 && Lugares != null, "faltam ícones, janelas ou lugares");
-            Exigir(Sexta.Duracao > 0 && Sexta.LimiteDaCombinacao <= Sexta.Duracao && Sexta.HorasDoCaos != null && Sexta.AvisosDeHora != null, "confira \"sexta\"");
+            Exigir(Sexta.Duracao > 0 && Sexta.LimiteDaCombinacao <= Sexta.Duracao && Sexta.AvisosDeHora != null, "confira \"sexta\"");
+            Exigir(Sexta.Agenda != null && Sexta.Agenda.Certa, "confira \"sexta.agenda\"");
+            Exigir(Diretor != null && Diretor.Certo, "confira \"diretor\"");
             Exigir(Travamento.SegundosPorPonto > 0 && Travamento.Avisos != null, "confira \"travamento\"");
             Exigir(Fogo.PassaEm > 0 && Fogo.PorPalavra > 0, "confira \"fogo\"");
             Exigir(Mao.Janela > 0 && Mao.Limiar > 0, "confira \"mao\"");
@@ -93,7 +96,7 @@ namespace SegueEmAnexo
         public float Abre { get; set; }
         public float Fecha { get; set; }
         public float LimiteDaCombinacao { get; set; }
-        public List<float> HorasDoCaos { get; set; }
+        public NumerosDaAgenda Agenda { get; set; }
         /// <summary>Quando a ala sai, se ninguém arremessou nada, e quando volta se o feriado não vinga.</summary>
         public float Feriado { get; set; }
         public float VoltaDoFeriado { get; set; }
@@ -108,6 +111,73 @@ namespace SegueEmAnexo
         public float EntrePerguntas { get; set; }
         /// <summary>Horas do relógio que viram acontecimento: a Mimosa sobe, o céu muda, a tarde acaba.</summary>
         public List<float> AvisosDeHora { get; set; }
+    }
+
+    /// <summary>O ritmo dos caos que abrem sozinhos, em segundos. Os pares são "de, até": sorteia-se entre os dois.</summary>
+    public sealed class NumerosDaAgenda
+    {
+        public float[] Primeiro { get; set; }
+        /// <summary>Na primeira sexta do save: depois da dica.</summary>
+        public float[] PrimeiroDaEstreia { get; set; }
+        /// <summary>Sorteado uma vez por sexta, multiplica todos os intervalos: há dias corridos e dias mansos.</summary>
+        public float[] Humor { get; set; }
+        /// <summary>O intervalo no começo do dia. Vai virando o de tarde aos poucos.</summary>
+        public float[] DeManha { get; set; }
+        public float[] DeTarde { get; set; }
+        /// <summary>A partir desta hora, o intervalo já é o de tarde.</summary>
+        public float RitmoCheio { get; set; }
+        /// <summary>Depois desta hora, não abre mais nenhum.</summary>
+        public float Ultimo { get; set; }
+        /// <summary>Com tantos abertos, o próximo espera.</summary>
+        public int Aperto { get; set; }
+        /// <summary>O respiro depois de um aperto.</summary>
+        public float Respiro { get; set; }
+        /// <summary>O mínimo depois de qualquer caos abrir, também os de uma combinação.</summary>
+        public float Folga { get; set; }
+        /// <summary>O intervalo de quem ainda não arremessou nem resolveu nada.</summary>
+        public float SemReagir { get; set; }
+
+        internal bool Certa => Par(Primeiro) && Par(PrimeiroDaEstreia) && Par(Humor) && Par(DeManha) && Par(DeTarde) && RitmoCheio > 0 && Ultimo > 0 && Aperto > 0;
+        internal static bool Par(float[] limites) => limites?.Length == 2 && limites[0] > 0 && limites[1] >= limites[0];
+    }
+
+    public enum EfeitoDaInterrupcao { Nenhum, Escorrega, Pula, Sopra }
+
+    /// <summary>Uma coisa leve que acontece quando a sexta está parada. O desenho e o som são da tela.</summary>
+    public sealed class DadosDaInterrupcao
+    {
+        public string Id { get; set; }
+        public float Duracao { get; set; }
+        /// <summary>O que ela faz na mesa.</summary>
+        public EfeitoDaInterrupcao Efeito { get; set; }
+        /// <summary>Quanto mexe, em pixels.</summary>
+        public float Forca { get; set; }
+        /// <summary>Um clique nela a manda embora. Não clicar não custa nada.</summary>
+        public bool Clique { get; set; }
+    }
+
+    public sealed class NumerosDoDiretor
+    {
+        /// <summary>De, até: quanto tempo sem nada visível chama uma interrupção.</summary>
+        public float[] Quietude { get; set; }
+        /// <summary>Com caos demais, ela só vem aqui, e sem tocar na mesa.</summary>
+        public float Limite { get; set; }
+        public int CaosDemais { get; set; }
+        /// <summary>Uma em cada tantas toca na mesa.</summary>
+        public int MexeACada { get; set; }
+        public List<DadosDaInterrupcao> Interrupcoes { get; set; }
+
+        internal bool Certo
+        {
+            get
+            {
+                if (!NumerosDaAgenda.Par(Quietude) || Limite <= 0 || CaosDemais < 1 || MexeACada < 1 || Interrupcoes == null) return false;
+                var ids = new HashSet<string>();
+                foreach (var i in Interrupcoes)
+                    if (string.IsNullOrEmpty(i.Id) || !ids.Add(i.Id) || i.Duracao <= 0 || i.Efeito != EfeitoDaInterrupcao.Nenhum && i.Forca <= 0) return false;
+                return true;
+            }
+        }
     }
 
     public sealed class NumerosDoTravamento

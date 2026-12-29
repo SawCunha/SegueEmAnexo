@@ -12,6 +12,7 @@ namespace SegueEmAnexo
     internal sealed class MesaDaPartida
     {
         private const float DuracaoDoTremor = 0.13f, ForcaDoTremor = 8f, EntreRecusas = 1.5f;
+        private const int TextosDeFolga = 4;
 
         private readonly DadosDaPartida _dados;
         private readonly VisualElement _janelas, _treme;
@@ -20,12 +21,16 @@ namespace SegueEmAnexo
         private readonly JanelaNaMesa _janelaDaCamera;
         private readonly CameraDaAla _camera;
         private readonly GenteNaMesa _gente;
-        private readonly Figurinhas _figurinhas;
-        private readonly VisualElement _placaDasFigurinhas;
+        private readonly List<ChuvaNoEmail> _chuvas = new List<ChuvaNoEmail>();
+        private readonly List<(string Caos, CursorDoChefe Cursor)> _chefes = new List<(string, CursorDoChefe)>();
+        private readonly Crachas _crachas; // null, se nenhum final tem
+        private readonly Navios _navios;
+        private readonly ChatNaMesa _chat;
+        private readonly Boleto _boleto;
+        private readonly LugarDaMesa _relogio;
         private readonly IconeNaMesa[] _icones;
         private readonly PecaNaMesa[] _pecas;
         private readonly MiraNaMesa _mira;
-        private readonly CursorDoChefe _chefe;
         private readonly BarraDaPartida _barra;
         private readonly Recados _recados;
         private readonly Flutuantes _flutuantes;
@@ -34,9 +39,9 @@ namespace SegueEmAnexo
         private readonly string _aoVivo, _ninguem;
 
         private Sexta _sexta;
-        private Caos _caosDaChuva, _caosDoChefe;
-        private int _pecaDoChefe, _versaoDaOrdem;
-        private bool _alaFora, _comPlaca;
+        private readonly List<string> _avisados = new List<string>(); // o chefe que volta só se apresenta uma vez
+        private int _versaoDaOrdem;
+        private bool _alaFora;
         private float _tremor, _semRecusa;
 
         /// <param name="raiz">A instância de Partida.uxml.</param>
@@ -55,6 +60,9 @@ namespace SegueEmAnexo
             _todas = todas.ToArray();
             _email = (EmailNaMesa)_todas[numeros.Janelas.FindIndex(j => j.Id == Alvo.Email)];
             _janelaDaCamera = todas.Find(j => j.Modelo.Id == Alvo.Camera);
+            _chat = todas.Find(j => j is ChatNaMesa) as ChatNaMesa;
+            _boleto = todas.Find(j => j is Boleto) as Boleto;
+            _relogio = numeros.Lugares.Find(l => l.Id == "relogio");
 
             var ala = PecasDaAla.Ler(Textos.LerArquivo("Ala/pecas"));
             _camera = new CameraDaAla(dados.Camera, ala);
@@ -68,21 +76,24 @@ namespace SegueEmAnexo
             _ninguem = Textos.De("mesa.camera.vazia");
             _gente = new GenteNaMesa(ala, dados.Camera, raiz.Q("gente"));
 
-            var chuva = AcharChuva(out var textosDaChuva);
-            var email = numeros.Janela(Alvo.Email);
-            _figurinhas = new Figurinhas(pecas, chuva.Teto, new Area(112f, 120f, email.Largura - 224f, email.Altura - 170f));
-            _email.Corpo.Add(_figurinhas);
-            _placaDasFigurinhas = Montagem.Novo("placa-das-figurinhas", _email.Corpo);
-            Montagem.Novo("triangulo", _placaDasFigurinhas);
-            Montagem.Escrito("placa-titulo", _placaDasFigurinhas, textosDaChuva.De($"caos.{chuva.Id}.titulo"));
-            Montagem.Escrito("placa-texto", _placaDasFigurinhas, textosDaChuva.De($"caos.{chuva.Id}.texto"));
-            _placaDasFigurinhas.Aparecer(false);
-
             var finais = dados.Finais.Todos;
             var soltas = raiz.Q("pecas");
             _pecas = new PecaNaMesa[finais.Count];
-            for (var i = 0; i < _pecas.Length; i++) _pecas[i] = new PecaNaMesa(pecas, soltas, finais[i], dados.Finais.TextosDe(finais[i].Id).De("peca.nome"), numeros.Mesa);
-            _chefe = new CursorDoChefe(pecas, raiz.Q("chefe"));
+            for (var i = 0; i < _pecas.Length; i++) _pecas[i] = new PecaNaMesa(pecas, soltas, finais[i], dados.Finais.TextosDe(finais[i].Id).De("peca.nome"), numeros);
+            // Atrás das janelas, o mar; na frente das peças, os crachás; e por cima de tudo que não é mão, as placas.
+            var mar = Camada("mar-atras", _janelas, antes: true);
+            var avisos = Camada("placas", soltas, antes: false);
+            var monte = Camada("crachas", soltas, antes: false);
+            var placas = Montagem.Novo("placas-do-email", _email.Corpo);
+            foreach (var final in finais)
+                foreach (var caos in final.Caos)
+                {
+                    var textos = dados.Finais.TextosDe(final.Id);
+                    if (caos.Familia == "chefe") _chefes.Add((caos.Id, new CursorDoChefe(pecas, raiz.Q("chefe"), caos, numeros.Mesa.Largura)));
+                    else if (caos.Familia == "empurra") _navios = new Navios(pecas, mar, avisos, caos, textos, numeros.Janela(caos.Janela));
+                    else if (caos.Familia == "chuva" && caos.Janela == Alvo.Email) _chuvas.Add(new ChuvaNoEmail(pecas, _email, placas, caos, textos));
+                    else if (caos.Familia == "chuva") _crachas = new Crachas(pecas, monte, avisos, caos, textos, numeros.Mesa);
+                }
             _icones = numeros.Icones.FindAll(i => i.NaMesa).ConvertAll(i => new IconeNaMesa(pecas, raiz.Q("vagas"), raiz.Q("icones"), i)).ToArray();
             _mira = new MiraNaMesa(raiz.Q("mira"), numeros);
             _flutuantes = new Flutuantes(raiz.Q("mira"));
@@ -91,22 +102,33 @@ namespace SegueEmAnexo
             _recados = new Recados(raiz.Q("recados"));
         }
 
-        private DadosDoCaos AcharChuva(out TabelaDeTextos textos)
+        private static VisualElement Camada(string nome, VisualElement vizinha, bool antes)
+        {
+            var camada = Montagem.Novo("tudo", vizinha.parent);
+            camada.name = nome;
+            if (antes) camada.PlaceBehind(vizinha);
+            else camada.PlaceInFront(vizinha);
+            return camada;
+        }
+
+        /// <summary>O primeiro caos com este id nos finais, com os textos dele.</summary>
+        private DadosDoCaos Achar(string id, out TabelaDeTextos textos)
         {
             foreach (var final in _dados.Finais.Todos)
                 foreach (var caos in final.Caos)
                 {
-                    if (caos.Familia != "chuva") continue;
+                    if (caos.Id != id) continue;
                     textos = _dados.Finais.TextosDe(final.Id);
                     return caos;
                 }
-            throw new InvalidOperationException("Nenhum final tem um caos da família \"chuva\".");
+            textos = null;
+            return null;
         }
 
-        // Os alvos dos finais que ainda não existem ficam apagados, só para a doca não mudar de cara depois.
+        // A segunda planilha é do final 2, que ainda não existe: fica apagada. O Zé é enfeite. Os outros da doca são janelas fixas.
         private static void MontarDoca(VisualElement doca, PecasDaMesa pecas)
         {
-            foreach (var (nome, x, y) in new[] { ("planilha_2_indisponivel", 500f, 946f), ("teclado_indisponivel", 616f, 938f), ("estreito_indisponivel", 940f, 936f), ("ze_normal", 1074f, 938f) })
+            foreach (var (nome, x, y) in new[] { ("planilha_2_indisponivel", 500f, 946f), ("ze_normal", 1074f, 938f) })
             {
                 var ponto = Montagem.Novo("ponto", doca);
                 ponto.Mover(x, y);
@@ -120,7 +142,7 @@ namespace SegueEmAnexo
             switch (modelo.Id)
             {
                 case Alvo.Email: return new EmailNaMesa(pecas, _janelas, modelo, _dados.Finais, fase);
-                case "chat": return MontarChat(new JanelaNaMesa(pecas, _janelas, modelo, "chat", Textos.De("mesa.alvo.chat"), fase));
+                case "chat": return new ChatNaMesa(pecas, _janelas, modelo, Achar("briga-da-ala", out var daBriga), daBriga, fase);
                 case Alvo.Camera: return new JanelaNaMesa(pecas, _janelas, modelo, "camera", Textos.De("mesa.camera.titulo"), fase);
                 case "assistente-ze": return MontarZe(new JanelaNaMesa(pecas, _janelas, modelo, "caos", _dados.Finais.TextosDe(7).De("caos.valsa.1.titulo"), fase));
                 case "terminal":
@@ -128,17 +150,16 @@ namespace SegueEmAnexo
                     Montagem.Escrito("terminal-texto", terminal.Corpo, Textos.De("mesa.terminal"));
                     return terminal;
                 case "aviso-ciano": return new AvisoDaImpressora(pecas, _janelas, modelo, copia, _dados.Finais.TextosDe(7), fase);
+                case "player-do-audio": return new PlayerDoAudio(pecas, _janelas, modelo, Achar("audio-alto", out var doAudio), doAudio, fase);
+                case "boleto": return new Boleto(pecas, _janelas, modelo, Achar("tarifa", out var daTarifa), daTarifa, fase);
+                case "propaganda":
+                    var propaganda = Achar("propagandas", out var textos);
+                    return new AvisoDoCaos(pecas, _janelas, modelo, propaganda, Textos.De("mesa.alvo.propaganda"), textos.De($"caos.propagandas.{copia + 1}.titulo"), textos.De($"caos.propagandas.{copia + 1}.texto"), fase);
+                case "folga":
+                    var folga = Achar("folgas", out var daFolga);
+                    return new AvisoDoCaos(pecas, _janelas, modelo, folga, daFolga.De("caos.folgas.titulo"), null, daFolga.De($"caos.folgas.{copia % TextosDeFolga + 1}.texto"), fase);
                 default: throw new InvalidOperationException($"A janela \"{modelo.Id}\" de numeros.json ainda não tem desenho.");
             }
-        }
-
-        // O que vai dentro de "chat-conteudo" é da janela do chat; aqui só entram a moldura e o anúncio.
-        private static JanelaNaMesa MontarChat(JanelaNaMesa janela)
-        {
-            foreach (var enfeite in new[] { "minimizar", "maximizar", "fechar" }) Montagem.Novo("chat-enfeite chat-enfeite--" + enfeite, janela.Corpo);
-            Montagem.Novo("chat-conteudo", janela.Corpo).name = "chat-conteudo";
-            Montagem.Escrito("chat-anuncio", janela.Corpo, Textos.De("mesa.chat.anuncio"));
-            return janela;
         }
 
         private JanelaNaMesa MontarZe(JanelaNaMesa janela)
@@ -158,20 +179,32 @@ namespace SegueEmAnexo
             for (var i = 0; i < _icones.Length; i++) _icones[i].Ligar(sexta.Mesa.Icones[i]);
             for (var i = 0; i < _pecas.Length; i++) _pecas[i].Ligar(sexta.Mesa, sexta.Mesa.Pecas[i]);
             _email.Comecar(sexta.Email);
-            _caosDaChuva = _caosDoChefe = null;
-            foreach (var caos in sexta.TodosOsCaos)
-            {
-                if (caos.Dados.Familia == "chuva") _caosDaChuva = caos;
-                if (caos.Dados.Familia != "chefe") continue;
-                _caosDoChefe = caos;
-                for (var i = 0; i < sexta.Mesa.Pecas.Count; i++)
-                    if (sexta.Mesa.Pecas[i].Final == caos.Final) _pecaDoChefe = i;
-            }
-            _figurinhas.Limpar();
+            foreach (var chuva in _chuvas) chuva.Ligar(CaosDe(chuva.Id));
+            _crachas?.Ligar(CaosDe("crachas"), PecaDo(CaosDe("crachas")));
+            _navios?.Ligar(CaosDe("navios"), sexta.Mesa.Janela(Alvo.Email));
+            _chat.Comecar(sexta, CaosDe("briga-da-ala"));
+            _boleto?.Comecar(CaosDe("tarifa"));
+            _avisados.Clear();
             _recados.Limpar();
             _flutuantes.Limpar();
             _versaoDaOrdem = -1;
             _tremor = 0f;
+        }
+
+        /// <summary>O caos desta sexta com este id, ou null. Procurar pela família não serve: pode haver dois da mesma abertos.</summary>
+        private Caos CaosDe(string id)
+        {
+            for (var i = 0; i < _sexta.TodosOsCaos.Count; i++)
+                if (_sexta.TodosOsCaos[i].Id == id) return _sexta.TodosOsCaos[i];
+            return null;
+        }
+
+        private Peca PecaDo(Caos caos)
+        {
+            var pecas = _sexta.Mesa.Pecas;
+            for (var i = 0; i < pecas.Count; i++) // foreach numa lista só de leitura cria memória
+                if (pecas[i].Final == caos.Final) return pecas[i];
+            return null;
         }
 
         /// <summary>A tela saiu: nenhum título fica marcado.</summary>
@@ -196,13 +229,15 @@ namespace SegueEmAnexo
             var ocupada = parada || _sexta.Acabou || mesa.IconeNaMao != null || mesa.PecaNaMao != null;
             MostrarPega(mesa.JanelaNaMao ?? (ocupada ? null : mesa.TituloEm(ponteiro.x, ponteiro.y)), mesa.JanelaNaMao != null);
             DesenharAla(dt);
-            DesenharChuva(dt);
+            foreach (var chuva in _chuvas) chuva.Desenhar(dt);
+            _navios?.Desenhar(dt);
             foreach (var peca in _pecas) peca.Desenhar(dt);
+            _crachas?.Desenhar(_email.Janela.Area, dt);
             var pisca = _sexta.IconePiscando;
-            foreach (var icone in _icones) icone.Desenhar(mesa, ponteiro, _sexta.Fracao, icone.Id == pisca, icone.Distrai && _sexta.EsperaDoJogo > 0f, dt);
+            foreach (var icone in _icones) icone.Desenhar(mesa, ponteiro, _sexta.Fracao, icone.Id == pisca, icone.Distrai && (_sexta.EsperaDoJogo > 0f || _sexta.AlaOffline), dt);
             _mira.Desenhar(mesa, IconeNaMao(mesa));
-            if (_caosDoChefe != null) _chefe.Desenhar(_caosDoChefe, CantoDaPeca(mesa), dt);
-            _barra.Desenhar(_sexta);
+            foreach (var chefe in _chefes) DesenharChefe(chefe.Cursor, CaosDe(chefe.Caos), dt);
+            _barra.Desenhar(_sexta, _relogio != null && dica == _relogio.Id, dt);
             _flutuantes.Desenhar(dt);
             var arrasta = mesa.IconeNaMao != null || mesa.PecaNaMao != null || mesa.JanelaNaMao != null;
             if (!parada) _recados.Desenhar(arrasta ? _janelas.LocalToWorld(ponteiro) : (Vector2?)null, dt);
@@ -241,17 +276,11 @@ namespace SegueEmAnexo
             if (_sexta.AlaFora != _alaFora) _janelaDaCamera.Titulo.text = (_alaFora = _sexta.AlaFora) ? _ninguem : _aoVivo;
         }
 
-        private void DesenharChuva(float dt)
-        {
-            if (_caosDaChuva == null) return;
-            _figurinhas.Mostrar(_caosDaChuva.Quantidade, _caosDaChuva.Aberto, dt);
-            if (_caosDaChuva.Aberto != _comPlaca) _placaDasFigurinhas.Aparecer(_comPlaca = _caosDaChuva.Aberto);
-        }
+        private void DesenharChefe(CursorDoChefe cursor, Caos caos, float dt) => cursor.Desenhar(caos, caos.Aberto ? CantoDaPeca(PecaDo(caos)) : default, dt);
 
-        private Vector2 CantoDaPeca(Mesa mesa)
+        private Vector2 CantoDaPeca(Peca peca)
         {
-            var peca = mesa.Pecas[_pecaDoChefe];
-            if (_email.CartaoDa(_pecaDoChefe) is VisualElement cartao) return _janelas.WorldToLocal(new Vector2(cartao.worldBound.xMax, cartao.worldBound.yMin));
+            if (_email.CartaoDa(peca.Indice) is VisualElement cartao) return _janelas.WorldToLocal(new Vector2(cartao.worldBound.xMax, cartao.worldBound.yMin));
             return new Vector2(peca.X + _dados.Numeros.Mesa.PecaLargura, peca.Y);
         }
 
@@ -282,7 +311,7 @@ namespace SegueEmAnexo
             switch (a.Tipo)
             {
                 case Aconteceu.Acertou:
-                    Soltar(a.Valor > 0f ? "mesa.pa.tabela" : "mesa.pa", a, Tom.Forte);
+                    Bater(a);
                     Sacudir(a.Alvo);
                     _tremor = DuracaoDoTremor;
                     break;
@@ -307,6 +336,12 @@ namespace SegueEmAnexo
                     break;
                 case Aconteceu.Distraiu:
                     Recado(1, "icone.player", TipoDeRecado.Sistema);
+                    break;
+                case Aconteceu.Colou:
+                    Soltar("mesa.colou", a, Tom.Bom);
+                    break;
+                case Aconteceu.Consequencia:
+                    Aprontar((int)a.Valor, a.Alvo);
                     break;
                 case Aconteceu.CaosAbriu:
                     AvisarDoCaos(a.Caos);
@@ -345,8 +380,26 @@ namespace SegueEmAnexo
         private void Soltar(string chave, in Acontecimento a, Tom tom) => _flutuantes.Soltar(Textos.De(chave), a.X, a.Y, tom);
         private void Soltar(string chave, Vector2 onde, Tom tom) => _flutuantes.Soltar(Textos.De(chave), onde.x, onde.y, tom);
 
+        // O estreito leva o carimbo de verdade: TAXADO.
+        private void Bater(in Acontecimento a)
+        {
+            var textos = a.Alvo == "estreito" && a.Icone == "carimbo" && Achar("navios", out var doEstreito) != null ? doEstreito : null;
+            if (textos != null) _flutuantes.Soltar(textos.De("janela.estreito.carimbo"), a.X, a.Y, Tom.Forte);
+            else Soltar(a.Valor > 0f ? "mesa.pa.tabela" : "mesa.pa", a, Tom.Forte);
+        }
+
+        // No final 3, às 17h58: a tecla Enter grudou, e o e-mail já foi para o país inteiro.
+        private void Aprontar(int final, string peca)
+        {
+            var alvo = _sexta.Mesa.Pecas[QualPeca(peca)].Final.Peca.SaiDe;
+            var textos = _dados.Finais.TextosDe(final);
+            if (textos.Tem($"janela.{alvo}.grudado")) _recados.Dar(textos.De($"janela.{alvo}.titulo"), textos.De($"janela.{alvo}.grudado"), TipoDeRecado.Caos);
+            Sacudir(alvo);
+        }
+
         private void Sacudir(string alvo)
         {
+            if (_relogio != null && alvo == _relogio.Id) _barra.Reagir();
             foreach (var janela in _todas)
                 if (janela.Modelo.Id == alvo && janela.Janela.Aberta) janela.Reagir();
         }
@@ -354,7 +407,7 @@ namespace SegueEmAnexo
         // Quem digita com o texto coberto precisa saber por que nada aparece; uma vez a cada tanto, e não por tecla.
         private void Recusar()
         {
-            if (_semRecusa > 0f || !_comPlaca) return;
+            if (_semRecusa > 0f || _sexta.Email.PorEscrever == 0) return;
             _semRecusa = EntreRecusas;
             var area = _email.Janela.Area;
             _flutuantes.Soltar(Textos.De("mesa.coberto"), area.CentroX, area.CentroY, Tom.Forte);
@@ -363,9 +416,11 @@ namespace SegueEmAnexo
         // Quem abre janela própria já se explica nela.
         private void AvisarDoCaos(string id)
         {
-            foreach (var caos in _sexta.TodosOsCaos)
-                if (caos.Id == id && (caos.Dados.Familia == "fogo" || caos.Dados.Familia == "chefe"))
-                    Recado(caos.Final.Id, caos.Dados.Familia == "fogo" ? $"caos.{id}.1" : "caos." + id, TipoDeRecado.Caos);
+            var caos = CaosDe(id);
+            if (caos.Dados.Volta > 0f && _avisados.Contains(id)) return;
+            _avisados.Add(id);
+            if (caos.Dados.Familia == "fogo" || caos.Dados.Familia == "chefe")
+                Recado(caos.Final.Id, caos.Dados.Familia == "fogo" ? $"caos.{id}.1" : "caos." + id, TipoDeRecado.Caos);
         }
 
         private void Recado(int final, string chave, TipoDeRecado tipo)

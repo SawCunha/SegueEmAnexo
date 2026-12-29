@@ -4,12 +4,11 @@ using UnityEngine.UIElements;
 namespace SegueEmAnexo
 {
     /// <summary>
-    /// A chuva de figurinhas em cima do e-mail, numa malha só. A malha é refeita enquanto alguma cai ou voa; parada, não custa nada.
+    /// Coisas que caem e se amontoam, como as figurinhas em cima do e-mail, numa malha só. A malha é refeita enquanto alguma cai ou voa; parada, não custa nada.
     /// Está sozinha nesta classe para poder trocar de técnica sem mexer no resto: quem usa só chama <see cref="Mostrar"/>.
     /// </summary>
     internal sealed class Figurinhas : VisualElement
     {
-        private const int Modelos = 6;
         private const float Queda = 0.55f, Sopro = 0.6f, Altura = 760f;
 
         private struct Uma
@@ -18,29 +17,41 @@ namespace SegueEmAnexo
         }
 
         private readonly Uma[] _todas;
-        private readonly Rect[] _recortes = new Rect[Modelos];
-        private readonly Vector2[] _metades = new Vector2[Modelos];
+        private readonly Rect[] _recortes;
+        private readonly Vector2[] _metades;
         private readonly Texture2D _folha;
         private float _relogio, _soprando = -1f;
         private int _nasceram, _paradas; // as paradas são sempre as primeiras
 
-        /// <param name="onde">Em volta de onde elas param, a partir do canto do e-mail.</param>
-        public Figurinhas(PecasDaMesa pecas, int quantas, Area onde)
+        /// <param name="folha">A imagem com todos os modelos.</param>
+        /// <param name="modelo">O nome de cada um na folha, sem o número do fim.</param>
+        /// <param name="lugares">Onde cada uma para, a partir do canto do pai, na ordem em que caem.</param>
+        public Figurinhas(PecasDaMesa pecas, string folha, string modelo, int modelos, Vector2[] lugares)
         {
             pickingMode = PickingMode.Ignore;
             AddToClassList("figurinhas");
-            _folha = pecas.Abrir("figurinhas");
-            for (var i = 0; i < Modelos; i++)
+            _folha = pecas.Abrir(folha);
+            _recortes = new Rect[modelos];
+            _metades = new Vector2[modelos];
+            for (var i = 0; i < modelos; i++)
             {
-                var medida = pecas.Medida("figurinha_" + (i + 1));
-                _recortes[i] = pecas.Recorte("figurinha_" + (i + 1));
+                var medida = pecas.Medida(modelo + (i + 1));
+                _recortes[i] = pecas.Recorte(modelo + (i + 1));
                 _metades[i] = new Vector2(medida.Largura / 2f, medida.Altura / 2f);
             }
             var sorteio = new SorteioDoEnfeite(300);
-            _todas = new Uma[quantas];
-            for (var i = 0; i < quantas; i++)
-                _todas[i] = new Uma { X = sorteio.Entre(onde.X, onde.X + onde.Largura), Y = sorteio.Entre(onde.Y, onde.Y + onde.Altura), Giro = sorteio.Entre(-18f, 18f) };
+            _todas = new Uma[lugares.Length];
+            for (var i = 0; i < lugares.Length; i++) _todas[i] = new Uma { X = lugares[i].x, Y = lugares[i].y, Giro = sorteio.Entre(-18f, 18f) };
             generateVisualContent += Desenhar;
+        }
+
+        /// <summary>Lugares ao acaso, sempre os mesmos, dentro deste retângulo.</summary>
+        public static Vector2[] Espalhar(int quantas, Area onde)
+        {
+            var sorteio = new SorteioDoEnfeite(301);
+            var lugares = new Vector2[quantas];
+            for (var i = 0; i < quantas; i++) lugares[i] = new Vector2(sorteio.Entre(onde.X, onde.X + onde.Largura), sorteio.Entre(onde.Y, onde.Y + onde.Altura));
+            return lugares;
         }
 
         /// <param name="quantas">Quantas já caíram.</param>
@@ -103,7 +114,7 @@ namespace SegueEmAnexo
             for (var i = 0; i < _nasceram; i++)
             {
                 ref var uma = ref _todas[i];
-                var modelo = i % Modelos;
+                var modelo = i % _metades.Length;
                 var giro = (uma.Giro + uma.VaiGiro) * Mathf.Deg2Rad;
                 var lado = new Vector2(Mathf.Cos(giro), Mathf.Sin(giro));
                 var x = lado * _metades[modelo].x;

@@ -16,7 +16,7 @@ namespace SegueEmAnexo.Testes
         public void OsFinaisDoJogo_EstaoCertos()
         {
             var finais = LeitorDaPartida.Ler().Finais;
-            CollectionAssert.AreEqual(new[] { 1, 7 }, finais.Todos.Select(f => f.Id));
+            CollectionAssert.AreEqual(new[] { 1, 3, 4, 6, 7 }, finais.Todos.Select(f => f.Id));
             Assert.AreEqual("roda-de-conversa", finais.De(7).Cidinha.Entra.Id);
             Assert.AreEqual("cardapios", finais.De(1).Cidinha.Entra.Id);
             Assert.AreEqual("Quem matou a impressora?", finais.TextosDe(7).De("nome"));
@@ -37,7 +37,6 @@ namespace SegueEmAnexo.Testes
         [TestCase("\"em\": \"assistente-ze\"", "\"em\": \"assistente-zé\"", "o alvo \"assistente-zé\" não existe")]
         [TestCase("\"saiDe\": \"impressora\"", "\"saiDe\": \"xerox\"", "a janela \"xerox\" não existe")]
         [TestCase("\"sai\": \"valsa\"", "\"sai\": \"samba\"", "Cidinha tira \"samba\"")]
-        [TestCase("\"icone\": \"mudo\"", "\"icone\": \"cafe\"", "ainda não está na mesa")]
         [TestCase("\"teto\": 12", "\"teto\": 13", "o teto passa das cópias")]
         [TestCase("\"comeca\": 3", "\"comessa\": 3", "comessa")]
         [TestCase("\"id\": \"valsa\"", "\"id\": \"polca\"", "\"polca\": sem texto")]
@@ -51,6 +50,15 @@ namespace SegueEmAnexo.Testes
             var erro = Assert.Throws<FormatException>(() => CatalogoDeFinais.Ler(Numeros(), new[] { ruim }));
             StringAssert.Contains("07-impressora", erro.Message);
             StringAssert.Contains(recado, erro.Message);
+        }
+
+        [Test]
+        public void IconeForaDaMesa_EhAcusado()
+        {
+            var numeros = Numeros();
+            numeros.Icone("mudo").NaMesa = false;
+            var erro = Assert.Throws<FormatException>(() => CatalogoDeFinais.Ler(numeros, new[] { Impressora() }));
+            StringAssert.Contains("o ícone \"mudo\" ainda não está na mesa", erro.Message);
         }
 
         [Test]

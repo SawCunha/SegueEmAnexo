@@ -21,7 +21,7 @@ namespace SegueEmAnexo.Testes
         public void Criar()
         {
             _pasta = Path.Combine(Path.GetTempPath(), "segue-em-anexo-testes-" + Guid.NewGuid().ToString("N"));
-            _dados = LeitorDaPartida.Ler();
+            _dados = Mundo.DoisFinais();
             _textos = TabelaDeTextos.Ler(Resources.Load<TextAsset>("Dados/textos.pt-BR").text);
             _conquistas = CatalogoDeConquistas.Ler(Resources.Load<TextAsset>("Dados/conquistas").text);
             _save = Abrir();

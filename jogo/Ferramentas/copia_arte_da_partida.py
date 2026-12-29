@@ -2,9 +2,10 @@
 """Traz de arte/interface/pecas/ as peças da área de trabalho. Só lê arte/. Rode de novo quando a arte mudar:
     python3 jogo/Ferramentas/copia_arte_da_partida.py [pasta arte]
 As fixas viram classes em Jogo/Mesa/PecasDaMesa.uss. As que trocam durante a partida vão para Resources/Partida, com a lista em pecas.json; fogo e figurinhas, cada um numa folha só.
-As figurinhas não existem em arte/: são montadas aqui, com os textos do final 1 e os retratos do chat."""
+As figurinhas não existem em arte/: são montadas aqui, com os textos do final 1 e os retratos do chat. As peças dos caos dos finais 3, 4 e 6 vêm de arte_dos_caos.py."""
 import json, os, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
+import arte_dos_caos as caos
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTE = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(AQUI) + '/arte'
 O = ARTE + '/interface/pecas'; D = json.load(open(O + '/pecas.json')); FOLHAS = {}
@@ -27,7 +28,8 @@ USOS = [('.moldura--email', 'janela_email'), ('.moldura--chat', 'janela_chat'), 
         ('.marca-60', 'travamento_marca_60'), ('.marca-85', 'travamento_marca_85'), ('.relogio', 'relogio_normal'),
         ('.pausa', 'pausa_normal'), ('.pausa:hover', 'pausa_sobre'), ('.pausa:active', 'pausa_apertado'),
         ('.etiqueta', 'etiqueta_icone_normal'), ('.etiqueta--escolhida', 'etiqueta_icone_escolhida'), ('.vaga', 'vaga_vazia'), ('.riscos', 'riscos_de_arremesso'),
-        ('.retrato-ze', 'retrato_ze'), ('.puxao', 'andamento_trilho'), ('.puxao-cheio', 'andamento_cheio')]
+        ('.retrato-ze', 'retrato_ze'), ('.puxao', 'andamento_trilho'), ('.puxao-cheio', 'andamento_cheio'),
+        ('.relogio--alvo', 'relogio_alvo'), ('.propaganda-x', 'aviso_fechar_normal'), ('.propaganda-x:hover', 'aviso_fechar_sobre'), ('.mesa--apertada .propaganda-x:hover', 'aviso_fechar_apertado')]
 
 def uss():
     destino = MESA + '/Arte/Interface'; os.makedirs(destino, exist_ok=True)
@@ -43,10 +45,12 @@ def uss():
     saida.append('.mira-ponta {\n    background-image: url("Arte/Interface/mira_ponta.png");\n}')
     open(MESA + '/PecasDaMesa.uss', 'w').write('\n\n'.join(saida) + '\n')
 
-ICONES = 'antivirus cooler clipe mudo calculadora player'.split()
+ICONES = 'antivirus cooler clipe mudo calculadora player cafe carimbo sache previsao cookie'.split()
 TROCAM = ([f'{i}_{e}' for i in ICONES for e in ('normal', 'mao', 'indisponivel')] + [f'{a}_{e}' for a in ('gravador', 'impressora') for e in ('normal', 'chamas')]
-    + ['planilha_2_indisponivel', 'teclado_indisponivel', 'estreito_indisponivel', 'ze_normal', 'item_zip_normal', 'item_zip_mao', 'item_pagina_normal', 'item_pagina_mao', 'clipe_normal', 'cursor_do_chefe']
+    + ['planilha_2_indisponivel', 'teclado_normal', 'estreito_normal', 'ze_normal', 'clipe_normal', 'cursor_do_chefe'] + [f'item_{i}_{e}' for i in ('zip', 'pagina', 'audio', 'popup', 'cracha') for e in ('normal', 'mao')]
     + [f'travamento_cara_{c}' for c in ('bem', 'suando', 'mal', 'travado')] + [f'termometro_{c}' for c in ('frio', 'normal', 'quente')] + [f'bateria_{c}' for c in ('cheia', 'meia', 'baixa', 'critica')])
+DOS_CAOS = ['navio_a', 'navio_b', 'navio_c', 'mar_onda', 'mar_espuma', 'lixeira']
+FOLHAS_FEITAS = ['fogo', 'figurinhas', 'santinhos', 'crachas']
 FOGOS = ('fogo_faixa', 'fogo_solto', 'fogo_palavra')
 
 def cabe(im):
@@ -72,7 +76,7 @@ def folha(arquivo, pecas, largura, lista, emenda=()):
 def trocam():
     os.makedirs(REC, exist_ok=True); lista = {}
     for velho in os.listdir(REC):
-        if velho.endswith('.png') and velho[:-4] not in TROCAM + ['fogo', 'figurinhas']: os.remove(f'{REC}/{velho}')
+        if velho.endswith('.png') and velho[:-4] not in TROCAM + DOS_CAOS + FOLHAS_FEITAS: os.remove(f'{REC}/{velho}')
     for nome in dict.fromkeys(TROCAM):
         p, im = corta(nome); im = cabe(im); im.save(f'{REC}/{nome}.png', optimize=True)
         lista[nome] = dict(largura=im.width, altura=im.height, pivo=p['pivo'])
@@ -107,6 +111,13 @@ def ponta():
     d.polygon([(0, 0), (48 * G - 1, 28 * G), (0, 56 * G - 1)], '#2a1726'); d.polygon([(4 * G, 7 * G), (39 * G, 28 * G), (4 * G, 49 * G)], '#f58a2b')
     im.resize((48, 56), Image.LANCZOS).save(MESA + '/Arte/Interface/mira_ponta.png')
 
+def dos_caos(lista):
+    m = caos.Prancheta(ARTE, JOGO)
+    folha('santinhos', [(n, cabe(im), pivo) for n, im, pivo in caos.santinhos(m)], 720, lista)
+    folha('crachas', [(n, cabe(im), pivo) for n, im, pivo in caos.crachas(m)], 520, lista)
+    for nome, im in caos.soltas(m).items():
+        im = cabe(im); im.save(f'{REC}/{nome}.png', optimize=True); lista[nome] = dict(largura=im.width, altura=im.height, pivo=[im.width / 2, im.height / 2])
+
 if __name__ == '__main__':
-    uss(); lista = trocam(); figurinhas(lista); ponta()
+    uss(); lista = trocam(); figurinhas(lista); dos_caos(lista); ponta()
     json.dump(lista, open(REC + '/pecas.json', 'w'), indent=1); print(len(USOS), 'classes,', len(lista), 'peças')

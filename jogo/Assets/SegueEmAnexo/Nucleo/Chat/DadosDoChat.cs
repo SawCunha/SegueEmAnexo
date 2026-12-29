@@ -60,6 +60,9 @@ namespace SegueEmAnexo
         /// <summary>Só vale para este ícone, arremessado neste alvo.</summary>
         public string Icone { get; set; }
         public string Alvo { get; set; }
+        /// <summary>Nos de caos ignorado, em quantos segundos ele vira assunto e de quanto em quanto volta a ser. Zero: os de <see cref="NumerosDoChat"/>.</summary>
+        public float Ignorado { get; set; }
+        public float OutraVez { get; set; }
         public List<Fala> Falas { get; set; }
     }
 

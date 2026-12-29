@@ -1,0 +1,36 @@
+{
+  "id": 6,
+  "combinacao": [{"icone": "previsao", "alvo": "relogio"}],
+  "fecha": "peca",
+  "furaEmail": 1,
+  "peca": {"id": "cracha-do-geraldo-folhagem", "saiDe": "relogio"},
+  "caos": [
+    {
+      "id": "folgas",
+      "familia": "multiplica",
+      "janela": "folga",
+      "comeca": 2,
+      "segundos": 6,
+      "teto": 10,
+      "efeito": "offline",
+      "espaco": [330, 62, 1570, 930],
+      "resolve": [{"icone": "carimbo", "em": "folga"}]
+    },
+    {
+      "id": "crachas",
+      "familia": "chuva",
+      "teto": 2000,
+      "porSegundo": 100,
+      "efeito": "esconde-peca",
+      "resolve": [{"icone": "cooler", "em": "email"}]
+    },
+    {
+      "id": "cursor-na-lixeira",
+      "familia": "chefe",
+      "abreODia": false,
+      "segundos": 45,
+      "volta": 10,
+      "resolve": [{"icone": "cookie", "em": "peca"}]
+    }
+  ]
+}

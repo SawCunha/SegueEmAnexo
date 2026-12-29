@@ -57,6 +57,8 @@ namespace SegueEmAnexo
         }
 
         public IReadOnlyList<Icone> Icones => _icones;
+        internal Icone[] TodosOsIcones => _icones;
+        internal bool MaoOcupada => _icone != null || _janela != null || _peca != null;
         /// <summary>Todas, abertas ou não, sempre na mesma ordem.</summary>
         public IReadOnlyList<JanelaDaMesa> Janelas => _janelas;
         internal JanelaDaMesa[] TodasAsJanelas => _janelas; // percorrer uma lista só de leitura cria memória
@@ -192,7 +194,7 @@ namespace SegueEmAnexo
                     var area = janela.NoLugar;
                     janela.X = area.X;
                     janela.Y = area.Y;
-                    janela.BalancoX = janela.BalancoY = janela.Embalo = 0;
+                    janela.BalancoX = janela.BalancoY = janela.Embalo = janela.SoproX = 0;
                     _janela = janela;
                     _pegaX = janela.X - x;
                     _pegaY = janela.Y - y;

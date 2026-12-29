@@ -11,15 +11,15 @@ namespace SegueEmAnexo
         private readonly VisualElement _foco, _brasa, _pega;
         private readonly Chama _chama;
         private bool _aberta = true, _marcada, _brasaAcesa, _pegavel, _pegada;
-        private float _tranco = DuracaoDoTranco, _x = float.NaN, _y, _escala = 1f;
+        private float _tranco = DuracaoDoTranco, _x = float.NaN, _y, _largura, _altura, _escala = 1f;
 
         public JanelaNaMesa(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, string moldura, string titulo, int fase)
         {
             Modelo = modelo;
             Raiz = Montagem.Novo("janela-da-mesa janela--" + modelo.Id, pai, true);
             Raiz.name = modelo.Id;
-            Raiz.style.width = modelo.Largura;
-            Raiz.style.height = modelo.Altura;
+            Raiz.style.width = _largura = modelo.Largura;
+            Raiz.style.height = _altura = modelo.Altura;
             if (moldura != null) Montagem.Novo("moldura moldura--" + moldura, Raiz);
             if (!modelo.Fixa)
             {
@@ -80,10 +80,18 @@ namespace SegueEmAnexo
             if (marcada != _marcada) _foco.Aparecer(_marcada = marcada);
             var area = Janela.Area;
             if (area.X != _x || area.Y != _y) Raiz.Mover(_x = area.X, _y = area.Y);
+            Medir(Mathf.Round(area.Largura), Mathf.Round(area.Altura));
             if (_tranco >= DuracaoDoTranco && _escala == 1f) return;
             _tranco += dt;
             _escala = Opcoes.MenosMovimento || _tranco >= DuracaoDoTranco ? 1f : 1f + (Modelo.Fixa ? 0.16f : 0.025f) * Mathf.Sin(Mathf.PI * _tranco / DuracaoDoTranco);
             Raiz.Escalar(_escala, _escala);
+        }
+
+        // Só os caos que fazem uma janela crescer mudam o tamanho. Em pixels inteiros, o layout não é refeito a cada quadro.
+        private void Medir(float largura, float altura)
+        {
+            if (largura != _largura) Raiz.style.width = _largura = largura;
+            if (altura != _altura) Raiz.style.height = _altura = altura;
         }
     }
 
@@ -97,7 +105,7 @@ namespace SegueEmAnexo
         public AlvoDaDoca(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, int fase) : base(pecas, pai, modelo, null, null, fase)
         {
             _normal = pecas.Fundo(modelo.Id + "_normal");
-            _chamas = pecas.Fundo(modelo.Id + "_chamas");
+            _chamas = pecas.Tem(modelo.Id + "_chamas") ? pecas.Fundo(modelo.Id + "_chamas") : _normal; // nem todo alvo pega fogo
             var meio = Montagem.Novo("ponto", Corpo);
             meio.Mover(modelo.Largura / 2f, modelo.Altura / 2f);
             _imagem = pecas.Imagem(modelo.Id + "_normal", meio);

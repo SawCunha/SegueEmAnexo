@@ -142,6 +142,34 @@ namespace SegueEmAnexo
             }
         }
 
+        /// <summary>Tira um ícone guardado do lugar dele, só um pouco.</summary>
+        internal static void ForaDeCasa(Icone icone, float x, float y)
+        {
+            if (icone.Estado == EstadoDoIcone.EmCasa) icone.Por(icone.Modelo.Casa[0] + x, icone.Modelo.Casa[1] + y);
+        }
+
+        internal void RecolherIcones()
+        {
+            foreach (var icone in _icones) ForaDeCasa(icone, 0, 0);
+        }
+
+        /// <summary>O vento leva tudo que está solto um pouco para a direita, longe da faixa dos ícones.</summary>
+        internal void Soprar(float forca)
+        {
+            foreach (var janela in _janelas)
+                if (!janela.Modelo.Fixa && janela.Modelo.Copias == 1) janela.SoproX = forca;
+        }
+
+        /// <summary>O vento parou: cada janela fica onde está agora.</summary>
+        internal void AssentarSopro()
+        {
+            foreach (var janela in _janelas)
+            {
+                janela.X = Entre(janela.X + janela.SoproX, _numeros.Mesa.JanelaDeX, _numeros.Mesa.JanelaAteX);
+                janela.SoproX = 0;
+            }
+        }
+
         /// <summary>As janelas dançam em par: vizinhas de lista giram em sentidos opostos.</summary>
         internal void Dancar(float dt)
         {

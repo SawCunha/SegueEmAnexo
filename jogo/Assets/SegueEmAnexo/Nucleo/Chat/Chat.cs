@@ -81,7 +81,7 @@ namespace SegueEmAnexo
         /// <summary>Quantas já saíram: muda a cada fala nova.</summary>
         public int Versao { get; private set; }
         /// <summary>A pergunta do Tõezim está na tela e ainda espera um clique.</summary>
-        public bool PodeResponder => _perguntou && _sexta.ToezimEspera && !_sexta.AlaFora;
+        public bool PodeResponder => _perguntou && _sexta.ToezimEspera && !_sexta.AlaFora && !_sexta.AlaOffline;
 
         private bool PrimeiraSexta => _sexta.Contexto.Numero == 1;
 
@@ -103,7 +103,13 @@ namespace SegueEmAnexo
             var acontecimentos = _sexta.Acontecimentos;
             for (var i = 0; i < acontecimentos.Count; i++) Ouvir(acontecimentos[i]);
             if (!_sexta.AlaFora) OlharEmVolta();
-            if (_agora >= _livre) Falar();
+            if (_sexta.AlaOffline) Calar();
+            else if (_agora >= _livre) Falar();
+        }
+
+        private void Calar()
+        {
+            foreach (var vez in _vezes) vez.Ate = 0;
         }
 
         private Vez Achar(string id)
@@ -149,7 +155,7 @@ namespace SegueEmAnexo
                     Pedir(_tiao);
                     break;
                 case Aconteceu.Feriado:
-                    foreach (var vez in _vezes) vez.Ate = 0; // quem ia falar já saiu pela porta
+                    Calar(); // quem ia falar já saiu pela porta
                     Pedir(Achar(Saida));
                     break;
                 case Aconteceu.FeriadoNaoVingou:
@@ -184,10 +190,11 @@ namespace SegueEmAnexo
             for (var i = 0; i < _doCaos.Length; i++)
             {
                 var caos = _sexta.TodosOsCaos[i];
-                if (!caos.Aberto) _proximoDoCaos[i] = _n.Ignorado;
+                var baralho = _doCaos[i]?.Baralho;
+                if (!caos.Aberto) _proximoDoCaos[i] = baralho?.Ignorado > 0 ? baralho.Ignorado : _n.Ignorado;
                 else if (caos.AbertoHa >= _proximoDoCaos[i])
                 {
-                    _proximoDoCaos[i] += _n.OutraVezIgnorado;
+                    _proximoDoCaos[i] += baralho?.OutraVez > 0 ? baralho.OutraVez : _n.OutraVezIgnorado;
                     if (_doCaos[i] != null) Pedir(_doCaos[i]);
                 }
             }

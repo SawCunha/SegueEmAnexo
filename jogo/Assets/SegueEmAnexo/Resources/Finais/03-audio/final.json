@@ -1,0 +1,36 @@
+{
+  "id": 3,
+  "combinacao": [{"icone": "sache", "alvo": "teclado"}],
+  "fecha": "peca",
+  "furaEmail": 1,
+  "consequencia": 17.9667,
+  "peca": {"id": "audio-de-tres-horas", "saiDe": "teclado"},
+  "caos": [
+    {
+      "id": "santinhos",
+      "familia": "chuva",
+      "janela": "email",
+      "teto": 40,
+      "porSegundo": 2,
+      "resolve": [{"icone": "cooler", "em": "email"}]
+    },
+    {
+      "id": "briga-da-ala",
+      "familia": "cresce",
+      "abreODia": false,
+      "janela": "chat",
+      "efeito": "empurra",
+      "segundos": 45,
+      "espaco": [870, 44, 1030, 956],
+      "resolve": [{"icone": "cafe", "em": "chat"}]
+    },
+    {
+      "id": "audio-alto",
+      "familia": "midia",
+      "janela": "player-do-audio",
+      "som": "audio-3h",
+      "efeito": "barulho",
+      "resolve": [{"icone": "mudo", "em": "player-do-audio"}]
+    }
+  ]
+}

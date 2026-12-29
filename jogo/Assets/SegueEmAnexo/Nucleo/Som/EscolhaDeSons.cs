@@ -137,6 +137,8 @@ namespace SegueEmAnexo
                     _proximaMuda = _agora + _m.EntreTeclasMudas;
                     Pedir("ui_erro");
                     break;
+                case Aconteceu.Colou: Pedir("figurinha"); break;
+                case Aconteceu.Consequencia: Pedir("aviso"); break;
                 case Aconteceu.Reprise: Pedir("deja_vu"); break;
                 case Aconteceu.PecaSaiu: Pedir("aviso"); break;
                 case Aconteceu.PecaNoEmail: Pedir("peca_encaixa"); break;
@@ -175,12 +177,12 @@ namespace SegueEmAnexo
             return false;
         }
 
-        // As figurinhas não viram acontecimento, de tantas: aqui só interessa que chegou mais.
+        // As figurinhas não viram acontecimento, de tantas: aqui só interessa que chegou mais. Numa chuva grossa, uma em cada tantas soa.
         private void ContarFigurinhas(Sexta sexta)
         {
             var quantas = 0;
             for (var i = 0; i < sexta.TodosOsCaos.Count; i++) // percorrer com foreach criaria memória
-                if (sexta.TodosOsCaos[i] is CaosDeChuva { Aberto: true } chuva) quantas += chuva.Quantidade;
+                if (sexta.TodosOsCaos[i] is CaosDeChuva { Aberto: true } chuva) quantas += (int)(chuva.Quantidade / Math.Max(1, chuva.Dados.PorSegundo / _m.CaemPorSegundo));
             if (quantas > _figurinhas) Pedir("figurinha");
             _figurinhas = quantas;
         }
@@ -207,7 +209,7 @@ namespace SegueEmAnexo
             var travamento = sexta.Travamento;
             var atualizacao = sexta.Atualizacao;
             var aberta = atualizacao != null && atualizacao.Aberta;
-            var musica = sexta.AlaFora ? 0 : aberta ? _m.MusicaNaAtualizacao : 1;
+            var musica = sexta.AlaFora ? 0 : aberta ? _m.MusicaNaAtualizacao : sexta.AvisosAbafados ? _m.MusicaComBarulho : 1;
             Alvo(Laco.Expediente, musica);
             Alvo(Laco.Acumulo, musica * Parte(travamento, _m.Camada2));
             Alvo(Laco.Pane, musica * Parte(travamento, _m.Camada3));
@@ -223,10 +225,10 @@ namespace SegueEmAnexo
                 if (sexta.TodosOsCaos[i] is CaosDoChefe { Aberto: true }) puxando = true;
             Alvo(Laco.Fogo, aberta || chamas == 0 ? 0 : Math.Min(1, _m.Fogo + _m.PorJanela * (chamas - 1)));
             Alvo(Laco.Puxao, aberta || !puxando ? 0 : 1);
-            Alvo(Laco.Alarme, aberta || travamento < _m.Alarme2 ? 0 : 1);
+            Alvo(Laco.Alarme, aberta || sexta.AvisosAbafados || travamento < _m.Alarme2 ? 0 : 1);
             for (var i = 0; i < Inicios.Length; i++) Alvo(Laco.Uaindows + i, aberta && (int)atualizacao.Atual.Sistema == i ? 1 : 0);
 
-            if (aberta || travamento < _m.Alarme1 || travamento >= _m.Alarme2 || _agora < _proximoAlarme) return;
+            if (aberta || sexta.AvisosAbafados || travamento < _m.Alarme1 || travamento >= _m.Alarme2 || _agora < _proximoAlarme) return;
             _proximoAlarme = _agora + _m.EntreAlarmes;
             Pedir("alarme_1");
         }

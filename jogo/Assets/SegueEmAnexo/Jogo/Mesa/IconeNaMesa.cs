@@ -21,7 +21,7 @@ namespace SegueEmAnexo
         public IconeNaMesa(PecasDaMesa pecas, VisualElement vagas, VisualElement icones, ModeloDeIcone modelo)
         {
             Id = modelo.Id;
-            Distrai = modelo.Uso != null;
+            Distrai = modelo.Uso?.Efeito == EfeitoDoIcone.Distrai;
             var casa = Montagem.Novo("ponto", vagas);
             casa.Mover(modelo.Casa[0], modelo.Casa[1]);
             _vaga = Montagem.Novo("vaga", casa);

@@ -101,3 +101,4 @@ published_version: none
 | 2026-12-28 | Projeto iniciado, trilha completa | |
 | 2026-12-28 | Roteiro e design validados com sete skills `gd-` | Commit desta mudança; falta teste com pessoas |
 | 2026-12-28 | Fase construção, sem o teste com pessoas que a fase de ideia pedia | Escolha do usuário; entrega E01 aberta |
+| 2026-12-29 | Finais 3, 6 e 4 na tela (T013) e ritmo novo (T011) no jogo; entrega E03 fechada | 780 testes sem falha (3 depois de consertados) e três finais jogados no build |

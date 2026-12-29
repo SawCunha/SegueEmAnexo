@@ -65,11 +65,13 @@ namespace SegueEmAnexo
         /// <summary>Quanto os caos já a empurraram. Volta a zero quando eles acabam.</summary>
         public float EmpurraoX { get; internal set; }
         public float EmpurraoY { get; internal set; }
+        /// <summary>O vento do ventilador.</summary>
+        internal float SoproX;
 
         /// <summary>Onde está e que tamanho tem agora.</summary>
-        public Area Area => new Area(X + BalancoX + EmpurraoX - _esquerda, Y + BalancoY + EmpurraoY - _cima, Modelo.Largura + _esquerda + _direita, Modelo.Altura + _cima + _baixo);
+        public Area Area => new Area(X + BalancoX + SoproX + EmpurraoX - _esquerda, Y + BalancoY + EmpurraoY - _cima, Modelo.Largura + _esquerda + _direita, Modelo.Altura + _cima + _baixo);
         /// <summary>Onde estaria sem empurrão e sem crescer.</summary>
-        internal Area NoLugar => new Area(X + BalancoX, Y + BalancoY, Modelo.Largura, Modelo.Altura);
+        internal Area NoLugar => new Area(X + BalancoX + SoproX, Y + BalancoY, Modelo.Largura, Modelo.Altura);
 
         private float _esquerda, _cima, _direita, _baixo;
 
