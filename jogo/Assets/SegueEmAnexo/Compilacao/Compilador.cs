@@ -141,6 +141,8 @@ namespace SegueEmAnexo.Compilacao
                 scenes = new[] { cena },
                 target = alvo,
                 options = Array.IndexOf(Environment.GetCommandLineArgs(), "-desenvolvimento") >= 0 ? BuildOptions.Development : BuildOptions.None, // para medir
+                // O painel F8 só compila com este símbolo. No build normal ele entra sem marca d'água, console de erro nem o peso do de desenvolvimento.
+                extraScriptingDefines = Array.IndexOf(Environment.GetCommandLineArgs(), "-painel") >= 0 ? new[] { "DEVELOPMENT_BUILD" } : null,
                 locationPathName = Destino(destino)
             });
             if (relatorio.summary.result != BuildResult.Succeeded)

@@ -341,6 +341,9 @@ namespace SegueEmAnexo
 
         public void Largar() => SoltarOVideo();
 
+        /// <summary>O jogo parou ou voltou a andar: o vídeo vai junto. A pausa aberta continua valendo.</summary>
+        public void Congelar(bool parar) => _tocador?.Congelar(parar);
+
         private void OutraSexta()
         {
             if (Prontos) Jogo.OutraSexta();

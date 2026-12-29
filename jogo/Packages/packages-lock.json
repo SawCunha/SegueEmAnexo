@@ -1,5 +1,11 @@
 {
   "dependencies": {
+    "com.sawcunha.playtest-notes": {
+      "version": "file:com.sawcunha.playtest-notes",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.unity.2d.animation": {
       "version": "17.0.4",
       "depth": 0,

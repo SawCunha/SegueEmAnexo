@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace SegueEmAnexo
@@ -15,6 +14,9 @@ namespace SegueEmAnexo
         private PanelRenderer _painel;
         private int _versaoDaInterface;
         private bool _abriu, _semFoco;
+        private int _seguirNoQuadro;
+        // Se o painel fechar antes do nosso Update, a tecla que o fechou ainda vale neste quadro: a folga a deixa passar.
+        private const int QuadrosDeFolga = 3;
         public SonsDaInterface SonsDaInterface { get; private set; }
 
         /// <summary>De onde vem o andamento da tela azul. Os testes e o roteiro trocam, para imitar demora e falha.</summary>
@@ -22,6 +24,12 @@ namespace SegueEmAnexo
 
         /// <summary>O jogo pediu para fechar. Os testes trocam.</summary>
         public Action Fechar { get; set; } = Application.Quit;
+
+        /// <summary>
+        /// Alguém parou o tempo de fora: o painel do F8 põe Time.timeScale em 0, e o jogo não usa isso para mais nada. Parado, nada anda
+        /// nem recebe teclado e mouse, e a pausa não abre: a tela fica como estava quando o problema apareceu.
+        /// </summary>
+        public bool Parado { get; private set; }
 
         /// <summary>Null até a interface carregar.</summary>
         public VisualElement Raiz { get; private set; }
@@ -51,6 +59,13 @@ namespace SegueEmAnexo
             Carregar ??= CarregarPartida;
             Roteiro.PrepararSePedido(this);
             TelaDoJogo.Abrir();
+#pragma warning disable UAC0009 // o asmdef do painel exige este símbolo, mesmo obsoleto
+#if DEVELOPMENT_BUILD && UNITY_STANDALONE_LINUX
+#pragma warning restore UAC0009
+            // O player de Linux desliga o texto do SDL ao abrir, e o painel do F8 ficaria sem letras; a composição ligada o religa. Desde já,
+            // porque ligada só ao parar ela come a primeira letra da anotação. No build final não há painel.
+            Input.imeCompositionMode = IMECompositionMode.On;
+#endif
             Som = new Som(gameObject);
             var seta = Resources.Load<Texture2D>("Interface/cursor");
             UnityEngine.Cursor.SetCursor(seta, new Vector2(6f, 6f), CursorMode.Auto);
@@ -75,6 +90,18 @@ namespace SegueEmAnexo
             if (versao == _versaoDaInterface) return;
             _versaoDaInterface = versao;
             Raiz = raiz.Q("tela");
+            // Acima de tudo: parado, o evento morre antes de chegar a qualquer tela.
+            raiz.RegisterCallback<PointerDownEvent>(Barrar, TrickleDown.TrickleDown);
+            raiz.RegisterCallback<PointerUpEvent>(Barrar, TrickleDown.TrickleDown);
+            raiz.RegisterCallback<PointerMoveEvent>(Barrar, TrickleDown.TrickleDown);
+            raiz.RegisterCallback<PointerOverEvent>(Barrar, TrickleDown.TrickleDown);
+            raiz.RegisterCallback<ClickEvent>(Barrar, TrickleDown.TrickleDown);
+            raiz.RegisterCallback<WheelEvent>(Barrar, TrickleDown.TrickleDown);
+            raiz.RegisterCallback<KeyDownEvent>(Barrar, TrickleDown.TrickleDown);
+            raiz.RegisterCallback<KeyUpEvent>(Barrar, TrickleDown.TrickleDown);
+            raiz.RegisterCallback<NavigationMoveEvent>(Barrar, TrickleDown.TrickleDown);
+            raiz.RegisterCallback<NavigationSubmitEvent>(Barrar, TrickleDown.TrickleDown);
+            raiz.RegisterCallback<NavigationCancelEvent>(Barrar, TrickleDown.TrickleDown);
             Textos.Preencher(Raiz);
             Pilha = new Pilha(Raiz);
             Menu = new Menu(this, Camada("menu"));
@@ -113,18 +140,48 @@ namespace SegueEmAnexo
         private void Update()
         {
             TelaDoJogo.Atualizar();
-            if (Raiz == null) return;
+            if (Raiz == null || ConferirParada()) return;
             var passo = RitmoDeQuadros.Passo;
             Som.Musica.Tema = Pilha.Tema;
             Som.Atualizar(passo);
-            if (ApertouTecla()) Pilha.Topo?.AoTeclar();
+            if (TeclaQualquer.Apertou()) Pilha.Topo?.AoTeclar();
             Pilha.Atualizar(passo);
         }
 
-        private static bool ApertouTecla()
+        private bool ConferirParada()
         {
-            var teclado = Keyboard.current;
-            return teclado != null && teclado.anyKey.wasPressedThisFrame && !teclado.escapeKey.isPressed;
+            if (Time.timeScale == 0f)
+            {
+                _seguirNoQuadro = Time.frameCount + QuadrosDeFolga;
+                if (!Parado) Parar(true);
+            }
+            else if (Parado && Time.frameCount >= _seguirNoQuadro) Parar(false);
+            return Parado;
+        }
+
+        private void Parar(bool parar)
+        {
+            Parado = parar;
+            if (parar)
+            {
+                // O que estava na mão volta ao lugar, como quando a janela perde o foco.
+                TelaDaPartida.PerderPonteiro();
+                Raiz.panel.ReleasePointer(PointerId.mousePointerId);
+            }
+            // O vídeo anda pelo relógio do áudio, e não pelos nossos Update.
+            TelaDaAbertura.Congelar(parar);
+            TelaDeFim.Congelar(parar);
+            TelaDeRever.Congelar(parar);
+            AcertarPausaDoSom();
+            if (!parar && _semFoco) PausarPorFaltaDeFoco();
+        }
+
+        // O tempo é conferido também aqui: o evento pode chegar antes do Update que liga o Parado.
+        private void Barrar(EventBase evento)
+        {
+            if (!Parado && Time.timeScale != 0f) return;
+            evento.StopImmediatePropagation();
+            Raiz.focusController.IgnoreEvent(evento);
         }
 
         private void OnApplicationFocus(bool comFoco)
@@ -137,10 +194,13 @@ namespace SegueEmAnexo
         }
 
         /// <summary>O que acontece na tela de cima quando a pessoa vai para outro programa. Os testes chamam direto.</summary>
-        public void PausarPorFaltaDeFoco() => Pilha?.Topo?.AoPerderFoco();
+        public void PausarPorFaltaDeFoco()
+        {
+            if (Time.timeScale != 0f) Pilha?.Topo?.AoPerderFoco();
+        }
 
-        /// <summary>O único lugar que cala tudo: sem foco ou com a pausa aberta.</summary>
-        internal void AcertarPausaDoSom() => AudioListener.pause = _semFoco || Pausa != null && Pausa.Aberta;
+        /// <summary>O único lugar que cala tudo: sem foco, parado de fora ou com a pausa aberta.</summary>
+        internal void AcertarPausaDoSom() => AudioListener.pause = _semFoco || Parado || Pausa != null && Pausa.Aberta;
 
         private ICarregamento CarregarPartida()
         {

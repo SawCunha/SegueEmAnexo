@@ -20,3 +20,6 @@ __pycache__/
 
 # Skills de jogo: refaça com o instalador
 .skills-jogo/evidence/
+
+# Commit de cada build, para o painel de anotações
+/jogo/.skills-jogo/

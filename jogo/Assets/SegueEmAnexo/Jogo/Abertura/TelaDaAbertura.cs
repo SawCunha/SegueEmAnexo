@@ -77,6 +77,9 @@ namespace SegueEmAnexo
             Resources.UnloadUnusedAssets(); // as imagens dos avisos não voltam a aparecer
         }
 
+        /// <summary>O jogo parou ou voltou a andar: o vídeo vai junto.</summary>
+        public void Congelar(bool parar) => _tocador?.Congelar(parar);
+
         public override void AoTeclar() => Pular();
         public override void AoCancelar() => Terminar(true);
 

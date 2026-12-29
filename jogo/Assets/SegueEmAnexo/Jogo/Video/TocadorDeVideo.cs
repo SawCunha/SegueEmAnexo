@@ -19,7 +19,7 @@ namespace SegueEmAnexo
         private readonly AudioSource _som;
         private readonly RenderTexture _textura;
         private readonly Volume _canal;
-        private bool _pediu, _comecou, _pausado, _acabou = true;
+        private bool _pediu, _comecou, _pausado, _congelado, _acabou = true;
         private double _horaAntes;
         private int _recomecos;
         private float _espera;
@@ -59,7 +59,7 @@ namespace SegueEmAnexo
         {
             Parar();
             Limpar();
-            _acabou = _pediu = _comecou = _pausado = false;
+            _acabou = _pediu = _comecou = _pausado = _congelado = false;
             _horaAntes = -1;
             Acertos = 0;
             _recomecos = 0;
@@ -96,6 +96,21 @@ namespace SegueEmAnexo
             if (_acabou || !_pediu || !_video.isPrepared) return;
             _video.Play();
             _som.UnPause();
+        }
+
+        /// <summary>Para e segue por um motivo de fora das telas, sem desfazer uma pausa que já havia.</summary>
+        public void Congelar(bool parar)
+        {
+            if (parar && !_pausado)
+            {
+                Pausar();
+                _congelado = _pausado;
+            }
+            else if (!parar && _congelado)
+            {
+                _congelado = false;
+                Continuar();
+            }
         }
 
         public void Atualizar(float passo)
