@@ -1,5 +1,5 @@
 # Telas
-Abertura e tudo que fica fora da partida. Complementa o roteiro, que continua sendo a fonte. O estilo visual é de `arte.md`; aqui só se decide o que aparece, onde e o que faz.
+Abertura e tudo que fica fora da partida. Complementa o roteiro, que continua sendo a fonte. O estilo visual é de `art.md`; aqui só se decide o que aparece, onde e o que faz.
 
 **Aprovado pelo usuário em 2026-12-28:** os quadros de aviso, o vídeo do logo, os textos da tela azul e as respostas da seção 6. **PROPOSTA** marca o que foi inventado aqui e ainda espera aprovação. "TZ" é o TribunalZureta.
 
@@ -285,7 +285,7 @@ O total é "de 20" até a pasta aparecer, e só então "de 25", com a aba "NÃO 
 │ [Voltar]      [Sexta comum]      [Jogar esta sexta]     │
 └─────────────────────────────────────────────────────────┘
 ```
-- Pistas e regras são as do roteiro. Depois de uma tentativa que falhou, aparece a pista mais clara de `narrativa.md`.
+- Pistas e regras são as do roteiro. Depois de uma tentativa que falhou, aparece a pista mais clara de `narrative.md`.
 - "Jogar esta sexta" passa pela escolha do modo. "Sexta comum" desfaz a escolha.
 - **23 em andamento:** a moldura mostra "Faltam 2 dias". Escolher outra pergunta antes: "Trocar agora zera a contagem do Seu Tião." Botões **Manter** e **Trocar**.
 - **As quatro cheias:** uma quinta moldura, vazia, e o botão "Jogar". Sem pista.
@@ -435,7 +435,7 @@ No menu, fecha na hora: só há progresso guardado. O X da janela e Alt+F4 fecha
 **O save precisa guardar:** molduras por modo com data, vídeo visto até o fim, "nova"; pistas; conquistas com data e andamento; pasta aberta, sexta escolhida e contagem do 23; pena do 24; último modo; se já houve a primeira partida. Fora do save, no computador: opções, último save usado e abertura já vista.
 
 ## 5. Ordem de produção
-Segue as entregas de `escopo.md`. Antes da T001, nada disto é feito.
+Segue as entregas de `scope.md`. Antes da T001, nada disto é feito.
 
 | Entrega | Entra | Aparência |
 |---|---|---|

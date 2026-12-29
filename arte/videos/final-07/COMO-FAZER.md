@@ -1,5 +1,5 @@
 # Como fazer o vídeo de um final
-Modelo: este final 7, Sem RH (29,9 s, 10 planos). Regras visuais em `docs/design/arte.md`; a história, no roteiro.
+Modelo: este final 7, Sem RH (29,9 s, 10 planos). Regras visuais em `docs/design/art.md`; a história, no roteiro.
 
 ## Passo a passo
 1. **Escolha.** Leia o final no roteiro e liste uma ação por plano, no máximo 10 planos. O que não couber sai: não acelere.

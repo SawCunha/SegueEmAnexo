@@ -2,9 +2,9 @@
 Tudo que se lê das 9h às 18h e nos vídeos. **Aprovado pelo usuário em 2026-12-28.** O que não tem origem marcada nasceu neste documento. Na coluna "Origem":
 - **roteiro**: frase do roteiro, igual.
 - **adaptado**: fato do roteiro, encurtado ou reescrito para caber na tela.
-- **história**: proposta que já estava em `historia.md` ou `telas.md`.
+- **história**: proposta que já estava em `story.md` ou `telas.md`.
 
-Menu, tela azul, pausa, fim e pistas da pasta "NÃO É NADA" já estão em `telas.md` e `narrativa.md` e não se repetem aqui.
+Menu, tela azul, pausa, fim e pistas da pasta "NÃO É NADA" já estão em `telas.md` e `narrative.md` e não se repetem aqui.
 
 ## Como usar
 - **Chat:** até 10 palavras, uma fala por vez, nada essencial. Cada grupo é um baralho: sorteia sem repetir até acabar, e o baralho continua de uma sexta para a outra.

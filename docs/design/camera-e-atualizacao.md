@@ -152,12 +152,12 @@ Aplicado em 2026-12-28, menos `telas.md`, que recebe a tabela "Não confundir" q
 | Documento | Mudança |
 |---|---|
 | Roteiro | Regra 8: "tudo para, menos o relógio". Final 9: a cadeira 7 fica encostada na mesa do Seu Tião; a webcam mostra a mesma cadeira vazia, então ela precisa caber nas duas cenas |
-| `ESTADO.md` | A atualização não conta como caos aberto |
+| `STATUS.md` | A atualização não conta como caos aberto |
 | `loop.md` | Uma linha: a atualização para tudo, menos o relógio |
-| `narrativa.md` | "Foram embora": a câmera não fica vazia, sobra a cadeira 7. Vinheta "Sua mesa": a cadeira de costas sai dali no feriado |
+| `narrative.md` | "Foram embora": a câmera não fica vazia, sobra a cadeira 7. Vinheta "Sua mesa": a cadeira de costas sai dali no feriado |
 | `telas.md` | A tabela "Não confundir". Na partida, Esc também pausa durante a senha |
-| `arte.md` | Ponteiro para `arte/camera/` e a lista de poses. "Atualização eterna" deixa de ser só cenário |
-| `escopo.md` | Câmera passa a M ou G; entra a atualização, M, depois da E02 |
+| `art.md` | Ponteiro para `arte/camera/` e a lista de poses. "Atualização eterna" deixa de ser só cenário |
+| `scope.md` | Câmera passa a M ou G; entra a atualização, M, depois da E02 |
 | `textos.md` | A at02, "Mãos longe do mouse", contradiz puxar a barra: vira provocação, ou sai. A df05 é do Tõezim, que na câmera é quem exibe a caneca: passar para o Minino ou a Cidinha |
 | `conquistas.md` | Nada. A atualização não conta em nenhuma |
 

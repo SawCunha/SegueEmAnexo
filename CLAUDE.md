@@ -1,8 +1,15 @@
 <!-- skills-jogo:inicio -->
-## Skills de jogo
-Para qualquer tarefa deste jogo, siga a skill `jogo-maestro`. O estado do projeto está em `docs/`.
-As skills de outros autores ficam em `.skills-jogo/biblioteca/`. Ache a certa com
-`uv run .claude/skills/jogo-maestro/scripts/rota.py buscar "assunto" --engine unity`, sem abrir uma por uma.
+## Game skills
+For any task on this game, follow the `game-maestro` skill. The project state is in `docs/`.
+Development always uses subagents: `game-researcher` researches, `game-planner` writes the plan, `game-programmer`
+builds each package (several at once) and `game-reviewer` reviews. How: `.claude/skills/game-maestro/references/team.md`.
+Unsure which skill to use: `uv run .claude/skills/game-maestro/scripts/route.py search "subject" --engine unity`.
+The skill list shows shortened descriptions, so search when a name looks close.
+
+How to reason, reply, document and write code comes from the configuration below. `config.user.toml` wins over `config.toml`, and what the user asks in the conversation wins over both.
+@.skills-jogo/config.toml
+@.skills-jogo/config.user.toml
+Meaning of each key: `.claude/skills/game-maestro/references/configuration.md`. File names, frontmatter keys and states are always in English, as the skills show. In `docs/versions/`, read only the current version (`working_version` in `docs/STATUS.md`): `project.py search` looks into earlier ones when needed.
 <!-- skills-jogo:fim -->
 
 ## Unity
