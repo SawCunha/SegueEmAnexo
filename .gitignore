@@ -1,6 +1,4 @@
 # Skills de jogo: refaça com o instalador
-.skills-jogo/biblioteca/
-.skills-jogo/anterior/
 
 # Unity
 [Ll]ibrary/
@@ -17,3 +15,7 @@
 
 # Arte: cache do Python
 __pycache__/
+
+# Skills de jogo: refaça com o instalador
+.skills-jogo/previous/
+.skills-jogo/config.user.toml
