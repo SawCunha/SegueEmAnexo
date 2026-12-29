@@ -56,13 +56,26 @@ namespace SegueEmAnexo.Testes
         private static Caos Chefe(Jogador j, int final)
         {
             foreach (var caos in j.Sexta.TodosOsCaos)
-                if (caos.Aberto && caos.Final.Id == final && caos.Dados.Familia == "chefe") return caos;
+                if (caos.Aberto && caos.Final.Id == final && caos.Dados.Familia == "chefe" && (caos.Dados.Volta <= 0 || caos.Andamento > 0.4f)) return caos; // o que volta, ele só espanta quando aperta
+            return null;
+        }
+
+        /// <summary>O que não deixa pegar a peça nem chegar ao e-mail: vem antes de tudo.</summary>
+        private static Caos NoCaminho(Jogador j, Peca peca)
+        {
+            foreach (var caos in j.Sexta.TodosOsCaos)
+                if (caos.Aberto && (caos.Dados.Familia == "empurra" && caos.Andamento > 0.5f || peca.Enterrada && caos.Dados.Efeito == "esconde-peca" && caos.Final == peca.Final)) return caos;
             return null;
         }
 
         private static void Agir(Jogador j, int final, Sorteio acaso)
         {
             var peca = j.Peca(final);
+            if (NoCaminho(j, peca) is Caos antes)
+            {
+                j.Resolver(antes);
+                return;
+            }
             var origem = peca.Final.Peca.SaiDe;
             var receita = peca.Final.Combinacao[0];
             if (peca.Estado == EstadoDaPeca.Nenhuma && j.Sexta.Hora < 480) j.Arremessar(receita.Icone, receita.Alvo);

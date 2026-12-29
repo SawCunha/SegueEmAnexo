@@ -15,7 +15,7 @@ using Is = UnityEngine.TestTools.Constraints.Is;
 namespace SegueEmAnexo.Testes
 {
     /// <summary>A partida com mouse e teclado passando pelo Input System. As regras têm os testes delas; aqui se prova o caminho até elas e o desenho.</summary>
-    public class TelaDaPartidaTestes
+    public partial class TelaDaPartidaTestes
     {
         private JogoEmCena _jogo;
         private EntradaDeMentira _entrada;
@@ -86,7 +86,11 @@ namespace SegueEmAnexo.Testes
 
         private void Por(Vector2 naMesa, bool apertado) => _entrada.Por(Tela.Mesa, Tela.Mesa.LocalToWorld(_mao = naMesa), apertado);
         private Vector2 Casa(string icone) => new Vector2(Sexta.Mesa.Icone(icone).X, Sexta.Mesa.Icone(icone).Y);
-        private Vector2 Centro(string janela) => new Vector2(Sexta.Mesa.Janela(janela).Area.CentroX, Sexta.Mesa.Janela(janela).Area.CentroY);
+        private Vector2 Centro(string alvo)
+        {
+            var area = Sexta.Dados.Numeros.Lugares.Find(l => l.Id == alvo)?.Area ?? Sexta.Mesa.Ordem.LastOrDefault(j => j.Aberta && j.Id == alvo)?.Area ?? Sexta.Mesa.Janela(alvo).Area;
+            return new Vector2(area.CentroX, area.CentroY);
+        }
         private VisualElement Achar(string nome) => Tela.Raiz.Q(nome);
         private bool Aconteceu(Aconteceu tipo) => _diario.Any(a => a.Tipo == tipo);
 
@@ -346,7 +350,7 @@ namespace SegueEmAnexo.Testes
         public IEnumerator NomeDoAlvo_NaoPiscaNoCaminho_ESoApareceDescansando()
         {
             var alvo = Achar("mira").Q(className: "mira-alvo");
-            var focos = Tela.Mesa.Query(className: "alvo-foco").Where(f => !f.ClassListContains("icone-foco") && f.parent.name != "impressora").ToList(); // a impressora já está acesa, pela dica
+            var focos = Tela.Mesa.Query(className: "alvo-foco").Where(f => !f.ClassListContains("icone-foco") && f.parent.name != Sexta.Dica?.Alvo).ToList(); // o alvo da dica já está aceso
             bool Aceso(VisualElement e) => e.resolvedStyle.scale.value.x > 0f;
             yield return Apertar(Casa("player"));
             Assert.IsFalse(Aceso(alvo));
@@ -479,14 +483,7 @@ namespace SegueEmAnexo.Testes
             var texto = Achar("email").Q(className: "email-texto");
             Assert.LessOrEqual(texto.Children().Where(c => c.resolvedStyle.display == DisplayStyle.Flex).Max(c => c.layout.yMax), texto.layout.height + 1f, "O texto do e-mail passa da janela.");
             Assert.LessOrEqual(texto.Children().Where(c => c.resolvedStyle.display == DisplayStyle.Flex).Max(c => c.layout.xMax), texto.layout.width + 1f, "O anexo passa da linha.");
-            foreach (var rotulo in Tela.Mesa.Query<Label>().ToList().Where(r => !string.IsNullOrEmpty(r.text) && !r.ClassListContains("email-anexo") && Visivel(r)))
-            {
-                var cabe = rotulo.contentRect;
-                var quebra = rotulo.resolvedStyle.whiteSpace != WhiteSpace.NoWrap;
-                var pede = rotulo.MeasureTextSize(rotulo.text, quebra ? cabe.width : 0f, quebra ? VisualElement.MeasureMode.AtMost : VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined);
-                Assert.LessOrEqual(pede.x, cabe.width + 1.5f, $"Largura: {rotulo.text}");
-                Assert.LessOrEqual(pede.y, rotulo.layout.height + 1.5f, $"Altura: {rotulo.text}");
-            }
+            ConferirRotulos();
             // O aviso tem posição fixa por dentro: o texto não pode encostar no botão.
             var aviso = Achar("janelas").Query(name: "aviso-ciano").ToList();
             foreach (var um in aviso)
@@ -494,6 +491,18 @@ namespace SegueEmAnexo.Testes
                 var frase = um.Q<Label>(className: "aviso-texto");
                 var altura = frase.MeasureTextSize(frase.text, um.layout.width - 52f, VisualElement.MeasureMode.AtMost, 0f, VisualElement.MeasureMode.Undefined).y;
                 Assert.LessOrEqual(frase.layout.y + altura, um.Q(className: "aviso-botao").layout.y + 12f, frase.text);
+            }
+        }
+
+        private void ConferirRotulos()
+        {
+            foreach (var rotulo in Tela.Mesa.Query<Label>().ToList().Where(r => !string.IsNullOrEmpty(r.text) && !r.ClassListContains("email-anexo") && Visivel(r)))
+            {
+                var cabe = rotulo.contentRect;
+                var quebra = rotulo.resolvedStyle.whiteSpace != WhiteSpace.NoWrap;
+                var pede = rotulo.MeasureTextSize(rotulo.text, quebra ? cabe.width : 0f, quebra ? VisualElement.MeasureMode.AtMost : VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined);
+                Assert.LessOrEqual(pede.x, cabe.width + 1.5f, $"Largura: {rotulo.text}");
+                Assert.LessOrEqual(pede.y, rotulo.layout.height + 1.5f, $"Altura: {rotulo.text}");
             }
         }
 

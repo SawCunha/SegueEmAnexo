@@ -21,6 +21,7 @@ namespace SegueEmAnexo
 
         private static IReadOnlyDictionary<string, MedidaDaPeca> LerLista() => MedidaDaPeca.Ler(Textos.LerArquivo(Pasta + "pecas"));
 
+        public bool Tem(string nome) => _medidas.ContainsKey(nome);
         public MedidaDaPeca Medida(string nome) => _medidas[nome];
 
         public Texture2D Abrir(string nome)
@@ -70,6 +71,29 @@ namespace SegueEmAnexo
             foreach (var uma in classe.Split(' ')) elemento.AddToClassList(uma);
             pai.Add(elemento);
             return elemento;
+        }
+
+        /// <summary>O selo de todo caos novo: "Solte aqui", o desenho e o nome do ícone que resolve. Fica parado e não muda enquanto o caos durar.</summary>
+        public static VisualElement Selo(PecasDaMesa pecas, VisualElement pai, DadosDoCaos caos)
+        {
+            var icone = caos.Resolve[0].Icone;
+            var selo = Novo("selo", pai);
+            Escrito("selo-texto", selo, Textos.De("mesa.solte-aqui"));
+            pecas.Imagem(icone + "_normal", Novo("ponto selo-ponto", Novo("selo-desenho", selo)));
+            Escrito("selo-texto", selo, Textos.De("mesa.icone." + icone));
+            return selo;
+        }
+
+        /// <summary>A placa vermelha de um caos que não tem janela própria.</summary>
+        public static VisualElement Placa(PecasDaMesa pecas, VisualElement pai, DadosDoCaos caos, TabelaDeTextos textos, bool comSelo)
+        {
+            var placa = Novo("placa-do-caos", pai);
+            placa.name = "placa-" + caos.Id;
+            Novo("triangulo", placa);
+            Escrito("placa-titulo", placa, textos.De($"caos.{caos.Id}.titulo"));
+            if (textos.Tem($"caos.{caos.Id}.texto")) Escrito("placa-texto", placa, textos.De($"caos.{caos.Id}.texto"));
+            if (comSelo) Selo(pecas, placa, caos);
+            return placa;
         }
 
         /// <summary>Um retângulo da malha, com os cantos em volta: cima-esquerda, cima-direita, baixo-direita, baixo-esquerda.</summary>

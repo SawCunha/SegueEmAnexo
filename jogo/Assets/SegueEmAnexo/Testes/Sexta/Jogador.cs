@@ -172,9 +172,11 @@ namespace SegueEmAnexo.Testes
             PassarAte(() => voando.Estado != EstadoDoIcone.Voando);
         }
 
-        public void Arremessar(string icone, string janela)
+        /// <param name="alvo">Uma janela aberta ou um lugar.</param>
+        public void Arremessar(string icone, string alvo)
         {
-            var area = Aberta(janela).Area;
+            var lugar = Sexta.Dados.Numeros.Lugares.Find(l => l.Id == alvo);
+            var area = lugar?.Area ?? Aberta(alvo).Area;
             Arremessar(icone, area.CentroX, area.CentroY);
         }
 

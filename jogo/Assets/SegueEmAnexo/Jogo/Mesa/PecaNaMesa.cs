@@ -9,7 +9,11 @@ namespace SegueEmAnexo
     internal sealed class CartaoDaPeca
     {
         private const int CabeNumaLinha = 20;
-        private static readonly IReadOnlyDictionary<string, string> Desenhos = new Dictionary<string, string> { ["zip-do-churrasco"] = "item_zip", ["ultima-pagina"] = "item_pagina" };
+        private static readonly IReadOnlyDictionary<string, string> Desenhos = new Dictionary<string, string>
+        {
+            ["zip-do-churrasco"] = "item_zip", ["ultima-pagina"] = "item_pagina",
+            ["audio-de-tres-horas"] = "item_audio", ["pop-up-do-estreito"] = "item_popup", ["cracha-do-geraldo-folhagem"] = "item_cracha"
+        };
 
         private readonly VisualElement _clipe, _queimado;
         private bool _presa;
@@ -56,16 +60,19 @@ namespace SegueEmAnexo
 
         private readonly CartaoDaPeca _cartao;
         private readonly VisualElement _raiz, _carimbo;
-        private readonly float _largura, _altura;
+        private readonly float _largura, _altura, _direita;
+        private readonly LugarDaMesa _lugar; // de onde sai, quando não é uma janela
         private Mesa _mesa;
         private Peca _peca;
         private bool _aparece = true, _carimbada = true;
         private float _reprise = DuracaoDaReprise, _salto = SegundosDoSalto;
 
-        public PecaNaMesa(PecasDaMesa pecas, VisualElement pai, DadosDoFinal final, string nome, NumerosDaMesa numeros)
+        public PecaNaMesa(PecasDaMesa pecas, VisualElement pai, DadosDoFinal final, string nome, Numeros numeros)
         {
-            _largura = numeros.PecaLargura;
-            _altura = numeros.PecaAltura;
+            _largura = numeros.Mesa.PecaLargura;
+            _altura = numeros.Mesa.PecaAltura;
+            _direita = numeros.Mesa.Largura - _largura;
+            _lugar = numeros.Lugares.Find(l => l.Id == final.Peca.SaiDe);
             _raiz = Montagem.Novo("peca-solta", pai, true);
             _raiz.name = final.Peca.Id;
             _raiz.style.width = _largura;
@@ -109,19 +116,21 @@ namespace SegueEmAnexo
             }
         }
 
+        private Area DeOndeSai => _lugar != null ? _lugar.Area : _mesa.Janela(_peca.Final.Peca.SaiDe).Area;
+
         // O papel sai aos poucos por cima da impressora.
         private void Sair(float andamento)
         {
-            var janela = _mesa.Janela(_peca.Final.Peca.SaiDe).Area;
-            Por(janela.CentroX - _largura / 2f, janela.Y - 20f - 60f * andamento, 0.2f + 0.4f * andamento, 1f);
+            var janela = DeOndeSai;
+            Por(Mathf.Min(janela.CentroX - _largura / 2f, _direita), janela.Y - 20f - 60f * andamento, 0.2f + 0.4f * andamento, 1f);
         }
 
         private void Desfazer(float dt)
         {
             _reprise += dt;
-            var janela = _mesa.Janela(_peca.Final.Peca.SaiDe).Area;
+            var janela = DeOndeSai;
             var sobe = Animacao.Salto(Animacao.SaidaSuave(Animacao.Parte(_reprise, 0f, 0.4f)));
-            Por(janela.CentroX - _largura / 2f, janela.Y - _altura - 60f * sobe, 0.5f + 0.5f * sobe, 1f - Animacao.Parte(_reprise, ComecaASumir, DuracaoDaReprise - ComecaASumir));
+            Por(Mathf.Min(janela.CentroX - _largura / 2f, _direita), janela.Y - _altura - 60f * sobe, 0.5f + 0.5f * sobe, 1f - Animacao.Parte(_reprise, ComecaASumir, DuracaoDaReprise - ComecaASumir));
         }
 
         private void Por(float x, float y, float tamanho, float opacidade)

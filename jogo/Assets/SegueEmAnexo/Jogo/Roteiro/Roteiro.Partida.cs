@@ -125,6 +125,11 @@ namespace SegueEmAnexo
 
         private IEnumerator Resolver(string deixa, Peca peca)
         {
+            if (NoCaminho() is Caos antes)
+            {
+                yield return Resolver(antes);
+                yield break;
+            }
             foreach (var janela in Sexta.Mesa.Janelas)
             {
                 if (!janela.EmChamas || janela.Id == deixa) continue;
@@ -375,7 +380,7 @@ namespace SegueEmAnexo
         private IEnumerator Arremessar(string icone, string janela)
         {
             var casa = Casa(icone);
-            var rumo = (Centro(DaFrente(janela)) - casa).normalized;
+            var rumo = (OndeFica(janela) - casa).normalized;
             yield return Pegar(casa);
             const float rapidez = 2600f;
             // Dezoito centésimos de puxão, e o botão sobe com a mão ainda andando.

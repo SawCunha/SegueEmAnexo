@@ -397,20 +397,49 @@
 }
 
 /* ---------- figurinhas */
-.placa-das-figurinhas {
+.placas-do-email {
     position: absolute;
     right: 14px;
     top: 6px;
     width: 440px;
+}
+
+.placa-do-caos {
+    width: 440px;
+    margin-bottom: 8px;
     padding: 12px 16px 14px 76px;
     border-width: 4px;
     border-color: #2a1726;
     background-color: #d8232a;
 }
 
-.placa-das-figurinhas .triangulo {
+.placa-do-caos .triangulo {
     left: -8px;
     top: 4px;
+}
+
+/* A que não fica dentro do e-mail. */
+.placa-solta {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin-bottom: 0;
+}
+
+.placa-do-estreito {
+    top: auto;
+    bottom: 80px;
+    width: 452px;
+}
+
+.palco .navio-fala {
+    position: absolute;
+    left: 1270px;
+    top: 316px;
+    padding: 6px 18px 10px 18px;
+    font-size: var(--p-aviso);
+    -unity-font-definition: var(--fonte-titulo);
+    white-space: nowrap;
 }
 
 .palco .placa-titulo {
@@ -424,7 +453,209 @@
     color: #ffffff;
 }
 
+/* ---------- caos dos finais 3, 4 e 6 */
+/* O mesmo em todo caos: amarelo, com o desenho e o nome do ícone que resolve. */
+.selo {
+    align-self: flex-start;
+    height: 48px;
+    margin-top: 6px;
+    padding: 0 14px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    border-width: 3px;
+    border-radius: 24px;
+    border-color: #2a1726;
+    background-color: #ffc928;
+}
+
+.palco .selo-texto {
+    font-size: var(--p-aviso-menor);
+    -unity-font-definition: var(--fonte-titulo);
+    white-space: nowrap;
+}
+
+.selo-desenho {
+    width: 60px;
+    height: 42px;
+}
+
+.selo-ponto {
+    left: 29px;
+    top: 21px;
+    scale: 0.5 0.5;
+}
+
+.aviso-miolo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 4px 22px 8px 26px;
+    justify-content: space-between;
+}
+
+.palco .miolo-frase {
+    font-size: var(--p-aviso);
+    -unity-font-definition: var(--fonte-titulo);
+}
+
+.palco .miolo-texto {
+    font-size: var(--p-aviso-menor);
+    -unity-font-definition: var(--fonte-titulo);
+    color: #5a5a66;
+}
+
+.boleto-miolo {
+    align-items: center;
+    justify-content: space-around;
+}
+
+.boleto-miolo .selo {
+    align-self: center;
+}
+
+.palco .boleto-valor {
+    font-size: 52px;
+    -unity-font-definition: var(--fonte-titulo);
+    white-space: nowrap;
+    color: #d8232a;
+}
+
+.propaganda-x {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+}
+
+/* O título aprovado é comprido. */
+.texto-150 .janela--player-do-audio .titulo-da-janela {
+    font-size: 32px;
+}
+
+.player-linha {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.player-som {
+    height: 48px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.player-barra {
+    width: 9px;
+    height: 44px;
+    margin-right: 6px;
+    border-radius: 4px;
+    background-color: #3f78b5;
+}
+
+.fora-dos-icones {
+    position: absolute;
+    left: 320px;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.mar {
+    position: absolute;
+    left: 320px;
+    top: 44px;
+    width: 1600px;
+    height: 850px;
+    overflow: hidden;
+}
+
+.mar-faixa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1600px;
+    height: 850px;
+    background-color: #3f78b5;
+}
+
+.mar-espuma {
+    position: absolute;
+    left: 1578px;
+    top: 0;
+    bottom: 0;
+    width: 32px;
+    background-size: 32px 96px;
+    background-repeat: no-repeat repeat;
+}
+
+.lixeira-lugar {
+    position: absolute;
+    left: 34px;
+    top: -104px;
+    width: 400px;
+}
+
+.lixeira-ponto {
+    left: 184px;
+    top: 84px;
+}
+
 /* ---------- chat */
+.chat-fundo {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 56px;
+    bottom: 38px;
+    overflow: hidden;
+}
+
+.chat-figurinhas {
+    left: auto;
+    right: -4px;
+    top: -56px;
+    bottom: auto;
+}
+
+.chat-faixa {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 56px;
+    height: 64px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    background-color: #d8232a;
+}
+
+.chat-faixa--offline {
+    justify-content: center;
+    background-color: #5e5a66;
+}
+
+.chat-faixa-dentro {
+    width: 622px;
+    height: 64px;
+    padding: 0 10px 0 76px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-faixa-dentro .triangulo {
+    left: -8px;
+    top: -6px;
+}
+
+.chat-faixa .selo {
+    align-self: center;
+    margin-top: 0;
+}
+
 .chat-enfeite {
     position: absolute;
     top: 0;
@@ -445,13 +676,19 @@
     right: 0;
 }
 
+/* Do tamanho da janela parada: quando ela cresce, a conversa fica onde está. */
 .chat-conteudo {
     position: absolute;
-    left: 4px;
     right: 4px;
     top: 56px;
-    bottom: 38px;
+    width: 622px;
+    height: 500px;
     overflow: hidden;
+}
+
+.chat--com-faixa .chat-conteudo {
+    top: 120px;
+    height: 436px;
 }
 
 .palco .chat-anuncio {
@@ -781,7 +1018,7 @@
 }
 
 .palco .recado-texto {
-    padding: 12px 24px 18px 24px;
+    padding: 12px 18px 18px 24px;
     font-size: var(--p-recado);
 }
 

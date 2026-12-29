@@ -1,0 +1,36 @@
+{
+  "id": 4,
+  "combinacao": [{"icone": "carimbo", "alvo": "estreito"}],
+  "fecha": "peca",
+  "furaEmail": 1,
+  "peca": {"id": "pop-up-do-estreito", "saiDe": "estreito"},
+  "caos": [
+    {
+      "id": "propagandas",
+      "familia": "multiplica",
+      "janela": "propaganda",
+      "comeca": 3,
+      "porClique": 1,
+      "segundos": 10,
+      "teto": 11,
+      "espaco": [330, 112, 1000, 590],
+      "resolve": [{"icone": "clipe", "em": "propaganda"}]
+    },
+    {
+      "id": "tarifa",
+      "familia": "cresce",
+      "janela": "boleto",
+      "efeito": "tampa",
+      "segundos": 45,
+      "espaco": [330, 44, 1590, 956],
+      "resolve": [{"icone": "calculadora", "em": "boleto"}]
+    },
+    {
+      "id": "navios",
+      "familia": "empurra",
+      "janela": "estreito",
+      "porSegundo": 35,
+      "resolve": [{"icone": "previsao", "em": "estreito"}]
+    }
+  ]
+}

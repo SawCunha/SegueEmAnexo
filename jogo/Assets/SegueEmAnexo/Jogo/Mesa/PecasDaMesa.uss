@@ -338,6 +338,27 @@
     -unity-slice-scale: 1px;
 }
 
+.relogio--alvo {
+    background-image: url("Arte/Interface/relogio_alvo.png");
+    -unity-slice-left: 24;
+    -unity-slice-top: 24;
+    -unity-slice-right: 24;
+    -unity-slice-bottom: 24;
+    -unity-slice-scale: 1px;
+}
+
+.propaganda-x {
+    background-image: url("Arte/Interface/aviso_fechar_normal.png");
+}
+
+.propaganda-x:hover {
+    background-image: url("Arte/Interface/aviso_fechar_sobre.png");
+}
+
+.mesa--apertada .propaganda-x:hover {
+    background-image: url("Arte/Interface/aviso_fechar_apertado.png");
+}
+
 .mira-ponta {
     background-image: url("Arte/Interface/mira_ponta.png");
 }

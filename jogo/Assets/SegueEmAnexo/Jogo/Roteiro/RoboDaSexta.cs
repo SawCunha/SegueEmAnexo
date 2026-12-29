@@ -81,6 +81,8 @@ namespace SegueEmAnexo
                     return true;
                 case EstadoDaPeca.Saindo:
                     return true; // a janela precisa continuar queimando até a peça sair
+                case EstadoDaPeca.Solta when peca.Enterrada || NoCaminho() != null:
+                    return false; // primeiro, o que não deixa pegar a peça nem chegar ao e-mail
                 case EstadoDaPeca.Solta when _sexta.Email.Buracos == 0:
                     Arremessar("antivirus", "email");
                     return true;
@@ -96,6 +98,11 @@ namespace SegueEmAnexo
 
         private void Resolver()
         {
+            if (NoCaminho() is Caos antes)
+            {
+                Resolver(antes);
+                return;
+            }
             foreach (var janela in _sexta.Mesa.Janelas)
             {
                 if (!janela.EmChamas) continue;
@@ -105,11 +112,25 @@ namespace SegueEmAnexo
             foreach (var caos in _sexta.TodosOsCaos)
             {
                 if (!caos.Aberto || caos.Dados.Familia == "fogo") continue;
-                var uso = caos.Dados.Resolve[0];
-                var area = uso.Em != "peca" ? Janela(uso.Em).Area : AreaDaPeca(caos.Final);
-                Usar(uso.Icone, area.CentroX, area.CentroY);
+                Resolver(caos);
                 return;
             }
+        }
+
+        private void Resolver(Caos caos)
+        {
+            var uso = caos.Dados.Resolve[0];
+            var area = uso.Em != "peca" ? Janela(uso.Em).Area : AreaDaPeca(caos.Final);
+            Usar(uso.Icone, area.CentroX, area.CentroY);
+        }
+
+        /// <summary>Os navios que levam o e-mail embora e os crachás em cima da peça, ou null: vêm antes de tudo.</summary>
+        private Caos NoCaminho()
+        {
+            Caos achado = null;
+            foreach (var caos in _sexta.TodosOsCaos)
+                if (caos.Aberto && (caos.Dados.Familia == "empurra" || caos.Dados.Efeito == "esconde-peca")) achado ??= caos;
+            return achado;
         }
 
         private Area AreaDaPeca(DadosDoFinal final)
@@ -134,11 +155,12 @@ namespace SegueEmAnexo
         }
 
         /// <summary>Um puxão rápido na direção do alvo, solto no meio do movimento.</summary>
+        /// <param name="janela">Ou um lugar, como o relógio.</param>
         public void Arremessar(string icone, string janela)
         {
             var i = _sexta.Mesa.Icone(icone);
             if (i.Estado != EstadoDoIcone.EmCasa) return;
-            var area = Janela(janela).Area;
+            var area = _sexta.Dados.Numeros.Lugares.Find(l => l.Id == janela)?.Area ?? Janela(janela).Area;
             float dx = area.CentroX - i.X, dy = area.CentroY - i.Y, anda = 250f / (float)Math.Sqrt(dx * dx + dy * dy);
             Arrastar(i.X, i.Y, i.X + dx * anda, i.Y + dy * anda, 0.1f, false);
         }

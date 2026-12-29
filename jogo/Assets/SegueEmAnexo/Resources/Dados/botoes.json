@@ -768,12 +768,11 @@
     },
     {
       "id": "teclado",
-      "onde": ["#doca-teclado_indisponivel"],
-      "folga": [-34, -28],
+      "onde": ["#teclado"],
       "passos": [
-        {"tipo": "efeito", "efeito": {"em": "#doca-teclado_indisponivel", "como": "pular"}, "fala": "Aperte qualquer tecla. Essa não."},
-        {"tipo": "janela", "titulo": "Teclado", "texto": "A tecla que você procura pediu transferência para outro teclado.", "imagem": "teclado_indisponivel"},
-        {"tipo": "efeito", "efeito": {"em": "#doca-teclado_indisponivel", "como": "tremer"}, "fala": "qwerty? qwerty!"}
+        {"tipo": "efeito", "efeito": {"em": "#teclado", "como": "crescer"}, "fala": "Aperte qualquer tecla. Essa não."},
+        {"tipo": "janela", "titulo": "Teclado", "texto": "A tecla que você procura pediu transferência para outro teclado.", "imagem": "teclado_normal"},
+        {"tipo": "efeito", "efeito": {"em": "#teclado", "como": "tremer"}, "fala": "qwerty? qwerty!"}
       ]
     },
     {
@@ -787,11 +786,10 @@
     },
     {
       "id": "estreito",
-      "onde": ["#doca-estreito_indisponivel"],
-      "folga": [-34, -28],
+      "onde": ["#estreito"],
       "passos": [
-        {"tipo": "janela", "titulo": "Estreito", "texto": "É bem estreito. Passa uma ideia por vez, e de lado.", "imagem": "estreito_indisponivel"},
-        {"tipo": "efeito", "efeito": {"em": "#doca-estreito_indisponivel", "como": "encolher"}, "fala": "Ficou mais estreito."},
+        {"tipo": "janela", "titulo": "Estreito", "texto": "É bem estreito. Passa uma ideia por vez, e de lado.", "imagem": "estreito_normal"},
+        {"tipo": "efeito", "efeito": {"em": "#estreito", "como": "encolher"}, "fala": "Ficou mais estreito."},
         {"tipo": "janela", "titulo": "Largo", "texto": "Fica logo depois do estreito. Sem previsão de largura."}
       ]
     },

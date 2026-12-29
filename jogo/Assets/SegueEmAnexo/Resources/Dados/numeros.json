@@ -71,8 +71,11 @@
     {"id": "mudo", "casa": [236, 210], "arremesso": [{"em": "chat", "efeito": "grita", "quem": ["toezim", "minino", "seu-geraldao", "seu-tiao"]}]},
     {"id": "calculadora", "casa": [84, 326]},
     {"id": "player", "casa": [236, 326], "uso": {"em": "qualquer-janela", "efeito": "distrai"}},
-    {"id": "cafe", "naMesa": false},
-    {"id": "carimbo", "naMesa": false}
+    {"id": "cafe", "casa": [84, 674]},
+    {"id": "carimbo", "casa": [236, 558]},
+    {"id": "sache", "casa": [84, 558], "uso": {"em": "email", "efeito": "cola"}},
+    {"id": "previsao", "casa": [236, 442]},
+    {"id": "cookie", "casa": [84, 442], "arremesso": [{"em": "teclado", "efeito": "digita", "quantas": 24, "porSegundo": 8}]}
   ],
   "janelas": [
     {"id": "email", "x": 330, "y": 62, "largura": 916, "altura": 640, "titulo": 62, "aoFundo": true, "vizinhas": ["chat", "camera"]},
@@ -82,8 +85,14 @@
     {"id": "camera", "x": 1288, "y": 680, "largura": 612, "altura": 316, "titulo": 42, "vizinhas": ["chat", "email"]},
     {"id": "assistente-ze", "x": 868, "y": 712, "largura": 392, "altura": 180, "titulo": 50, "aberta": false},
     {"id": "aviso-ciano", "largura": 460, "altura": 240, "titulo": 50, "copias": 12, "aberta": false, "botao": [300, 180, 140, 46]},
-    {"id": "terminal", "x": 330, "y": 712, "largura": 320, "altura": 180, "titulo": 34, "enfeite": true}
+    {"id": "terminal", "x": 330, "y": 712, "largura": 320, "altura": 180, "titulo": 34, "enfeite": true},
+    {"id": "teclado", "x": 574, "y": 896, "largura": 84, "altura": 84, "fixa": true},
+    {"id": "estreito", "x": 894, "y": 890, "largura": 92, "altura": 92, "fixa": true},
+    {"id": "player-do-audio", "x": 342, "y": 510, "largura": 520, "altura": 184, "titulo": 50, "aberta": false},
+    {"id": "boleto", "x": 872, "y": 586, "largura": 400, "altura": 206, "titulo": 50, "aberta": false},
+    {"id": "propaganda", "largura": 460, "altura": 246, "titulo": 50, "copias": 11, "aberta": false, "botao": [404, 5, 48, 40]},
+    {"id": "folga", "largura": 460, "altura": 200, "titulo": 50, "copias": 10, "aberta": false}
   ],
-  "lugares": [{"id": "bateria", "x": 1484, "y": 1019, "largura": 156, "altura": 54}],
+  "lugares": [{"id": "bateria", "x": 1484, "y": 1019, "largura": 156, "altura": 54}, {"id": "relogio", "x": 1656, "y": 1017, "largura": 256, "altura": 54}],
   "camera": {"x": 8, "y": 44, "escala": 0.4885}
 }

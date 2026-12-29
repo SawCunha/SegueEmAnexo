@@ -7,7 +7,7 @@ from PIL import Image
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(AQUI) + '/arte'
 JOGO = AQUI + '/Assets/SegueEmAnexo'; REC = JOGO + '/Resources'
-MOLDURA = {1: 28.6, 7: 29.0}                    # o segundo do vídeo que vira a imagem do álbum
+MOLDURA = {1: 28.6, 3: 28.6, 4: 28.6, 6: 14.6, 7: 29.0}                    # o segundo do vídeo que vira a imagem do álbum
 O = ARTE + '/interface/pecas'; D = json.load(open(O + '/pecas.json')); FOLHAS = {}
 
 def pasta(p): os.makedirs(p, exist_ok=True); return p

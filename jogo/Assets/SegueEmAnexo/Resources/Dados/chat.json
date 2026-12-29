@@ -206,6 +206,50 @@
       ]
     },
     {
+      "id": "acertou.sache",
+      "prioridade": 50,
+      "validade": 6,
+      "icone": "sache",
+      "alvo": "teclado",
+      "descanso": 20,
+      "falas": [
+        {"id": "ea01", "quem": "minino", "texto": "A tecla grudou. Posso lamber ou é patrimônio?"}
+      ]
+    },
+    {
+      "id": "acertou.carimbo",
+      "prioridade": 50,
+      "validade": 6,
+      "icone": "carimbo",
+      "alvo": "estreito",
+      "descanso": 20,
+      "falas": [
+        {"id": "ea02", "quem": "seu-geraldao", "texto": "Quem taxou esse trem, sô? Era particular."}
+      ]
+    },
+    {
+      "id": "acertou.previsao",
+      "prioridade": 50,
+      "validade": 6,
+      "icone": "previsao",
+      "alvo": "relogio",
+      "descanso": 20,
+      "falas": [
+        {"id": "ea03", "quem": "toezim", "texto": "Choveu no relógio... que horas é molhado?"}
+      ]
+    },
+    {
+      "id": "acertou.cookie",
+      "prioridade": 50,
+      "validade": 6,
+      "icone": "cookie",
+      "alvo": "teclado",
+      "descanso": 20,
+      "falas": [
+        {"id": "ea04", "quem": "minino", "texto": "O farelo digitou meu nome. Quase."}
+      ]
+    },
+    {
       "id": "grito.toezim",
       "prioridade": 70,
       "validade": 8,
@@ -296,6 +340,98 @@
         {"id": "ig19", "quem": "minino", "texto": "Uma janela me tirou pra dançar. Posso recusar?"},
         {"id": "ig20", "quem": "seu-tiao", "texto": "A última vez que dancei foi em 91."},
         {"id": "ig21", "quem": "seu-geraldao", "texto": "Quem deu corda nesse trem, uai?"}
+      ]
+    },
+    {
+      "id": "ignorado.santinhos",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ea05", "quem": "toezim", "texto": "Cê já sabe em quem vai votar...? Não fala."},
+        {"id": "ea06", "quem": "ze", "texto": "Fiz uma enquete! A enquete está em segundo!"}
+      ]
+    },
+    {
+      "id": "ignorado.audio-alto",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ea07", "quem": "toezim", "texto": "Esse áudio tem três horas... pulo ou respeito?"},
+        {"id": "ea08", "quem": "seu-geraldao", "texto": "Isso aí não sou eu, sô. É parecido."}
+      ]
+    },
+    {
+      "id": "ignorado.folgas",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ea09", "quem": "seu-geraldao", "texto": "Folga de quê, uai? Fazendo o quê?"},
+        {"id": "ea10", "quem": "minino", "texto": "Troquei minha folga e agora devo duas."}
+      ]
+    },
+    {
+      "id": "ignorado.crachas",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ea11", "quem": "minino", "texto": "Caíram mil crachás. Nenhum é o meu."}
+      ]
+    },
+    {
+      "id": "ignorado.propagandas",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ea12", "quem": "ze", "texto": "Cliquei em todos! Ganhamos tudo!"}
+      ]
+    },
+    {
+      "id": "ignorado.tarifa",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ea13", "quem": "minino", "texto": "A tarifa passou pelo meu salário. Nem parou."}
+      ]
+    },
+    {
+      "id": "ignorado.navios",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ea14", "quem": "toezim", "texto": "Tem um navio pedindo passagem... deixo?"},
+        {"id": "ea15", "quem": "seu-tiao", "texto": "Em 93 encalhou um no corredor."}
+      ]
+    },
+    {
+      "id": "ignorado.briga-da-ala",
+      "prioridade": 40,
+      "validade": 10,
+      "ignorado": 2,
+      "outraVez": 8,
+      "descanso": 0,
+      "falas": [
+        {"id": "k307", "quem": "seu-geraldao", "texto": "Política aqui não, sô. Só a minha."},
+        {"id": "k308", "quem": "toezim", "texto": "Cê bloqueou eu, gente...? Tô do seu lado."},
+        {"id": "k309", "quem": "minino", "texto": "Posso discordar ou ainda estou em experiência?"},
+        {"id": "k310", "quem": "seu-tiao", "texto": "Em 89 brigavam com mais educação."},
+        {"id": "k311", "quem": "ze", "texto": "Apoio todos os lados! Fiz bandeirinhas!"}
+      ]
+    },
+    {
+      "id": "ignorado.cursor-na-lixeira",
+      "prioridade": 35,
+      "validade": 10,
+      "descanso": 20,
+      "falas": [
+        {"id": "ea16", "quem": "seu-geraldao", "texto": "Tô só limpando, sô. Nem li o nome."},
+        {"id": "ea17", "quem": "minino", "texto": "A lixeira encheu. Eu saio de dentro?"}
       ]
     },
     {
