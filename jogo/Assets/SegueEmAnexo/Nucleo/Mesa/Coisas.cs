@@ -10,8 +10,8 @@ namespace SegueEmAnexo
         internal Icone(ModeloDeIcone modelo)
         {
             Modelo = modelo;
-            X = XAntes = modelo.Casa[0];
-            Y = YAntes = modelo.Casa[1];
+            X = XAntes = CasaX = modelo.Casa[0];
+            Y = YAntes = CasaY = modelo.Casa[1];
         }
 
         public ModeloDeIcone Modelo { get; }
@@ -19,6 +19,9 @@ namespace SegueEmAnexo
         public EstadoDoIcone Estado { get; internal set; }
         public float X { get; internal set; }
         public float Y { get; internal set; }
+        /// <summary>O lugar dele na grade do papel de parede. Muda quando é solto ali.</summary>
+        public float CasaX { get; internal set; }
+        public float CasaY { get; internal set; }
         /// <summary>Onde estava um passo atrás, para a tela desenhar o voo entre os dois.</summary>
         public float XAntes { get; internal set; }
         public float YAntes { get; internal set; }
@@ -46,13 +49,27 @@ namespace SegueEmAnexo
             X = modelo.X;
             Y = modelo.Y;
             Aberta = modelo.Aberta;
+            Largura = modelo.Largura;
+            Altura = modelo.Altura;
         }
 
         public ModeloDeJanela Modelo { get; }
         public string Id => Modelo.Id;
         /// <summary>De 0 em diante, nas que existem em várias.</summary>
         public int Copia { get; }
+        /// <summary>Existe agora. Fechada ou de um caos que não abriu, é falso.</summary>
         public bool Aberta { get; internal set; }
+        /// <summary>Guardada na barra de baixo.</summary>
+        public bool Minimizada { get; internal set; }
+        /// <summary>Aparece, e por isso é alvo, queima e recebe clique.</summary>
+        public bool NaTela => Aberta && !Minimizada;
+        public bool Maximizada { get; internal set; }
+        /// <summary>O tamanho que a pessoa escolheu. Um caos pode somar a ele: ver <see cref="Area"/>.</summary>
+        public float Largura { get; internal set; }
+        public float Altura { get; internal set; }
+        /// <summary>Para onde volta quem está maximizada.</summary>
+        internal Area Antes;
+        internal double GuardadaHa;
         public bool EmChamas { get; internal set; }
         /// <summary>Onde foi deixada, sem a dança.</summary>
         public float X { get; internal set; }
@@ -67,9 +84,17 @@ namespace SegueEmAnexo
         public float EmpurraoY { get; internal set; }
 
         /// <summary>Onde está e que tamanho tem agora.</summary>
-        public Area Area => new Area(X + BalancoX + EmpurraoX - _esquerda, Y + BalancoY + EmpurraoY - _cima, Modelo.Largura + _esquerda + _direita, Modelo.Altura + _cima + _baixo);
+        public Area Area => new Area(X + BalancoX + EmpurraoX - _esquerda, Y + BalancoY + EmpurraoY - _cima, Largura + _esquerda + _direita, Altura + _cima + _baixo);
         /// <summary>Onde estaria sem empurrão e sem crescer.</summary>
-        internal Area NoLugar => new Area(X + BalancoX, Y + BalancoY, Modelo.Largura, Modelo.Altura);
+        internal Area NoLugar => new Area(X + BalancoX, Y + BalancoY, Largura, Altura);
+
+        internal void Por(in Area onde)
+        {
+            X = onde.X;
+            Y = onde.Y;
+            Largura = onde.Largura;
+            Altura = onde.Altura;
+        }
 
         private float _esquerda, _cima, _direita, _baixo;
 
@@ -79,11 +104,12 @@ namespace SegueEmAnexo
             float x = X + EmpurraoX, y = Y + EmpurraoY;
             _esquerda = Math.Max(0, x - ate.X) * quanto;
             _cima = Math.Max(0, y - ate.Y) * quanto;
-            _direita = Math.Max(0, ate.X + ate.Largura - x - Modelo.Largura) * quanto;
-            _baixo = Math.Max(0, ate.Y + ate.Altura - y - Modelo.Altura) * quanto;
+            _direita = Math.Max(0, ate.X + ate.Largura - x - Largura) * quanto;
+            _baixo = Math.Max(0, ate.Y + ate.Altura - y - Altura) * quanto;
         }
 
-        internal int Camada => Modelo.AoFundo ? 0 : Modelo.Copias > 1 ? 2 : 1;
+        /// <summary>Quem veio para a frente por último tem o maior número. As janelas que só a tela conhece usam a mesma contagem: ver <see cref="Mesa.NovaFrente"/>.</summary>
+        public long Frente { get; internal set; }
         internal bool NoTitulo(float x, float y) => new Area(Area.X, Area.Y, Area.Largura, Modelo.Titulo).Contem(x, y);
 
         internal bool NoBotao(float x, float y)

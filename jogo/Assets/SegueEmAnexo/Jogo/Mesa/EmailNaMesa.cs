@@ -34,7 +34,10 @@ namespace SegueEmAnexo
             : base(pecas, pai, modelo, "email", Textos.De("mesa.email.titulo"), fase)
         {
             _pecas = pecas;
-            Montagem.Novo("bolinhas", Raiz);
+            // As três primeiras bolinhas são os botões da janela. Estas duas não fazem nada.
+            var sobra = Montagem.Novo("bolinhas", Raiz);
+            Montagem.Novo("bolinha", sobra);
+            Montagem.Novo("bolinha", sobra);
             var para = Montagem.Novo("email-linha", Corpo);
             Montagem.Escrito("email-rotulo", para, Textos.De("mesa.email.para"));
             Montagem.Escrito("campo-email", para, Textos.De("mesa.email.chefe"));

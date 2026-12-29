@@ -162,16 +162,14 @@ namespace SegueEmAnexo.Testes
             Assert.IsTrue(j.Sexta.Mesa.MiraDescansa, "não apaga enquanto está nele");
         }
 
-        // ---------------------------------------------------------------- dança e faixa dos ícones
+        // ---------------------------------------------------------------- dança
 
         [Test]
-        public void ValsaInteira_NenhumaJanelaEntraNaFaixaDosIcones_NemCobreAlvoDaDoca([Values("casa", "esquerda", "direita", "embaixo")] string onde)
+        public void ValsaInteira_NenhumaJanelaSaiPelaEsquerda_NemCobreAlvoDaDoca([Values("casa", "esquerda", "direita", "embaixo")] string onde)
         {
             var j = Mundo.Jogar();
             var mesa = j.Sexta.Mesa;
             var numeros = j.Sexta.Dados.Numeros;
-            var faixa = numeros.Mesa.JanelaDeX;
-            foreach (var icone in mesa.Icones) Assert.Greater(faixa, icone.Modelo.Casa[0] + 70, "a faixa cobre o desenho e o nome");
             if (onde != "casa")
                 foreach (var id in new[] { "chat", "camera", "email" })
                 {
@@ -192,7 +190,7 @@ namespace SegueEmAnexo.Testes
                 {
                     if (!janela.Aberta || janela.Modelo.Fixa) continue;
                     var area = janela.Area;
-                    Assert.GreaterOrEqual(area.X, faixa - 0.01f, janela.Id);
+                    if (onde != "esquerda") Assert.GreaterOrEqual(area.X, -0.01f, janela.Id); // quem foi arrastada para fora continua lá
                     maiorPasso = Math.Max(maiorPasso, Math.Abs(area.X - antes[janela].X) + Math.Abs(area.Y - antes[janela].Y));
                     antes[janela] = area;
                     menor[janela] = Math.Min(menor[janela], area.X);
@@ -226,18 +224,17 @@ namespace SegueEmAnexo.Testes
         }
 
         [Test]
-        public void PecaSolta_NaoParaEmbaixoDosIcones()
+        public void PecaSolta_VaiAQualquerLugar_SemSairDaTela()
         {
             var j = Mundo.Jogar();
-            var faixa = j.Sexta.Dados.Numeros.Mesa.JanelaDeX;
             j.Arremessar("player", "gravador");
             j.Arremessar("calculadora", "impressora");
             j.PassarAte(() => j.Peca(7).Estado == EstadoDaPeca.Solta);
             foreach (var final in new[] { 1, 7 })
             {
-                Assert.GreaterOrEqual(j.Peca(final).X, faixa);
-                j.LevarPeca(final, 100, 500);
-                Assert.AreEqual(faixa, j.Peca(final).X);
+                j.LevarPeca(final, 100, 600);
+                Assert.AreEqual(0, j.Peca(final).X);
+                j.LevarPeca(final, 1500, 600);
             }
         }
 
@@ -328,13 +325,151 @@ namespace SegueEmAnexo.Testes
         }
 
         [Test]
-        public void JanelaArrastada_FicaNaFrente_MasOEmailFicaAoFundo()
+        public void JanelaArrastada_FicaNaFrente_InclusiveOEmail()
         {
             var j = Mundo.Jogar();
+            Assert.AreEqual("email", j.Sexta.Mesa.DaFrente.Id, "o dia começa nele");
             ArrastarOTitulo(j, "chat", -400, 110);
-            Assert.AreEqual("chat", j.Sexta.Mesa.Ordem.Last(janela => janela.Aberta).Id);
+            Assert.AreEqual("chat", j.Sexta.Mesa.DaFrente.Id);
             ArrastarOTitulo(j, "email", 0, 100);
-            Assert.AreEqual("email", j.Sexta.Mesa.Ordem[0].Id);
+            Assert.AreEqual("email", j.Sexta.Mesa.DaFrente.Id);
+        }
+
+        [Test]
+        public void PontoCoberto_SoADaFrenteRecebeOClique()
+        {
+            var j = Mundo.Jogar();
+            var (email, chat) = (j.Aberta("email"), j.Aberta("chat"));
+            ArrastarOTitulo(j, "chat", -600, 0);
+            var (x, y) = (chat.Area.X + 100, chat.Area.Y + 20); // o título do chat, em cima do título do e-mail
+            Assert.IsTrue(email.Area.Contem(x, y));
+            Assert.AreSame(chat, j.Sexta.Mesa.JanelaEm(x, y));
+            Assert.AreSame(chat, j.Sexta.Mesa.TituloEm(x, y));
+            j.Clicar(email.Area.X + 20, email.Area.CentroY); // o pedaço do e-mail que sobra
+            Assert.AreSame(email, j.Sexta.Mesa.DaFrente);
+            Assert.AreSame(email, j.Sexta.Mesa.TituloEm(x, y));
+            j.Apertar(x, y);
+            Assert.AreSame(email, j.Sexta.Mesa.JanelaNaMao);
+            Assert.AreSame(email, j.Sexta.Mesa.DaFrente);
+            j.Soltar();
+        }
+
+        [Test]
+        public void Janela_VemNoApertar_AteNoBotaoDela()
+        {
+            var j = Mundo.Jogar();
+            j.Caos("sem-ciano").Abrir();
+            var avisos = j.Sexta.Mesa.Janelas.Where(w => w.Id == "aviso-ciano" && w.Aberta).ToArray();
+            Assert.AreSame(j.Sexta.Mesa.DaFrente, avisos.OrderBy(w => w.Frente).Last(), "janela nova nasce na frente");
+            j.Clicar(1880, 400); // o chat passa na frente dos avisos
+            Assert.AreEqual("chat", j.Sexta.Mesa.DaFrente.Id);
+            var aviso = avisos.First(w => j.Sexta.Mesa.JanelaEm(w.Area.X + 370, w.Area.Y + 200) == w);
+            j.Apertar(aviso.Area.X + 370, aviso.Area.Y + 200);
+            Assert.AreEqual(4, j.Caos("sem-ciano").Quantidade, "o botão valeu");
+            Assert.Greater(aviso.Frente, j.Aberta("chat").Frente, "e a janela veio junto, antes de soltar");
+            Assert.Greater(j.Sexta.Mesa.DaFrente.Frente, aviso.Frente, "o aviso novo nasce na frente de todos");
+            j.Soltar();
+        }
+
+        [Test]
+        public void AreaDeTrabalho_TiraOFoco_EOTecladoContinuaNoEmail()
+        {
+            var j = Mundo.Jogar();
+            var mesa = j.Sexta.Mesa;
+            Assert.IsFalse(mesa.SemFoco);
+            j.Clicar(160, 700); // papel de parede
+            Assert.IsTrue(mesa.SemFoco);
+            Assert.AreEqual("email", mesa.DaFrente.Id, "perder o foco não muda a ordem");
+            j.Tecla();
+            j.Passar(0.1);
+            Assert.AreEqual(1, j.Sexta.Email[0].Letras);
+            j.Clicar(1500, 300);
+            Assert.IsFalse(mesa.SemFoco);
+            foreach (var (x, y) in new[] { (600f, 20f), (1200f, 990f), (300f, 1040f), (400f, 950f) }) // menu, bandeja, barra e um alvo da doca
+            {
+                j.Clicar(x, y);
+                Assert.IsFalse(mesa.SemFoco, $"{x}, {y}");
+                Assert.AreEqual("chat", mesa.DaFrente.Id, $"{x}, {y}");
+            }
+            j.Clicar(160, 700);
+            j.Caos("valsa").Abrir();
+            Assert.IsFalse(mesa.SemFoco, "janela nova chega ativa");
+        }
+
+        [Test]
+        public void Doca_FicaPorCima_ENadaPassaParaAJanelaAtrasDela()
+        {
+            var j = Mundo.Jogar();
+            var mesa = j.Sexta.Mesa;
+            ArrastarOTitulo(j, "email", 0, 300);
+            j.Clicar(1500, 300);
+            Assert.IsTrue(j.Aberta("email").Area.Contem(1200, 950));
+            Assert.IsNull(mesa.JanelaEm(1200, 950));
+            j.Clicar(1200, 950);
+            Assert.AreEqual("chat", mesa.DaFrente.Id, "a bandeja não deixa o clique passar");
+            Assert.AreEqual("impressora", mesa.JanelaEm(770, 920).Id);
+            // O alvo continua acertável com o e-mail atrás.
+            j.Arremessar("calculadora", "impressora");
+            Assert.AreEqual("impressora", j.Diario.Last(a => a.Tipo == Aconteceu.Acertou).Alvo);
+        }
+
+        [Test]
+        public void UsoEArremesso_SoValemNoQueSeVe()
+        {
+            var j = Mundo.Jogar();
+            j.Caos("figurinhas").Abrir();
+            var (email, chat) = (j.Aberta("email"), j.Aberta("chat"));
+            ArrastarOTitulo(j, "chat", -700, 0);
+            j.Usar("cooler", chat.Area.CentroX, chat.Area.CentroY);
+            Assert.IsTrue(j.Caos("figurinhas").Aberto, "o chat está na frente");
+            j.Clicar(email.Area.X + 20, email.Area.CentroY);
+            j.Usar("cooler", chat.Area.CentroX, chat.Area.CentroY);
+            Assert.IsFalse(j.Caos("figurinhas").Aberto, "agora é o e-mail que se vê ali");
+
+            // O mudo só reage ao chat, que está atrás do e-mail: passa por cima até onde o chat aparece, ou erra.
+            var acertos = j.Sexta.Acertos;
+            j.Arremessar("mudo", email.Area.X + 300, email.Area.CentroY, 1200);
+            Assert.AreEqual(acertos, j.Sexta.Acertos);
+            j.Clicar(chat.Area.X + chat.Area.Largura - 5, email.Area.Y + 100);
+            j.Clicar(1500, 1000);
+            j.Arremessar("mudo", "chat");
+            Assert.AreEqual("chat", j.Sexta.Acertos > acertos ? j.Diario.Last(a => a.Tipo == Aconteceu.Acertou).Alvo : null);
+        }
+
+        [Test]
+        public void PecaSoltaNoAvisoQueCobreOEmail_NaoEntra()
+        {
+            var j = Mundo.Jogar();
+            j.EscreverTudo();
+            j.Arremessar("player", "gravador");
+            var chat = j.Aberta("chat");
+            ArrastarOTitulo(j, "chat", -700, 0);
+            j.LevarPeca(1, chat.Area.CentroX, chat.Area.CentroY);
+            Assert.AreEqual(EstadoDaPeca.Solta, j.Peca(1).Estado, "caiu no chat");
+            j.PorPecaNoEmail(1);
+            Assert.AreEqual(EstadoDaPeca.NoEmail, j.Peca(1).Estado);
+        }
+
+        [Test]
+        public void FogoEDanca_NaoMudamAOrdem()
+        {
+            var j = Mundo.Jogar();
+            j.Caos("valsa").Abrir();
+            j.Caos("fogo-impressora").Abrir();
+            var ordem = j.Sexta.Mesa.Ordem.ToArray();
+            j.Passar(40);
+            Assert.IsTrue(j.Aberta("email").EmChamas || j.Aberta("gravador").EmChamas, "o fogo andou");
+            CollectionAssert.AreEqual(ordem, j.Sexta.Mesa.Ordem);
+        }
+
+        [Test]
+        public void JanelaSoDaTela_EntraNaMesmaContagem_SemMudarARegra()
+        {
+            var mesa = Mundo.Jogar().Sexta.Mesa;
+            var ordem = mesa.Ordem.ToArray();
+            var frente = mesa.NovaFrente();
+            Assert.Greater(frente, mesa.DaFrente.Frente);
+            CollectionAssert.AreEqual(ordem, mesa.Ordem);
         }
 
         [Test]
@@ -357,12 +492,15 @@ namespace SegueEmAnexo.Testes
             var j = Mundo.Jogar();
             var terminal = j.Aberta("terminal");
             ArrastarOTitulo(j, "terminal", 300, -300);
-            Assert.AreSame(terminal, j.Sexta.Mesa.Ordem.Last(janela => janela.Aberta && janela.Modelo.Copias == 1));
-            // Em cima do e-mail, o que cai nele vale para o e-mail.
+            Assert.AreSame(terminal, j.Sexta.Mesa.DaFrente);
+            // Em cima do e-mail, ele cobre: o que se solta nele não vale para o e-mail.
             j.Caos("figurinhas").Abrir();
             j.Usar("cooler", terminal.Area.CentroX, terminal.Area.CentroY);
+            Assert.IsTrue(j.Caos("figurinhas").Aberto);
+            j.Usar("cooler", "email");
             Assert.IsFalse(j.Caos("figurinhas").Aberto);
             j.EscreverTudo();
+            // O arremesso não bate nele: segue até onde o e-mail aparece.
             j.Arremessar("antivirus", terminal.Area.CentroX, terminal.Area.CentroY);
             Assert.AreEqual("email", j.Diario.Last(a => a.Tipo == Aconteceu.Acertou).Alvo);
             var antes = terminal.Area;
@@ -411,12 +549,12 @@ namespace SegueEmAnexo.Testes
         {
             var j = Mundo.Jogar();
             var chat = j.Aberta("chat");
-            Assert.AreNotSame(chat, j.Sexta.Mesa.Ordem.Last(janela => janela.Aberta));
+            Assert.AreNotSame(chat, j.Sexta.Mesa.DaFrente);
             j.Apertar(chat.Area.CentroX, chat.Area.CentroY);
             Assert.IsNull(j.Sexta.Mesa.JanelaNaMao);
             j.Levar(300, 800, 0.1f);
             j.Soltar();
-            Assert.AreSame(chat, j.Sexta.Mesa.Ordem.Last(janela => janela.Aberta));
+            Assert.AreSame(chat, j.Sexta.Mesa.DaFrente);
             Assert.AreEqual(chat.Modelo.X, chat.X);
         }
 

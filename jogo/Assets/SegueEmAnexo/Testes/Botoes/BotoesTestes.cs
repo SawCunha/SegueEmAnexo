@@ -15,7 +15,7 @@ namespace SegueEmAnexo.Testes
             "tremos", "arquivo", "editar", "exibir", "reclamar", "janela", "outra-janela", "ajuda", "ontem",
             "comecar", "atualizado", "cara", "travamento", "termometro", "bateria", "relogio",
             "bolinhas", "enviar", "para", "assunto", "anexo",
-            "chat-minimizar", "chat-maximizar", "chat-fechar", "anuncio", "camera",
+            "anuncio", "camera",
             "gravador", "planilha", "teclado", "impressora", "estreito", "ze", "terminal"
         };
 
@@ -78,9 +78,9 @@ namespace SegueEmAnexo.Testes
         {
             var dados = Dados();
             var respostas = new RespostasDosBotoes(dados, new Sorteio(1));
-            var passos = dados.Botao("chat-fechar").Passos;
-            for (var i = 0; i < passos.Count * 2; i++) Assert.AreSame(passos[i % passos.Count], respostas.Clicar("chat-fechar"));
-            Assert.AreEqual(passos.Count * 2, respostas.Cliques("chat-fechar"));
+            var passos = dados.Botao("comecar").Passos;
+            for (var i = 0; i < passos.Count * 2; i++) Assert.AreSame(passos[i % passos.Count], respostas.Clicar("comecar"));
+            Assert.AreEqual(passos.Count * 2, respostas.Cliques("comecar"));
         }
 
         [Test]
@@ -133,8 +133,8 @@ namespace SegueEmAnexo.Testes
             {
                 (58, 20), (160, 20), (255, 20), (341, 20), (444, 20), (552, 20), (677, 20), (803, 20), (1675, 20),
                 (110, 1045), (324, 1046), (500, 1045), (940, 1045), (1380, 1045), (1555, 1045), (1784, 1045),
-                (434, 93), (1106, 658), (600, 162), (575, 219), (519, 660),
-                (1765, 89), (1819, 89), (1873, 89), (1476, 638), (1594, 702),
+                (486, 93), (1106, 658), (600, 162), (575, 219), (519, 660),
+                (1476, 638), (1650, 702),
                 (400, 950), (500, 946), (616, 938), (770, 924), (940, 936), (1074, 938), (490, 806)
             };
             Assert.AreEqual(Pedidos.Length, lugares.Length);

@@ -164,7 +164,7 @@ namespace SegueEmAnexo.Testes
                         Assert.AreEqual(1, Botoes.Abertas, botao.Id);
                         yield return Assentar();
                         var area = new Rect(CantoDe(Ultima), Ultima.layout.size);
-                        Assert.IsTrue(area.xMin >= 319.5f && area.yMin >= 43.5f && area.xMax <= 1920f && area.yMax <= 1010f, $"{botao.Id} {i + 1}: {area}");
+                        Assert.IsTrue(area.xMin >= 0f && area.yMin >= 43.5f && area.xMax <= 1920f && area.yMax <= 1010f, $"{botao.Id} {i + 1}: {area}");
                         foreach (var rotulo in Ultima.Query<Label>().ToList()) Cabe(rotulo, rotulo.text);
                     }
                     if (botao.Passos.Concat(botao.Conversas.Select(c => c.Resposta)).Any(r => r.Troca != null))
@@ -247,10 +247,10 @@ namespace SegueEmAnexo.Testes
         {
             yield return Clicar("editar");
             yield return Assentar();
-            foreach (var destino in new[] { "ajuda", "editar", "outra-janela" })
+            foreach (var destino in new[] { "janela", "tremos", "ajuda" })
             {
                 Por(Tela.Mesa.WorldToLocal(Ultima.Q(className: "janelinha-item").worldBound.center), false);
-                var x = Mathf.Max(320f, Botoes.AreaDe(destino).x); // a faixa dos ícones fica livre
+                var x = Botoes.AreaDe(destino).x; // embaixo do próprio título, mesmo por cima dos ícones
                 yield return Ate(() => Mathf.Abs(CantoDe(Ultima).x - x) < 12f, "o menu em " + destino);
                 yield return Quadros(2);
             }
@@ -271,8 +271,8 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual(70f, CantoDe(janela).y, 2f);
             yield return Arrastar(new Vector2(1310f, 90f), new Vector2(1000f, 300f));
             Assert.AreEqual(960f, CantoDe(janela).x, 2f);
-            yield return Arrastar(new Vector2(1000f, 300f), new Vector2(200f, 300f));
-            Assert.AreEqual(320f, CantoDe(janela).x, 1f, "Não entra na faixa dos ícones.");
+            yield return Arrastar(new Vector2(1000f, 300f), new Vector2(60f, 300f));
+            Assert.AreEqual(20f, CantoDe(janela).x, 2f, "Vai até por cima dos ícones.");
             Assert.AreEqual((1270f, 62f), (Sexta.Mesa.Janela("chat").X, Sexta.Mesa.Janela("chat").Y));
             var respostas = _respostas.Count;
             yield return Clicar(janela.Q(className: "janelinha-x"));
@@ -366,29 +366,27 @@ namespace SegueEmAnexo.Testes
             Assert.IsTrue(passou, "O voo tinha de cruzar a janelinha.");
             Assert.AreEqual((1, 1), (Sexta.Arremessos, Sexta.Acertos));
             Assert.AreEqual(1, Botoes.Abertas);
-            var camada = Janelinhas[0].parent;
-            Assert.Less(camada.parent.IndexOf(camada), camada.parent.IndexOf(Tela.Raiz.Q("icones")), "O ícone é desenhado por cima.");
+            Assert.Less(Janelinhas[0].parent.parent.parent.IndexOf(Tela.Raiz.Q("treme")), Tela.Raiz.Q("mao").parent.IndexOf(Tela.Raiz.Q("mao")), "O que está na mão ou no ar é desenhado por cima de tudo.");
         }
 
         [UnityTest]
         public IEnumerator SoCliqueCurtoESemMover_Responde()
         {
-            var antes = Sexta.Mesa.Janela("chat").Area;
-            var x = Botoes.AreaDe("chat-fechar").center;
-            yield return Arrastar(x, x + new Vector2(-200f, 100f));
-            Assert.AreEqual(antes.X - 200f, Sexta.Mesa.Janela("chat").X, 1f, "Foi arrasto, e a janela veio junto.");
+            // O título da câmera é um botão, e também é por onde ela se arrasta.
+            var antes = Sexta.Mesa.Janela("camera").Area;
+            var x = Botoes.AreaDe("camera").center + new Vector2(60f, 0f);
+            yield return Arrastar(x, x + new Vector2(-200f, -100f));
+            Assert.AreEqual(antes.X - 200f, Sexta.Mesa.Janela("camera").X, 1f, "Foi arrasto, e a janela veio junto.");
             Assert.IsEmpty(_respostas);
-            yield return Arrastar(x + new Vector2(-200f, 100f), x);
+            yield return Arrastar(x + new Vector2(-200f, -100f), x);
             Por(x, true);
             yield return new WaitForSecondsRealtime(0.8f);
             Por(x, false);
             yield return Quadros(3);
             Assert.IsEmpty(_respostas, "Segurar não é clicar.");
-            // Um ícone por cima do botão: quem clica quer o ícone.
-            Assert.IsFalse(Botoes.Abertas > 0);
             yield return Clicar(new Vector2(Sexta.Mesa.Icone("clipe").X, Sexta.Mesa.Icone("clipe").Y));
             Assert.IsEmpty(_respostas);
-            yield return Clicar("chat-fechar");
+            yield return Clicar("camera");
             Assert.AreEqual(1, _respostas.Count);
         }
 
@@ -427,7 +425,7 @@ namespace SegueEmAnexo.Testes
         [UnityTest]
         public IEnumerator MouseEmCima_MarcaOBotao_ESairApaga()
         {
-            var marca = Tela.Raiz.Q(className: "marca-do-botao");
+            var marca = Tela.Raiz.Q("janelas").Q(className: "marca-do-botao");
             Por(new Vector2(700f, 400f), false); // o primeiro movimento do mouse só o apresenta à interface
             yield return Quadros(2);
             Por(Botoes.AreaDe("enviar").center, false);
@@ -438,8 +436,6 @@ namespace SegueEmAnexo.Testes
             Por(new Vector2(800f, 400f), false);
             yield return Quadros(4);
             Assert.AreEqual(0f, marca.resolvedStyle.scale.value.x);
-            var janelinhas = Tela.Raiz.Q("janelinhas");
-            Assert.Less(marca.parent.IndexOf(marca), janelinhas.parent.IndexOf(janelinhas), "A marca não risca a janelinha que está na frente do botão.");
             Por(Botoes.AreaDe("relogio").center, false);
             yield return Quadros(4);
             var naBarra = Tela.Raiz.Q("marcas-dos-botoes").Q(className: "marca-do-botao");
@@ -451,39 +447,38 @@ namespace SegueEmAnexo.Testes
         public IEnumerator MenosMovimento_NadaSeMexe_MasAFalaAparece()
         {
             Opcoes.MenosMovimento = true;
-            yield return Clicar("chat-fechar");
+            yield return Clicar("cara");
             yield return Quadros(6);
-            Assert.AreEqual(1f, Tela.Raiz.Q("chat").resolvedStyle.scale.value.x);
+            Assert.AreEqual(0f, Tela.Raiz.Q("cara").resolvedStyle.rotate.angle.value);
             var fala = Tela.Raiz.Q<Label>("fala-do-botao");
-            Assert.AreEqual(Botoes.Dados.Botao("chat-fechar").Passos[0].Fala, fala.text);
+            Assert.AreEqual(Botoes.Dados.Botao("cara").Passos[0].Fala, fala.text);
             Assert.AreEqual(1f, fala.resolvedStyle.scale.value.x);
         }
 
         [UnityTest]
         public IEnumerator EfeitoNaJanela_VoltaAoLugar()
         {
-            yield return Clicar("chat-fechar");
-            yield return new WaitForSecondsRealtime(0.4f);
-            Assert.Less(Tela.Raiz.Q("chat").resolvedStyle.scale.value.x, 0.1f, "O chat some.");
-            yield return Ate(() => Tela.Raiz.Q("chat").resolvedStyle.scale.value.x > 1.05f, "o chat maior");
-            yield return new WaitForSecondsRealtime(2.5f);
-            Assert.AreEqual(1f, Tela.Raiz.Q("chat").resolvedStyle.scale.value.x);
-            Assert.AreEqual(new Vector2(1270f, 62f).x, CantoDe(Tela.Raiz.Q("chat")).x, 1f);
+            for (var i = 0; i < 3; i++) yield return Clicar("camera");
+            var camera = Tela.Raiz.Q("camera");
+            yield return Ate(() => Mathf.Abs(camera.resolvedStyle.rotate.angle.value - 180f) < 1f, "a câmera de ponta-cabeça");
+            yield return new WaitForSecondsRealtime(2.6f);
+            Assert.AreEqual(0f, camera.resolvedStyle.rotate.angle.value);
+            Assert.AreEqual(1288f, CantoDe(camera).x, 1f);
         }
 
         [UnityTest]
         public IEnumerator PegarUmIcone_DevolveAsJanelasAoTamanhoDaColisao()
         {
-            yield return Clicar("chat-minimizar");
-            yield return new WaitForSecondsRealtime(0.5f);
-            Assert.Less(Tela.Raiz.Q("chat").resolvedStyle.scale.value.x, 0.9f);
+            for (var i = 0; i < 3; i++) yield return Clicar("camera");
+            var camera = Tela.Raiz.Q("camera");
+            yield return Ate(() => camera.resolvedStyle.rotate.angle.value > 90f, "a câmera virando");
             var clipe = Sexta.Mesa.Icone("clipe");
             Por(new Vector2(clipe.X, clipe.Y), false);
             yield return Quadros(2);
             Por(new Vector2(clipe.X, clipe.Y), true);
             yield return Quadros(4);
             Assert.AreEqual(EstadoDoIcone.NaMao, clipe.Estado);
-            Assert.AreEqual(1f, Tela.Raiz.Q("chat").resolvedStyle.scale.value.x);
+            Assert.AreEqual(0f, camera.resolvedStyle.rotate.angle.value);
         }
 
         [UnityTest]
@@ -502,6 +497,196 @@ namespace SegueEmAnexo.Testes
             yield return Clicar(responder);
             Assert.IsFalse(Sexta.ToezimEspera);
             Assert.AreEqual(respostas, _respostas.Count, "Responder não é piada.");
+        }
+
+        // ---------------------------------------------------------------- uma pilha só
+
+        private int LugarNaTela(VisualElement janela) => Tela.Raiz.Q("janelas").IndexOf(janela);
+        private static bool Apagada(VisualElement janela) => janela.Q(className: "faixa").ClassListContains("faixa--apagada");
+        private int Acesas => Tela.Raiz.Q("janelas").Children().Count(j => j.Q(className: "faixa") != null && j.resolvedStyle.scale.value.x > 0f && !Apagada(j));
+
+        /// <summary>Joga a calculadora na impressora: abre o Zé e os avisos.</summary>
+        private IEnumerator AbrirOsAvisos()
+        {
+            Opcoes.MenosMovimento = true;
+            var icone = Sexta.Mesa.Icone("calculadora");
+            var casa = new Vector2(icone.X, icone.Y);
+            var rumo = (new Vector2(770f, 924f) - casa).normalized;
+            Por(casa, false);
+            yield return Quadros(2);
+            Por(casa, true);
+            yield return Quadros(3);
+            for (float inicio = Time.realtimeSinceStartup, tempo = 0f; tempo < 0.18f;)
+            {
+                yield return null;
+                tempo = Mathf.Min(0.25f, Time.realtimeSinceStartup - inicio);
+                Por(casa + rumo * (2600f * tempo), tempo < 0.18f);
+            }
+            yield return Ate(() => Sexta.Mesa.Janela("assistente-ze").Aberta && icone.Estado == EstadoDoIcone.EmCasa, "os avisos");
+            yield return new WaitForSecondsRealtime(0.5f);
+        }
+
+        private Vector2 AVista(JanelaDaMesa janela)
+        {
+            Assert.IsTrue(RoboDaSexta.PontoAVista(Sexta.Mesa, janela, out var x, out var y), janela.Id + " está coberta.");
+            return new Vector2(x, y);
+        }
+
+        [UnityTest]
+        public IEnumerator Apertar_TrazQualquerJanela_ESoElaFicaAtiva()
+        {
+            yield return AbrirOsAvisos();
+            Assert.AreEqual(1, Acesas, "Janela nova chega na frente e ativa.");
+            Assert.AreEqual(Sexta.Mesa.DaFrente.Id, Tela.Raiz.Q("janelas").Children().Last(j => j.Q(className: "faixa") != null && j.resolvedStyle.scale.value.x > 0f).name);
+            foreach (var id in new[] { "email", "chat", "camera", "assistente-ze", "aviso-ciano", "terminal", "email" })
+            {
+                var janela = Sexta.Mesa.Janelas.First(j => j.Id == id && j.Aberta && RoboDaSexta.PontoAVista(Sexta.Mesa, j, out _, out _));
+                var onde = AVista(janela);
+                Por(onde, false);
+                yield return Quadros(2);
+                Por(onde, true);
+                yield return Quadros(3);
+                Assert.AreSame(janela, Sexta.Mesa.DaFrente, id + ": já no apertar.");
+                var daFrente = Tela.Raiz.Q("janelas").Children().Last(j => j.Q(className: "faixa") != null && j.resolvedStyle.scale.value.x > 0f);
+                Assert.AreEqual(id, daFrente.name);
+                Assert.AreEqual(janela.Area.X, CantoDe(daFrente).x, 1.5f, id);
+                Assert.IsFalse(Apagada(daFrente), id);
+                Assert.AreEqual(1, Acesas, id);
+                Por(onde + new Vector2(12f, 0f), true); // mexeu: não é clique em botão nenhum
+                yield return Quadros(2);
+                Por(_mao, false);
+                yield return Quadros(3);
+            }
+            Assert.IsEmpty(_respostas);
+        }
+
+        [UnityTest]
+        public IEnumerator Janelinha_DivideAPilhaComAsJanelas()
+        {
+            yield return Clicar("enviar");
+            yield return Assentar();
+            var janelinha = Ultima;
+            var email = Tela.Raiz.Q("email");
+            Assert.Greater(LugarNaTela(janelinha), LugarNaTela(email));
+            Assert.IsFalse(Apagada(janelinha));
+            Assert.IsTrue(Apagada(email));
+            Assert.AreEqual(1, Acesas);
+            var x = Tela.Mesa.WorldToLocal(janelinha.Q(className: "janelinha-x").worldBound.center);
+            var sobra = new Vector2(CantoDe(janelinha).x + janelinha.layout.width - 20f, CantoDe(janelinha).y + janelinha.layout.height - 12f);
+            Assert.Greater(sobra.x, 1250f, "Um pedaço dela passa da borda do e-mail.");
+
+            // O e-mail passa na frente: ela continua aberta, atrás.
+            yield return Clicar(new Vector2(500f, 450f));
+            Assert.Greater(LugarNaTela(email), LugarNaTela(janelinha));
+            Assert.IsTrue(Apagada(janelinha));
+            Assert.IsFalse(Apagada(email));
+            if (x.x < 1240f)
+            {
+                yield return Clicar(x);
+                Assert.AreEqual(1, Botoes.Abertas, "O X coberto não fecha.");
+            }
+            var texto = Tela.Mesa.WorldToLocal(janelinha.Q(className: "janelinha-texto").worldBound.min) + new Vector2(10f, 10f);
+            yield return Clicar(texto);
+            Assert.Greater(LugarNaTela(email), LugarNaTela(janelinha), "Coberta, ela não sente o clique.");
+
+            // Pelo pedaço que aparece, volta para a frente.
+            yield return Clicar(sobra);
+            Assert.Greater(LugarNaTela(janelinha), LugarNaTela(email));
+            Assert.IsFalse(Apagada(janelinha));
+            yield return Clicar(janelinha.Q(className: "janelinha-x"));
+            Assert.AreEqual(0, Botoes.Abertas);
+            yield return Quadros(2);
+            Assert.AreEqual(1, Acesas, "Fechou a ativa: a seguinte da pilha assume.");
+        }
+
+        [UnityTest]
+        public IEnumerator AreaDeTrabalho_ApagaTodas_EOEmailContinuaEscrevendo()
+        {
+            Assert.IsFalse(Apagada(Tela.Raiz.Q("email")), "O dia começa no e-mail.");
+            yield return Clicar(new Vector2(160f, 700f));
+            Assert.AreEqual(0, Acesas);
+            _entrada.Digitar(Key.J);
+            yield return Quadros(2);
+            _entrada.Digitar();
+            yield return Quadros(2);
+            Assert.AreEqual(1, Sexta.Email[0].Letras);
+            Assert.IsNotNull(Tela.Raiz.Q("email").Q(className: "palavra-viva--cursor"), "O cursor de texto continua à vista.");
+            yield return Clicar(new Vector2(1500f, 800f));
+            Assert.IsFalse(Apagada(Tela.Raiz.Q("camera")));
+            Assert.AreEqual(1, Acesas);
+        }
+
+        [UnityTest]
+        public IEnumerator MenuDocaEBarra_FicamNaFrente_EOCliqueNaoPassa()
+        {
+            var numeros = Sexta.Dados.Numeros.Mesa.Doca;
+            var bandeja = Tela.Raiz.Q(className: "doca");
+            var desenho = new Rect(CantoDe(bandeja), bandeja.layout.size);
+            foreach (var (numero, medida) in new[] { (numeros[0], desenho.x), (numeros[1], desenho.y), (numeros[2], desenho.width), (numeros[3], desenho.height) })
+                Assert.AreEqual(numero, medida, 2.1f, "O desenho e a colisão da doca são iguais."); // a tela do teste não tem 1920 pixels
+            yield return Arrastar(new Vector2(900f, 90f), new Vector2(900f, 390f));
+            Assert.IsTrue(Sexta.Mesa.Janela("email").Area.Contem(616f, 960f));
+            yield return Clicar(new Vector2(1500f, 800f)); // a câmera fica na frente
+            yield return Clicar(new Vector2(1200f, 950f)); // a bandeja vazia
+            Assert.AreEqual("camera", Sexta.Mesa.DaFrente.Id);
+            yield return Clicar("teclado");
+            Assert.AreEqual("teclado", _respostas.Last().Id);
+            yield return Clicar("cara");
+            Assert.AreEqual("cara", _respostas.Last().Id);
+            Assert.AreEqual("camera", Sexta.Mesa.DaFrente.Id, "Doca e barra não trazem a janela que passa por baixo.");
+            var treme = Tela.Raiz.Q("treme");
+            foreach (var acima in new[] { treme.Q(className: "menu-do-tremos"), bandeja, treme.Q("alvos-da-doca"), treme.Q("recados"), treme.Q("pecas") })
+                Assert.Greater(treme.IndexOf(acima), treme.IndexOf(treme.Q("janelas")));
+            Assert.AreSame(treme.Q("alvos-da-doca"), treme.Q("impressora").parent);
+        }
+
+        [UnityTest]
+        public IEnumerator Menu_AbreEmbaixoDoTitulo_PorCimaDosIcones()
+        {
+            foreach (var id in new[] { "tremos", "arquivo", "editar", "exibir", "comecar" })
+            {
+                yield return Clicar(id);
+                yield return Assentar();
+                var botao = Botoes.AreaDe(id);
+                Assert.AreEqual(Mathf.Max(8f, botao.x), CantoDe(Ultima).x, 10f, id);
+                if (id == "comecar") Assert.AreEqual(botao.yMin, CantoDe(Ultima).y + Ultima.layout.height, 24f);
+                else Assert.AreEqual(botao.yMax, CantoDe(Ultima).y, 12f, id);
+                Assert.IsFalse(Sexta.Mesa.SemFoco, "Abrir um menu não tira a janela do foco.");
+                yield return Clicar(new Vector2(700f, 500f));
+                Assert.AreEqual(0, Botoes.Abertas, "Clicar fora fecha.");
+            }
+            for (var vez = 0; vez < 8 && (Botoes.Abertas == 0 || !Ultima.ClassListContains("janelinha--menu")); vez++)
+            {
+                Botoes.Limpar();
+                yield return Clicar("arquivo");
+            }
+            yield return Assentar();
+            // Um item bem em cima do cooler.
+            var cooler = Sexta.Mesa.Icone("cooler");
+            Assert.IsTrue(Ultima.worldBound.Contains(Tela.Mesa.LocalToWorld(new Vector2(cooler.X, cooler.Y))));
+            Por(new Vector2(cooler.X, cooler.Y), false);
+            yield return Quadros(2);
+            Por(new Vector2(cooler.X, cooler.Y), true);
+            yield return Quadros(3);
+            Assert.AreEqual(EstadoDoIcone.EmCasa, cooler.Estado, "O clique é do menu.");
+            Por(_mao, false);
+            yield return Quadros(3);
+        }
+
+        [UnityTest]
+        public IEnumerator Responder_Coberto_NaoResponde()
+        {
+            yield return Ate(() => Sexta.ToezimEspera && Tela.Raiz.Q("chat-responder").worldBound.height > 0f, "a pergunta do Tõezim", 20f);
+            yield return Quadros(3);
+            var responder = Tela.Mesa.WorldToLocal(Tela.Raiz.Q("chat-responder").worldBound.center);
+            yield return Arrastar(new Vector2(900f, 90f), new Vector2(1500f, 90f));
+            Assert.AreEqual("email", Sexta.Mesa.JanelaEm(responder.x, responder.y)?.Id);
+            yield return Clicar(responder);
+            Assert.IsTrue(Sexta.ToezimEspera);
+            yield return Clicar(new Vector2(1890f, 350f)); // o chat vem para a frente
+            Assert.AreEqual("chat", Sexta.Mesa.DaFrente.Id);
+            yield return Clicar(responder);
+            Assert.IsFalse(Sexta.ToezimEspera);
         }
 
         [UnityTest]

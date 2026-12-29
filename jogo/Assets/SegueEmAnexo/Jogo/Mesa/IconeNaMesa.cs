@@ -10,20 +10,21 @@ namespace SegueEmAnexo
 
         private enum Cara { Normal, Mao, Esperando }
 
-        private readonly VisualElement _raiz, _vaga, _foco, _imagem, _riscos;
+        private readonly VisualElement _raiz, _lugar, _casa, _mao, _vaga, _foco, _imagem, _riscos;
         private readonly Label _nome;
         private readonly StyleBackground[] _caras;
         private Icone _icone;
         private Cara _cara;
         private bool _fora, _pisca, _riscado, _primeiro = true;
-        private float _giro, _pulso, _escala = 1f;
+        private float _casaX, _casaY, _giro, _pulso, _escala = 1f;
 
-        public IconeNaMesa(PecasDaMesa pecas, VisualElement vagas, VisualElement icones, ModeloDeIcone modelo)
+        public IconeNaMesa(PecasDaMesa pecas, VisualElement vagas, VisualElement icones, VisualElement mao, ModeloDeIcone modelo)
         {
+            _casa = icones;
+            _mao = mao;
             Id = modelo.Id;
             Distrai = modelo.Uso != null;
-            var casa = Montagem.Novo("ponto", vagas);
-            casa.Mover(modelo.Casa[0], modelo.Casa[1]);
+            var casa = _lugar = Montagem.Novo("ponto", vagas);
             _vaga = Montagem.Novo("vaga", casa);
             _vaga.Aparecer(false);
             _foco = Montagem.Novo("alvo-foco icone-foco", casa);
@@ -65,12 +66,13 @@ namespace SegueEmAnexo
                 : new Vector2(Mathf.Lerp(_icone.XAntes, _icone.X, fracao), Mathf.Lerp(_icone.YAntes, _icone.Y, fracao));
             if (onde != Onde || _primeiro) _raiz.Mover(onde.x, onde.y);
             Onde = onde;
+            if (_primeiro || _icone.CasaX != _casaX || _icone.CasaY != _casaY) _lugar.Mover(_casaX = _icone.CasaX, _casaY = _icone.CasaY);
             _primeiro = false;
 
             if (fora != _fora)
             {
                 _vaga.Aparecer(_fora = fora);
-                if (fora) _raiz.BringToFront();
+                (fora ? _mao : _casa).Add(_raiz); // fora de casa, na frente de tudo, até da barra
             }
             var cara = naMao || solto ? Cara.Mao : esperando ? Cara.Esperando : Cara.Normal;
             if (cara != _cara) _imagem.style.backgroundImage = _caras[(int)(_cara = cara)];

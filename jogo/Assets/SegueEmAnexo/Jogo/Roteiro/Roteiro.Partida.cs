@@ -408,7 +408,12 @@ namespace SegueEmAnexo
         // ---------------------------------------------------------------- o que se vê
 
         private Vector2 Casa(string icone) => new Vector2(Sexta.Mesa.Icone(icone).X, Sexta.Mesa.Icone(icone).Y);
-        private static Vector2 Centro(JanelaDaMesa janela) => new Vector2(janela.Area.CentroX, janela.Area.CentroY);
+        // O meio dela, ou o ponto mais perto dele que aparece.
+        private Vector2 Centro(JanelaDaMesa janela)
+        {
+            RoboDaSexta.PontoAVista(Sexta.Mesa, janela, out var x, out var y);
+            return new Vector2(x, y);
+        }
 
         private Vector2 CentroDa(Peca peca)
         {
@@ -420,7 +425,7 @@ namespace SegueEmAnexo
         private JanelaDaMesa DaFrente(string id)
         {
             for (var i = Sexta.Mesa.Ordem.Count - 1; i >= 0; i--)
-                if (Sexta.Mesa.Ordem[i].Aberta && Sexta.Mesa.Ordem[i].Id == id) return Sexta.Mesa.Ordem[i];
+                if (Sexta.Mesa.Ordem[i].NaTela && Sexta.Mesa.Ordem[i].Id == id) return Sexta.Mesa.Ordem[i];
             return Sexta.Mesa.Janela(id);
         }
 

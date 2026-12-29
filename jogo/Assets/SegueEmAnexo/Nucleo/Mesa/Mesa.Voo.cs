@@ -40,6 +40,7 @@ namespace SegueEmAnexo
 
         internal void PassarIcones(float dt)
         {
+            PassarGuardadas(dt);
             foreach (var icone in _icones)
             {
                 icone.XAntes = icone.X;
@@ -57,8 +58,7 @@ namespace SegueEmAnexo
                         icone.Tempo += dt;
                         var falta = 1 - Math.Min(1, icone.Tempo / _numeros.Voo.Volta);
                         falta *= falta;
-                        var casa = icone.Modelo.Casa;
-                        icone.Por(casa[0] + (icone.DeX - casa[0]) * falta, casa[1] + (icone.DeY - casa[1]) * falta);
+                        icone.Por(icone.CasaX + (icone.DeX - icone.CasaX) * falta, icone.CasaY + (icone.DeY - icone.CasaY) * falta);
                         if (falta <= 0) icone.Estado = EstadoDoIcone.EmCasa;
                         break;
                 }
@@ -121,10 +121,18 @@ namespace SegueEmAnexo
             {
                 var janela = _ordem[i];
                 alvo = new Alvo(janela);
-                if (janela.Aberta && !janela.Modelo.Enfeite && janela.Area.Encosta(icone.X, icone.Y, raio) && _regras.Reage(icone, alvo)) return true;
+                if (janela.NaTela && !janela.Modelo.Enfeite && janela.Area.Encosta(icone.X, icone.Y, raio) && _regras.Reage(icone, alvo) && AVista(janela, icone.X, icone.Y)) return true;
             }
             alvo = default;
             return false;
+        }
+
+        /// <summary>O ponto da janela mais perto do ícone aparece? Ela só leva a pancada onde se vê; coberta ali, o ícone segue voando.</summary>
+        private bool AVista(JanelaDaMesa janela, float x, float y)
+        {
+            const float dentro = 0.01f; // a borda de lá já é o lado de fora
+            var a = janela.Area;
+            return JanelaEm(Entre(x, a.X, a.X + a.Largura - dentro), Entre(y, a.Y, a.Y + a.Altura - dentro)) == janela;
         }
 
         /// <summary>Quantos caos empurram janelas agora.</summary>
@@ -154,8 +162,8 @@ namespace SegueEmAnexo
             for (var i = 0; i < _janelas.Length; i++)
             {
                 var janela = _janelas[i];
-                if (janela.Modelo.Copias > 1 || janela.Modelo.Fixa || janela.Modelo.Enfeite) continue;
-                janela.Embalo = janela.Aberta ? Entre(janela.Embalo + (toca && janela != _janela ? dt : -dt) / d.Entrada, 0, 1) : 0;
+                if (janela.Modelo.Copias > 1 || janela.Modelo.Fixa || janela.Modelo.Enfeite || janela.Maximizada) continue;
+                janela.Embalo = janela.NaTela ? Entre(janela.Embalo + (toca && janela != _janela ? dt : -dt) / d.Entrada, 0, 1) : 0;
                 janela.BalancoX = janela.BalancoY = 0;
                 if (janela.Embalo <= 0) continue;
                 _dancando = true;
@@ -176,8 +184,8 @@ namespace SegueEmAnexo
         private Percurso PercursoDa(JanelaDaMesa janela)
         {
             var m = _numeros.Mesa;
-            float x = janela.X, y = janela.Y, largura = janela.Modelo.Largura, altura = janela.Modelo.Altura;
-            float deX = Math.Min(m.JanelaDeX, x), ateX = Math.Max(m.Largura - largura, x), deY = Math.Min(m.JanelaDeY, y), ateY = Math.Max(m.Chao - altura, y);
+            float x = janela.X, y = janela.Y, largura = janela.Largura, altura = janela.Altura;
+            float deX = Math.Min(0, x), ateX = Math.Max(m.Largura - largura, x), deY = Math.Min(m.JanelaDeY, y), ateY = Math.Max(m.Chao - altura, y);
             var p = Encaixar(janela, deX, ateX, deY, ateY);
             foreach (var alvo in _janelas)
             {

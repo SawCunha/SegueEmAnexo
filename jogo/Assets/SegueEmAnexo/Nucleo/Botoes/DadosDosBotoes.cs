@@ -106,6 +106,9 @@ namespace SegueEmAnexo
         public float Fala { get; set; }
         public float Trecho { get; set; }
         public List<BotaoDoSistema> Botoes { get; set; }
+        /// <summary>O que se comenta quando a pessoa mexe numa janela, e a cada quantas vezes.</summary>
+        public Dictionary<GestoDeJanela, List<string>> Gestos { get; set; } = new Dictionary<GestoDeJanela, List<string>>();
+        public int GestosACada { get; set; } = 1;
 
         public static DadosDosBotoes Ler(string json)
         {
@@ -140,6 +143,8 @@ namespace SegueEmAnexo
         {
             Exigir(CliqueAnda > 0 && CliqueDura > 0 && JanelinhasAbertas > 0 && Fala > 0 && Trecho > 0, "os números do começo");
             Exigir(Botoes?.Count > 0, "botoes");
+            Exigir(GestosACada > 0, "gestosACada");
+            foreach (var gesto in Gestos) Exigir(gesto.Value?.Count > 0 && gesto.Value.TrueForAll(Tem), $"gestos: {gesto.Key}");
             var ids = new HashSet<string>();
             foreach (var botao in Botoes) Exigir(!string.IsNullOrWhiteSpace(botao.Id) && ids.Add(botao.Id), $"id vazio ou repetido: \"{botao.Id}\"");
             foreach (var botao in Botoes)

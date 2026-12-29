@@ -18,6 +18,8 @@ namespace SegueEmAnexo
         void Errou(Icone icone);
         void Clicou(JanelaDaMesa janela);
         void SoltouPeca(Peca peca, bool noEmail);
+        /// <summary>A pessoa, ou um caos, mudou o tamanho ou o estado dela.</summary>
+        void Mexeu(JanelaDaMesa janela, GestoDeJanela gesto);
     }
 
     /// <summary>A área de trabalho em 1920x1080: onde está cada coisa, o que a mão segura, o voo e a batida.</summary>
@@ -50,9 +52,14 @@ namespace SegueEmAnexo
             foreach (var modelo in numeros.Janelas)
                 for (var i = 0; i < modelo.Copias; i++) janelas.Add(new JanelaDaMesa(modelo, i));
             _janelas = janelas.ToArray();
-            _ordem = new List<JanelaDaMesa>(_janelas.Length);
-            foreach (var janela in _janelas) _ordem.Insert(FimDaCamada(janela.Camada), janela);
             _email = Janela(Alvo.Email);
+            _ordem = new List<JanelaDaMesa>(_janelas.Length);
+            foreach (var janela in _janelas)
+                if (!janela.Modelo.Fixa) TrazerParaFrente(janela);
+            TrazerParaFrente(_email); // o dia começa nele
+            foreach (var janela in _janelas)
+                if (janela.Modelo.Fixa) _ordem.Add(janela);
+            MontarAsJanelas();
             _freio = (float)Math.Exp(-numeros.Voo.Atrito * Sexta.Passo);
         }
 
@@ -61,7 +68,7 @@ namespace SegueEmAnexo
         public IReadOnlyList<JanelaDaMesa> Janelas => _janelas;
         internal JanelaDaMesa[] TodasAsJanelas => _janelas; // percorrer uma lista só de leitura cria memória
         public IReadOnlyList<Peca> Pecas => _pecas;
-        /// <summary>De trás para a frente.</summary>
+        /// <summary>De trás para a frente: as janelas, numa pilha só, e por último os alvos da doca, que nunca ficam atrás de nenhuma.</summary>
         public IReadOnlyList<JanelaDaMesa> Ordem => _ordem;
         /// <summary>Sobe quando a <see cref="Ordem"/> muda.</summary>
         public int VersaoDaOrdem { get; private set; }
@@ -84,17 +91,10 @@ namespace SegueEmAnexo
         /// <summary>A janela que se arrastaria apertando aqui, ou null: o que está na frente do título vem antes.</summary>
         public JanelaDaMesa TituloEm(float x, float y)
         {
-            var raio = _numeros.Mao.RaioDePegar;
-            foreach (var icone in _icones)
-                if ((icone.X - x) * (icone.X - x) + (icone.Y - y) * (icone.Y - y) <= raio * raio) return null;
             foreach (var peca in _pecas)
                 if (peca.Estado == EstadoDaPeca.Solta && AreaDa(peca).Contem(x, y)) return null;
-            for (var i = _ordem.Count - 1; i >= 0; i--)
-            {
-                var janela = _ordem[i];
-                if (janela.Aberta && janela.Area.Contem(x, y)) return !janela.Modelo.Fixa && !janela.NoBotao(x, y) && janela.NoTitulo(x, y) ? janela : null;
-            }
-            return null;
+            var janela = JanelaEm(x, y);
+            return janela != null && !janela.Modelo.Fixa && !janela.NoBotao(x, y) && janela.NoTitulo(x, y) && ControleEm(janela, x, y) == ControleDaJanela.Nenhum && BordaEm(janela, x, y) == Borda.Nenhuma ? janela : null;
         }
 
         /// <summary>A primeira com este id, ou null.</summary>
@@ -155,20 +155,7 @@ namespace SegueEmAnexo
 
         private void Pegar(double tempo, float x, float y)
         {
-            for (var i = _icones.Length - 1; i >= 0; i--)
-            {
-                // Dá para pegar no ar também.
-                var icone = _icones[i];
-                float dx = icone.X - x, dy = icone.Y - y, raio = _numeros.Mao.RaioDePegar;
-                if (dx * dx + dy * dy > raio * raio) continue;
-                _icone = icone;
-                _pegaX = dx;
-                _pegaY = dy;
-                icone.Estado = EstadoDoIcone.NaMao;
-                _mao.Pegar(tempo, x, y);
-                _regras.Pegou(icone);
-                return;
-            }
+            if (PegarIcone(tempo, x, y, noAr: true)) return; // no ar, ele passa por cima de tudo
             for (var i = _pecas.Length - 1; i >= 0; i--)
             {
                 var peca = _pecas[i];
@@ -179,26 +166,34 @@ namespace SegueEmAnexo
                 peca.NaMao = true;
                 return;
             }
-            for (var i = _ordem.Count - 1; i >= 0; i--)
+            if (ApertarABarra(x, y)) return;
+            var janela = JanelaEm(x, y);
+            if (janela == null)
             {
-                var janela = _ordem[i];
-                if (!janela.Aberta || !janela.Area.Contem(x, y)) continue;
-                if (janela.NoBotao(x, y)) _regras.Clicou(janela);
-                else if (!janela.Modelo.Fixa)
-                {
-                    TrazerParaFrente(janela);
-                    if (!janela.NoTitulo(x, y)) return;
-                    // Na mão ela não dança: fica onde estava e segue o ponteiro. O empurrão continua somado à parte.
-                    var area = janela.NoLugar;
-                    janela.X = area.X;
-                    janela.Y = area.Y;
-                    janela.BalancoX = janela.BalancoY = janela.Embalo = 0;
-                    _janela = janela;
-                    _pegaX = janela.X - x;
-                    _pegaY = janela.Y - y;
-                }
+                if (AcimaDasJanelas(x, y)) return;
+                SemFoco = true;
+                PegarIcone(tempo, x, y, noAr: false);
                 return;
             }
+            if (!janela.Modelo.Fixa) PegarJanela(janela, tempo, x, y);
+        }
+
+        private bool PegarIcone(double tempo, float x, float y, bool noAr)
+        {
+            for (var i = _icones.Length - 1; i >= 0; i--)
+            {
+                var icone = _icones[i];
+                float dx = icone.X - x, dy = icone.Y - y, raio = _numeros.Mao.RaioDePegar;
+                if (noAr == (icone.Estado == EstadoDoIcone.EmCasa) || dx * dx + dy * dy > raio * raio) continue;
+                _icone = icone;
+                _pegaX = dx;
+                _pegaY = dy;
+                icone.Estado = EstadoDoIcone.NaMao;
+                _mao.Pegar(tempo, x, y);
+                _regras.Pegou(icone);
+                return true;
+            }
+            return false;
         }
 
         private void Mover(double tempo, float x, float y)
@@ -213,19 +208,17 @@ namespace SegueEmAnexo
                 _peca.X = x + _pegaX;
                 _peca.Y = y + _pegaY;
             }
-            else if (_janela != null)
-            {
-                _janela.X = x + _pegaX;
-                _janela.Y = y + _pegaY;
-                Caber(_janela);
-            }
+            else if (_janela != null) LevarJanela(x, y);
         }
 
         private void Soltar()
         {
             var icone = _icone;
             var peca = _peca;
+            var janela = _janela;
             LargarNoLugar();
+            if (janela != null) Caber(janela); // esticada pela borda, o título pode ter passado do alcance
+            SoltarControle();
             if (icone != null)
             {
                 var soltura = _mao.Avaliar();
@@ -234,6 +227,7 @@ namespace SegueEmAnexo
                 else
                 {
                     var serve = AlvoDoUso(icone, out var alvo);
+                    if (!serve && !alvo.Existe && PapelDeParede(icone.X, icone.Y)) Acomodar(icone);
                     Voltar(icone);
                     _regras.Usou(icone, alvo, serve);
                 }
@@ -241,8 +235,7 @@ namespace SegueEmAnexo
             else if (peca != null)
             {
                 var area = AreaDa(peca);
-                var email = _email.Area;
-                var noEmail = email.Contem(PonteiroX, PonteiroY) || email.Contem(area.CentroX, area.CentroY);
+                var noEmail = JanelaEm(PonteiroX, PonteiroY) == _email || JanelaEm(area.CentroX, area.CentroY) == _email;
                 Pousar(peca, area.X, area.Y);
                 _regras.SoltouPeca(peca, noEmail);
             }
@@ -253,6 +246,7 @@ namespace SegueEmAnexo
         {
             if (_icone != null) Voltar(_icone);
             if (_peca != null) Pousar(_peca, _peca.X, _peca.Y);
+            _doControle = null;
             LargarNoLugar(); // o botão continua apertado: só pega de novo depois de soltar
         }
 
@@ -261,6 +255,7 @@ namespace SegueEmAnexo
             if (_peca != null) _peca.NaMao = false;
             _icone = null;
             _janela = null;
+            _borda = Borda.Nenhuma;
             _peca = null;
         }
 
@@ -272,23 +267,25 @@ namespace SegueEmAnexo
         internal void Pousar(Peca peca, float x, float y)
         {
             var m = _numeros.Mesa;
-            peca.X = Entre(x, m.JanelaDeX, m.Largura - m.PecaLargura);
+            peca.X = Entre(x, 0, m.Largura - m.PecaLargura);
             peca.Y = Entre(y, m.PecaDeY, m.PecaAteY);
         }
 
         // ---------------------------------------------------------------- alvos
 
-        /// <summary>O primeiro que resolve, da frente para trás. Se nenhum resolve, o que está na frente.</summary>
+        /// <summary>
+        /// O que se vê embaixo do ícone. De todas as janelas, só vale a que aparece ali: a coberta não recebe nada, nem que resolvesse.
+        /// Uma peça solta é um papel em cima dela: se nela o ícone não faz nada, vale a janela.
+        /// </summary>
         /// <returns>Se resolve.</returns>
         private bool AlvoDoUso(Icone icone, out Alvo alvo)
         {
             alvo = default;
             foreach (var peca in _pecas)
                 if (peca.Estado == EstadoDaPeca.Solta && AreaDa(peca).Contem(icone.X, icone.Y) && Tentar(icone, new Alvo(null, peca), ref alvo)) return true;
-            for (var i = _ordem.Count - 1; i >= 0; i--)
+            var janela = JanelaEm(icone.X, icone.Y);
+            if (janela != null && !janela.Modelo.Enfeite)
             {
-                var janela = _ordem[i];
-                if (!janela.Aberta || janela.Modelo.Enfeite || !janela.Area.Contem(icone.X, icone.Y)) continue;
                 // A mesa não sabe onde está cada palavra: o e-mail inteiro vale pela peça que está nele.
                 if (janela == _email)
                     foreach (var peca in _pecas)
@@ -314,6 +311,7 @@ namespace SegueEmAnexo
 
         internal void AtualizarMira(double agora)
         {
+            EsperarNaBarra(agora);
             var descansava = MiraDescansa;
             Mira = default;
             AlvoDaMira = default;
@@ -333,44 +331,6 @@ namespace SegueEmAnexo
             MiraServe = serve;
             AlvoDaMira = alvo;
             MiraDescansa = serve && agora - _emCimaDesde >= _numeros.Mao.Repouso;
-        }
-
-        // ---------------------------------------------------------------- janelas
-
-        internal void Abrir(JanelaDaMesa janela)
-        {
-            if (!janela.Aberta) janela.EmpurraoX = janela.EmpurraoY = 0;
-            janela.Aberta = true;
-            Caber(janela);
-            TrazerParaFrente(janela);
-        }
-
-        // Fora da faixa dos ícones e com o título ao alcance.
-        private void Caber(JanelaDaMesa janela)
-        {
-            var m = _numeros.Mesa;
-            janela.X = Entre(janela.X, m.JanelaDeX, m.JanelaAteX);
-            janela.Y = Entre(janela.Y, m.JanelaDeY, m.JanelaAteY);
-        }
-
-        internal void Fechar(JanelaDaMesa janela)
-        {
-            janela.Aberta = false;
-            if (_janela == janela) _janela = null;
-        }
-
-        private void TrazerParaFrente(JanelaDaMesa janela)
-        {
-            _ordem.Remove(janela);
-            _ordem.Insert(FimDaCamada(janela.Camada), janela);
-            VersaoDaOrdem++;
-        }
-
-        private int FimDaCamada(int camada)
-        {
-            var i = _ordem.Count;
-            while (i > 0 && _ordem[i - 1].Camada > camada) i--;
-            return i;
         }
 
         private static float Entre(float valor, float de, float ate) => Math.Max(de, Math.Min(ate, valor));

@@ -27,7 +27,8 @@
     "repouso": 0.15,
     "janela": 0.08,
     "minimo": 0.02,
-    "raioDePegar": 56
+    "raioDePegar": 56,
+    "doisCliques": 0.4
   },
   "voo": {
     "impulso": 1.15,
@@ -45,16 +46,17 @@
     "largura": 1920,
     "altura": 1080,
     "chao": 1008,
-    "janelaDeX": 320,
+    "doca": [329, 901, 932, 98],
     "janelaDeY": 44,
-    "janelaAteX": 1720,
     "janelaAteY": 930,
+    "grade": [84, 94, 152, 116],
     "pecaLargura": 420,
     "pecaAltura": 84,
     "pecaDeY": 44,
     "pecaAteY": 920,
     "voltaDoEmpurrao": 900
   },
+  "barra": {"primeiro": [8, 958, 156, 40], "passo": [160, -44], "porLinha": 2, "mostrar": [1902, 1008, 18, 72], "espera": 0.5},
   "danca": {"amplitude": 85, "achatada": 0.6, "voltasPorSegundo": 0.16, "entrada": 0.6667},
   "conquistas": {
     "arremessosDaPontaria": 5,
@@ -75,14 +77,18 @@
     {"id": "carimbo", "naMesa": false}
   ],
   "janelas": [
-    {"id": "email", "x": 330, "y": 62, "largura": 916, "altura": 640, "titulo": 62, "aoFundo": true, "vizinhas": ["chat", "camera"]},
-    {"id": "chat", "x": 1270, "y": 62, "largura": 630, "altura": 594, "titulo": 54, "vizinhas": ["camera", "email"]},
+    {"id": "email", "x": 330, "y": 62, "largura": 916, "altura": 640, "titulo": 62, "vizinhas": ["chat", "camera"],
+      "minimo": [720, 540], "controles": {"fechar": [18, 9, 35, 44], "minimizar": [53, 9, 34, 44], "maximizar": [87, 9, 34, 44]}},
+    {"id": "chat", "x": 1270, "y": 62, "largura": 630, "altura": 594, "titulo": 54, "vizinhas": ["camera", "email"],
+      "minimo": [440, 380], "fecha": true, "controles": {"minimizar": [-162, 0, 54, 54], "maximizar": [-108, 0, 54, 54], "fechar": [-54, 0, 54, 54]}},
     {"id": "gravador", "x": 358, "y": 904, "largura": 84, "altura": 92, "fixa": true, "vizinhas": ["impressora", "email"]},
     {"id": "impressora", "x": 700, "y": 862, "largura": 140, "altura": 124, "fixa": true, "vizinhas": ["gravador", "email"]},
-    {"id": "camera", "x": 1288, "y": 680, "largura": 612, "altura": 316, "titulo": 42, "vizinhas": ["chat", "email"]},
+    {"id": "camera", "x": 1288, "y": 680, "largura": 612, "altura": 316, "titulo": 42, "vizinhas": ["chat", "email"],
+      "minimo": [440, 230], "fecha": true, "controles": {"fechar": [6, 5, 34, 33], "minimizar": [42, 5, 34, 33], "maximizar": [78, 5, 34, 33]}},
     {"id": "assistente-ze", "x": 868, "y": 712, "largura": 392, "altura": 180, "titulo": 50, "aberta": false},
     {"id": "aviso-ciano", "largura": 460, "altura": 240, "titulo": 50, "copias": 12, "aberta": false, "botao": [300, 180, 140, 46]},
-    {"id": "terminal", "x": 330, "y": 712, "largura": 320, "altura": 180, "titulo": 34, "enfeite": true}
+    {"id": "terminal", "x": 330, "y": 712, "largura": 320, "altura": 180, "titulo": 34, "enfeite": true,
+      "minimo": [300, 170], "fecha": true, "controles": {"minimizar": [-106, 4, 32, 30], "maximizar": [-73, 4, 32, 30], "fechar": [-40, 4, 32, 30]}}
   ],
   "lugares": [{"id": "bateria", "x": 1484, "y": 1019, "largura": 156, "altura": 54}],
   "camera": {"x": 8, "y": 44, "escala": 0.4885}

@@ -39,6 +39,8 @@ namespace SegueEmAnexo
         Distraiu,
         /// <summary>Alguém passou a escrever em maiúsculas. (Alvo: a pessoa)</summary>
         Gritou,
+        /// <summary>Uma janela foi minimizada, maximizada, fechada ou trazida de volta. (Alvo, Valor: um <see cref="GestoDeJanela"/>, X, Y do ponteiro)</summary>
+        JanelaMudou,
 
         // O e-mail.
         /// <summary>Entrou uma letra. Qual tecla foi, ninguém sabe.</summary>

@@ -4,6 +4,13 @@
   "janelinhasAbertas": 3,
   "fala": 3.2,
   "trecho": 1.6,
+  "gestosACada": 3,
+  "gestos": {
+    "minimizou": ["Minimizamos o problema. Ele volta.", "O tracinho cansou de ficar deitado.", "Guardado. Está pensando no que você fez."],
+    "maximizou": ["Maximizamos também a expectativa.", "A janela prendeu o ar.", "Cresceu. O assunto continua pequeno."],
+    "fechou": ["Eu vi você clicando no X.", "Fechou. Foi um segundo, e deu para se conhecer.", "O X agradece a preferência."],
+    "naoFechou": ["O e-mail não fecha. Ele já tentou.", "Hoje, não. Ele sai às 18h, como todo mundo.", "Fechado para fechamento.", "Tente de novo na segunda. Hoje é sexta."]
+  },
   "botoes": [
     {
       "id": "tremos",
@@ -123,7 +130,7 @@
             {"texto": "Desfazer", "faz": {"tipo": "janela", "titulo": "Desfeito", "texto": "Desfizemos o almoço. De nada."}},
             {"texto": "Refazer", "faz": {"tipo": "janela", "titulo": "Refeito", "texto": "Refizemos o almoço. Esfriou."}}
           ],
-          "foge": ["ajuda", "editar", "outra-janela"]
+          "foge": ["janela", "tremos", "ajuda"]
         },
         {"tipo": "janela", "titulo": "Os itens cansaram", "texto": "Correram muito. Da próxima vez, editam sentados."},
         {
@@ -149,7 +156,7 @@
             {"texto": "Tela cheia", "faz": {"tipo": "janela", "titulo": "Tela cheia", "texto": "Cheia de quê, a tela não quis comentar."}},
             {
               "texto": "Tela farta",
-              "faz": {"tipo": "janela", "titulo": "Tela farta", "texto": "Está farta de clique. Volte depois do café.", "efeito": {"em": "#chat", "como": "tremer"}}
+              "faz": {"tipo": "janela", "titulo": "Tela farta", "texto": "Está farta de clique. Volte depois do café.", "efeito": {"em": "#chat", "como": "magoar"}}
             }
           ]
         },
@@ -527,9 +534,9 @@
       "id": "bolinhas",
       "onde": [".bolinhas"],
       "passos": [
-        {"tipo": "efeito", "efeito": {"em": ".bolinhas", "como": "pular"}, "fala": "Uma delas fecha. Nenhuma lembra qual."},
-        {"tipo": "efeito", "efeito": {"em": ".bolinhas", "como": "virar"}, "fala": "Agora estão em ordem alfabética."},
-        {"tipo": "janela", "titulo": "Reunião das bolinhas", "texto": "As cinco decidiram ser seis. Estão esperando a sexta.", "moldura": "email"},
+        {"tipo": "efeito", "efeito": {"em": ".bolinhas", "como": "pular"}, "fala": "Nós duas não fazemos nada. Combinamos assim."},
+        {"tipo": "efeito", "efeito": {"em": ".bolinhas", "como": "virar"}, "fala": "Agora estamos em ordem alfabética."},
+        {"tipo": "janela", "titulo": "Reunião das bolinhas", "texto": "Três trabalham e duas observam. As cinco ganham igual.", "moldura": "email"},
         {
           "tipo": "formulario",
           "titulo": "Vaga de sexta bolinha",
@@ -632,65 +639,6 @@
           "titulo": "Procurando coragem",
           "trechos": [{"ate": 60, "texto": "Tinha um pouco na gaveta."}, {"ate": 60, "texto": "Venceu na terça."}, {"ate": 10, "texto": "Serve assim mesmo."}],
           "moldura": "email"
-        }
-      ]
-    },
-    {
-      "id": "chat-minimizar",
-      "onde": [".chat-enfeite--minimizar"],
-      "passos": [
-        {"tipo": "efeito", "efeito": {"em": "#chat", "como": "encolher"}, "fala": "Minimizamos o problema. Ele voltou."},
-        {"tipo": "janela", "titulo": "Minimizar", "texto": "O chat já é o mínimo que a ala consegue conversar.", "moldura": "chat"},
-        {"tipo": "efeito", "efeito": {"em": ".chat-enfeite--minimizar", "como": "girar"}, "fala": "O tracinho cansou de ficar deitado."}
-      ],
-      "conversas": [
-        {
-          "depoisDe": "chat-fechar",
-          "resposta": {"tipo": "janela", "titulo": "Recado do chat", "texto": "Depois do que você fez, o chat só fala com você pelo botão do lado.", "moldura": "chat"}
-        }
-      ]
-    },
-    {
-      "id": "chat-maximizar",
-      "onde": [".chat-enfeite--maximizar"],
-      "passos": [
-        {"tipo": "efeito", "efeito": {"em": "#chat", "como": "crescer"}, "fala": "O chat prendeu o ar."},
-        {"tipo": "janela", "titulo": "Maximizar", "texto": "Maximizamos a expectativa. O tamanho ficou igual.", "moldura": "chat"},
-        {
-          "tipo": "barra",
-          "titulo": "Aumentando o chat",
-          "trechos": [{"ate": 40, "texto": "Empurrando a câmera."}, {"ate": 40, "texto": "A câmera empurrou de volta."}, {"ate": 0, "texto": "Fizeram as pazes no tamanho antigo."}],
-          "moldura": "chat"
-        }
-      ]
-    },
-    {
-      "id": "chat-fechar",
-      "onde": [".chat-enfeite--fechar"],
-      "passos": [
-        {"tipo": "efeito", "efeito": {"em": "#chat", "como": "magoar"}, "fala": "Eu vi você clicando no X."},
-        {
-          "tipo": "janela",
-          "titulo": "Carta aberta do chat",
-          "texto": "“Fiquei um segundo fechado. Foi o suficiente para eu me conhecer.”",
-          "moldura": "chat",
-          "efeito": {"em": "#chat", "como": "magoar"}
-        },
-        {
-          "tipo": "formulario",
-          "titulo": "Desculpas ao chat",
-          "campos": [{"rotulo": "Sinto muito por", "opcoes": ["fechar", "clicar", "ter mouse"]}, {"rotulo": "Foi", "opcoes": ["sem querer", "querendo", "a mão"]}],
-          "enviar": "Pedir desculpa",
-          "recusas": ["O chat visualizou.", "O chat está digitando... parou.", "Desculpado, com testemunha."],
-          "texto": "O chat promete ler com a cara fechada.",
-          "moldura": "chat"
-        },
-        {
-          "tipo": "janela",
-          "titulo": "O X tirou licença",
-          "texto": "Fechou tanto que precisou se abrir com alguém.",
-          "moldura": "chat",
-          "efeito": {"em": ".chat-enfeite--fechar", "como": "girar"}
         }
       ]
     },

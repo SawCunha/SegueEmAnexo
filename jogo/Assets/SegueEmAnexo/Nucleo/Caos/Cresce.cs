@@ -38,7 +38,7 @@ namespace SegueEmAnexo
             if (Dados.Efeito == Empurra) Empurrar(antes, _janela.Area);
         }
 
-        // Cada uma vai para o lado por onde encostou, no mesmo tanto que a borda andou. À esquerda, param na faixa dos ícones.
+        // Cada uma vai para o lado por onde encostou, no mesmo tanto que a borda andou. À esquerda, param na borda da tela.
         private void Empurrar(in Area antes, in Area agora)
         {
             float fimX = agora.X + agora.Largura, fimY = agora.Y + agora.Altura;
@@ -55,7 +55,7 @@ namespace SegueEmAnexo
                 var naAltura = Math.Min(area.Y + area.Altura, fimY) - Math.Max(area.Y, agora.Y);
                 if (naLargura >= naAltura) janela.EmpurraoY += area.CentroY < agora.CentroY ? -cima : baixo;
                 else if (area.CentroX >= agora.CentroX) janela.EmpurraoX += direita;
-                else janela.EmpurraoX -= Math.Min(esquerda, Math.Max(0, area.X - B.Numeros.Mesa.JanelaDeX));
+                else janela.EmpurraoX -= Math.Min(esquerda, Math.Max(0, area.X));
             }
         }
 

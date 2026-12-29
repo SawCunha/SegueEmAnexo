@@ -28,7 +28,7 @@ namespace SegueEmAnexo
 
         public void Incendiar(JanelaDaMesa janela)
         {
-            if (janela.EmChamas || !janela.Aberta) return;
+            if (janela.EmChamas || !janela.NaTela) return;
             if (!Aceso) _passa = 0;
             if (janela == _janelaDoEmail) _come = 0;
             janela.EmChamas = true;
@@ -59,7 +59,7 @@ namespace SegueEmAnexo
                 _passa = 0;
                 PassarParaAVizinha();
             }
-            if (!_janelaDoEmail.EmChamas) return;
+            if (!_janelaDoEmail.EmChamas || !_janelaDoEmail.NaTela) return;
             _come += dt;
             if (_come < _numeros.PorPalavra) return;
             _come = 0;
@@ -82,11 +82,11 @@ namespace SegueEmAnexo
         {
             foreach (var janela in _mesa.TodasAsJanelas)
             {
-                if (!janela.EmChamas) continue;
+                if (!janela.EmChamas || !janela.NaTela) continue;
                 foreach (var id in janela.Modelo.Vizinhas)
                 {
                     var vizinha = _mesa.Janela(id);
-                    if (vizinha.EmChamas || !vizinha.Aberta) continue;
+                    if (vizinha.EmChamas || !vizinha.NaTela) continue;
                     Incendiar(vizinha);
                     return;
                 }

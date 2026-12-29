@@ -76,7 +76,7 @@ namespace SegueEmAnexo
         {
             if (_desenho != null) return;
             _desenho = new MesaDaPartida(Raiz, _dados);
-            _atualizacao = new JanelaDaAtualizacao(Raiz.Q("atualizacao-do-sistema"), Raiz, _dados.Numeros.Mesa.JanelaDeX);
+            _atualizacao = new JanelaDaAtualizacao(Raiz.Q("atualizacao-do-sistema"), Raiz);
             _botoes = new BotoesNaMesa(Raiz, _dados.Numeros, Jogo.SonsDaInterface);
         }
 
@@ -94,7 +94,7 @@ namespace SegueEmAnexo
             _volta = new Acompanhamento(Jogo, _partida, _falas, Conteudo);
             _atualizacao.Ligar(Sexta.Atualizacao);
             _botoes.Comecar(Sexta);
-            _desenho.Desenhar(_ponteiro, 0f);
+            _desenho.Desenhar(_ponteiro, 0f, _botoes);
         }
 
         public override void AoFechar()
@@ -151,12 +151,12 @@ namespace SegueEmAnexo
 
         public override void Atualizar(float passo)
         {
-            if (_terminou) _desenho.Desenhar(_ponteiro, passo); // o dia acabou, mas o fogo e a ala seguem atrás da pergunta
+            if (_terminou) _desenho.Desenhar(_ponteiro, passo, _botoes); // o dia acabou, mas o fogo e a ala seguem atrás da pergunta
             // Com uma tela por cima, a mesa fica como está: pausa ou a tela azul ainda saindo.
             if (_terminou || Jogo.Pilha.Topo != this) return;
             for (var teclas = TeclasDeTexto.Apertadas(); teclas > 0; teclas--) Sexta.Tecla();
             for (var i = 0; i < Passadas && !Sexta.Acabou; i++) Passar(Time.unscaledDeltaTime);
-            _desenho.Desenhar(_ponteiro, passo);
+            _desenho.Desenhar(_ponteiro, passo, _botoes);
             _atualizacao.Atualizar(passo);
             _botoes.Desenhar(_ponteiro, passo);
             if (!Sexta.Acabou) return;
@@ -168,6 +168,7 @@ namespace SegueEmAnexo
         private void Passar(float segundos)
         {
             Sexta.Mesa.SemDanca = Opcoes.MenosMovimento;
+            Sexta.Mesa.EscalaDoTexto = Opcoes.TamanhoDoTexto / 100f;
             Amostrar(); // mão parada também conta: sem isso, parar e soltar viraria arremesso
             Sexta.Passar(segundos);
             var conquistas = _partida.Conferir();
@@ -175,6 +176,7 @@ namespace SegueEmAnexo
                 for (var i = 0; i < conquistas.Count; i++) _desenho.Conquistou(conquistas[i]);
             _volta.Atualizar(conquistas, segundos);
             _desenho.Reagir(Sexta.Acontecimentos);
+            _botoes.Reagir(Sexta.Acontecimentos);
             AoAcontecer?.Invoke(Sexta.Acontecimentos);
         }
 

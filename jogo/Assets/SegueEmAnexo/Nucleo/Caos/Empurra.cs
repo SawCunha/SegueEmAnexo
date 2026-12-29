@@ -2,7 +2,7 @@ using System;
 
 namespace SegueEmAnexo
 {
-    /// <summary>Coisas saem de uma janela e empurram todas as outras para a direita, até fora da tela: à esquerda fica a faixa dos ícones. Resolvido, elas voltam.</summary>
+    /// <summary>Coisas saem de uma janela e empurram todas as outras para a direita, até fora da tela. Resolvido, elas voltam.</summary>
     internal sealed class CaosQueEmpurra : Caos
     {
         private readonly JanelaDaMesa _origem, _email;

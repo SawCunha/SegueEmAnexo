@@ -55,17 +55,19 @@ namespace SegueEmAnexo
         private const float DuracaoDaReprise = 2.4f, ComecaASumir = 1.5f, SegundosDoSalto = 0.35f;
 
         private readonly CartaoDaPeca _cartao;
-        private readonly VisualElement _raiz, _carimbo;
+        private readonly VisualElement _raiz, _carimbo, _mesaDasPecas, _mao;
         private readonly float _largura, _altura;
         private Mesa _mesa;
         private Peca _peca;
-        private bool _aparece = true, _carimbada = true;
+        private bool _aparece = true, _carimbada = true, _naMao;
         private float _reprise = DuracaoDaReprise, _salto = SegundosDoSalto;
 
-        public PecaNaMesa(PecasDaMesa pecas, VisualElement pai, DadosDoFinal final, string nome, NumerosDaMesa numeros)
+        public PecaNaMesa(PecasDaMesa pecas, VisualElement pai, VisualElement mao, DadosDoFinal final, string nome, NumerosDaMesa numeros)
         {
             _largura = numeros.PecaLargura;
             _altura = numeros.PecaAltura;
+            _mesaDasPecas = pai;
+            _mao = mao;
             _raiz = Montagem.Novo("peca-solta", pai, true);
             _raiz.name = final.Peca.Id;
             _raiz.style.width = _largura;
@@ -89,6 +91,7 @@ namespace SegueEmAnexo
 
         public void Desenhar(float dt)
         {
+            if (_peca.NaMao != _naMao) ((_naMao = _peca.NaMao) ? _mao : _mesaDasPecas).Add(_raiz); // na mão, na frente de tudo
             var reprise = _reprise < DuracaoDaReprise;
             var aparece = reprise || _peca.Estado == EstadoDaPeca.Solta || _peca.Estado == EstadoDaPeca.Saindo && _peca.Andamento > 0f;
             if (reprise != _carimbada) _carimbo.Aparecer(_carimbada = reprise);

@@ -83,6 +83,9 @@ namespace SegueEmAnexo
             if (_diario.Lista.Count == antes) _diario.Contar(Aconteceu.CliqueInutil, alvo: janela.Id, x: Mesa.PonteiroX, y: Mesa.PonteiroY);
         }
 
+        void IRegrasDaMesa.Mexeu(JanelaDaMesa janela, GestoDeJanela gesto) =>
+            _diario.Contar(Aconteceu.JanelaMudou, alvo: janela.Id, valor: (float)gesto, x: Mesa.PonteiroX, y: Mesa.PonteiroY);
+
         void IRegrasDaMesa.SoltouPeca(Peca peca, bool noEmail)
         {
             if (!noEmail) return;
@@ -208,7 +211,7 @@ namespace SegueEmAnexo
         {
             var area = Mesa.AreaDa(peca);
             foreach (var janela in Mesa.TodasAsJanelas)
-                if (janela.EmChamas && janela.Area.Contem(area.CentroX, area.CentroY)) return true;
+                if (janela.EmChamas && janela.NaTela && janela.Area.Contem(area.CentroX, area.CentroY)) return true;
             return false;
         }
 

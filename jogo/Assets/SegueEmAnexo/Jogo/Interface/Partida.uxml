@@ -7,6 +7,12 @@
         <!-- De trás para a frente. "mesa" recebe o ponteiro inteiro; "treme" é só desenho. -->
         <ui:VisualElement name="mesa" class="tudo">
             <ui:VisualElement name="treme" picking-mode="Ignore" class="tudo">
+                <!-- Do papel de parede: atrás das janelas. -->
+                <ui:VisualElement name="vagas" picking-mode="Ignore" class="ponto" />
+                <ui:VisualElement name="icones" picking-mode="Ignore" class="ponto" />
+                <!-- Uma pilha só: as janelas da mesa e as janelinhas dos botões. -->
+                <ui:VisualElement name="janelas" picking-mode="Ignore" class="tudo" />
+                <!-- Sempre na frente das janelas: menu de cima e doca. A barra de baixo vem depois. -->
                 <ui:VisualElement picking-mode="Ignore" class="menu-do-tremos">
                     <ui:Label name="menu-tremos" text="#mesa.menu.sistema" picking-mode="Ignore" class="menu-sistema" />
                     <ui:Label name="menu-arquivo" text="#mesa.menu.1" picking-mode="Ignore" />
@@ -21,14 +27,12 @@
                 </ui:VisualElement>
                 <ui:VisualElement picking-mode="Ignore" class="doca" />
                 <ui:VisualElement name="doca" picking-mode="Ignore" class="ponto" />
-                <ui:VisualElement name="vagas" picking-mode="Ignore" class="ponto" />
-                <ui:VisualElement name="janelas" picking-mode="Ignore" class="tudo" />
+                <ui:VisualElement name="alvos-da-doca" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="gente" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="recados" picking-mode="Ignore" class="tudo" />
-                <ui:VisualElement name="janelinhas" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="pecas" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="chefe" picking-mode="Ignore" class="tudo" />
-                <ui:VisualElement name="icones" picking-mode="Ignore" class="ponto" />
+                <ui:VisualElement name="menus-abertos" picking-mode="Ignore" class="tudo" />
             </ui:VisualElement>
             <ui:VisualElement name="falhas" picking-mode="Ignore" class="tudo" />
             <ui:VisualElement picking-mode="Ignore" class="barra-sobra" />
@@ -55,7 +59,10 @@
                 <ui:Label name="carga" picking-mode="Ignore" class="barra-numero barra-carga" />
                 <ui:Label name="hora" picking-mode="Ignore" class="relogio" />
             </ui:VisualElement>
+            <ui:VisualElement name="janelas-na-barra" picking-mode="Ignore" class="tudo" />
             <ui:VisualElement name="marcas-dos-botoes" picking-mode="Ignore" class="tudo" />
+            <!-- O ícone e a peça que estão na mão ou no ar. -->
+            <ui:VisualElement name="mao" picking-mode="Ignore" class="ponto" />
             <ui:VisualElement name="mira" picking-mode="Ignore" class="tudo" />
         </ui:VisualElement>
         <ui:Instance template="Atualizacao" name="atualizacao-do-sistema" picking-mode="Ignore" class="tudo" />

@@ -157,8 +157,23 @@ namespace SegueEmAnexo.Testes
 
         public void Usar(string icone, string janela)
         {
-            var area = Aberta(janela).Area;
-            Usar(icone, area.CentroX, area.CentroY);
+            var (x, y) = AVista(Aberta(janela));
+            Usar(icone, x, y);
+        }
+
+        /// <summary>Um ponto em que a janela aparece. Se está toda coberta, tira de cima quem a cobre, como uma pessoa faria.</summary>
+        public (float x, float y) AVista(JanelaDaMesa janela)
+        {
+            for (var vez = 0; vez < 14; vez++)
+            {
+                if (RoboDaSexta.PontoAVista(Sexta.Mesa, janela, out var x, out var y)) return (x, y);
+                if (!RoboDaSexta.PontoDoTitulo(Sexta.Mesa, janela, out var deX, out var deY, out var ateX, out var ateY)) break;
+                Apertar(deX, deY);
+                Levar(ateX, ateY, 0.2f);
+                Soltar();
+            }
+            if (Sexta.Acabou || !janela.Aberta || Sexta.Atualizacao != null && Sexta.Atualizacao.Aberta) throw new TimeoutException($"\"{janela.Id}\" sumiu no meio do gesto.");
+            throw new InvalidOperationException($"\"{janela.Id}\" continua coberta.");
         }
 
         /// <summary>Um puxão rápido na direção do ponto, e solta no meio do movimento.</summary>
@@ -174,8 +189,8 @@ namespace SegueEmAnexo.Testes
 
         public void Arremessar(string icone, string janela)
         {
-            var area = Aberta(janela).Area;
-            Arremessar(icone, area.CentroX, area.CentroY);
+            var (x, y) = AVista(Aberta(janela));
+            Arremessar(icone, x, y);
         }
 
         public void LevarPeca(int final, float x, float y)
@@ -188,15 +203,15 @@ namespace SegueEmAnexo.Testes
 
         public void PorPecaNoEmail(int final)
         {
-            var email = Aberta("email").Area;
-            LevarPeca(final, email.CentroX, email.CentroY);
+            var (x, y) = AVista(Aberta("email"));
+            LevarPeca(final, x, y);
         }
 
         /// <summary>A da frente com este id.</summary>
         public JanelaDaMesa Aberta(string id)
         {
             for (var i = Sexta.Mesa.Ordem.Count - 1; i >= 0; i--)
-                if (Sexta.Mesa.Ordem[i].Aberta && Sexta.Mesa.Ordem[i].Id == id) return Sexta.Mesa.Ordem[i];
+                if (Sexta.Mesa.Ordem[i].NaTela && Sexta.Mesa.Ordem[i].Id == id) return Sexta.Mesa.Ordem[i];
             throw new InvalidOperationException($"\"{id}\" não está aberta.");
         }
 
@@ -219,7 +234,8 @@ namespace SegueEmAnexo.Testes
             foreach (var janela in Sexta.Mesa.Janelas)
             {
                 if (!janela.EmChamas || deixaQueimar != null && deixaQueimar(janela)) continue;
-                Usar("antivirus", janela.Area.CentroX, janela.Area.CentroY);
+                var (x, y) = AVista(janela);
+                Usar("antivirus", x, y);
                 return true;
             }
             foreach (var caos in Sexta.TodosOsCaos)
@@ -239,8 +255,9 @@ namespace SegueEmAnexo.Testes
             else
             {
                 var peca = Peca(caos.Final.Id);
-                var area = peca.Estado == EstadoDaPeca.NoEmail ? Aberta("email").Area : Sexta.Mesa.AreaDa(peca);
-                Usar(uso.Icone, area.CentroX, area.CentroY);
+                var area = Sexta.Mesa.AreaDa(peca);
+                var (x, y) = peca.Estado == EstadoDaPeca.NoEmail ? AVista(Aberta("email")) : (area.CentroX, area.CentroY);
+                Usar(uso.Icone, x, y);
             }
         }
 

@@ -101,6 +101,8 @@
 }
 
 .doca {
+    border-radius: 46px;
+    background-color: #a29e97; /* as janelas passam por trás, e a peça é translúcida */
     position: absolute;
     left: 329px;
     top: 901px;
@@ -187,6 +189,259 @@
     border-color: #fff6e0;
 }
 
+/* A faixa do título. Na janela ativa, a cor da moldura; a câmera e o terminal, que nascem cinza, ganham uma. Nas outras, tudo apagado. */
+.faixa {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 2px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.faixa--email {
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+}
+
+.faixa--chat {
+    border-radius: 0;
+}
+
+.faixa--camera {
+    background-color: #26304f;
+}
+
+.faixa--terminal {
+    left: 4px;
+    right: 4px;
+    top: 4px;
+    border-radius: 0;
+    background-color: #27663b;
+}
+
+.faixa--apagada {
+    background-color: #c9c5bd;
+}
+
+/* Vermelho é perigo: apagado, continua vermelho. */
+.faixa--caos.faixa--apagada, .faixa--impressora.faixa--apagada {
+    background-color: rgba(42, 23, 38, 0.3);
+}
+
+.faixa--terminal.faixa--apagada {
+    background-color: #2a1726;
+}
+
+.palco .titulo--camera {
+    color: #fff6e0;
+}
+
+.palco .titulo--apagado {
+    color: #6b6672;
+}
+
+.palco .titulo--caos.titulo--apagado, .palco .titulo--impressora.titulo--apagado {
+    color: #e8c4c0;
+}
+
+.palco .titulo--terminal.titulo--apagado {
+    color: #8a8590;
+}
+
+/* ---------- os três botões de uma janela. O lugar vem de numeros.json. */
+.controle {
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+.controle--sob {
+    background-color: rgba(42, 23, 38, 0.22);
+}
+
+.controle-sinal {
+    width: 16px;
+    height: 16px;
+    border-color: #2a1726;
+}
+
+.controle--minimizar .controle-sinal {
+    border-bottom-width: 4px;
+}
+
+.controle--maximizar .controle-sinal {
+    border-width: 3px;
+}
+
+.controle--restaurar .controle-sinal {
+    width: 11px;
+    height: 11px;
+}
+
+.controle--fechar .controle-sinal {
+    width: 20px;
+    height: 20px;
+    background-image: url("Arte/Interface/chat_fechar_normal.png");
+}
+
+.janela--camera .controle-sinal, .janela--terminal .controle-sinal {
+    border-color: #d9d6cf;
+}
+
+/* No e-mail são bolinhas: o sinal só aparece com o mouse em cima. */
+.janela--email .controle {
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.janela--email .controle-sinal {
+    width: 22px;
+    height: 22px;
+    border-width: 2px;
+    border-radius: 11px;
+    border-color: #2a1726;
+    background-image: none;
+}
+
+.janela--email .controle--fechar .controle-sinal {
+    background-color: #e0348b;
+}
+
+.janela--email .controle--minimizar .controle-sinal {
+    background-color: #ffc928;
+}
+
+.janela--email .controle--maximizar .controle-sinal {
+    background-color: #27663b;
+}
+
+.janela--email .controle--sob .controle-sinal {
+    scale: 1.35 1.35;
+}
+
+/* No chat, as peças de sempre. */
+.janela--chat .controle {
+    border-radius: 0;
+}
+
+.janela--chat .controle-sinal {
+    display: none;
+}
+
+.janela--chat .controle--minimizar {
+    background-image: url("Arte/Interface/chat_minimizar_normal.png");
+}
+
+.janela--chat .controle--maximizar {
+    background-image: url("Arte/Interface/chat_maximizar_normal.png");
+}
+
+.janela--chat .controle--fechar {
+    background-image: url("Arte/Interface/chat_fechar_normal.png");
+}
+
+.janela--chat .controle--sob {
+    border-width: 3px;
+    border-color: #ffffff;
+}
+
+.borda-marcada {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-color: #9cc9e3;
+}
+
+/* ---------- os botões das janelas na barra. Desenho simples: a T016 cuida da aparência. */
+.botao-da-barra {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 0 8px;
+    flex-direction: row;
+    align-items: center;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: #2a1726;
+    background-color: #5a5a66;
+}
+
+.palco .botao-da-barra-nome {
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 21px;
+    -unity-font-definition: var(--fonte-titulo);
+    color: #fff6e0;
+}
+
+.botao-da-barra--ativa {
+    border-color: #fff6e0;
+    background-color: #3f78b5;
+}
+
+.botao-da-barra--minimizada {
+    background-color: #38323f;
+}
+
+.botao-da-barra--fechada {
+    background-color: rgba(42, 23, 38, 0.6);
+}
+
+.palco .botao-da-barra--fechada .botao-da-barra-nome, .palco .botao-da-barra--minimizada .botao-da-barra-nome {
+    color: #c9c5bd;
+}
+
+.botao-da-barra--sob {
+    border-color: #ffc928;
+}
+
+.botao-da-barra--perigo {
+    background-color: #d8232a;
+}
+
+.palco .botao-da-barra--perigo .botao-da-barra-nome {
+    color: #ffffff;
+}
+
+.botao-da-barra-perigo {
+    width: 32px;
+    height: 29px;
+    margin: 0 4px 0 -4px;
+    flex-shrink: 0;
+    background-image: url("Arte/Interface/triangulo_aviso.png");
+}
+
+.palco .botao-da-barra-quantos {
+    margin-left: 4px;
+    padding: 0 6px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background-color: #ffc928;
+    font-size: 21px;
+    -unity-font-definition: var(--fonte-titulo);
+    color: #2a1726;
+}
+
+.mostrar-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-left-width: 3px;
+    border-color: #ffc928;
+    background-color: #2a1726;
+}
+
+.mostrar-area--sob {
+    background-color: #ffc928;
+}
+
 /* Aparece com o mouse em cima do título: é o sinal de que a janela se arrasta. */
 .pega {
     position: absolute;
@@ -266,10 +521,20 @@
 /* ---------- e-mail */
 .bolinhas {
     position: absolute;
-    left: 20px;
+    left: 122px;
     top: 15px;
-    width: 168px;
+    width: 68px;
     height: 32px;
+    flex-direction: row;
+    background-image: none;
+}
+
+.bolinha {
+    width: 18px;
+    height: 18px;
+    margin: 7px 8px;
+    border-radius: 9px;
+    background-color: rgba(122, 75, 150, 0.35);
 }
 
 .janela--email .corpo-da-janela {
@@ -425,26 +690,6 @@
 }
 
 /* ---------- chat */
-.chat-enfeite {
-    position: absolute;
-    top: 0;
-    width: 54px;
-    height: 54px;
-    opacity: 0.45;
-}
-
-.chat-enfeite--minimizar {
-    right: 108px;
-}
-
-.chat-enfeite--maximizar {
-    right: 54px;
-}
-
-.chat-enfeite--fechar {
-    right: 0;
-}
-
 .chat-conteudo {
     position: absolute;
     left: 4px;
@@ -986,7 +1231,7 @@
 }
 
 .palco .relogio {
-    right: 8px;
+    right: 24px;
     top: 9px;
     width: 256px;
     height: 56px;

@@ -12,6 +12,7 @@ namespace SegueEmAnexo
         public NumerosDaMao Mao { get; set; }
         public NumerosDoVoo Voo { get; set; }
         public NumerosDaMesa Mesa { get; set; }
+        public NumerosDaBarra Barra { get; set; }
         public NumerosDaDanca Danca { get; set; }
         public NumerosDasConquistas Conquistas { get; set; }
         /// <summary>Todos os que algum final cita. Só os da mesa aparecem na partida.</summary>
@@ -42,7 +43,8 @@ namespace SegueEmAnexo
             Exigir(Fogo.PassaEm > 0 && Fogo.PorPalavra > 0, "confira \"fogo\"");
             Exigir(Mao.Janela > 0 && Mao.Limiar > 0, "confira \"mao\"");
             Exigir(Mao.Calmo > 0 && Mao.Calmo < Mao.Limiar && Mao.Limiar <= Mao.Claro && Mao.Acalma > 0 && Mao.Firmeza > 0, "confira \"mao\": calmo < limiar <= claro");
-            Exigir(Mesa.VoltaDoEmpurrao > 0, "confira \"mesa\"");
+            Exigir(Mesa.VoltaDoEmpurrao > 0 && Mesa.Doca?.Length == 4 && Mesa.Grade?.Length == 4 && Mesa.Grade[2] > 0 && Mesa.Grade[3] > 0, "confira \"mesa\"");
+            Exigir(Barra?.Primeiro?.Length == 4 && Barra.Passo?.Length == 2 && Barra.PorLinha > 0 && Barra.Mostrar?.Length == 4 && Barra.Espera > 0, "confira \"barra\"");
             Exigir(Voo.Raio > 0 && Voo.Volta > 0 && Voo.DuracaoMaxima > 0, "confira \"voo\"");
             var ids = new HashSet<string>();
             foreach (var icone in Icones)
@@ -55,6 +57,7 @@ namespace SegueEmAnexo
             {
                 Exigir(!string.IsNullOrEmpty(janela.Id) && ids.Add(janela.Id), $"janela sem id ou repetida: \"{janela.Id}\"");
                 Exigir(janela.Largura > 0 && janela.Altura > 0 && janela.Copias >= 1, $"janela \"{janela.Id}\" sem tamanho ou cópias");
+                Exigir(!janela.Comum || janela.Minimo.Length == 2 && janela.Copias == 1 && !janela.Fixa && janela.Controles?.Minimizar?.Length == 4 && janela.Controles.Maximizar?.Length == 4 && janela.Controles.Fechar?.Length == 4, $"janela \"{janela.Id}\": confira \"minimo\" e \"controles\"");
                 Exigir(janela.Botao == null || janela.Botao.Length == 4, $"janela \"{janela.Id}\": o botão pede x, y, largura e altura");
             }
             foreach (var lugar in Lugares) Exigir(!string.IsNullOrEmpty(lugar.Id) && ids.Add(lugar.Id), $"lugar sem id ou repetido: \"{lugar.Id}\"");
@@ -127,6 +130,8 @@ namespace SegueEmAnexo
     /// <summary>O gesto. É o que o teste com pessoas mais deve mudar.</summary>
     public sealed class NumerosDaMao
     {
+        /// <summary>Segundos entre dois cliques no título para maximizar.</summary>
+        public float DoisCliques { get; set; }
         /// <summary>Em pixels por segundo: acima disto, por <see cref="Confirma"/> segundos, soltar passa a arremessar.</summary>
         public float Limiar { get; set; }
         /// <summary>Acima disto, arremessa na hora: é o puxão de um gesto só.</summary>
@@ -169,17 +174,41 @@ namespace SegueEmAnexo
         public float Altura { get; set; }
         /// <summary>Onde começa a barra de tarefas.</summary>
         public float Chao { get; set; }
-        /// <summary>Até onde o canto de uma janela pode ir. À esquerda fica a faixa dos ícones: janela e peça nunca entram nela.</summary>
-        public float JanelaDeX { get; set; }
+        /// <summary>A bandeja da doca: x, y, largura e altura. Fica por cima das janelas.</summary>
+        public float[] Doca { get; set; }
+        /// <summary>Onde acaba o menu de cima.</summary>
         public float JanelaDeY { get; set; }
-        public float JanelaAteX { get; set; }
         public float JanelaAteY { get; set; }
+        /// <summary>A grade dos ícones: o centro do primeiro lugar e o passo até o próximo, para o lado e para baixo.</summary>
+        public float[] Grade { get; set; }
         public float PecaLargura { get; set; }
         public float PecaAltura { get; set; }
         public float PecaDeY { get; set; }
         public float PecaAteY { get; set; }
         /// <summary>Em pixels por segundo: a pressa das janelas de voltar ao lugar, quando ninguém mais as empurra.</summary>
         public float VoltaDoEmpurrao { get; set; }
+    }
+
+    /// <summary>Os botões das janelas na barra de baixo.</summary>
+    public sealed class NumerosDaBarra
+    {
+        /// <summary>x, y, largura e altura.</summary>
+        public float[] Primeiro { get; set; }
+        /// <summary>Quanto anda até o próximo da linha, e até a próxima linha.</summary>
+        public float[] Passo { get; set; }
+        public int PorLinha { get; set; }
+        /// <summary>O canto que mostra a área de trabalho: x, y, largura e altura.</summary>
+        public float[] Mostrar { get; set; }
+        /// <summary>Segundos com um ícone na mão, parado em cima de um botão, até a janela dele vir.</summary>
+        public float Espera { get; set; }
+    }
+
+    /// <summary>Os três botões de uma janela: x, y, largura e altura. Com x negativo, conta da borda direita.</summary>
+    public sealed class ControlesDaJanela
+    {
+        public float[] Minimizar { get; set; }
+        public float[] Maximizar { get; set; }
+        public float[] Fechar { get; set; }
     }
 
     public sealed class NumerosDaDanca
@@ -243,19 +272,23 @@ namespace SegueEmAnexo
         public float Altura { get; set; }
         /// <summary>A faixa de cima, por onde se arrasta.</summary>
         public float Titulo { get; set; }
-        /// <summary>Quantas iguais podem existir. As de várias cópias ficam na frente das outras e não dançam.</summary>
+        /// <summary>Quantas iguais podem existir. As de várias cópias não dançam.</summary>
         public int Copias { get; set; } = 1;
         /// <summary>Falso: só aparece com o caos dela.</summary>
         public bool Aberta { get; set; } = true;
-        /// <summary>Fica sempre atrás das outras.</summary>
-        public bool AoFundo { get; set; }
         /// <summary>Mora na doca: não se arrasta nem dança.</summary>
         public bool Fixa { get; set; }
         /// <summary>Cenário: arrasta-se como as outras, mas não é alvo, não queima e não dança.</summary>
         public bool Enfeite { get; set; }
         /// <summary>Para onde o fogo passa, em ordem de preferência.</summary>
         public List<string> Vizinhas { get; set; } = new List<string>();
-        /// <summary>O botão de fechar: x, y, largura e altura, a partir do canto da janela.</summary>
+        /// <summary>A menor largura e altura, com o texto a 100%. Quem tem isto é uma janela de sempre: muda de tamanho, minimiza e maximiza.</summary>
+        public float[] Minimo { get; set; }
+        public bool Comum => Minimo != null;
+        /// <summary>Fecha de verdade, e reabre pela barra.</summary>
+        public bool Fecha { get; set; }
+        public ControlesDaJanela Controles { get; set; }
+        /// <summary>O botão de fechar de um aviso: x, y, largura e altura, a partir do canto da janela.</summary>
         public float[] Botao { get; set; }
     }
 

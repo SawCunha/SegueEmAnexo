@@ -14,7 +14,7 @@ namespace SegueEmAnexo
         private const float DuracaoDoTremor = 0.13f, ForcaDoTremor = 8f, EntreRecusas = 1.5f;
 
         private readonly DadosDaPartida _dados;
-        private readonly VisualElement _janelas, _treme;
+        private readonly VisualElement _janelas, _alvosDaDoca, _treme;
         private readonly JanelaNaMesa[] _todas;
         private readonly EmailNaMesa _email;
         private readonly JanelaNaMesa _janelaDaCamera;
@@ -27,15 +27,19 @@ namespace SegueEmAnexo
         private readonly MiraNaMesa _mira;
         private readonly CursorDoChefe _chefe;
         private readonly BarraDaPartida _barra;
+        private readonly BotoesDaBarra _botoesDaBarra;
         private readonly Recados _recados;
         private readonly Flutuantes _flutuantes;
         private readonly FalhaDaTela _falha;
         private readonly RelogioDoFogo _fogo = new RelogioDoFogo();
         private readonly string _aoVivo, _ninguem;
+        private readonly float _larguraDaCena, _alturaDaCena;
+        private Vector2 _tamanhoDaCamera;
 
         private Sexta _sexta;
         private Caos _caosDaChuva, _caosDoChefe;
         private int _pecaDoChefe, _versaoDaOrdem;
+        private long _naFrente; // até que lugar da pilha a tela já desenhou
         private bool _alaFora, _comPlaca;
         private float _tremor, _semRecusa;
 
@@ -47,6 +51,7 @@ namespace SegueEmAnexo
             var numeros = dados.Numeros;
             _treme = raiz.Q("treme");
             _janelas = raiz.Q("janelas");
+            _alvosDaDoca = raiz.Q("alvos-da-doca");
             MontarDoca(raiz.Q("doca"), pecas);
 
             var todas = new List<JanelaNaMesa>();
@@ -61,8 +66,9 @@ namespace SegueEmAnexo
             _camera.style.position = Position.Absolute;
             _camera.style.left = numeros.Camera.X;
             _camera.style.top = numeros.Camera.Y;
-            _camera.style.width = ala.Cena[0] * numeros.Camera.Escala;
-            _camera.style.height = ala.Cena[1] * numeros.Camera.Escala;
+            _camera.style.width = _larguraDaCena = ala.Cena[0] * numeros.Camera.Escala;
+            _camera.style.height = _alturaDaCena = ala.Cena[1] * numeros.Camera.Escala;
+            _tamanhoDaCamera = new Vector2(_janelaDaCamera.Modelo.Largura, _janelaDaCamera.Modelo.Altura);
             _janelaDaCamera.Corpo.Add(_camera);
             _aoVivo = _janelaDaCamera.Titulo.text;
             _ninguem = Textos.De("mesa.camera.vazia");
@@ -81,13 +87,14 @@ namespace SegueEmAnexo
             var finais = dados.Finais.Todos;
             var soltas = raiz.Q("pecas");
             _pecas = new PecaNaMesa[finais.Count];
-            for (var i = 0; i < _pecas.Length; i++) _pecas[i] = new PecaNaMesa(pecas, soltas, finais[i], dados.Finais.TextosDe(finais[i].Id).De("peca.nome"), numeros.Mesa);
+            for (var i = 0; i < _pecas.Length; i++) _pecas[i] = new PecaNaMesa(pecas, soltas, raiz.Q("mao"), finais[i], dados.Finais.TextosDe(finais[i].Id).De("peca.nome"), numeros.Mesa);
             _chefe = new CursorDoChefe(pecas, raiz.Q("chefe"));
-            _icones = numeros.Icones.FindAll(i => i.NaMesa).ConvertAll(i => new IconeNaMesa(pecas, raiz.Q("vagas"), raiz.Q("icones"), i)).ToArray();
+            _icones = numeros.Icones.FindAll(i => i.NaMesa).ConvertAll(i => new IconeNaMesa(pecas, raiz.Q("vagas"), raiz.Q("icones"), raiz.Q("mao"), i)).ToArray();
             _mira = new MiraNaMesa(raiz.Q("mira"), numeros);
             _flutuantes = new Flutuantes(raiz.Q("mira"));
             _falha = new FalhaDaTela(raiz.Q("falhas"), _treme);
             _barra = new BarraDaPartida(pecas, raiz.Q("barra-itens"), numeros);
+            _botoesDaBarra = new BotoesDaBarra(raiz.Q("janelas-na-barra"), numeros);
             _recados = new Recados(raiz.Q("recados"));
         }
 
@@ -116,7 +123,7 @@ namespace SegueEmAnexo
 
         private JanelaNaMesa MontarJanela(PecasDaMesa pecas, ModeloDeJanela modelo, int copia, int fase)
         {
-            if (modelo.Fixa) return new AlvoDaDoca(pecas, _janelas, modelo, fase);
+            if (modelo.Fixa) return new AlvoDaDoca(pecas, _alvosDaDoca, modelo, fase);
             switch (modelo.Id)
             {
                 case Alvo.Email: return new EmailNaMesa(pecas, _janelas, modelo, _dados.Finais, fase);
@@ -135,7 +142,6 @@ namespace SegueEmAnexo
         // O que vai dentro de "chat-conteudo" é da janela do chat; aqui só entram a moldura e o anúncio.
         private static JanelaNaMesa MontarChat(JanelaNaMesa janela)
         {
-            foreach (var enfeite in new[] { "minimizar", "maximizar", "fechar" }) Montagem.Novo("chat-enfeite chat-enfeite--" + enfeite, janela.Corpo);
             Montagem.Novo("chat-conteudo", janela.Corpo).name = "chat-conteudo";
             Montagem.Escrito("chat-anuncio", janela.Corpo, Textos.De("mesa.chat.anuncio"));
             return janela;
@@ -171,6 +177,7 @@ namespace SegueEmAnexo
             _recados.Limpar();
             _flutuantes.Limpar();
             _versaoDaOrdem = -1;
+            _naFrente = 0;
             _tremor = 0f;
         }
 
@@ -178,7 +185,8 @@ namespace SegueEmAnexo
         public void Largar() => MostrarPega(null, false);
 
         /// <param name="ponteiro">Onde o ponteiro está agora, no palco.</param>
-        public void Desenhar(Vector2 ponteiro, float dt)
+        /// <param name="deFora">As janelinhas dos botões, que dividem a pilha com as janelas da mesa.</param>
+        public void Desenhar(Vector2 ponteiro, float dt, BotoesNaMesa deFora)
         {
             var mesa = _sexta.Mesa;
             var parada = _sexta.Atualizacao != null && _sexta.Atualizacao.Aberta;
@@ -186,15 +194,18 @@ namespace SegueEmAnexo
             if (mesa.VersaoDaOrdem != _versaoDaOrdem) Ordenar(mesa);
             var marcada = mesa.MiraDescansa ? mesa.AlvoDaMira.Janela : null;
             var dica = _sexta.Dica?.Alvo;
+            var ativa = mesa.Ativa;
             foreach (var janela in _todas)
             {
                 var alvo = janela.Janela == marcada && marcada != null || dica != null && janela.Modelo.Id == dica;
+                janela.MostrarAtiva(janela.Janela == ativa);
                 if (janela == _email) _email.Desenhar(mesa, _fogo.Quadro, alvo, dt);
                 else janela.Desenhar(_fogo.Quadro, alvo, dt);
             }
             // Com um ícone ou uma peça na mão, o título embaixo não promete nada.
             var ocupada = parada || _sexta.Acabou || mesa.IconeNaMao != null || mesa.PecaNaMao != null;
-            MostrarPega(mesa.JanelaNaMao ?? (ocupada ? null : mesa.TituloEm(ponteiro.x, ponteiro.y)), mesa.JanelaNaMao != null);
+            MostrarPega(mesa.JanelaNaMao ?? (ocupada || deFora.Cobre(ponteiro) ? null : mesa.TituloEm(ponteiro.x, ponteiro.y)), mesa.JanelaNaMao != null);
+            Marcar(mesa, ponteiro, ocupada || deFora.Cobre(ponteiro));
             DesenharAla(dt);
             DesenharChuva(dt);
             foreach (var peca in _pecas) peca.Desenhar(dt);
@@ -203,6 +214,7 @@ namespace SegueEmAnexo
             _mira.Desenhar(mesa, IconeNaMao(mesa));
             if (_caosDoChefe != null) _chefe.Desenhar(_caosDoChefe, CantoDaPeca(mesa), dt);
             _barra.Desenhar(_sexta);
+            _botoesDaBarra.Desenhar(_sexta, ponteiro);
             _flutuantes.Desenhar(dt);
             var arrasta = mesa.IconeNaMao != null || mesa.PecaNaMao != null || mesa.JanelaNaMao != null;
             if (!parada) _recados.Desenhar(arrasta ? _janelas.LocalToWorld(ponteiro) : (Vector2?)null, dt);
@@ -221,19 +233,51 @@ namespace SegueEmAnexo
         private void Ordenar(Mesa mesa)
         {
             _versaoDaOrdem = mesa.VersaoDaOrdem;
+            // As janelinhas dos botões estão no meio destas: só sobe quem veio para a frente depois da última vez, uma por uma.
             for (var i = 0; i < mesa.Ordem.Count; i++)
             {
-                VisualElement raiz = null;
+                var subiu = mesa.Ordem[i];
+                if (subiu.Modelo.Fixa || subiu.Frente <= _naFrente) continue;
+                _naFrente = subiu.Frente;
                 foreach (var janela in _todas)
-                    if (janela.Janela == mesa.Ordem[i]) raiz = janela.Raiz;
-                if (_janelas[i] == raiz) continue;
-                if (i == 0) raiz.SendToBack();
-                else raiz.PlaceInFront(_janelas[i - 1]);
+                    if (janela.Janela == subiu) janela.Raiz.BringToFront();
             }
+        }
+
+        // Só a janela que se vê embaixo do mouse acende um botão ou uma borda. A borda na mão continua acesa.
+        private void Marcar(Mesa mesa, Vector2 ponteiro, bool nada)
+        {
+            var naMao = mesa.JanelaNaMao;
+            var sob = naMao ?? (nada ? null : mesa.JanelaEm(ponteiro.x, ponteiro.y));
+            foreach (var janela in _todas)
+            {
+                var e = sob != null && janela.Janela == sob;
+                var controle = e && naMao == null ? Mesa.ControleEm(sob, ponteiro.x, ponteiro.y) : ControleDaJanela.Nenhum;
+                janela.Marcar(controle, !e || controle != ControleDaJanela.Nenhum ? Borda.Nenhuma : naMao != null ? mesa.BordaNaMao : Mesa.BordaEm(sob, ponteiro.x, ponteiro.y));
+            }
+        }
+
+        // A cena cabe na janela, sem deformar.
+        private void AjustarACamera(Area janela)
+        {
+            var moldura = _dados.Numeros.Camera;
+            var original = _janelaDaCamera.Modelo;
+            float sobraX = original.Largura - _larguraDaCena, sobraY = original.Altura - _alturaDaCena;
+            var vezes = Mathf.Min((janela.Largura - sobraX) / _larguraDaCena, (janela.Altura - sobraY) / _alturaDaCena);
+            _camera.style.width = _larguraDaCena * vezes;
+            _camera.style.height = _alturaDaCena * vezes;
+            _camera.style.left = moldura.X + (janela.Largura - sobraX - _larguraDaCena * vezes) / 2f;
+            _camera.style.top = moldura.Y + (janela.Altura - sobraY - _alturaDaCena * vezes) / 2f;
         }
 
         private void DesenharAla(float dt)
         {
+            var area = _janelaDaCamera.Janela.Area;
+            if (area.Largura != _tamanhoDaCamera.x || area.Altura != _tamanhoDaCamera.y)
+            {
+                _tamanhoDaCamera = new Vector2(area.Largura, area.Altura);
+                AjustarACamera(area);
+            }
             _camera.MenosMovimento = Opcoes.MenosMovimento;
             _camera.MenosClarao = Opcoes.MenosClarao;
             _camera.Mostrar(_sexta.Ala, dt);
@@ -348,7 +392,7 @@ namespace SegueEmAnexo
         private void Sacudir(string alvo)
         {
             foreach (var janela in _todas)
-                if (janela.Modelo.Id == alvo && janela.Janela.Aberta) janela.Reagir();
+                if (janela.Modelo.Id == alvo && janela.Janela.NaTela) janela.Reagir();
         }
 
         // Quem digita com o texto coberto precisa saber por que nada aparece; uma vez a cada tanto, e não por tecla.

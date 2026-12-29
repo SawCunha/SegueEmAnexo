@@ -41,6 +41,7 @@ namespace SegueEmAnexo
             if (!PodeAbrir) return;
             JaAbriu = true;
             if (!AoAbrir()) return;
+            B.Mesa.Reabrir(Dados.Janela);
             Aberto = true;
             AbertoHa = 0;
             B.Diario.Contar(Aconteceu.CaosAbriu, caos: Id);

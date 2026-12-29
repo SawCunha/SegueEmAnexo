@@ -509,10 +509,11 @@ namespace SegueEmAnexo.Testes
             yield return null;
             yield return null;
             Assert.IsTrue(tela.Conteudo.worldBound.Contains(Achar(tela, "chat-responder").worldBound.center));
-            var janelas = tela.Sexta.Mesa.VersaoDaOrdem;
+            var lugares = tela.Sexta.Mesa.Janelas.Select(j => (j.X, j.Y, j.Aberta)).ToArray();
             yield return _entrada.Clicar(Achar(tela, "chat-responder"));
             Assert.IsFalse(tela.Sexta.ToezimEspera);
-            Assert.AreEqual(janelas, tela.Sexta.Mesa.VersaoDaOrdem);
+            CollectionAssert.AreEqual(lugares, tela.Sexta.Mesa.Janelas.Select(j => (j.X, j.Y, j.Aberta)));
+            Assert.AreEqual("chat", tela.Sexta.Mesa.DaFrente.Id, "Clicar num botão traz a janela dele para a frente.");
             yield return _entrada.Teclar(Key.Escape);
             Assert.AreSame(_jogo.Pausa, _jogo.Pilha.Topo);
             Assert.IsTrue(tela.Sexta.Pausada);

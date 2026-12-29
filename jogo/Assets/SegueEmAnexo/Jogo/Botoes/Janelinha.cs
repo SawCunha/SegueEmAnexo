@@ -26,7 +26,9 @@ namespace SegueEmAnexo
         private readonly List<Zona> _zonas = new List<Zona>();
         private bool _posta;
         private float _idade;
-        private Rect _botao, _limites;
+        private Rect _botao, _limites, _doca;
+        private FaixaDoTitulo _faixa;
+        private bool _pedeFrente = true;
         private Vector2? _canto;
 
         protected Janelinha(VisualElement pai, string classe, TipoDeResposta tipo)
@@ -44,6 +46,9 @@ namespace SegueEmAnexo
         public Vector2 Canto { get; private set; }
         /// <summary>O botão que a abriu, no palco.</summary>
         public Rect Botao => _botao;
+        /// <summary>O lugar na pilha das janelas, na contagem da <see cref="Mesa"/>. Zero no menu, que fica na frente de todas.</summary>
+        public long Frente { get; private set; }
+        public bool EhMenu => Titulo == null;
         public bool Posta => _posta;
         protected Vector2 Tamanho => new Vector2(Raiz.layout.width, Raiz.layout.height);
 
@@ -53,6 +58,7 @@ namespace SegueEmAnexo
             var nome = moldura.ToString().ToLowerInvariant();
             Raiz.AddToClassList("janelinha--" + nome);
             Montagem.Novo("moldura moldura--" + nome, Raiz).SendToBack();
+            _faixa = new FaixaDoTitulo(Raiz, nome, moldura == MolduraDaJanelinha.Email ? 62f : moldura == MolduraDaJanelinha.Camera ? 42f : 54f);
             Titulo = Montagem.Escrito("janelinha-titulo", Raiz, titulo);
             Clicavel(Montagem.Novo("janelinha-x", Raiz), fechar).Fecha = true;
         }
@@ -79,17 +85,36 @@ namespace SegueEmAnexo
         }
 
         /// <param name="canto">Onde abrir, no lugar de outra que fechou. Null: ao lado do botão.</param>
-        /// <param name="limites">Onde ela pode ficar: fora da faixa dos ícones, do menu de cima e da barra.</param>
-        public void Abrir(Rect botao, Vector2? canto, Rect limites)
+        /// <param name="limites">Onde ela pode ficar: fora do menu de cima e da barra.</param>
+        /// <param name="doca">Ela nasce fora daqui, mas pode ser arrastada para trás.</param>
+        public void Abrir(Rect botao, Vector2? canto, Rect limites, Rect doca)
         {
             _limites = limites;
+            _doca = doca;
             _botao = botao;
             _canto = canto;
         }
 
+        /// <summary>Foi clicada: sobe na pilha no próximo desenho, depois do que a mesa já tinha para fazer.</summary>
+        public void PedirFrente() => _pedeFrente = !EhMenu;
+
+        /// <summary>Sobe, se pediu e já está no lugar.</summary>
+        public void Subir(Mesa mesa)
+        {
+            if (!_pedeFrente || !_posta || EhMenu) return;
+            _pedeFrente = false;
+            Frente = mesa.NovaFrente();
+            Raiz.BringToFront();
+        }
+
+        public void MostrarAtiva(bool sim) => _faixa?.Acender(sim, Titulo);
+
         public void Levar(Vector2 canto)
         {
-            Por(new Vector2(Mathf.Clamp(canto.x, _limites.xMin, _limites.xMax - SempreNaTela), Mathf.Clamp(canto.y, _limites.yMin, _limites.yMax - TituloNaTela)));
+            var x = Mathf.Clamp(canto.x, SempreNaTela - Tamanho.x, _limites.xMax - SempreNaTela);
+            // Como nas janelas da mesa: o título não some atrás da doca.
+            var embaixo = x + Tamanho.x - _doca.xMax >= TituloNaTela ? _limites.yMax - TituloNaTela : _doca.yMin - TituloNaTela;
+            Por(new Vector2(x, Mathf.Clamp(canto.y, _limites.yMin, embaixo)));
         }
 
         protected void Por(Vector2 canto)
@@ -107,8 +132,12 @@ namespace SegueEmAnexo
             return Caber(new Vector2(x, y));
         }
 
-        private Vector2 Caber(Vector2 canto) =>
-            new Vector2(Mathf.Clamp(canto.x, _limites.xMin, _limites.xMax - Tamanho.x), Mathf.Clamp(canto.y, _limites.yMin, _limites.yMax - Tamanho.y));
+        private Vector2 Caber(Vector2 canto)
+        {
+            canto = new Vector2(Mathf.Clamp(canto.x, _limites.xMin, _limites.xMax - Tamanho.x), Mathf.Clamp(canto.y, _limites.yMin, _limites.yMax - Tamanho.y));
+            if (!EhMenu && new Rect(canto, Tamanho).Overlaps(_doca)) canto.y = Mathf.Max(_limites.yMin, _doca.yMin - Tamanho.y - Folga);
+            return canto;
+        }
 
         /// <param name="outras">As abertas: a nova não cai exatamente em cima do X de nenhuma.</param>
         public void Desenhar(IReadOnlyList<Janelinha> outras, float dt)

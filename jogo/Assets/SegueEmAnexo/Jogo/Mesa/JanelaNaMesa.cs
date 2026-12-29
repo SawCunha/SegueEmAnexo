@@ -8,19 +8,25 @@ namespace SegueEmAnexo
     {
         private const float DuracaoDoTranco = 0.3f;
 
-        private readonly VisualElement _foco, _brasa, _pega;
+        private readonly VisualElement _foco, _brasa, _pega, _borda;
+        private readonly VisualElement[] _controles;
         private readonly Chama _chama;
+        private readonly FaixaDoTitulo _faixa;
         private bool _aberta = true, _marcada, _brasaAcesa, _pegavel, _pegada;
-        private float _tranco = DuracaoDoTranco, _x = float.NaN, _y, _escala = 1f;
+        private float _tranco = DuracaoDoTranco, _x = float.NaN, _y, _escala = 1f, _largura, _altura;
+        private Borda _bordaMarcada;
+        private ControleDaJanela _controleMarcado;
+        private bool _maximizada;
 
         public JanelaNaMesa(PecasDaMesa pecas, VisualElement pai, ModeloDeJanela modelo, string moldura, string titulo, int fase)
         {
             Modelo = modelo;
             Raiz = Montagem.Novo("janela-da-mesa janela--" + modelo.Id, pai, true);
             Raiz.name = modelo.Id;
-            Raiz.style.width = modelo.Largura;
-            Raiz.style.height = modelo.Altura;
+            Raiz.style.width = _largura = modelo.Largura;
+            Raiz.style.height = _altura = modelo.Altura;
             if (moldura != null) Montagem.Novo("moldura moldura--" + moldura, Raiz);
+            if (titulo != null) _faixa = new FaixaDoTitulo(Raiz, moldura, modelo.Titulo);
             if (!modelo.Fixa)
             {
                 _pega = Montagem.Novo("pega", Raiz);
@@ -37,9 +43,47 @@ namespace SegueEmAnexo
             _brasa = Montagem.Novo(modelo.Fixa ? "ponto" : "brasa", Raiz);
             _brasa.Aparecer(false);
             Raiz.Add(_chama = new Chama(pecas, modelo.Fixa ? TipoDeChama.Solta : TipoDeChama.Faixa, fase));
+            if (modelo.Comum)
+            {
+                _borda = Montagem.Novo("borda-marcada", Raiz);
+                _controles = new[] { null, Controle("minimizar", modelo.Controles.Minimizar), Controle("maximizar", modelo.Controles.Maximizar), Controle("fechar", modelo.Controles.Fechar) };
+            }
             _foco = Montagem.Novo("alvo-foco", Raiz);
             _foco.Aparecer(false);
         }
+
+        // O desenho de cada um está em Partida.uss, por janela; o lugar é o mesmo do clique.
+        private VisualElement Controle(string nome, float[] onde)
+        {
+            var controle = Montagem.Novo("controle controle--" + nome, Raiz);
+            controle.name = "controle-" + nome;
+            if (onde[0] < 0) controle.style.right = -onde[0] - onde[2];
+            else controle.style.left = onde[0];
+            controle.style.top = onde[1];
+            controle.style.width = onde[2];
+            controle.style.height = onde[3];
+            Montagem.Novo("controle-sinal", controle);
+            return controle;
+        }
+
+        /// <summary>O que está embaixo do mouse nesta janela: um dos três botões, ou uma borda que muda o tamanho.</summary>
+        public void Marcar(ControleDaJanela controle, Borda borda)
+        {
+            if (_controles == null) return;
+            if (controle != _controleMarcado)
+            {
+                _controles[(int)_controleMarcado]?.RemoveFromClassList("controle--sob");
+                _controles[(int)(_controleMarcado = controle)]?.AddToClassList("controle--sob");
+            }
+            if (borda == _bordaMarcada) return;
+            _bordaMarcada = borda;
+            _borda.style.borderLeftWidth = Lado(Borda.Esquerda);
+            _borda.style.borderRightWidth = Lado(Borda.Direita);
+            _borda.style.borderTopWidth = Lado(Borda.Cima);
+            _borda.style.borderBottomWidth = Lado(Borda.Baixo);
+        }
+
+        private float Lado(Borda qual) => (_bordaMarcada & qual) != 0 ? 7f : 0f;
 
         public ModeloDeJanela Modelo { get; }
         public VisualElement Raiz { get; }
@@ -57,6 +101,9 @@ namespace SegueEmAnexo
         /// <summary>Levou uma pancada, ou um conserto.</summary>
         public void Reagir() => _tranco = 0f;
 
+        /// <summary>Viva na janela ativa, apagada nas outras.</summary>
+        public void MostrarAtiva(bool sim) => _faixa?.Acender(sim, Titulo);
+
         /// <summary>O título clareia e mostra a pega: com o mouse em cima e, mais forte, enquanto a janela é arrastada.</summary>
         public void MostrarPega(bool sim, bool naMao)
         {
@@ -67,9 +114,9 @@ namespace SegueEmAnexo
 
         public virtual void Desenhar(int quadroDoFogo, bool marcada, float dt)
         {
-            if (Janela.Aberta != _aberta)
+            if (Janela.NaTela != _aberta)
             {
-                _aberta = Janela.Aberta;
+                _aberta = Janela.NaTela;
                 _escala = _aberta ? 1f : 0f;
                 Raiz.Aparecer(_aberta);
                 if (_aberta && !Modelo.Aberta) Reagir();
@@ -79,6 +126,12 @@ namespace SegueEmAnexo
             if (Janela.EmChamas != _brasaAcesa) _brasa.Aparecer(_brasaAcesa = Janela.EmChamas);
             if (marcada != _marcada) _foco.Aparecer(_marcada = marcada);
             var area = Janela.Area;
+            if (area.Largura != _largura || area.Altura != _altura)
+            {
+                Raiz.style.width = _largura = area.Largura;
+                Raiz.style.height = _altura = area.Altura;
+            }
+            if (Janela.Maximizada != _maximizada) _controles[(int)ControleDaJanela.Maximizar].EnableInClassList("controle--restaurar", _maximizada = Janela.Maximizada);
             if (area.X != _x || area.Y != _y) Raiz.Mover(_x = area.X, _y = area.Y);
             if (_tranco >= DuracaoDoTranco && _escala == 1f) return;
             _tranco += dt;

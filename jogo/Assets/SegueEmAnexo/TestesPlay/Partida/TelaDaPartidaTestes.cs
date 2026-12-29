@@ -248,7 +248,8 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual(antes.Y + 250f, Sexta.Mesa.Janela("chat").Y, 1f);
             var janelas = Achar("janelas");
             Assert.Greater(janelas.IndexOf(Achar("chat")), janelas.IndexOf(Achar("camera")));
-            Assert.AreEqual(0, janelas.IndexOf(Achar("email")));
+            Assert.Greater(janelas.IndexOf(Achar("email")), janelas.IndexOf(Achar("camera")));
+            Assert.Greater(janelas.IndexOf(Achar("chat")), janelas.IndexOf(Achar("email")));
         }
 
         [UnityTest]
@@ -260,7 +261,8 @@ namespace SegueEmAnexo.Testes
             foreach (var id in new[] { "aviso-ciano", "assistente-ze", "terminal", "camera", "chat", "email" })
             {
                 var janela = Sexta.Mesa.Ordem.Last(j => j.Id == id && j.Aberta);
-                var desenho = Achar("janelas")[Enumerable.Range(0, Sexta.Mesa.Ordem.Count).First(i => Sexta.Mesa.Ordem[i] == janela)];
+                // As abertas aparecem na tela na mesma ordem em que o núcleo as empilha.
+                var desenho = Achar("janelas").Children().Where(c => c.name == id && c.resolvedStyle.scale.value.x > 0f).Last();
                 var titulo = PontoDoTitulo(janela);
                 Por(new Vector2(960f, 1000f), false);
                 yield return Quadros(3);
@@ -312,7 +314,6 @@ namespace SegueEmAnexo.Testes
             yield return Quadros(20);
             var dono = Tela.Raiz.Query(className: "at").ToList().First(j => j.resolvedStyle.display == DisplayStyle.Flex);
             var antes = Tela.Mesa.WorldToLocal(dono.worldBound.min);
-            Assert.GreaterOrEqual(antes.x, Sexta.Dados.Numeros.Mesa.JanelaDeX - 1f, "Nasceu na faixa dos ícones.");
             var pega = Tela.Mesa.WorldToLocal(dono.Q("pega").worldBound.center);
             var tentativas = Sexta.Atualizacao.Tentativas;
             Por(pega, false);

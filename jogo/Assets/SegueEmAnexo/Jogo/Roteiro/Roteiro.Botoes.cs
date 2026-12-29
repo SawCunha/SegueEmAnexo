@@ -17,6 +17,7 @@ namespace SegueEmAnexo
             yield return Ate(() => _jogo.Pilha.Topo == Tela, 10f, "a sexta abre");
             var botoes = Tela.Botoes;
             botoes.AoResponder += (_, _) => respondeu++;
+            yield return APilha(botoes);
             Tela.Passadas = 0; // as fotos demoram: a sexta espera
             foreach (var botao in botoes.Dados.Botoes)
                 for (var i = 0; i < botao.Passos.Count + botao.Conversas.Count; i++)
@@ -42,7 +43,7 @@ namespace SegueEmAnexo
             yield return null;
             Tela.Passadas = 1;
             yield return MedirMemoria("mesa sem janelinhas", 10f);
-            foreach (var id in new[] { "termometro", "bolinhas", "chat-maximizar" }) botoes.Mostrar(id, botoes.Dados.Botao(id).Passos.Find(p => p.Tipo != TipoDeResposta.Efeito));
+            foreach (var id in new[] { "termometro", "bolinhas", "camera" }) botoes.Mostrar(id, botoes.Dados.Botao(id).Passos.Find(p => p.Tipo != TipoDeResposta.Efeito));
             yield return Esperar(0.5f);
             Conferir("três janelinhas abertas", botoes.Abertas == 3);
             yield return Capturar("tres-abertas");
@@ -52,6 +53,36 @@ namespace SegueEmAnexo
             Conferir("o arremesso passa por cima e acerta", Sexta.Acertos == 1 && botoes.Abertas == 3);
             yield return Capturar("depois-do-arremesso");
             yield return SairDaPartida();
+        }
+
+        /// <summary>As janelas passando umas na frente das outras, e pela doca.</summary>
+        private IEnumerator APilha(BotoesNaMesa botoes)
+        {
+            yield return Capturar("pilha-9h");
+            yield return Arrastar(new Vector2(1500f, 90f), new Vector2(1050f, 160f));
+            yield return Capturar("pilha-chat-na-frente");
+            botoes.Mostrar("bolinhas", botoes.Dados.Botao("bolinhas").Passos[2]);
+            yield return Esperar(0.5f);
+            yield return Capturar("pilha-janelinha-na-frente");
+            yield return Clicar(new Vector2(600f, 600f));
+            yield return Capturar("pilha-email-na-frente");
+            yield return Arrastar(new Vector2(900f, 90f), new Vector2(1000f, 420f));
+            yield return Capturar("pilha-email-atras-da-doca");
+            yield return Clicar(new Vector2(100f, 700f));
+            yield return Capturar("pilha-area-de-trabalho");
+            yield return Arrastar(new Vector2(1050f, 160f), new Vector2(1500f, 90f));
+            yield return Arrastar(new Vector2(1000f, 420f), new Vector2(900f, 90f));
+            yield return Clicar(new Vector2(600f, 600f));
+        }
+
+        private IEnumerator Arrastar(Vector2 de, Vector2 ate)
+        {
+            yield return Pegar(de);
+            yield return Levar(ate, 0.2f);
+            yield return Quadro();
+            Por(ate, false);
+            yield return Quadro();
+            yield return Quadro();
         }
 
         /// <summary>As respostas de dentro de menus e janelinhas; ou, com texto grande, a mais longa de cada tipo em cada botão.</summary>

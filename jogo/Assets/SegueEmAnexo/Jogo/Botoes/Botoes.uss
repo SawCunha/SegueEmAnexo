@@ -11,8 +11,8 @@
     --p-janelinha: 610px;
 }
 
-/* Com um ícone ou uma peça na mão, dá para ver o alvo atrás. */
-.janelinhas--de-lado {
+/* Com um ícone ou uma peça na mão ou no ar, dá para ver o alvo atrás. */
+.janelinha--de-lado {
     opacity: 0.35;
 }
 
@@ -64,7 +64,10 @@
 .palco .janelinha--camera .janelinha-titulo {
     height: 42px;
     font-size: var(--p-aviso-menor);
-    color: #2a1726;
+}
+
+.palco .janelinha .titulo--apagado, .palco .janelinha--email .titulo--apagado {
+    color: #6b6672;
 }
 
 /* O rodapé cinza da moldura do chat fica livre. */
