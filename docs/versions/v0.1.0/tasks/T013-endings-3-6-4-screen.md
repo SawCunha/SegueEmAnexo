@@ -18,7 +18,7 @@ Dá para jogar os finais 3, 6 e 4 com o mouse, do arremesso ao vídeo das 18h.
 ## Contexto
 Regras prontas na T008. `Nucleo/Sexta/LEIA.md` diz o que ler de cada caos.
 
-## Entrega
+## Evidência
 2026-12-29, junto com a T011: 751 testes EditMode (80 só a pedido) e 109 PlayMode. Três falharam por medirem errado (tranco de abertura e layout de um quadro atrás), foram consertados e passaram duas vezes. No build, os três finais foram jogados até o vídeo: 34 conferências, 0 falhas, pico de 805 MB. Capturas olhadas, em 100% e 150% de texto.
 
 **Pendências**

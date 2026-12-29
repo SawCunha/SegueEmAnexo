@@ -9,6 +9,8 @@ created: 2026-12-29
 ## O que acontece
 Relato do usuário em 2026-12-29: itens de usar, como a Previsão e o Cooler, não têm efeito nem mostram onde devem ser colocados. Versão não informada; confirmado no código do `main` `f95be15`.
 
+Segundo relato, no mesmo dia: a impressora reclama ("Sem ciano", "Papel atolado"), clicar em "Fechar" parece não fazer nada, e não se entende como resolver.
+
 ## O que deveria acontecer
 Com um ícone na mão, a tela mostra onde ele serve agora, ou diz que agora não serve. Soltar onde está escrito "Solte aqui" resolve.
 
@@ -21,6 +23,7 @@ Com um ícone na mão, a tela mostra onde ele serve agora, ou diz que agora não
 A tela promete usos que a regra não aceita:
 - **Placa fora do alvo:** a dos navios começa em x 996; o alvo, `estreito`, vai de 894 a 986 (`Navios.cs`, `numeros.json`).
 - **Figurinhas:** caem do e-mail e se amontoam no chat, mas o Cooler só vale no e-mail. Os caos antigos (finais 1 e 7) não têm o selo "Solte aqui" dos novos.
+- **Avisos da impressora:** só o Clipe resolve, e nada na tela diz isso. "Fechar" abre outro aviso, às vezes embaixo dos que já estão lá; com os doze abertos, só aparece "nada...".
 - **Mira:** `MiraNaMesa` escreve "Soltar: usa" em qualquer lugar e só cita o alvo depois que o ícone descansa em cima do certo.
 
 ## Conserto
@@ -28,6 +31,7 @@ A tela promete usos que a regra não aceita:
 2. Toda placa ou selo "Solte aqui" vale como alvo daquele caos.
 3. O Cooler resolve as figurinhas também no chat.
 4. Os caos dos finais 1 e 7 ganham o selo.
-5. Nunca marcar nem sugerir combinação de arremesso: isso é a descoberta do jogo.
+5. Clicar em "Fechar" num aviso da impressora, ou no X de uma propaganda, responde junto do clique que fechar não resolve, e o selo com o ícone certo chama a atenção.
+6. Nunca marcar nem sugerir combinação de arremesso: isso é a descoberta do jogo.
 
 ## Evidência

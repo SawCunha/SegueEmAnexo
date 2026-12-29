@@ -17,7 +17,7 @@ Sempre há algo acontecendo ou por fazer, desde o primeiro meio minuto.
 ## Contexto
 `docs/design/playtests/2026-12-28-author-first-version.md`.
 
-## Entrega
+## Evidência
 2026-12-29, junto com a T013: os testes de `RitmoDaSextaTestes` passam no `main`, inclusive o que mede 15 s sem nada visível, com e sem o robô. As tabelas do robô (80 testes) só rodam a pedido e não foram repetidas depois da junção.
 
 **Consequência:** quem não arremessa e só cuida do mínimo agora pode perder, em vez de empatar.

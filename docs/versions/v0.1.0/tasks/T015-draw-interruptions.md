@@ -18,7 +18,7 @@ Quando nada acontece por uns 10 segundos, a tela apronta uma coisa curta que se 
 ## Contexto
 Regras na T011 e em `Nucleo/Sexta/LEIA.md`, "Interrupções leves".
 
-## Entrega
+## Evidência
 2026-12-29: 768 testes EditMode (80 só a pedido) e 184 PlayMode; roteiros do build sem falha. As 12 foram olhadas em tiras de quadros. Só `icone-escorrega` mexe na mesa, e por isso `mexeACada` passou de 3 para 12. Textos lidos e aceitos por delegação, em `Resources/Dados/interrupcoes.json`.
 
 **Pendências**
