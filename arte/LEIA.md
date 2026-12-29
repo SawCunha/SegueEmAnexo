@@ -1,5 +1,5 @@
 # Arte de Segue em Anexo
-Regras visuais em `docs/design/arte.md`. O original é sempre o SVG (ou o `.anicraft`); PNG, JPG e MP4 são exportados.
+Regras visuais em `docs/design/art.md`. O original é sempre o SVG (ou o `.anicraft`); PNG, JPG e MP4 são exportados.
 
 **Refazer tudo:** `bash arte/refaz-tudo.sh`. Precisa de VectorCraft 0.27.0, AniCraft 0.4.0, ffmpeg, Python 3 com Pillow e das fontes IBM Plex e Lato, já instaladas neste computador. Nada disso usa internet.
 

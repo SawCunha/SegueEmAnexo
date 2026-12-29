@@ -1,9 +1,9 @@
 ---
 id: T002
-estado: feita
-entrega: E01
+status: done
+milestone: E01
 skills: codigo-testes-unity, codigo-qualidade-csharp
-criada: 2026-12-28
+created: 2026-12-28
 ---
 # T002 Regras da sexta
 
@@ -17,7 +17,7 @@ Uma sexta inteira roda em teste, sem Unity na tela: os finais 7 e 1, reprise, de
 - [x] A atualização do sistema está ligada e para tudo, menos o relógio
 
 ## Contexto
-`docs/tecnico/arquitetura.md` e `docs/design/loop.md`. O gesto fica isolado em `Mao`, porque o teste com pessoas pode mudá-lo.
+`docs/technical/architecture.md` e `docs/design/loop.md`. O gesto fica isolado em `Mao`, porque o teste com pessoas pode mudá-lo.
 
 ## Fora desta tarefa
 Tela, som, vídeo e os outros finais.

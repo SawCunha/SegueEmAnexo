@@ -1,9 +1,9 @@
 ---
 id: T001
-estado: revisar
-entrega: nenhuma
+status: review
+milestone: none
 skills: prototype-fast, create-ui, grafico-vulkan
-criada: 2026-12-28
+created: 2026-12-28
 ---
 # T001 Protótipo do arremesso
 

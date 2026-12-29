@@ -1,5 +1,5 @@
 # Narrativa
-Complementa `historia.md`. **PROPOSTA** marca o que foi inventado aqui; o resto vem do roteiro.
+Complementa `story.md`. **PROPOSTA** marca o que foi inventado aqui; o resto vem do roteiro.
 
 **Premissa (PROPOSTA):** como o jogador arremessa ícones para estragar um e-mail, ele descobre que todo mundo leu, menos quem pediu.
 **Tema em uma pergunta (PROPOSTA):** será que alguém leu?

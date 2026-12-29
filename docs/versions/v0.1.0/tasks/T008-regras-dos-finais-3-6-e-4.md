@@ -1,9 +1,9 @@
 ---
 id: T008
-estado: feita
-entrega: E03
+status: done
+milestone: E03
 skills: codigo-testes-unity, codigo-qualidade-csharp
-criada: 2026-12-28
+created: 2026-12-28
 ---
 # T008 Regras dos finais 3, 6 e 4
 
@@ -16,7 +16,7 @@ Um robô joga a sexta e chega aos finais 3, 6 e 4 só com ponteiro e teclas.
 - [x] Os finais 7 e 1 continuam iguais, com os mesmos testes
 
 ## Contexto
-`Nucleo/Sexta/LEIA.md`, o roteiro e `docs/design/escopo.md`, "Peças compartilhadas".
+`Nucleo/Sexta/LEIA.md`, o roteiro e `docs/design/scope.md`, "Peças compartilhadas".
 
 ## Fora desta tarefa
 Tela, som, vídeo e Com RH.

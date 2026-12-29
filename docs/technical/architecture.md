@@ -100,7 +100,7 @@ Número de equilíbrio fica em `numeros.json`; o que é de um caos fica no caos.
 - **`fecha`:** `peca`, `vazio` (8), `intacto` (9) ou `regra` (21 a 25).
 - **`abreODia: false`** em caos que mexe na peça. Os do final 9 usam `"quando": "feriado"`.
 - **Cidinha** troca um caos; sem o bloco, vale o do Sem RH. Combinação e peça não mudam.
-- **Família** é uma classe em `Nucleo/Caos` e um desenho em `Jogo/Caos`. São as 10 de `escopo.md` mais as próprias de cada final. O id liga à classe numa tabela escrita à mão, sem reflexão.
+- **Família** é uma classe em `Nucleo/Caos` e um desenho em `Jogo/Caos`. São as 10 de `scope.md` mais as próprias de cada final. O id liga à classe numa tabela escrita à mão, sem reflexão.
 - **Regra da sexta:** 21 a 25 mudam o dia todo. Cada uma é uma classe, só uma ligada por vez.
 
 **Honestidade:** final com peça e famílias prontas é JSON, textos e arte. O 8, o 9 e os extras pedem código.
@@ -183,7 +183,7 @@ Um lugar só decide, `DonoDaEntrada`, nesta ordem: **telas** (pausa, fim) → **
 ## Textos, vídeo, som e conquistas
 - **Textos:** `Dados/textos.pt-BR.json` para a interface e um por final. No UXML, `#chave`; no código, `Textos.De("chave")`. Chave sem texto aparece na tela e falha no teste. Só português: sem troca de idioma.
 - **Vídeo das 18h:** 1280×720, 24 ou 30 quadros por segundo, 25 a 30 s, numa `RenderTexture` dentro da janela. O som é um `AudioSource`, e a sincronia vem de `VideoTimeUpdateMode.DSPTime`: medido no Linux, até 29 ms de desvio e nenhum salto; o acerto de 0,12 s do TribunalZureta fazia o som saltar. Pausa e pulo param os dois. Falta testar no Windows [?].
-- **Legenda:** na interface, por cima do vídeo, com tempos no JSON do final, para corrigir texto e aumentar letra sem refazer o vídeo (PROPOSTA; muda como `arte.md` faz hoje). Tarja e carimbo continuam no vídeo.
+- **Legenda:** na interface, por cima do vídeo, com tempos no JSON do final, para corrigir texto e aumentar letra sem refazer o vídeo (PROPOSTA; muda como `art.md` faz hoje). Tarja e carimbo continuam no vídeo.
 - **Se o vídeo falhar:** mostra a moldura e o texto do final. O final já está salvo.
 - **Efeitos** ouvem a fila de acontecimentos. Volumes: geral, música, efeitos e vídeos.
 - **Conquistas:** `conquistas.json` com id, grupo, raridade, secreta, métrica e meta. Métrica é um contador do save ou um feito da sexta. Contam desde a E01, mesmo sem tela. Id publicado não muda.

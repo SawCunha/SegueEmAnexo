@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace Desempenho
 {
-    /// <summary>A pior cena de docs/tecnico/arquitetura.md: 25 janelas dançando em chamas, 300 figurinhas, 15 ícones (3 voando),
+    /// <summary>A pior cena de docs/technical/architecture.md: 25 janelas dançando em chamas, 300 figurinhas, 15 ícones (3 voando),
     /// 4 bichos andando, a câmera com 7 personagens, a tela apagada com lanterna e, se pedida, a atualização por cima.</summary>
     public sealed class Cena
     {

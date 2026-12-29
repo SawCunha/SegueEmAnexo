@@ -1,9 +1,9 @@
 ---
 id: T010
-estado: feita
-entrega: E01
+status: done
+milestone: E01
 skills: codigo-testes-unity, create-ui
-criada: 2026-12-28
+created: 2026-12-28
 ---
 # T010 Gesto que segue sempre o mesmo padrão
 

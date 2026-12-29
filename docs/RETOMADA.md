@@ -14,7 +14,7 @@ Parada pedida pelo usuário em 2026-12-28, às 21h04, para desligar o computador
 | T016 Área de trabalho nova | desenho no `main` | | Desenho aprovado pelo usuário, em `arte/interface/area-de-trabalho/`. Falta aplicar no jogo |
 
 ## Como continuar
-1. Terminar a T013, a T014 e a T015, cada uma na cópia dela, com um agente por tarefa. O pedido de cada uma está em `docs/producao/tarefas/`; as regras comuns, em `retomada/pedidos/regras-unity.md` (ramo `wip/retomada`). Os caminhos `/tmp/claude-1000/...` dali não existem mais: o rascunho foi copiado para `~/.cache/segue-em-anexo/retomada/rascunho/`.
+1. Terminar a T013, a T014 e a T015, cada uma na cópia dela, com um agente por tarefa. O pedido de cada uma está em `docs/versions/v0.1.0/tasks/`; as regras comuns, em `retomada/pedidos/regras-unity.md` (ramo `wip/retomada`). Os caminhos `/tmp/claude-1000/...` dali não existem mais: o rascunho foi copiado para `~/.cache/segue-em-anexo/retomada/rascunho/`.
 2. Juntar no `main`, nesta ordem, testando a cada uma: T013 com a T011, T015, T014. Use `retomada/scripts/junta.py` e `testa.sh`; acerte neles as pastas de rascunho.
 3. Aplicar o desenho da T016 e comparar com as provas.
 4. Pendências pequenas: história rolando no painel do álbum; easter eggs que disputam clique com os botões; opções de qualidade (T005); som da valsa.

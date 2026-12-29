@@ -1,7 +1,7 @@
 ---
 id: E01
-estado: fazendo
-criada: 2026-12-28
+status: doing
+created: 2026-12-28
 ---
 # E01 Uma sexta do começo ao fim
 

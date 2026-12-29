@@ -1,5 +1,5 @@
 # Peças da interface
-Prontas para importar na Unity. `folha.png` mostra tudo no tamanho real, com o nome de cada peça. Regras visuais: `docs/design/arte.md`.
+Prontas para importar na Unity. `folha.png` mostra tudo no tamanho real, com o nome de cada peça. Regras visuais: `docs/design/art.md`.
 
 **Refazer:** `bash refaz.sh`, cerca de 10 segundos. Ele também confere: margens que deformam, tinta fora da peça, brilho do fogo e contraste do texto dos botões. `bash refaz.sh so-folhas` pula as provas.
 

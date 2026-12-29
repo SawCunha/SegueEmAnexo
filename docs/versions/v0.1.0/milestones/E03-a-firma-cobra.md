@@ -1,7 +1,7 @@
 ---
 id: E03
-estado: fazendo
-criada: 2026-12-28
+status: doing
+created: 2026-12-28
 ---
 # E03 A firma cobra
 

@@ -1,9 +1,9 @@
 ---
 id: T004
-estado: feita
-entrega: E01
+status: done
+milestone: E01
 skills: codigo-testes-unity, create-ui
-criada: 2026-12-28
+created: 2026-12-28
 ---
 # T004 Final das 18h, chat, som e pausa
 
@@ -17,7 +17,7 @@ A sexta termina com o vídeo do final, a moldura e a pista, e a partida tem som,
 - [x] Esc e o botão de pausa param tudo, inclusive o vídeo
 
 ## Contexto
-`Nucleo/Sexta/LEIA.md`, `docs/tecnico/arquitetura.md` e `docs/design/telas.md`.
+`Nucleo/Sexta/LEIA.md`, `docs/technical/architecture.md` e `docs/design/telas.md`.
 
 ## Evidência
 2026-12-28, repetido pela conversa principal depois de juntar ao gesto novo.

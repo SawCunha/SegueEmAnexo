@@ -1,9 +1,9 @@
 ---
 id: T013
-estado: fazendo
-entrega: E03
+status: doing
+milestone: E03
 skills: create-ui, arte-interface-2d, codigo-testes-unity
-criada: 2026-12-28
+created: 2026-12-28
 ---
 # T013 Tela, chat e som dos finais 3, 6 e 4
 

@@ -13,7 +13,7 @@ O usuário aprovou a coluna "Recomendação" destes nove itens, e ela já está 
 | 5 | Seu Tião no 23 e no 25 | Volta de visita, em pé, com o pratinho de bolo. A cadeira segue vazia. Entre os dois, ele comenta pelo chat como "Seu Tião (aposentado)" | a) No 25 aparecem só a cadeira e o pratinho. b) O 23 fica por último antes do 25 |
 | 6 | O anexo certo do final 9 | `relatorio_dos_trem.pdf`, que aparece na área de trabalho quando a ala vai embora. Tem uma página e uma linha: "Segue em anexo." | a) O relatorio.pdf do roteiro, sem mostrar o conteúdo. b) Já está na tela às 9h, mas coberto |
 | 7 | O "tchau na quinta" | Trocar por "na saída", como o roteiro sugere: a ala saiu às 13h30 da própria sexta | a) Manter "na quinta": foi ontem, e ninguém deu tchau mesmo. b) Cortar a frase |
-| 8 | O segundo modo | Mesma receita, mas Cidinha troca um caos por final. Tabela em `narrativa.md` | a) Um caos novo só, igual nos 10: a peça precisa do carimbo dela. Mais barato e mais repetitivo. b) Tocar a versão Com RH logo depois da outra, sem jogar de novo. Acaba com a repetição e com metade das partidas |
+| 8 | O segundo modo | Mesma receita, mas Cidinha troca um caos por final. Tabela em `narrative.md` | a) Um caos novo só, igual nos 10: a peça precisa do carimbo dela. Mais barato e mais repetitivo. b) Tocar a versão Com RH logo depois da outra, sem jogar de novo. Acaba com a repetição e com metade das partidas |
 | 9 | Por que os finais 9, 24 e 25 são a mesma história | A cadeira vazia há seis anos no 9 é a cadeira 7. O "ok" do chefe é resposta automática | a) Só o "ok". b) Nenhum dos dois: os finais ficam soltos |
 
 ## A história

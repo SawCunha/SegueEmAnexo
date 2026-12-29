@@ -1,8 +1,9 @@
 ---
-trilha: completa
-fase: construcao
+track: full
+phase: build
 engine: Unity 6000.7.1f1
-versao_publicada: nenhuma
+working_version: v0.1.0
+published_version: none
 ---
 # Estado do jogo
 
@@ -28,7 +29,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | Abertura como a do TribunalZureta (quadros de aviso com personagem e vídeo curto do logo), telas de conquistas, opções e as demais do menu | Escolha do usuário; desenho em `design/telas.md` |
 | 2026-12-28 | O carregamento da partida é uma tela azul quase idêntica à do Windows, dizendo que está iniciando a partida; textos próprios, sem marca | Escolha do usuário |
 | 2026-12-28 | `design/telas.md` aprovado: textos da abertura e da tela azul, ideia do logo, créditos a Mateus Fraga e Samuel Cunha, 3 saves, só português do Brasil, Com RH aberto desde o começo, sexta interrompida não conta | Escolha do usuário |
-| 2026-12-28 | Estilo de arte e os sete personagens aprovados, como em `design/arte.md` e `arte/` | Escolha do usuário |
+| 2026-12-28 | Estilo de arte e os sete personagens aprovados, como em `design/art.md` e `arte/` | Escolha do usuário |
 | 2026-12-28 | Vídeos das 18h com 25 a 30 segundos | Cabe o fim de cada história e dá tempo de ler |
 | 2026-12-28 | O sistema do computador se chama TremOS | Escolha do usuário |
 | 2026-12-28 | Os alvos dos arremessos ficam na doca de baixo | Sempre à vista |
@@ -69,7 +70,7 @@ versao_publicada: nenhuma
 | 2026-12-28 | E-mail com mais de um assunto: o espaço é o número de palavras do buraco que a peça ocupa; no empate, vale a mais recente | Delegada; fecha uma dúvida da arquitetura |
 | 2026-12-28 | Câmera da ala pronta e aceita, ainda sem partida para ligar. No empate de reações, vale a mais nova | Delegada; 54 testes novos e capturas comparadas com a arte |
 | 2026-12-28 | Regras da partida aceitas. A última página do final 7 leva 8 s de fogo para sair e para no meio se ele apagar; os números de dificuldade ficam como estão até dar para jogar | Delegada; 410 testes, sextas inteiras jogadas por um robô |
-| 2026-12-28 | UI Toolkit confirmado. Fogo em textura por janela, figurinhas em malha única e vídeo com `DSPTime` | Delegada; medidas em `tecnico/desempenho/RELATORIO.md` |
+| 2026-12-28 | UI Toolkit confirmado. Fogo em textura por janela, figurinhas em malha única e vídeo com `DSPTime` | Delegada; medidas em `technical/desempenho/RELATORIO.md` |
 | 2026-12-28 | Meta de memória do jogo: até 1 GB, com o vídeo aberto (era 700 MB) | Escolha do usuário; o PC mais fraco continua com 4 GB |
 | 2026-12-28 | O álbum conta a história de cada final encontrado | Pedido do usuário |
 | 2026-12-28 | "Rever" no álbum vale para todo final visto, sem esperar o 25 | Delegada; quem gostou de um vídeo deve poder mostrá-lo a alguém. O déjà vu na sexta não muda |

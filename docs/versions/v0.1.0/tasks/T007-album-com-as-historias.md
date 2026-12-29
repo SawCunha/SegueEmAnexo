@@ -1,9 +1,9 @@
 ---
 id: T007
-estado: feita
-entrega: E01
+status: done
+milestone: E01
 skills: create-ui, codigo-testes-unity
-criada: 2026-12-28
+created: 2026-12-28
 ---
 # T007 Álbum com as histórias dos finais
 

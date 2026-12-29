@@ -1,9 +1,9 @@
 ---
 id: T014
-estado: fazendo
-entrega: E01
+status: doing
+milestone: E01
 skills: create-ui, codigo-testes-unity
-criada: 2026-12-28
+created: 2026-12-28
 ---
 # T014 Janelas que se comportam como num computador de verdade
 

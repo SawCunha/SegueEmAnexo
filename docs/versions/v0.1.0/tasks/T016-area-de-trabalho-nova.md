@@ -1,9 +1,9 @@
 ---
 id: T016
-estado: fazendo
-entrega: E01
+status: doing
+milestone: E01
 skills: arte-interface-2d, create-ui, game-ui-ux
-criada: 2026-12-28
+created: 2026-12-28
 ---
 # T016 Área de trabalho nova
 
