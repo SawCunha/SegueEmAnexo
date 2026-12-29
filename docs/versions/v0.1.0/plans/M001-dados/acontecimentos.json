@@ -1,0 +1,50 @@
+{
+  "caosPorSexta": 7,
+  "vezesPorCaos": 2,
+  "vezesDoChefe": 2,
+  "sacudir": {
+    "pixels": 60,
+    "em": 1.5
+  },
+  "daEstreia": 3,
+  "porSexta": [5, 7],
+  "primeiro": [45, 70],
+  "entre": [45, 75],
+  "ultimo": 540,
+  "caosDemais": 3,
+  "pesoDoNovo": 3,
+  "textos": {
+    "ou": "ou solte aqui:"
+  },
+  "jeitos": [
+    {"caos": "figurinhas", "jeito": "sacudir", "quanto": 4, "placa": "Sacuda o e-mail"},
+    {"caos": "santinhos", "jeito": "sacudir", "quanto": 4, "placa": "Sacuda o e-mail"},
+    {"caos": "crachas", "jeito": "sacudir", "quanto": 4, "placa": "Sacuda o e-mail"},
+    {"caos": "folgas", "jeito": "clicar", "quanto": 1, "placa": "Clique para negar cada folga"},
+    {"caos": "tarifa", "jeito": "clicar", "quanto": 6, "placa": "Clique 6 vezes para contestar"},
+    {"caos": "audio-alto", "jeito": "segurar", "quanto": 2, "placa": "Segure por 2 segundos"},
+    {"caos": "valsa", "jeito": "segurar", "quanto": 2, "placa": "Segure por 2 segundos"},
+    {"caos": "propagandas", "jeito": "juntar", "quanto": 1, "placa": "Arraste uma em cima da outra"},
+    {"caos": "sem-ciano", "jeito": "juntar", "quanto": 1, "placa": "Arraste um aviso em cima do outro"}
+  ],
+  "acasos": [
+    {"id": "dona-fiota", "lado": "bom", "efeito": "distrai", "quanto": 12, "dura": 12, "peso": 10, "titulo": "Dona Fiota passou", "fala": "Trouxe broa. Ninguém travou nada por 12 segundos."},
+    {"id": "chefe-cochila", "lado": "bom", "efeito": "folga", "quanto": 20, "dura": 8, "peso": 10, "titulo": "O doutor cochilou", "fala": "Nenhum problema novo por 20 segundos. Fale baixo."},
+    {"id": "tiao-resolve", "lado": "bom", "efeito": "fechaUm", "quanto": 1, "dura": 6, "peso": 10, "titulo": "Seu Tião resolveu um", "fala": "Não levantou. Não explicou. Resolveu.", "precisa": "caos"},
+    {"id": "minino-digita", "lado": "bom", "efeito": "escreve", "quanto": 24, "dura": 6, "peso": 10, "titulo": "Minino digitou por você", "fala": "Vinte e quatro letras. Pediu para constar."},
+    {"id": "faxina", "lado": "bom", "efeito": "alivia", "quanto": 10, "dura": 6, "peso": 10, "titulo": "Faxina no computador", "fala": "Acharam 10 pontos de travamento atrás do sofá."},
+    {"id": "goteira", "lado": "bom", "efeito": "apagaFogo", "quanto": 1, "dura": 6, "peso": 20, "titulo": "Goteira no teto", "fala": "Pingou bem no fogo. A manutenção cobrou a visita.", "precisa": "fogo"},
+    {"id": "mira-boa", "lado": "bom", "efeito": "miraBoa", "quanto": 1.8, "dura": 20, "peso": 10, "titulo": "Seu dia de sorte", "fala": "Os alvos chegaram mais perto por 20 segundos."},
+    {"id": "pista-do-tiao", "lado": "bom", "efeito": "pista", "quanto": 1, "dura": 6, "peso": 12, "titulo": "Seu Tião sabe", "fala": "Olhou para um ícone e piscou. Um olho por vez.", "precisa": "semPeca"},
+    {"id": "acharam-cola", "lado": "bom", "efeito": "cola", "quanto": 2, "dura": 6, "peso": 8, "titulo": "Acharam uma cola", "fala": "Duas palavras voltaram para o lugar. Uma agradeceu.", "precisa": "buraco"},
+    {"id": "karaoke", "lado": "bom", "efeito": "distrai", "quanto": 8, "dura": 8, "peso": 8, "titulo": "Karaokê na copa", "fala": "A ala foi ouvir. Voltou arrependida, 8 segundos depois."},
+    {"id": "troca-com-nota", "lado": "neutro", "efeito": "troca", "quanto": 1, "dura": 6, "peso": 8, "titulo": "Troca com nota fiscal", "fala": "Levaram um problema e deixaram outro. Sem devolução.", "precisa": "caos"},
+    {"id": "meta-batida", "lado": "neutro", "efeito": "metaBatida", "quanto": 6, "dura": 6, "peso": 8, "titulo": "Meta batida", "fala": "Menos 6 de travamento. Comemoraram em maiúsculas."},
+    {"id": "auditoria", "lado": "ruim", "efeito": "abreUm", "quanto": 1, "dura": 6, "peso": 8, "titulo": "Auditoria surpresa", "fala": "Não acharam nada. Trouxeram um problema para não perder a viagem."},
+    {"id": "reuniao-rapida", "lado": "ruim", "efeito": "trava", "quanto": 6, "dura": 6, "peso": 8, "titulo": "Reunião rápida", "fala": "Durou 6 pontos de travamento."},
+    {"id": "traca", "lado": "ruim", "efeito": "apaga", "quanto": 3, "dura": 6, "peso": 7, "titulo": "Uma traça no e-mail", "fala": "Comeu três palavras. Deixou as difíceis.", "precisa": "texto"},
+    {"id": "chefe-caps", "lado": "ruim", "efeito": "grita", "quanto": 1, "dura": 8, "peso": 7, "titulo": "O DOUTOR ACHOU O CAPS LOCK", "fala": "NINGUÉM TEM CORAGEM DE AVISAR."},
+    {"id": "minino-tropeca", "lado": "ruim", "efeito": "engasga", "quanto": 2, "dura": 2, "peso": 7, "titulo": "Minino tropeçou no fio", "fala": "O teclado volta em 2 segundos. As letras também."},
+    {"id": "taxa-dos-problemas", "lado": "ruim", "efeito": "taxa", "quanto": 2, "dura": 6, "peso": 6, "titulo": "Taxa sobre problemas", "fala": "2 pontos por problema aberto. Imposto é imposto.", "precisa": "caos"}
+  ]
+}

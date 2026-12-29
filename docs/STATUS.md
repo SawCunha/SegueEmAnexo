@@ -88,6 +88,7 @@ published_version: none
 | 2026-12-28 | A tela da partida é refeita como a de um PC, em `design/desktop.md`: uma barra só embaixo, janelas livres por cima dos ícones, minimizar, maximizar e fechar de verdade. **Substitui** a faixa só dos ícones e a doca separada | Pedido do usuário; o desenho é delegado |
 | 2026-12-28 | Desenho da área de trabalho nova aprovado, com 189 peças e medidas em `arte/interface/area-de-trabalho/` | Aprovado pelo usuário; cinco provas olhadas em tamanho real, reduzidas e em cinza |
 | 2026-12-29 | Finais fáceis de acertar na sorte, mais acontecimentos aleatórios e almoço das 12h às 13h com o PC travando ao acaso. **Substitui** a receita única por final e o buraco obrigatório no texto | Pedido do usuário depois de jogar em grupo; M001 |
+| 2026-12-29 | Barra cheia com peça anexada dá o final ("travou enviando"); peça se anexa sozinha em 6 s; vale a última que entrou. **Substitui** a regra de quem ocupa mais espaço | Delegada; robô foi de 0% a cerca de 100% de finais na primeira sexta. Risco aceito: fácil demais, a medir com gente. Plano em `versions/v0.1.0/plans/M001.md` |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
