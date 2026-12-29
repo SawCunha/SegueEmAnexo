@@ -43,10 +43,10 @@ A piada tem de sobreviver ao efeito. Se a foto ficar ilegível, diminua a compre
 ## Interface: o pior de cada um
 O computador é moderno e junta os defeitos de três sistemas. Nome: **TremOS**, aprovado em 2026-12-28. Cada janela parece de um sistema:
 
-- **E-mail:** cantos redondos e cinco bolinhas coloridas à esquerda, sem dizer o que fazem.
+- **E-mail:** cantos redondos e três bolinhas à esquerda, com símbolo: fechar, que responde com piada, minimizar e maximizar (eram cinco, sem função).
 - **Chat:** chapado, quadrado, fechar à direita, com anúncio no rodapé.
 - **Câmera:** barra cinza antiga, letra de máquina, fechar à esquerda.
-- **Doca:** transparente, ícones de tamanhos diferentes. Guarda os cinco alvos (aprovado). Ícones misturam três temas de propósito.
+- **Barra de baixo:** uma só, com os alvos numa bandeja, as janelas abertas e os medidores (`area-de-trabalho.md`). Não há mais doca separada. Ícones misturam três temas de propósito.
 - **Terminal e três lojas:** cenário, sem função. A atualização é um caos de verdade, em `camera-e-atualizacao.md`.
 - **Câmera da ala:** peças, poses e prévia em `arte/camera/`. Falta animar quem anda.
 

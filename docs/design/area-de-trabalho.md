@@ -3,6 +3,8 @@ Desenho novo da tela da partida, de 2026-12-28, depois do segundo teste do autor
 
 **Regra que decide tudo:** se a pessoa já sabe usar um computador, já sabe usar esta tela. Quem é absurdo é o conteúdo, nunca o jeito de mexer.
 
+**Provas aprovadas e medidas exatas:** `arte/interface/area-de-trabalho/` (`provas/` e `LEIA.md`). Onde o número de lá for diferente do daqui, vale o de lá.
+
 ## O que confundia
 | Problema | Resposta |
 |---|---|
@@ -30,6 +32,8 @@ Desenho novo da tela da partida, de 2026-12-28, depois do segundo teste do autor
 - **Janela nova** nasce na frente, em cascata, sem tampar a que está sendo usada quando há espaço.
 - **Janela minimizada ou fechada** não é alvo e não pega fogo. Caos que mora nela abre a janela de volta, e o botão dela na barra fica vermelho.
 - **Caos escondido nunca é invisível:** o botão da janela na barra mostra o triângulo vermelho e a quantidade.
+- **Aviso de caos** nasce na frente, mas não vira a janela ativa: a última em que a pessoa clicou continua sendo.
+- **Botão na barra:** caos em janela à vista mostra só o selo com a quantidade; em janela escondida, o botão inteiro fica vermelho.
 - **O teclado sempre escreve o e-mail,** mesmo minimizado.
 - **Piada** mora nos menus de cima, no "Começar", nos medidores e no que não é gesto de janela.
 

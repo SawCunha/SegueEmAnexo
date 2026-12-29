@@ -11,7 +11,7 @@ criada: 2026-12-28
 A tela inteira se usa como a de um PC, e quem olha sabe na hora o que está em perigo e o que fazer.
 
 ## Pronto quando
-- [ ] Há uma prova visual de quatro momentos da sexta, conferida antes de ir para a Unity
+- [x] Há uma prova visual de quatro momentos da sexta, conferida antes de ir para a Unity
 - [ ] A tela do jogo segue `docs/design/area-de-trabalho.md`
 - [ ] Os finais continuam possíveis, e o robô vence como antes
 
