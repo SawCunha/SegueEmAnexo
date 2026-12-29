@@ -81,6 +81,10 @@ namespace SegueEmAnexo
         Feriado,
         /// <summary>A ala voltou: o feriado não vingou.</summary>
         FeriadoNaoVingou,
+        /// <summary>Uma interrupção leve; ver <see cref="Sexta.Interrupcao"/>. (Alvo: o id dela, Icone: o que escorrega, Valor: segundos, X, Y)</summary>
+        Interrompeu,
+        /// <summary>(Alvo: o id dela, Icone, Valor: 1 se a pessoa a mandou embora)</summary>
+        InterrupcaoAcabou,
         /// <summary>Tõezim quer saber se você está ocupado.</summary>
         ToezimPerguntou,
         /// <summary>Algo da atualização do sistema; ver <see cref="Acontecimento.DaAtualizacao"/>.</summary>

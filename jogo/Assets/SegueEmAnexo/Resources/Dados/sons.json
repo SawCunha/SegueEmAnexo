@@ -600,6 +600,282 @@
    "arquivos": [
     "trenux_aceita.ogg"
    ]
+  },
+  {
+   "nome": "porta_abre",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: a porta da ala abre",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "porta_abre.ogg"
+   ]
+  },
+  {
+   "nome": "chefe_resmunga",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: Seu Geraldão olha e não gosta",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "chefe_resmunga.ogg"
+   ]
+  },
+  {
+   "nome": "porta_fecha",
+   "grupo": "Efeitos",
+   "familia": "pancada",
+   "uso": "Interrupção: a porta bate e o quadro balança",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "porta_fecha.ogg"
+   ]
+  },
+  {
+   "nome": "ze_aparece",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: o Zé sobe da doca",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "ze_aparece.ogg"
+   ]
+  },
+  {
+   "nome": "ze_fala",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: o palpite do Zé",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "ze_fala.ogg"
+   ]
+  },
+  {
+   "nome": "ze_some",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: o Zé mergulha na doca",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "ze_some.ogg"
+   ]
+  },
+  {
+   "nome": "mimosa_sino",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: o sino da Mimosa passando",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "mimosa_sino.ogg"
+   ]
+  },
+  {
+   "nome": "mimosa_muuu",
+   "grupo": "Efeitos",
+   "familia": "marco",
+   "uso": "Interrupção: a Mimosa muge no meio da tela",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "mimosa_muuu.ogg"
+   ]
+  },
+  {
+   "nome": "telefone_toca",
+   "grupo": "Efeitos",
+   "familia": "marco",
+   "uso": "Interrupção: um toque do telefone; dura 0,75 s",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "telefone_toca.ogg"
+   ]
+  },
+  {
+   "nome": "telefone_desliga",
+   "grupo": "Efeitos",
+   "familia": "pancada",
+   "uso": "Interrupção: o fone salta e bate no gancho em 0,32 s",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "telefone_desliga.ogg"
+   ]
+  },
+  {
+   "nome": "cadeira_gira",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: a cadeira 7 dá a volta",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "cadeira_gira.ogg"
+   ]
+  },
+  {
+   "nome": "elevador_apita",
+   "grupo": "Efeitos",
+   "familia": "marco",
+   "uso": "Interrupção: o elevador chegou",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "elevador_apita.ogg"
+   ]
+  },
+  {
+   "nome": "elevador_porta",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: a porta do elevador, abrindo ou fechando",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "elevador_porta.ogg"
+   ]
+  },
+  {
+   "nome": "aviao_passa",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: o avião de papel dá um rasante",
+   "volume": 0.6,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "aviao_passa.ogg"
+   ]
+  },
+  {
+   "nome": "papel_amassa",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: o avião vira bola, cai e quica em 0,58 s",
+   "volume": 0.9,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "papel_amassa.ogg"
+   ]
+  },
+  {
+   "nome": "luz_falha",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: a luz da ala falha em 0 e em 1 s",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "luz_falha.ogg"
+   ]
+  },
+  {
+   "nome": "terminal_escreve",
+   "grupo": "Efeitos",
+   "familia": "tecla",
+   "uso": "Interrupção: o terminal digita sozinho, 1,1 s",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "terminal_escreve.ogg"
+   ]
+  },
+  {
+   "nome": "terminal_responde",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: a resposta do terminal",
+   "volume": 0.6,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "terminal_responde.ogg"
+   ]
+  },
+  {
+   "nome": "icone_escorrega",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: o ícone desliza para baixo",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "icone_escorrega.ogg"
+   ]
+  },
+  {
+   "nome": "icone_sobe",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: o ícone volta para casa",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "icone_sobe.ogg"
+   ]
+  },
+  {
+   "nome": "janela_espirra",
+   "grupo": "Efeitos",
+   "familia": "pancada",
+   "uso": "Interrupção: a janela toma fôlego e espirra em 0,6 s",
+   "volume": 0.7,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "janela_espirra.ogg"
+   ]
+  },
+  {
+   "nome": "vento_papeis",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: rajada com papéis, 3,7 s",
+   "volume": 0.8,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "vento_papeis.ogg"
+   ]
+  },
+  {
+   "nome": "papel_cola",
+   "grupo": "Efeitos",
+   "familia": "mão",
+   "uso": "Interrupção: a folha bate no vidro e escorrega",
+   "volume": 0.9,
+   "laco": false,
+   "variacoes": 1,
+   "arquivos": [
+    "papel_cola.ogg"
+   ]
   }
  ]
 }

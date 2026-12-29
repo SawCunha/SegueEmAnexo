@@ -28,7 +28,7 @@ namespace SegueEmAnexo
             {
                 Pessoa.SeuTiao => !s.TiaoFoiEmbora,
                 Pessoa.Cidinha => s.Modo == Modo.ComRh,
-                Pessoa.Mimosa => s.SamambaiaChamou || s.Hora >= _dados.Tempos.HoraDaMimosa,
+                Pessoa.Mimosa => !s.MimosaPasseando && (s.SamambaiaChamou || s.Hora >= _dados.Tempos.HoraDaMimosa),
                 Pessoa.SeuGeraldao => s.ChefePuxando,
                 _ => true
             };

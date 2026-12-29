@@ -218,19 +218,17 @@ namespace SegueEmAnexo
         }
     }
 
-    /// <summary>O cursor do chefe puxa a peça, esteja ela solta ou já no e-mail, até alguém prendê-la. Com "volta", ela não fica presa: ele só se afasta por esse tempo.</summary>
+    /// <summary>O cursor do chefe puxa a peça, esteja ela solta ou já no e-mail, até alguém prendê-la. Com "volta", ela não fica presa: ele só se afasta, por esse tempo na primeira vez e pelo dobro a cada outra.</summary>
     internal sealed class CaosDoChefe : Caos
     {
         private readonly Peca _peca;
         private float _puxao, _longe;
-        private bool _jaSeAfastou;
+        private int _afastado; // quantas vezes
 
         public CaosDoChefe(DadosDoCaos dados, DadosDoFinal final, Bancada bancada) : base(dados, final, bancada) => _peca = bancada.PecaDo(final);
 
         public override float Andamento => _puxao;
         internal override bool PodeAbrir => base.PodeAbrir && !_peca.Presa;
-        /// <summary>Afastá-lo de novo não rende: senão bastaria ficar espantando o chefe para a barra descer.</summary>
-        internal override bool ValeAlivio => !_jaSeAfastou;
         internal override bool Serve(string icone, in Alvo alvo) => alvo.Peca == _peca && base.Serve(icone, alvo);
 
         private protected override bool AoAbrir()
@@ -257,8 +255,8 @@ namespace SegueEmAnexo
             if (Dados.Volta > 0)
             {
                 Fechar();
-                _longe = Dados.Volta;
-                _jaSeAfastou = true;
+                // Cada vez mais longe: ficar espantando o chefe não serve para baixar a barra.
+                _longe = Dados.Volta * (1 << Math.Min(_afastado++, 6));
                 return;
             }
             _peca.Presa = true;

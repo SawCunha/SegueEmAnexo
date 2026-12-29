@@ -15,7 +15,7 @@ namespace SegueEmAnexo
         public const float MaiorQuadro = 0.1f;
         private const double Sobra = 1e-6; // somar quadros não dá segundos exatos
 
-        private enum Comando { Ponteiro, Tecla }
+        private enum Comando { Ponteiro, Tecla, Dispensar }
 
         private readonly struct Entrada
         {
@@ -45,7 +45,9 @@ namespace SegueEmAnexo
         private readonly Travamento _travamento;
         private double _pedido, _ultimoAcerto = double.NegativeInfinity;
         private long _passos;
-        private int _caosDoDia, _avisosDeHora;
+        private readonly AgendaDoCaos _agenda;
+        private readonly Diretor _diretor;
+        private int _avisosDeHora;
         private float _distracao, _intervalo;
         private double _proximaPergunta, _fimDaFalha;
         private bool _perguntaNoAr, _saiu, _voltou;
@@ -86,6 +88,8 @@ namespace SegueEmAnexo
                 var agenda = AgendaDaAtualizacao.Sortear(dados.Atualizacao, contexto.Memoria, contexto.Numero, _sorteio);
                 Atualizacao = new AtualizacaoDoSistema(dados.Atualizacao, contexto.Memoria, this, agenda, contexto.Semente);
             }
+            _agenda = new AgendaDoCaos(_numeros.Sexta.Agenda, _sorteio, contexto.Numero == 1);
+            _diretor = new Diretor(_numeros, Mesa, _sorteio, _enfeite, _diario);
             if (contexto.Numero == 1) _dica = SortearUmQueFalta()?.Combinacao[0];
             MontarAla();
         }
@@ -101,6 +105,8 @@ namespace SegueEmAnexo
         /// <summary>Todos os caos dos finais, abertos ou não, sempre na mesma ordem.</summary>
         public IReadOnlyList<Caos> TodosOsCaos => _caos;
         public int CaosAbertos { get; private set; }
+        /// <summary>A interrupção leve de agora, ou null. O objeto é reusado: não o guarde.</summary>
+        public Interrupcao Interrupcao => _diretor.Atual;
 
         /// <summary>Segundos de partida: 0 é 9h, 600 é 18h.</summary>
         public double Hora { get; private set; }
@@ -155,6 +161,11 @@ namespace SegueEmAnexo
         public void Tecla() => Tecla(_pedido);
 
         public void Tecla(double tempo) => Pedir(new Entrada(Comando.Tecla, tempo, 0, 0, false));
+
+        /// <summary>Clicou na interrupção de agora. Só vale nas que pedem clique; ver <see cref="DadosDaInterrupcao.Clique"/>.</summary>
+        public void Dispensar() => Dispensar(_pedido);
+
+        public void Dispensar(double tempo) => Pedir(new Entrada(Comando.Dispensar, tempo, 0, 0, false));
 
         private void Pedir(in Entrada entrada)
         {
@@ -211,9 +222,12 @@ namespace SegueEmAnexo
                     if (caos.Aberto) caos.Passar(Passo);
                     else caos.Esperar(Passo);
                 PassarPecas();
+                _diretor.Passar(Passo, AlaFora, CaosAbertos, IconePiscando, CameraOcupada);
             }
             if (Anda(ParteDaPartida.Fogo)) _fogo.Passar(Passo);
             ContarOsAbertos();
+            _agenda.Olhar(Hora, CaosAbertos);
+            _diretor.Olhar(primeiro);
             if (Anda(ParteDaPartida.Travamento) && _distracao <= 0) _travamento.Subir(CaosAbertos, Passo, AvisosAbafados);
             if (_travamento.Cheio) Acabar(Desfecho.Derrota);
             else if (Hora >= _numeros.Sexta.Duracao) FecharODia();
@@ -231,6 +245,7 @@ namespace SegueEmAnexo
             {
                 var entrada = _entrada.Dequeue();
                 if (entrada.Comando == Comando.Tecla) Escrever();
+                else if (entrada.Comando == Comando.Dispensar) _diretor.Dispensar();
                 else Mesa.Ponteiro(entrada.Tempo, entrada.X, entrada.Y, entrada.Apertado, Aceita(ComandoDaMesa.Pegar));
             }
         }
@@ -269,16 +284,20 @@ namespace SegueEmAnexo
             if (Atualizacao == null) return;
             var aberta = Atualizacao.Aberta;
             Atualizacao.Passo(Passo);
-            if (!aberta && Atualizacao.Aberta) Mesa.PerderAMao(); // nunca há ícone na mão aqui: janela e peça ficam onde estavam
+            if (!aberta && Atualizacao.Aberta)
+            {
+                Mesa.PerderAMao(); // nunca há ícone na mão aqui: janela e peça ficam onde estavam
+                _diretor.Largar();
+            }
             while (Atualizacao.TentarLer(out var acontecimento)) _diario.Contar(acontecimento);
         }
 
         private void PassarODia()
         {
             var n = _numeros.Sexta;
-            if (_caosDoDia < n.HorasDoCaos.Count && Hora >= n.HorasDoCaos[_caosDoDia])
+            if (_agenda.Chegou(Hora, Arremessos > 0 || Resolvidos > 0))
             {
-                _caosDoDia++;
+                _agenda.Marcar(Hora);
                 SortearCaosDoDia()?.Abrir();
             }
             if (!_saiu && Arremessos == 0 && Hora >= n.Feriado)

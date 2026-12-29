@@ -25,7 +25,7 @@ namespace SegueEmAnexo
         private readonly float _xDaFumaca;
         private readonly int _plaquinha, _bolo, _cadeira;
 
-        private float _relogio, _fogo, _sombra, _apagada, _abertura, _anguloDoQuadro = AnguloDoQuadro, _giroDoQuadro, _proximaFumaca;
+        private float _relogio, _fogo, _sombra, _apagada, _escurecida, _abertura, _anguloDoQuadro = AnguloDoQuadro, _giroDoQuadro, _proximaFumaca;
         private int _balancos = -1, _ceu = -1, _ar = -1, _tv = -1;
 
         private const float AnguloDoQuadro = -7f;
@@ -37,6 +37,14 @@ namespace SegueEmAnexo
         public bool MenosMovimento { get; set; }
         /// <summary>A luz do fogo entra em 1 s, e não em 0,3 s.</summary>
         public bool MenosClarao { get; set; }
+
+        // Só para as interrupções leves, que são desenhadas por cima desta sala; ver Jogo/Interrupcoes/NaSala.cs.
+        internal VisualElement Cena => _cena;
+        internal bool PortaEspiada { get; set; }
+        /// <summary>A luz falha: de 0 a 1, tudo escurece, menos os olhos.</summary>
+        internal float Penumbra { get; set; }
+        internal void Escurecer(VisualElement imagem) => _escurecem.Add(imagem);
+        internal void BalancarOQuadro() => _giroDoQuadro += MenosMovimento ? 0f : 60f;
 
         /// <summary>Abre as peças de Resources/Ala. Crie na carga da partida, e não no meio dela.</summary>
         public CameraDaAla(DadosDaCamera dados, PecasDaAla pecas)
@@ -171,7 +179,7 @@ namespace SegueEmAnexo
             _anguloDoQuadro += _giroDoQuadro * dt;
             _quadro.Girar(_anguloDoQuadro);
 
-            _abertura = Mathf.MoveTowards(_abertura, ala.PortaAberta ? 1f : 0f, dt * 4f);
+            _abertura = Mathf.MoveTowards(_abertura, ala.PortaAberta || PortaEspiada ? 1f : 0f, dt * 4f);
             _porta.Escalar(1f - 0.84f * Animacao.SaidaSuave(_abertura), 1f);
 
             var sombra = Mathf.MoveTowards(_sombra, ala.Escuro, dt * 0.5f);
@@ -267,10 +275,11 @@ namespace SegueEmAnexo
         // Tela apagada: tudo escurece, menos os olhos.
         private void Apagar(Ala ala, float dt)
         {
-            var apagada = Mathf.MoveTowards(_apagada, ala.Apagada ? 1f : 0f, dt * 4f);
-            if (apagada == _apagada) return;
-            _apagada = apagada;
-            var cor = Color.Lerp(Color.white, NoEscuro, apagada);
+            _apagada = Mathf.MoveTowards(_apagada, ala.Apagada ? 1f : 0f, dt * 4f);
+            var escurecida = Mathf.Max(_apagada, Penumbra);
+            if (escurecida == _escurecida) return;
+            _escurecida = escurecida;
+            var cor = Color.Lerp(Color.white, NoEscuro, escurecida);
             foreach (var imagem in _escurecem) imagem.style.unityBackgroundImageTintColor = cor;
         }
     }

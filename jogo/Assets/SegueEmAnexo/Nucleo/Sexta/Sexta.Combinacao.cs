@@ -37,12 +37,9 @@ namespace SegueEmAnexo
             if (!serve) Contar(Aconteceu.NaoServiu, icone, alvo);
             else if (QuemResolve(icone, alvo) is Caos caos)
             {
-                if (caos.ValeAlivio)
-                {
-                    Resolvidos++;
-                    _travamento.Aliviar();
-                }
                 caos.Resolver(alvo);
+                Resolvidos++;
+                _travamento.Aliviar();
                 _diario.Contar(Aconteceu.Resolveu, icone.Id, alvo.Id, caos.Id, 0, icone.X, icone.Y);
             }
             else if (icone.Modelo.Uso.Efeito == EfeitoDoIcone.Cola) Colar(icone, alvo);

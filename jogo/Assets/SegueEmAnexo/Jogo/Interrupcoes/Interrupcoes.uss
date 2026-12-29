@@ -1,0 +1,99 @@
+/* As interrupções leves. As imagens entram por código, de Resources/Interrupcoes; as letras seguem as de Partida.uss. */
+.palco {
+    --p-terminal: 21px;
+}
+
+.texto-125 .palco {
+    --p-terminal: 22px;
+}
+
+.texto-150 .palco {
+    --p-terminal: 24px;
+}
+
+.interrupcao-caixa {
+    position: absolute;
+    overflow: hidden;
+}
+
+/* ---------- balão do palpite: cresce para cima e para a esquerda, entre o e-mail e a doca */
+.palco .interrupcao-balao {
+    position: absolute;
+    right: 918px;
+    bottom: 196px;
+    max-width: 344px;
+    padding: 10px 18px 12px 18px;
+    font-size: var(--p-recado);
+    -unity-font-definition: var(--fonte-forte);
+    -unity-text-align: middle-center;
+    color: #2a1726;
+    transform-origin: 100% 80%;
+}
+
+.interrupcao-ponta {
+    position: absolute;
+    right: -4px;
+    bottom: 34px;
+    width: 0;
+    height: 0;
+}
+
+.palco .interrupcao-balao--telefone {
+    right: auto;
+    left: 14px;
+    bottom: 268px;
+    max-width: 292px;
+    transform-origin: 50% 100%;
+}
+
+/* ---------- espirro: a palavra em cima do jato */
+.interrupcao-atchim {
+    left: -492px;
+    top: -112px;
+}
+
+/* ---------- terminal */
+.terminal-falando {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 36px;
+    bottom: 4px;
+    padding: 10px 12px;
+    overflow: hidden;
+    background-color: #2a1726;
+    transform-origin: 0 0;
+}
+
+.terminal-comando {
+    overflow: hidden;
+}
+
+.palco .terminal-linha {
+    font-size: var(--p-terminal);
+    color: #b9d0a8;
+    -unity-font-definition: url("../Caos/Atualizacao/Fontes/IBMPlexMono-Bold.ttf");
+}
+
+.palco .terminal-resposta {
+    transform-origin: 0 0;
+    color: #fff6e0;
+}
+
+.terminal-tampa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 320px;
+    height: 100%;
+    background-color: #2a1726;
+}
+
+.terminal-cursor {
+    position: absolute;
+    left: 1px;
+    top: 4px;
+    bottom: 4px;
+    width: 12px;
+    background-color: #b9d0a8;
+}

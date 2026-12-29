@@ -17,6 +17,7 @@ namespace SegueEmAnexo
         private MesaDaPartida _desenho;
         private JanelaDaAtualizacao _atualizacao;
         private BotoesNaMesa _botoes;
+        private InterrupcoesNaMesa _interrupcoes;
         private SextaNoSave _partida;
         private Vector2 _ponteiro;
         private int _dono = -1; // o ponteiro que está apertado na mesa
@@ -51,6 +52,10 @@ namespace SegueEmAnexo
         public VisualElement Conteudo => Raiz.Q("chat-conteudo");
         /// <summary>Os botões do sistema, que respondem sem mexer na sexta. Null antes de <see cref="Montar"/>.</summary>
         public BotoesNaMesa Botoes => _botoes;
+        /// <summary>O desenho das interrupções leves. Null antes de <see cref="Montar"/>.</summary>
+        public InterrupcoesNaMesa Interrupcoes => _interrupcoes;
+        /// <summary>As regras e os números das próximas sextas, para os testes e o roteiro mexerem. Null antes de <see cref="Preparo"/>.</summary>
+        public DadosDaPartida Dados => _dados;
         /// <summary>Uma vez por passada da sexta, com tudo que aconteceu nela. Os testes e o roteiro ouvem por aqui.</summary>
         public event Action<IReadOnlyList<Acontecimento>> AoAcontecer;
         /// <summary>De onde sai a semente de cada sexta. Os testes e o roteiro trocam.</summary>
@@ -77,6 +82,7 @@ namespace SegueEmAnexo
             if (_desenho != null) return;
             _desenho = new MesaDaPartida(Raiz, _dados);
             _atualizacao = new JanelaDaAtualizacao(Raiz.Q("atualizacao-do-sistema"), Raiz, _dados.Numeros.Mesa.JanelaDeX);
+            _interrupcoes = new InterrupcoesNaMesa(Raiz, _dados.Numeros); // antes dos botões: o clique nela é só dela
             _botoes = new BotoesNaMesa(Raiz, _dados.Numeros, Jogo.SonsDaInterface);
         }
 
@@ -93,6 +99,7 @@ namespace SegueEmAnexo
             _desenho.Comecar(Sexta);
             _volta = new Acompanhamento(Jogo, _partida, _falas, Conteudo);
             _atualizacao.Ligar(Sexta.Atualizacao);
+            _interrupcoes.Comecar(Sexta);
             _botoes.Comecar(Sexta);
             _desenho.Desenhar(_ponteiro, 0f);
         }
@@ -102,6 +109,7 @@ namespace SegueEmAnexo
             SoltarCaptura();
             _volta.Fechar();
             _desenho.Largar();
+            _interrupcoes.Limpar();
             _botoes.Limpar();
         }
 
@@ -158,6 +166,7 @@ namespace SegueEmAnexo
             for (var i = 0; i < Passadas && !Sexta.Acabou; i++) Passar(Time.unscaledDeltaTime);
             _desenho.Desenhar(_ponteiro, passo);
             _atualizacao.Atualizar(passo);
+            _interrupcoes.Desenhar(_ponteiro, passo);
             _botoes.Desenhar(_ponteiro, passo);
             if (!Sexta.Acabou) return;
             _terminou = true;

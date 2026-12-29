@@ -4,7 +4,19 @@
     "abre": 9,
     "fecha": 18,
     "limiteDaCombinacao": 480,
-    "horasDoCaos": [60, 180, 300],
+    "agenda": {
+      "primeiro": [20, 25],
+      "primeiroDaEstreia": [62, 68],
+      "humor": [0.55, 1.6],
+      "deManha": [22, 38],
+      "deTarde": [8.5, 14.5],
+      "ritmoCheio": 300,
+      "ultimo": 560,
+      "aperto": 3,
+      "respiro": 6,
+      "folga": 6,
+      "semReagir": 195
+    },
     "feriado": 300,
     "voltaDoFeriado": 333.33,
     "fimDaDica": 60,
@@ -15,7 +27,27 @@
     "entrePerguntas": 75,
     "avisosDeHora": [14, 16, 17, 17.5, 17.8333]
   },
-  "travamento": {"segundosPorPonto": 4, "alivio": 10, "avisos": [60, 85]},
+  "diretor": {
+    "quietude": [9, 12],
+    "limite": 14,
+    "caosDemais": 3,
+    "mexeACada": 12,
+    "interrupcoes": [
+      {"id": "chefe-na-porta", "duracao": 5, "ala": "chefeEspia"},
+      {"id": "ze-palpite", "duracao": 7, "clique": true, "semJanela": "assistente-ze"},
+      {"id": "mimosa-passa", "duracao": 8},
+      {"id": "telefone-toca", "duracao": 6, "clique": true},
+      {"id": "cadeira-7-gira", "duracao": 4, "ala": "cadeiraGira"},
+      {"id": "elevador-apita", "duracao": 4, "ala": "elevadorApita"},
+      {"id": "aviaozinho", "duracao": 5, "clique": true},
+      {"id": "luz-pisca", "duracao": 2, "ala": "luzPisca"},
+      {"id": "terminal-fala", "duracao": 5},
+      {"id": "icone-escorrega", "duracao": 3, "efeito": "escorrega", "forca": 45},
+      {"id": "janela-espirra", "duracao": 1.2},
+      {"id": "ventilador", "duracao": 4}
+    ]
+  },
+  "travamento": {"segundosPorPonto": 4, "alivio": 4, "avisos": [60, 85]},
   "fogo": {"passaEm": 15, "porPalavra": 5},
   "mao": {
     "limiar": 900,

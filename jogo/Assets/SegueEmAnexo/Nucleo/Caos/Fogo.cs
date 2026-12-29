@@ -41,6 +41,7 @@ namespace SegueEmAnexo
             if (!janela.EmChamas) return;
             janela.EmChamas = false;
             Quantas--;
+            _passa = 0; // quem apaga ganha fôlego: a próxima vizinha só pega depois de um intervalo inteiro
             _diario.Contar(Aconteceu.ApagouFogo, alvo: janela.Id, x: janela.Area.CentroX, y: janela.Area.CentroY);
         }
 

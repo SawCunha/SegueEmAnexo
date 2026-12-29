@@ -27,6 +27,7 @@ if (sexta.Acabou) Terminar(sexta.Desfecho, sexta.Final, sexta.PistaDe);
 | `PerderPonteiro()` | A captura caiu: o ícone volta ao lugar e não conta como arremesso |
 | `Pausar()`, `Continuar()` | Pausa. O ícone na mão volta ao lugar |
 | `ResponderToezim()` | Clicou para responder no chat |
+| `Dispensar()` | Clicou na interrupção de agora; ver abaixo |
 | `Mesa.SemDanca` | A opção "Menos movimento" |
 | `Atualizacao.Puxar`, `SoltarBarra`, `Apertar` | Já ligados em `JanelaDaAtualizacao`. `Tecla()` durante a senha vira tentativa; mandar pelos dois caminhos não conta duas vezes |
 
@@ -52,11 +53,34 @@ Uma janela não tem mais tamanho fixo: use `Area.Largura` e `Area.Altura`, não 
 | `navios` (4) | `Area` de todas, `Andamento` (1: o e-mail saiu da tela) | Navios saindo do `estreito`, para a direita. Resolvido, a maré sobe e as janelas voltam sozinhas |
 | `folgas` (6) | Janelas `folga`, 10 cópias, sem botão; `AlaOffline` | Com as dez, os colegas ficam offline: ninguém escreve no chat, e o jogo ao vivo não distrai |
 | `crachas` (6) | `Quantidade`, até 2000; `Peca.Enterrada` | Pilha na mesa inteira, por cima da peça |
-| `cursor-na-lixeira` (6) | `Andamento` | O cursor do chefe. O cookie o afasta por 10 s, sem prender a peça; depois vem outro `CaosAbriu` |
+| `cursor-na-lixeira` (6) | `Andamento` | O cursor do chefe. O cookie o afasta por 10 s, e pelo dobro a cada outra vez, sem prender a peça; depois vem outro `CaosAbriu` |
 
 - **Alvos novos:** `teclado` e `estreito` são janelas `fixa`, na doca; `relogio` é um lugar, na barra.
 - **Ícones novos:** `cafe`, `carimbo`, `sache`, `previsao` e `cookie`. `Uso` não quer mais dizer só "distrai": veja `Uso.Efeito`. O sachê cola uma palavra queimada (`Colou`); o cookie no teclado digita sozinho (`Esfarelado`, com um `Escreveu` por letra).
 - **`Consequencia`:** 17h58 com o áudio no e-mail. A tecla Enter gruda, e o país inteiro recebe.
+
+## Interrupções leves
+Coisas curtas que o `Diretor` põe quando nada visível acontece há 9 a 12 s; com três caos abertos, só aos 14 s. Não são caos: não travam, não contam e acabam sozinhas. No feriado e na atualização não vem nenhuma. A lista, com a duração e a força, está em `numeros.json`, `diretor`.
+
+- **`sexta.Interrupcao`:** a de agora, ou null, com `Id`, `Andamento` (de 0 a 1), `Icone` e `Janela`. O objeto é reusado: não o guarde.
+- **Acontecimentos:** `Interrompeu` ao começar e `InterrupcaoAcabou` ao terminar, com o id em `Alvo`. Quem não os conhece os ignora.
+- **`sexta.Dispensar()`:** a pessoa clicou no desenho dela. Só vale nas de `Clique`. A mesa não sabe onde o desenho está: quem acerta o clique é a tela, sem passá-lo ao `Ponteiro`. Não clicar não custa nada.
+- As que mexem na mesa já movem `Icone.X, Y` e `Area`. Somem sem salto quando a pessoa pega algo e ficam paradas com "Menos movimento".
+
+| Id | O que desenhar | Na mesa |
+|---|---|---|
+| `chefe-na-porta` | Na câmera, a porta abre, o Seu Geraldão olha e fecha | |
+| `ze-palpite` | O Zé sobe da doca com um balão. Clique: ele se recolhe | |
+| `mimosa-passa` | A Mimosa atravessa a tela por baixo das janelas | |
+| `telefone-toca` | Um telefone treme no canto. Clique: desliga | |
+| `cadeira-7-gira` | Na câmera, a cadeira 7 dá uma volta sozinha | |
+| `elevador-apita` | Na câmera, a luz do elevador acende e apaga. Ninguém sai | |
+| `aviaozinho` | Um avião de papel cruza a tela. Clique: amassa | |
+| `luz-pisca` | A luz da ala falha. Com "Menos clarão", só escurece um pouco | |
+| `terminal-fala` | O terminal escreve uma linha sozinho | |
+| `icone-escorrega` | O ícone de `Icone` escorrega e volta | Desce até 45 px |
+| `janela-espirra` | A janela de `Janela` espirra | Muda de lugar, até 150 px. Nunca o e-mail; nunca tampa o texto nem a doca |
+| `ventilador` | Vento, papéis voando | As janelas vão até 26 px para a direita e voltam |
 
 ## Acontecimentos
 A lista do quadro, na ordem. `Passar` a apaga, e som, chat, câmera e tela leem a mesma. Os campos de cada um estão em `Acontecimento.cs`. Os textos ficam em `dados.Finais.TextosDe(final)`, com chaves como `caos.valsa.1.texto`.
@@ -66,4 +90,5 @@ A lista do quadro, na ordem. `Passar` a apaga, e som, chat, câmera e tela leem 
 - Sair para o menu é só largar a sexta: o save fica com as conquistas já ganhas e mais nada.
 - `partida.Gravacao` traz o erro de gravação, ou null. Mostre na tela de fim.
 - Mudar a posição de janela, ícone ou alvo é em `numeros.json`: a colisão é a mesma do desenho. O gesto inteiro está em `Mesa/Mao.cs`.
+- O ritmo dos caos do dia está em `numeros.json`, `sexta.agenda`, e a classe é `AgendaDoCaos`. Mudou um número? Rode `Robo_Metas`.
 - Final novo: uma pasta em `Resources/Finais` e uma linha em `Dados/finais.json`. Família de caos nova: uma classe em `Nucleo/Caos` e uma linha em `Familias.cs`.

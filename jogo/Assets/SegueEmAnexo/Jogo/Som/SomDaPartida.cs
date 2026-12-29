@@ -40,7 +40,7 @@ namespace SegueEmAnexo
             _banco.LerTudo();
             _saindo = false;
             _acabou = null;
-            _escolha = new EscolhaDeSons(_banco.Catalogo, _banco.Mixagem, semente);
+            _escolha = new EscolhaDeSons(_banco.Catalogo, _banco.Mixagem, semente, _banco.Interrupcoes);
             for (var i = 0; i < _lacos.Length; i++)
             {
                 _lacos[i].clip = _banco.Clipe(_modelos[i].Arquivos[0]);

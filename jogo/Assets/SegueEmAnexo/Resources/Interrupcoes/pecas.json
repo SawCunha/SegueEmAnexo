@@ -1,0 +1,298 @@
+{
+ "aviao": {
+  "largura": 150.0,
+  "altura": 96.0,
+  "pivo": [
+   81.0,
+   47.0
+  ]
+ },
+ "balao_ponta": {
+  "largura": 38.0,
+  "altura": 36.0,
+  "pivo": [
+   15.0,
+   18.0
+  ]
+ },
+ "bola": {
+  "largura": 72.0,
+  "altura": 70.0,
+  "pivo": [
+   37.0,
+   35.0
+  ]
+ },
+ "derrapada": {
+  "largura": 68.0,
+  "altura": 72.0,
+  "pivo": [
+   33.5,
+   63.5
+  ]
+ },
+ "elevador_folha": {
+  "largura": 66.0,
+  "altura": 256.0,
+  "pivo": [
+   3.0,
+   253.0
+  ]
+ },
+ "elevador_luz": {
+  "largura": 148.0,
+  "altura": 42.0,
+  "pivo": [
+   74.0,
+   20.5
+  ]
+ },
+ "elevador_placa": {
+  "largura": 82.0,
+  "altura": 40.0,
+  "pivo": [
+   41.0,
+   20.0
+  ]
+ },
+ "elevador_vao": {
+  "largura": 154.0,
+  "altura": 272.0,
+  "pivo": [
+   77.0,
+   269.0
+  ]
+ },
+ "espirro": {
+  "largura": 212.0,
+  "altura": 126.0,
+  "pivo": [
+   113.0,
+   70.0
+  ]
+ },
+ "folha_1": {
+  "largura": 78.0,
+  "altura": 98.0,
+  "pivo": [
+   39.0,
+   49.0
+  ]
+ },
+ "folha_2": {
+  "largura": 68.0,
+  "altura": 68.0,
+  "pivo": [
+   34.0,
+   34.0
+  ]
+ },
+ "folha_3": {
+  "largura": 54.0,
+  "altura": 110.0,
+  "pivo": [
+   27.0,
+   55.0
+  ]
+ },
+ "gota": {
+  "largura": 38.0,
+  "altura": 56.0,
+  "pivo": [
+   19.0,
+   27.0
+  ]
+ },
+ "mimosa_boca": {
+  "largura": 60.0,
+  "altura": 14.0,
+  "pivo": [
+   28.5,
+   8.5
+  ]
+ },
+ "mimosa_boca_muuu": {
+  "largura": 36.0,
+  "altura": 26.0,
+  "pivo": [
+   18.0,
+   11.0
+  ]
+ },
+ "mimosa_cabeca": {
+  "largura": 132.0,
+  "altura": 168.0,
+  "pivo": [
+   87.5,
+   93.0
+  ]
+ },
+ "mimosa_corpo": {
+  "largura": 208.0,
+  "altura": 152.0,
+  "pivo": [
+   101.5,
+   122.0
+  ]
+ },
+ "mimosa_olhos": {
+  "largura": 62.0,
+  "altura": 30.0,
+  "pivo": [
+   31.0,
+   15.5
+  ]
+ },
+ "mimosa_olhos_fechados": {
+  "largura": 62.0,
+  "altura": 12.0,
+  "pivo": [
+   31.0,
+   2.5
+  ]
+ },
+ "mimosa_perna": {
+  "largura": 34.0,
+  "altura": 82.0,
+  "pivo": [
+   16.5,
+   14.5
+  ]
+ },
+ "mimosa_perna_de_tras": {
+  "largura": 34.0,
+  "altura": 82.0,
+  "pivo": [
+   16.5,
+   14.5
+  ]
+ },
+ "mimosa_pupilas": {
+  "largura": 44.0,
+  "altura": 12.0,
+  "pivo": [
+   22.0,
+   5.5
+  ]
+ },
+ "mimosa_rabo": {
+  "largura": 40.0,
+  "altura": 100.0,
+  "pivo": [
+   7.0,
+   7.0
+  ]
+ },
+ "mimosa_samambaia": {
+  "largura": 50.0,
+  "altura": 52.0,
+  "pivo": [
+   46.0,
+   10.0
+  ]
+ },
+ "telefone_base": {
+  "largura": 150.0,
+  "altura": 102.0,
+  "pivo": [
+   75.0,
+   43.0
+  ]
+ },
+ "telefone_fone": {
+  "largura": 156.0,
+  "altura": 52.0,
+  "pivo": [
+   77.5,
+   29.0
+  ]
+ },
+ "telefone_toque": {
+  "largura": 270.0,
+  "altura": 98.0,
+  "pivo": [
+   134.5,
+   55.5
+  ]
+ },
+ "vento": {
+  "largura": 352.0,
+  "altura": 90.0,
+  "pivo": [
+   196.5,
+   48.5
+  ]
+ },
+ "ze_boca_0": {
+  "largura": 48.0,
+  "altura": 16.0,
+  "pivo": [
+   23.68,
+   182.08
+  ]
+ },
+ "ze_boca_2": {
+  "largura": 54.0,
+  "altura": 28.0,
+  "pivo": [
+   26.24,
+   185.6
+  ]
+ },
+ "ze_boca_3": {
+  "largura": 18.0,
+  "altura": 20.0,
+  "pivo": [
+   8.32,
+   182.08
+  ]
+ },
+ "ze_braco": {
+  "largura": 90.0,
+  "altura": 100.0,
+  "pivo": [
+   -27.52,
+   213.76
+  ]
+ },
+ "ze_braco_seis": {
+  "largura": 90.0,
+  "altura": 100.0,
+  "pivo": [
+   115.84,
+   214.4
+  ]
+ },
+ "ze_cabeca": {
+  "largura": 144.0,
+  "altura": 138.0,
+  "pivo": [
+   71.36,
+   270.4
+  ]
+ },
+ "ze_olhos": {
+  "largura": 66.0,
+  "altura": 16.0,
+  "pivo": [
+   32.64,
+   206.4
+  ]
+ },
+ "ze_olhos_fechados": {
+  "largura": 66.0,
+  "altura": 8.0,
+  "pivo": [
+   32.64,
+   203.52
+  ]
+ },
+ "ze_tronco": {
+  "largura": 90.0,
+  "altura": 98.0,
+  "pivo": [
+   44.48,
+   142.08
+  ]
+ }
+}

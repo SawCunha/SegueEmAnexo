@@ -35,6 +35,7 @@ namespace SegueEmAnexo
         public static IEnumerable<string> Caminhos()
         {
             foreach (var caminho in PecasDaMesa.Caminhos()) yield return caminho;
+            foreach (var caminho in PecasDasInterrupcoes.Caminhos()) yield return caminho;
             foreach (var caminho in PecasDaAla.Ler(Textos.LerArquivo("Ala/pecas")).Caminhos()) yield return caminho;
         }
 

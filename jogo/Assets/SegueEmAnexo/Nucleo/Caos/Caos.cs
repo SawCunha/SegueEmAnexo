@@ -33,8 +33,6 @@ namespace SegueEmAnexo
         internal virtual bool DeixaAAlaOffline => false;
         /// <summary>Os avisos da barra não se ouvem.</summary>
         internal virtual bool AbafaOsAvisos => false;
-        /// <summary>Resolver agora conta, e alivia a barra.</summary>
-        internal virtual bool ValeAlivio => true;
 
         internal void Abrir()
         {

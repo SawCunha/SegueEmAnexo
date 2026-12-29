@@ -46,17 +46,20 @@ namespace SegueEmAnexo
         }
 
         private readonly Mixagem _m;
+        private readonly DadosDasInterrupcoes _interrupcoes;
         private readonly Sorteio _sorteio;
         private readonly Dictionary<string, Memoria> _memorias = new Dictionary<string, Memoria>();
         private readonly List<PedidoDeSom> _pedidos = new List<PedidoDeSom>(8);
         private readonly float[] _nivel = new float[Lacos], _alvo = new float[Lacos];
         private double _agora, _proximoAlarme, _proximaMuda;
-        private int _figurinhas;
+        private int _figurinhas, _somDaInterrupcao;
         private bool _desligando, _senhaAceita;
 
-        public EscolhaDeSons(CatalogoDeSons sons, Mixagem mixagem, ulong semente)
+        /// <summary>Sem os dados das interrupções leves, elas ficam mudas.</summary>
+        public EscolhaDeSons(CatalogoDeSons sons, Mixagem mixagem, ulong semente, DadosDasInterrupcoes interrupcoes = null)
         {
             _m = mixagem;
+            _interrupcoes = interrupcoes;
             _sorteio = new Sorteio(~semente);
             foreach (var som in sons.Todos)
                 _memorias.Add(som.Nome, new Memoria
@@ -99,6 +102,7 @@ namespace SegueEmAnexo
             else
             {
                 ContarFigurinhas(sexta);
+                AcompanharInterrupcao(sexta.Interrupcao);
                 Mirar(sexta);
             }
             Andar(sexta, segundos);
@@ -142,6 +146,10 @@ namespace SegueEmAnexo
                 case Aconteceu.PecaNoEmail: Pedir("peca_encaixa"); break;
                 case Aconteceu.PecaPerdida: Pedir("errar"); break;
                 case Aconteceu.Atualizacao: Ouvir(a.DaAtualizacao); break;
+                case Aconteceu.Interrompeu: _somDaInterrupcao = 0; break;
+                case Aconteceu.InterrupcaoAcabou:
+                    if (a.Valor > 0 && _interrupcoes?.De(a.Alvo)?.SomDoClique is string clique) Pedir(clique);
+                    break;
                 case Aconteceu.Acabou:
                     if (sexta.Desfecho != Desfecho.Derrota) Pedir("hora_18h");
                     break;
@@ -183,6 +191,14 @@ namespace SegueEmAnexo
                 if (sexta.TodosOsCaos[i] is CaosDeChuva { Aberto: true } chuva) quantas += chuva.Quantidade;
             if (quantas > _figurinhas) Pedir("figurinha");
             _figurinhas = quantas;
+        }
+
+        // Os sons de uma interrupção seguem o relógio dela: na pausa, esperam; se ela acaba antes, os que faltam não vêm.
+        private void AcompanharInterrupcao(Interrupcao agora)
+        {
+            var sons = agora == null ? null : _interrupcoes?.De(agora.Id)?.Sons;
+            if (sons == null) return;
+            for (; _somDaInterrupcao < sons.Count && sons[_somDaInterrupcao].Em <= agora.Passou; _somDaInterrupcao++) Pedir(sons[_somDaInterrupcao].Som);
         }
 
         private void Pedir(string nome)
