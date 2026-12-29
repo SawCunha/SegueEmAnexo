@@ -100,7 +100,7 @@ Contagem feita por script a partir da tabela acima. O final 23 usa todos os íco
 | Página da loja, imagens, trailer e classificação | loja | Depende de publicar | 1 | M | Estimado |
 
 ## Ordem das entregas
-Só nome, objetivo e finais. Os arquivos em `docs/producao/` ficam para quando o escopo fechar. "Peças novas" soma famílias, mecânicas, ícones e alvos na mesma conta (P = 1, M = 2), sem a base, os vídeos e o som.
+Só nome, objetivo e finais. Os arquivos em `docs/versions/v0.1.0/` ficam para quando o escopo fechar. "Peças novas" soma famílias, mecânicas, ícones e alvos na mesma conta (P = 1, M = 2), sem a base, os vídeos e o som.
 
 | Entrega | Objetivo | Finais incluídos | Peças novas | Lugares novos | Tam. |
 |---|---|---|---|---|---|
