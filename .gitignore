@@ -17,3 +17,6 @@ __pycache__/
 # Skills de jogo: refaça com o instalador
 .skills-jogo/previous/
 .skills-jogo/config.user.toml
+
+# Skills de jogo: refaça com o instalador
+.skills-jogo/evidence/

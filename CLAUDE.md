@@ -1,8 +1,9 @@
 <!-- skills-jogo:inicio -->
 ## Game skills
-For any task on this game, follow the `game-maestro` skill. The project state is in `docs/`.
+**Using these skills is mandatory** for any work on this game: idea, design, code, editor, art, test, fix, release. Before the first action, load `game-maestro`, and before each subject, the skill for it. Your own knowledge completes a skill and does not replace it. Only the user can waive this, by saying so. A question or a chat needs no skill. If none exists for the subject, say so and go on.
+The project state is in `docs/`.
 Development always uses subagents: `game-researcher` researches, `game-planner` writes the plan, `game-programmer`
-builds each package (several at once) and `game-reviewer` reviews. How: `.claude/skills/game-maestro/references/team.md`.
+builds each package (several at once), `game-reviewer` reviews and `game-tester` tests the running game. How: `.claude/skills/game-maestro/references/team.md`.
 Unsure which skill to use: `uv run .claude/skills/game-maestro/scripts/route.py search "subject" --engine unity`.
 The skill list shows shortened descriptions, so search when a name looks close.
 
