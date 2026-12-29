@@ -87,6 +87,7 @@ published_version: none
 | 2026-12-28 | Interrupção leve não move janela: a que espirra treme no lugar, e o ventilador só sopra papel | Delegada; o usuário achou confuso o que se move sozinho e quer o comportamento de um computador |
 | 2026-12-28 | A tela da partida é refeita como a de um PC, em `design/desktop.md`: uma barra só embaixo, janelas livres por cima dos ícones, minimizar, maximizar e fechar de verdade. **Substitui** a faixa só dos ícones e a doca separada | Pedido do usuário; o desenho é delegado |
 | 2026-12-28 | Desenho da área de trabalho nova aprovado, com 189 peças e medidas em `arte/interface/area-de-trabalho/` | Aprovado pelo usuário; cinco provas olhadas em tamanho real, reduzidas e em cinza |
+| 2026-12-29 | Finais fáceis de acertar na sorte, mais acontecimentos aleatórios e almoço das 12h às 13h com o PC travando ao acaso. **Substitui** a receita única por final e o buraco obrigatório no texto | Pedido do usuário depois de jogar em grupo; M001 |
 
 ## Dúvidas abertas
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
