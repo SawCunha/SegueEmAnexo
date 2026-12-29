@@ -1,0 +1,776 @@
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Caos/Caos.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Caos/Caos.cs
+@@ -33,8 +33,6 @@
+         internal virtual bool DeixaAAlaOffline => false;
+         /// <summary>Os avisos da barra não se ouvem.</summary>
+         internal virtual bool AbafaOsAvisos => false;
+-        /// <summary>Resolver agora conta, e alivia a barra.</summary>
+-        internal virtual bool ValeAlivio => true;
+ 
+         internal void Abrir()
+         {
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Caos/Familias.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Caos/Familias.cs
+@@ -218,19 +218,17 @@
+         }
+     }
+ 
+-    /// <summary>O cursor do chefe puxa a peça, esteja ela solta ou já no e-mail, até alguém prendê-la. Com "volta", ela não fica presa: ele só se afasta por esse tempo.</summary>
++    /// <summary>O cursor do chefe puxa a peça, esteja ela solta ou já no e-mail, até alguém prendê-la. Com "volta", ela não fica presa: ele só se afasta, por esse tempo na primeira vez e pelo dobro a cada outra.</summary>
+     internal sealed class CaosDoChefe : Caos
+     {
+         private readonly Peca _peca;
+         private float _puxao, _longe;
+-        private bool _jaSeAfastou;
++        private int _afastado; // quantas vezes
+ 
+         public CaosDoChefe(DadosDoCaos dados, DadosDoFinal final, Bancada bancada) : base(dados, final, bancada) => _peca = bancada.PecaDo(final);
+ 
+         public override float Andamento => _puxao;
+         internal override bool PodeAbrir => base.PodeAbrir && !_peca.Presa;
+-        /// <summary>Afastá-lo de novo não rende: senão bastaria ficar espantando o chefe para a barra descer.</summary>
+-        internal override bool ValeAlivio => !_jaSeAfastou;
+         internal override bool Serve(string icone, in Alvo alvo) => alvo.Peca == _peca && base.Serve(icone, alvo);
+ 
+         private protected override bool AoAbrir()
+@@ -257,8 +255,8 @@
+             if (Dados.Volta > 0)
+             {
+                 Fechar();
+-                _longe = Dados.Volta;
+-                _jaSeAfastou = true;
++                // Cada vez mais longe: ficar espantando o chefe não serve para baixar a barra.
++                _longe = Dados.Volta * (1 << Math.Min(_afastado++, 6));
+                 return;
+             }
+             _peca.Presa = true;
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Caos/Fogo.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Caos/Fogo.cs
+@@ -41,6 +41,7 @@
+             if (!janela.EmChamas) return;
+             janela.EmChamas = false;
+             Quantas--;
++            _passa = 0; // quem apaga ganha fôlego: a próxima vizinha só pega depois de um intervalo inteiro
+             _diario.Contar(Aconteceu.ApagouFogo, alvo: janela.Id, x: janela.Area.CentroX, y: janela.Area.CentroY);
+         }
+ 
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Conteudo/Numeros.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Conteudo/Numeros.cs
+@@ -13,6 +13,7 @@
+         public NumerosDoVoo Voo { get; set; }
+         public NumerosDaMesa Mesa { get; set; }
+         public NumerosDaDanca Danca { get; set; }
++        public NumerosDoDiretor Diretor { get; set; }
+         public NumerosDasConquistas Conquistas { get; set; }
+         /// <summary>Todos os que algum final cita. Só os da mesa aparecem na partida.</summary>
+         public List<ModeloDeIcone> Icones { get; set; }
+@@ -37,7 +38,9 @@
+         {
+             Exigir(Sexta != null && Travamento != null && Fogo != null && Mao != null && Voo != null && Mesa != null && Danca != null && Conquistas != null && Camera != null, "falta uma parte");
+             Exigir(Icones?.Count > 0 && Janelas?.Count > 0 && Lugares != null, "faltam ícones, janelas ou lugares");
+-            Exigir(Sexta.Duracao > 0 && Sexta.LimiteDaCombinacao <= Sexta.Duracao && Sexta.HorasDoCaos != null && Sexta.AvisosDeHora != null, "confira \"sexta\"");
++            Exigir(Sexta.Duracao > 0 && Sexta.LimiteDaCombinacao <= Sexta.Duracao && Sexta.AvisosDeHora != null, "confira \"sexta\"");
++            Exigir(Sexta.Agenda != null && Sexta.Agenda.Certa, "confira \"sexta.agenda\"");
++            Exigir(Diretor != null && Diretor.Certo, "confira \"diretor\"");
+             Exigir(Travamento.SegundosPorPonto > 0 && Travamento.Avisos != null, "confira \"travamento\"");
+             Exigir(Fogo.PassaEm > 0 && Fogo.PorPalavra > 0, "confira \"fogo\"");
+             Exigir(Mao.Janela > 0 && Mao.Limiar > 0, "confira \"mao\"");
+@@ -93,7 +96,7 @@
+         public float Abre { get; set; }
+         public float Fecha { get; set; }
+         public float LimiteDaCombinacao { get; set; }
+-        public List<float> HorasDoCaos { get; set; }
++        public NumerosDaAgenda Agenda { get; set; }
+         /// <summary>Quando a ala sai, se ninguém arremessou nada, e quando volta se o feriado não vinga.</summary>
+         public float Feriado { get; set; }
+         public float VoltaDoFeriado { get; set; }
+@@ -110,6 +113,73 @@
+         public List<float> AvisosDeHora { get; set; }
+     }
+ 
++    /// <summary>O ritmo dos caos que abrem sozinhos, em segundos. Os pares são "de, até": sorteia-se entre os dois.</summary>
++    public sealed class NumerosDaAgenda
++    {
++        public float[] Primeiro { get; set; }
++        /// <summary>Na primeira sexta do save: depois da dica.</summary>
++        public float[] PrimeiroDaEstreia { get; set; }
++        /// <summary>Sorteado uma vez por sexta, multiplica todos os intervalos: há dias corridos e dias mansos.</summary>
++        public float[] Humor { get; set; }
++        /// <summary>O intervalo no começo do dia. Vai virando o de tarde aos poucos.</summary>
++        public float[] DeManha { get; set; }
++        public float[] DeTarde { get; set; }
++        /// <summary>A partir desta hora, o intervalo já é o de tarde.</summary>
++        public float RitmoCheio { get; set; }
++        /// <summary>Depois desta hora, não abre mais nenhum.</summary>
++        public float Ultimo { get; set; }
++        /// <summary>Com tantos abertos, o próximo espera.</summary>
++        public int Aperto { get; set; }
++        /// <summary>O respiro depois de um aperto.</summary>
++        public float Respiro { get; set; }
++        /// <summary>O mínimo depois de qualquer caos abrir, também os de uma combinação.</summary>
++        public float Folga { get; set; }
++        /// <summary>O intervalo de quem ainda não arremessou nem resolveu nada.</summary>
++        public float SemReagir { get; set; }
++
++        internal bool Certa => Par(Primeiro) && Par(PrimeiroDaEstreia) && Par(Humor) && Par(DeManha) && Par(DeTarde) && RitmoCheio > 0 && Ultimo > 0 && Aperto > 0;
++        internal static bool Par(float[] limites) => limites?.Length == 2 && limites[0] > 0 && limites[1] >= limites[0];
++    }
++
++    public enum EfeitoDaInterrupcao { Nenhum, Escorrega, Pula, Sopra }
++
++    /// <summary>Uma coisa leve que acontece quando a sexta está parada. O desenho e o som são da tela.</summary>
++    public sealed class DadosDaInterrupcao
++    {
++        public string Id { get; set; }
++        public float Duracao { get; set; }
++        /// <summary>O que ela faz na mesa.</summary>
++        public EfeitoDaInterrupcao Efeito { get; set; }
++        /// <summary>Quanto mexe, em pixels.</summary>
++        public float Forca { get; set; }
++        /// <summary>Um clique nela a manda embora. Não clicar não custa nada.</summary>
++        public bool Clique { get; set; }
++    }
++
++    public sealed class NumerosDoDiretor
++    {
++        /// <summary>De, até: quanto tempo sem nada visível chama uma interrupção.</summary>
++        public float[] Quietude { get; set; }
++        /// <summary>Com caos demais, ela só vem aqui, e sem tocar na mesa.</summary>
++        public float Limite { get; set; }
++        public int CaosDemais { get; set; }
++        /// <summary>Uma em cada tantas toca na mesa.</summary>
++        public int MexeACada { get; set; }
++        public List<DadosDaInterrupcao> Interrupcoes { get; set; }
++
++        internal bool Certo
++        {
++            get
++            {
++                if (!NumerosDaAgenda.Par(Quietude) || Limite <= 0 || CaosDemais < 1 || MexeACada < 1 || Interrupcoes == null) return false;
++                var ids = new HashSet<string>();
++                foreach (var i in Interrupcoes)
++                    if (string.IsNullOrEmpty(i.Id) || !ids.Add(i.Id) || i.Duracao <= 0 || i.Efeito != EfeitoDaInterrupcao.Nenhum && i.Forca <= 0) return false;
++                return true;
++            }
++        }
++    }
++
+     public sealed class NumerosDoTravamento
+     {
+         public float SegundosPorPonto { get; set; }
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Mesa/Coisas.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Mesa/Coisas.cs
+@@ -65,11 +65,13 @@
+         /// <summary>Quanto os caos já a empurraram. Volta a zero quando eles acabam.</summary>
+         public float EmpurraoX { get; internal set; }
+         public float EmpurraoY { get; internal set; }
++        /// <summary>O vento do ventilador.</summary>
++        internal float SoproX;
+ 
+         /// <summary>Onde está e que tamanho tem agora.</summary>
+-        public Area Area => new Area(X + BalancoX + EmpurraoX - _esquerda, Y + BalancoY + EmpurraoY - _cima, Modelo.Largura + _esquerda + _direita, Modelo.Altura + _cima + _baixo);
++        public Area Area => new Area(X + BalancoX + SoproX + EmpurraoX - _esquerda, Y + BalancoY + EmpurraoY - _cima, Modelo.Largura + _esquerda + _direita, Modelo.Altura + _cima + _baixo);
+         /// <summary>Onde estaria sem empurrão e sem crescer.</summary>
+-        internal Area NoLugar => new Area(X + BalancoX, Y + BalancoY, Modelo.Largura, Modelo.Altura);
++        internal Area NoLugar => new Area(X + BalancoX + SoproX, Y + BalancoY, Modelo.Largura, Modelo.Altura);
+ 
+         private float _esquerda, _cima, _direita, _baixo;
+ 
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Mesa/Mesa.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Mesa/Mesa.cs
+@@ -57,6 +57,8 @@
+         }
+ 
+         public IReadOnlyList<Icone> Icones => _icones;
++        internal Icone[] TodosOsIcones => _icones;
++        internal bool MaoOcupada => _icone != null || _janela != null || _peca != null;
+         /// <summary>Todas, abertas ou não, sempre na mesma ordem.</summary>
+         public IReadOnlyList<JanelaDaMesa> Janelas => _janelas;
+         internal JanelaDaMesa[] TodasAsJanelas => _janelas; // percorrer uma lista só de leitura cria memória
+@@ -192,7 +194,7 @@
+                     var area = janela.NoLugar;
+                     janela.X = area.X;
+                     janela.Y = area.Y;
+-                    janela.BalancoX = janela.BalancoY = janela.Embalo = 0;
++                    janela.BalancoX = janela.BalancoY = janela.Embalo = janela.SoproX = 0;
+                     _janela = janela;
+                     _pegaX = janela.X - x;
+                     _pegaY = janela.Y - y;
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Mesa/Mesa.Voo.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Mesa/Mesa.Voo.cs
+@@ -142,6 +142,34 @@
+             }
+         }
+ 
++        /// <summary>Tira um ícone guardado do lugar dele, só um pouco.</summary>
++        internal static void ForaDeCasa(Icone icone, float x, float y)
++        {
++            if (icone.Estado == EstadoDoIcone.EmCasa) icone.Por(icone.Modelo.Casa[0] + x, icone.Modelo.Casa[1] + y);
++        }
++
++        internal void RecolherIcones()
++        {
++            foreach (var icone in _icones) ForaDeCasa(icone, 0, 0);
++        }
++
++        /// <summary>O vento leva tudo que está solto um pouco para a direita, longe da faixa dos ícones.</summary>
++        internal void Soprar(float forca)
++        {
++            foreach (var janela in _janelas)
++                if (!janela.Modelo.Fixa && janela.Modelo.Copias == 1) janela.SoproX = forca;
++        }
++
++        /// <summary>O vento parou: cada janela fica onde está agora.</summary>
++        internal void AssentarSopro()
++        {
++            foreach (var janela in _janelas)
++            {
++                janela.X = Entre(janela.X + janela.SoproX, _numeros.Mesa.JanelaDeX, _numeros.Mesa.JanelaAteX);
++                janela.SoproX = 0;
++            }
++        }
++
+         /// <summary>As janelas dançam em par: vizinhas de lista giram em sentidos opostos.</summary>
+         internal void Dancar(float dt)
+         {
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/Acontecimento.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/Acontecimento.cs
+@@ -81,6 +81,10 @@
+         Feriado,
+         /// <summary>A ala voltou: o feriado não vingou.</summary>
+         FeriadoNaoVingou,
++        /// <summary>Uma interrupção leve; ver <see cref="Sexta.Interrupcao"/>. (Alvo: o id dela, Icone: o que escorrega, Valor: segundos, X, Y)</summary>
++        Interrompeu,
++        /// <summary>(Alvo: o id dela, Icone, Valor: 1 se a pessoa a mandou embora)</summary>
++        InterrupcaoAcabou,
+         /// <summary>Tõezim quer saber se você está ocupado.</summary>
+         ToezimPerguntou,
+         /// <summary>Algo da atualização do sistema; ver <see cref="Acontecimento.DaAtualizacao"/>.</summary>
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/AgendaDoCaos.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/AgendaDoCaos.cs
+@@ -0,0 +1,46 @@
++using System;
++
++namespace SegueEmAnexo
++{
++    /// <summary>
++    /// Quando o próximo caos do dia pode vir. Os intervalos são sorteados e encolhem ao longo do dia; quem está apertado espera, e depois
++    /// do aperto há um respiro. Quem ainda não reagiu a nada recebe devagar: chega ao feriado do minuto 5 com a barra perto de 90%.
++    /// </summary>
++    internal sealed class AgendaDoCaos
++    {
++        private readonly NumerosDaAgenda _n;
++        private readonly Sorteio _sorteio;
++        private readonly double _humor; // há sextas mais corridas e mais mansas
++        private double _proximo, _ultimo = double.NegativeInfinity, _abriu = double.NegativeInfinity, _aliviou = double.NegativeInfinity;
++        private int _abertos;
++
++        public AgendaDoCaos(NumerosDaAgenda numeros, Sorteio sorteio, bool estreia)
++        {
++            _n = numeros;
++            _sorteio = sorteio;
++            _humor = Entre(numeros.Humor);
++            _proximo = Entre(estreia ? numeros.PrimeiroDaEstreia : numeros.Primeiro);
++        }
++
++        /// <summary>A cada passo, com quantos caos estão abertos, venham de onde vierem.</summary>
++        public void Olhar(double hora, int abertos)
++        {
++            if (abertos > _abertos) _abriu = hora;
++            if (_abertos >= _n.Aperto && abertos < _n.Aperto) _aliviou = hora;
++            _abertos = abertos;
++        }
++
++        public bool Chegou(double hora, bool reagiu) =>
++            hora >= _proximo && hora <= _n.Ultimo && _abertos < _n.Aperto && hora >= _abriu + _n.Folga && hora >= _aliviou + _n.Respiro
++            && (reagiu || hora >= _ultimo + _n.SemReagir);
++
++        public void Marcar(double hora)
++        {
++            _ultimo = hora;
++            var parte = Math.Min(1, hora / _n.RitmoCheio);
++            _proximo = hora + _humor * (Entre(_n.DeManha) * (1 - parte) + Entre(_n.DeTarde) * parte);
++        }
++
++        private double Entre(float[] limites) => _sorteio.Entre(limites[0], limites[1]);
++    }
++}
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/AgendaDoCaos.cs.meta
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/AgendaDoCaos.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 351281d1cee22bfc0903f4bdfeafcd61
+\ No newline at end of file
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/Diretor.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/Diretor.cs
+@@ -0,0 +1,257 @@
++using System;
++using System.Collections.Generic;
++
++namespace SegueEmAnexo
++{
++    /// <summary>Uma interrupção leve acontecendo agora. Não é caos: não trava o computador, não conta e acaba sozinha.</summary>
++    public sealed class Interrupcao
++    {
++        public DadosDaInterrupcao Dados { get; internal set; }
++        public string Id => Dados.Id;
++        /// <summary>De 0 a 1.</summary>
++        public float Andamento => Math.Min(1, Passou / Dados.Duracao);
++        /// <summary>O ícone que escorrega, ou null.</summary>
++        public Icone Icone { get; internal set; }
++        /// <summary>A janela que espirra, ou null.</summary>
++        public JanelaDaMesa Janela { get; internal set; }
++
++        internal float Passou, DeX, DeY, ParaX, ParaY;
++    }
++
++    /// <summary>
++    /// Não deixa a sexta parar: se nada visível acontece há um tempo, escolhe uma interrupção que ainda não apareceu. Com caos demais, só entra
++    /// no limite, e sem tocar na mesa. As que tocam na mesa usam o sorteio das regras; as outras, o do enfeite.
++    /// </summary>
++    internal sealed class Diretor
++    {
++        private const int Tentativas = 8;
++
++        private readonly NumerosDoDiretor _n;
++        private readonly NumerosDaMesa _daMesa;
++        private readonly Mesa _mesa;
++        private readonly Sorteio _regras, _enfeite;
++        private readonly Diario _diario;
++        private readonly Interrupcao _agora = new Interrupcao();
++        private readonly bool[] _usadas;
++        private float _quieto, _espera;
++        private int _vieram, _ultima = -1;
++
++        public Diretor(Numeros numeros, Mesa mesa, Sorteio regras, Sorteio enfeite, Diario diario)
++        {
++            _n = numeros.Diretor;
++            _daMesa = numeros.Mesa;
++            _mesa = mesa;
++            _regras = regras;
++            _enfeite = enfeite;
++            _diario = diario;
++            _usadas = new bool[_n.Interrupcoes.Count];
++            _espera = Esperar();
++        }
++
++        /// <summary>A de agora, ou null.</summary>
++        public Interrupcao Atual { get; private set; }
++
++        /// <summary>O que a pessoa vê o jogo fazer. O que é só do gesto dela, só do chat ou só da barra não conta.</summary>
++        public static bool Visivel(Aconteceu tipo)
++        {
++            switch (tipo)
++            {
++                case Aconteceu.CaosAbriu:
++                case Aconteceu.Resolveu:
++                case Aconteceu.Acertou:
++                case Aconteceu.JanelaAbriu:
++                case Aconteceu.PegouFogo:
++                case Aconteceu.ApagouFogo:
++                case Aconteceu.PalavraQueimou:
++                case Aconteceu.Distraiu:
++                case Aconteceu.Combinou:
++                case Aconteceu.Reprise:
++                case Aconteceu.DeuPista:
++                case Aconteceu.PecaSaiu:
++                case Aconteceu.PecaNoEmail:
++                case Aconteceu.PecaPresa:
++                case Aconteceu.PecaPerdida:
++                case Aconteceu.Consequencia:
++                case Aconteceu.Feriado:
++                case Aconteceu.FeriadoNaoVingou:
++                case Aconteceu.Atualizacao:
++                case Aconteceu.Interrompeu:
++                case Aconteceu.Acabou:
++                    return true;
++                default:
++                    return false;
++            }
++        }
++
++        /// <summary>O que aconteceu neste passo, a partir de <paramref name="primeiro"/>.</summary>
++        public void Olhar(int primeiro)
++        {
++            for (var i = primeiro; i < _diario.Lista.Count; i++)
++                if (Visivel(_diario.Lista[i].Tipo)) _quieto = 0;
++        }
++
++        /// <param name="calado">A cena é de outro, como o feriado.</param>
++        /// <param name="piscando">O ícone que não pode sair do lugar, ou null.</param>
++        public void Passar(float dt, bool calado, int abertos, string piscando)
++        {
++            _quieto = calado ? 0 : _quieto + dt;
++            if (Atual != null)
++            {
++                Atual.Passou += dt;
++                if (calado || Atual.Passou >= Atual.Dados.Duracao || Atual.Dados.Efeito != EfeitoDaInterrupcao.Nenhum && _mesa.MaoOcupada) Acabar(false);
++                else Mexer(Atual);
++                return;
++            }
++            var demais = abertos >= _n.CaosDemais;
++            if (_quieto < (demais ? _n.Limite : _espera)) return;
++            Comecar(!demais && !_mesa.MaoOcupada && !_mesa.IconeNaMaoOuNoAr && _mesa.Dancas == 0 && _mesa.Empurroes == 0, piscando);
++        }
++
++        /// <summary>A pessoa clicou nela.</summary>
++        public void Dispensar()
++        {
++            if (Atual != null && Atual.Dados.Clique) Acabar(true);
++        }
++
++        private void Comecar(bool podeMexer, string piscando)
++        {
++            var qual = podeMexer && _vieram % _n.MexeACada == _n.MexeACada - 1 ? Escolher(true, _regras) : -1;
++            if (qual < 0) qual = Escolher(false, _enfeite);
++            if (qual < 0) return;
++            _vieram++;
++            _usadas[_ultima = qual] = true;
++            _espera = Esperar();
++            var dados = _n.Interrupcoes[qual];
++            Atual = _agora;
++            Atual.Dados = dados;
++            Atual.Passou = 0;
++            Atual.Icone = null;
++            Atual.Janela = null;
++            float x = 0, y = 0;
++            if (dados.Efeito == EfeitoDaInterrupcao.Escorrega && SortearIcone(piscando) is Icone icone)
++            {
++                Atual.Icone = icone;
++                (x, y) = (icone.X, icone.Y);
++            }
++            if (dados.Efeito == EfeitoDaInterrupcao.Pula && SortearJanela() is JanelaDaMesa janela)
++            {
++                Atual.Janela = janela;
++                (x, y) = (janela.Area.CentroX, janela.Area.CentroY);
++                SortearDestino(Atual);
++            }
++            _diario.Contar(Aconteceu.Interrompeu, Atual.Icone?.Id, dados.Id, valor: dados.Duracao, x: x, y: y);
++        }
++
++        // Uma que ainda não apareceu. Quando todas já vieram, o baralho recomeça, sem repetir a última.
++        private int Escolher(bool mexe, Sorteio sorteio)
++        {
++            for (var volta = 0; volta < 2; volta++)
++            {
++                var podem = 0;
++                for (var i = 0; i < _usadas.Length; i++)
++                    if (Serve(i)) podem++;
++                if (podem > 0)
++                {
++                    var qual = sorteio.Inteiro(1, podem);
++                    for (var i = 0; i < _usadas.Length; i++)
++                        if (Serve(i) && --qual == 0) return i;
++                }
++                for (var i = 0; i < _usadas.Length; i++)
++                    if (Mexe(i) == mexe) _usadas[i] = i == _ultima;
++            }
++            return -1;
++
++            bool Serve(int i) => !_usadas[i] && Mexe(i) == mexe;
++        }
++
++        private bool Mexe(int i) => _n.Interrupcoes[i].Efeito != EfeitoDaInterrupcao.Nenhum;
++        private float Esperar() => (float)_enfeite.Entre(_n.Quietude[0], _n.Quietude[1]);
++
++        private void Acabar(bool dispensada)
++        {
++            var qual = Atual;
++            Atual = null;
++            // Janela fica onde a mão a encontrou: nada dá salto. Os ícones voltam para casa.
++            if (qual.Dados.Efeito == EfeitoDaInterrupcao.Sopra) _mesa.AssentarSopro();
++            if (qual.Dados.Efeito != EfeitoDaInterrupcao.Nenhum) _mesa.RecolherIcones();
++            _diario.Contar(Aconteceu.InterrupcaoAcabou, qual.Icone?.Id, qual.Id, valor: dispensada ? 1 : 0);
++        }
++
++        // ---------------------------------------------------------------- na mesa
++
++        private void Mexer(Interrupcao i)
++        {
++            if (_mesa.SemDanca) return;
++            var onda = (float)Math.Sin(Math.PI * i.Andamento) * i.Dados.Forca;
++            switch (i.Dados.Efeito)
++            {
++                case EfeitoDaInterrupcao.Escorrega when i.Icone != null:
++                    Mesa.ForaDeCasa(i.Icone, 0, onda);
++                    break;
++                case EfeitoDaInterrupcao.Pula when i.Janela != null:
++                    var t = i.Andamento * i.Andamento * (3 - 2 * i.Andamento);
++                    i.Janela.X = i.DeX + (i.ParaX - i.DeX) * t;
++                    i.Janela.Y = i.DeY + (i.ParaY - i.DeY) * t;
++                    break;
++                case EfeitoDaInterrupcao.Sopra:
++                    _mesa.Soprar(onda);
++                    break;
++            }
++        }
++
++        private Icone SortearIcone(string piscando)
++        {
++            var podem = 0;
++            foreach (var icone in _mesa.TodosOsIcones)
++                if (Pode(icone)) podem++;
++            if (podem == 0) return null;
++            var qual = _regras.Inteiro(1, podem);
++            foreach (var icone in _mesa.TodosOsIcones)
++                if (Pode(icone) && --qual == 0) return icone;
++            return null;
++
++            bool Pode(Icone icone) => icone.Estado == EstadoDoIcone.EmCasa && icone.Id != piscando;
++        }
++
++        // O e-mail nunca: é nele que a pessoa está escrevendo.
++        private JanelaDaMesa SortearJanela()
++        {
++            var podem = 0;
++            foreach (var janela in _mesa.TodasAsJanelas)
++                if (Pode(janela)) podem++;
++            if (podem == 0) return null;
++            var qual = _regras.Inteiro(1, podem);
++            foreach (var janela in _mesa.TodasAsJanelas)
++                if (Pode(janela) && --qual == 0) return janela;
++            return null;
++
++            bool Pode(JanelaDaMesa janela) => janela.Aberta && !janela.Modelo.Fixa && !janela.Modelo.AoFundo && janela.Modelo.Copias == 1;
++        }
++
++        // Perto, inteira na tela, fora da faixa dos ícones e sem tampar o texto nem a doca. Se não couber, ela só espirra.
++        private void SortearDestino(Interrupcao i)
++        {
++            var janela = i.Janela;
++            var forca = i.Dados.Forca;
++            i.DeX = i.ParaX = janela.X;
++            i.DeY = i.ParaY = janela.Y;
++            float largura = janela.Modelo.Largura, altura = janela.Modelo.Altura;
++            for (var vez = 0; vez < Tentativas; vez++)
++            {
++                var x = (float)_regras.Entre(Math.Max(_daMesa.JanelaDeX, i.DeX - forca), Math.Min(_daMesa.Largura - largura, i.DeX + forca));
++                var y = (float)_regras.Entre(Math.Max(_daMesa.JanelaDeY, i.DeY - forca), Math.Min(_daMesa.Chao - altura, i.DeY + forca));
++                if (Math.Abs(x - i.DeX) + Math.Abs(y - i.DeY) < forca * 0.4f || Tampa(janela, new Area(x, y, largura, altura))) continue;
++                i.ParaX = x;
++                i.ParaY = y;
++                return;
++            }
++        }
++
++        private bool Tampa(JanelaDaMesa janela, in Area destino)
++        {
++            foreach (var outra in _mesa.TodasAsJanelas)
++                if ((outra.Modelo.Fixa || outra.Modelo.AoFundo) && outra != janela && destino.Toca(outra.Area) && !janela.Area.Toca(outra.Area)) return true;
++            return false;
++        }
++    }
++}
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/Diretor.cs.meta
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/Diretor.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: ed3521ace31c9849f8ca4e63eb32e17c
+\ No newline at end of file
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/LEIA.md
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/LEIA.md
+@@ -27,6 +27,7 @@
+ | `PerderPonteiro()` | A captura caiu: o ícone volta ao lugar e não conta como arremesso |
+ | `Pausar()`, `Continuar()` | Pausa. O ícone na mão volta ao lugar |
+ | `ResponderToezim()` | Clicou para responder no chat |
++| `Dispensar()` | Clicou na interrupção de agora; ver abaixo |
+ | `Mesa.SemDanca` | A opção "Menos movimento" |
+ | `Atualizacao.Puxar`, `SoltarBarra`, `Apertar` | Já ligados em `JanelaDaAtualizacao`. `Tecla()` durante a senha vira tentativa; mandar pelos dois caminhos não conta duas vezes |
+ 
+@@ -52,12 +53,35 @@
+ | `navios` (4) | `Area` de todas, `Andamento` (1: o e-mail saiu da tela) | Navios saindo do `estreito`, para a direita. Resolvido, a maré sobe e as janelas voltam sozinhas |
+ | `folgas` (6) | Janelas `folga`, 10 cópias, sem botão; `AlaOffline` | Com as dez, os colegas ficam offline: ninguém escreve no chat, e o jogo ao vivo não distrai |
+ | `crachas` (6) | `Quantidade`, até 2000; `Peca.Enterrada` | Pilha na mesa inteira, por cima da peça |
+-| `cursor-na-lixeira` (6) | `Andamento` | O cursor do chefe. O cookie o afasta por 10 s, sem prender a peça; depois vem outro `CaosAbriu` |
++| `cursor-na-lixeira` (6) | `Andamento` | O cursor do chefe. O cookie o afasta por 10 s, e pelo dobro a cada outra vez, sem prender a peça; depois vem outro `CaosAbriu` |
+ 
+ - **Alvos novos:** `teclado` e `estreito` são janelas `fixa`, na doca; `relogio` é um lugar, na barra.
+ - **Ícones novos:** `cafe`, `carimbo`, `sache`, `previsao` e `cookie`. `Uso` não quer mais dizer só "distrai": veja `Uso.Efeito`. O sachê cola uma palavra queimada (`Colou`); o cookie no teclado digita sozinho (`Esfarelado`, com um `Escreveu` por letra).
+ - **`Consequencia`:** 17h58 com o áudio no e-mail. A tecla Enter gruda, e o país inteiro recebe.
+ 
++## Interrupções leves
++Coisas curtas que o `Diretor` põe quando nada visível acontece há 9 a 12 s; com três caos abertos, só aos 14 s. Não são caos: não travam, não contam e acabam sozinhas. No feriado e na atualização não vem nenhuma. A lista, com a duração e a força, está em `numeros.json`, `diretor`.
++
++- **`sexta.Interrupcao`:** a de agora, ou null, com `Id`, `Andamento` (de 0 a 1), `Icone` e `Janela`. O objeto é reusado: não o guarde.
++- **Acontecimentos:** `Interrompeu` ao começar e `InterrupcaoAcabou` ao terminar, com o id em `Alvo`. Quem não os conhece os ignora.
++- **`sexta.Dispensar()`:** a pessoa clicou no desenho dela. Só vale nas de `Clique`. A mesa não sabe onde o desenho está: quem acerta o clique é a tela, sem passá-lo ao `Ponteiro`. Não clicar não custa nada.
++- As que mexem na mesa já movem `Icone.X, Y` e `Area`. Somem sem salto quando a pessoa pega algo e ficam paradas com "Menos movimento".
++
++| Id | O que desenhar | Na mesa |
++|---|---|---|
++| `chefe-na-porta` | Na câmera, a porta abre, o Seu Geraldão olha e fecha | |
++| `ze-palpite` | O Zé sobe da doca com um balão. Clique: ele se recolhe | |
++| `mimosa-passa` | A Mimosa atravessa a tela por baixo das janelas | |
++| `telefone-toca` | Um telefone treme no canto. Clique: desliga | |
++| `cadeira-7-gira` | Na câmera, a cadeira 7 dá uma volta sozinha | |
++| `elevador-apita` | Na câmera, a luz do elevador acende e apaga. Ninguém sai | |
++| `aviaozinho` | Um avião de papel cruza a tela. Clique: amassa | |
++| `luz-pisca` | A luz da ala falha. Com "Menos clarão", só escurece um pouco | |
++| `terminal-fala` | O terminal escreve uma linha sozinho | |
++| `icone-escorrega` | O ícone de `Icone` escorrega e volta | Desce até 45 px |
++| `janela-espirra` | A janela de `Janela` espirra | Muda de lugar, até 150 px. Nunca o e-mail; nunca tampa o texto nem a doca |
++| `ventilador` | Vento, papéis voando | As janelas vão até 26 px para a direita e voltam |
++
+ ## Acontecimentos
+ A lista do quadro, na ordem. `Passar` a apaga, e som, chat, câmera e tela leem a mesma. Os campos de cada um estão em `Acontecimento.cs`. Os textos ficam em `dados.Finais.TextosDe(final)`, com chaves como `caos.valsa.1.texto`.
+ 
+@@ -66,4 +90,5 @@
+ - Sair para o menu é só largar a sexta: o save fica com as conquistas já ganhas e mais nada.
+ - `partida.Gravacao` traz o erro de gravação, ou null. Mostre na tela de fim.
+ - Mudar a posição de janela, ícone ou alvo é em `numeros.json`: a colisão é a mesma do desenho. O gesto inteiro está em `Mesa/Mao.cs`.
++- O ritmo dos caos do dia está em `numeros.json`, `sexta.agenda`, e a classe é `AgendaDoCaos`. Mudou um número? Rode `Robo_Metas`.
+ - Final novo: uma pasta em `Resources/Finais` e uma linha em `Dados/finais.json`. Família de caos nova: uma classe em `Nucleo/Caos` e uma linha em `Familias.cs`.
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/Sexta.Combinacao.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/Sexta.Combinacao.cs
+@@ -37,12 +37,9 @@
+             if (!serve) Contar(Aconteceu.NaoServiu, icone, alvo);
+             else if (QuemResolve(icone, alvo) is Caos caos)
+             {
+-                if (caos.ValeAlivio)
+-                {
+-                    Resolvidos++;
+-                    _travamento.Aliviar();
+-                }
+                 caos.Resolver(alvo);
++                Resolvidos++;
++                _travamento.Aliviar();
+                 _diario.Contar(Aconteceu.Resolveu, icone.Id, alvo.Id, caos.Id, 0, icone.X, icone.Y);
+             }
+             else if (icone.Modelo.Uso.Efeito == EfeitoDoIcone.Cola) Colar(icone, alvo);
+--- a/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/Sexta.cs
++++ b/jogo/Assets/SegueEmAnexo/Nucleo/Sexta/Sexta.cs
+@@ -15,7 +15,7 @@
+         public const float MaiorQuadro = 0.1f;
+         private const double Sobra = 1e-6; // somar quadros não dá segundos exatos
+ 
+-        private enum Comando { Ponteiro, Tecla }
++        private enum Comando { Ponteiro, Tecla, Dispensar }
+ 
+         private readonly struct Entrada
+         {
+@@ -45,7 +45,9 @@
+         private readonly Travamento _travamento;
+         private double _pedido, _ultimoAcerto = double.NegativeInfinity;
+         private long _passos;
+-        private int _caosDoDia, _avisosDeHora;
++        private readonly AgendaDoCaos _agenda;
++        private readonly Diretor _diretor;
++        private int _avisosDeHora;
+         private float _distracao, _intervalo;
+         private double _proximaPergunta, _fimDaFalha;
+         private bool _perguntaNoAr, _saiu, _voltou;
+@@ -86,6 +88,8 @@
+                 var agenda = AgendaDaAtualizacao.Sortear(dados.Atualizacao, contexto.Memoria, contexto.Numero, _sorteio);
+                 Atualizacao = new AtualizacaoDoSistema(dados.Atualizacao, contexto.Memoria, this, agenda, contexto.Semente);
+             }
++            _agenda = new AgendaDoCaos(_numeros.Sexta.Agenda, _sorteio, contexto.Numero == 1);
++            _diretor = new Diretor(_numeros, Mesa, _sorteio, _enfeite, _diario);
+             if (contexto.Numero == 1) _dica = SortearUmQueFalta()?.Combinacao[0];
+             MontarAla();
+         }
+@@ -101,6 +105,8 @@
+         /// <summary>Todos os caos dos finais, abertos ou não, sempre na mesma ordem.</summary>
+         public IReadOnlyList<Caos> TodosOsCaos => _caos;
+         public int CaosAbertos { get; private set; }
++        /// <summary>A interrupção leve de agora, ou null. O objeto é reusado: não o guarde.</summary>
++        public Interrupcao Interrupcao => _diretor.Atual;
+ 
+         /// <summary>Segundos de partida: 0 é 9h, 600 é 18h.</summary>
+         public double Hora { get; private set; }
+@@ -156,6 +162,11 @@
+ 
+         public void Tecla(double tempo) => Pedir(new Entrada(Comando.Tecla, tempo, 0, 0, false));
+ 
++        /// <summary>Clicou na interrupção de agora. Só vale nas que pedem clique; ver <see cref="DadosDaInterrupcao.Clique"/>.</summary>
++        public void Dispensar() => Dispensar(_pedido);
++
++        public void Dispensar(double tempo) => Pedir(new Entrada(Comando.Dispensar, tempo, 0, 0, false));
++
+         private void Pedir(in Entrada entrada)
+         {
+             if (!Pausada && !Acabou) _entrada.Enqueue(entrada);
+@@ -211,9 +222,12 @@
+                     if (caos.Aberto) caos.Passar(Passo);
+                     else caos.Esperar(Passo);
+                 PassarPecas();
++                _diretor.Passar(Passo, AlaFora, CaosAbertos, IconePiscando);
+             }
+             if (Anda(ParteDaPartida.Fogo)) _fogo.Passar(Passo);
+             ContarOsAbertos();
++            _agenda.Olhar(Hora, CaosAbertos);
++            _diretor.Olhar(primeiro);
+             if (Anda(ParteDaPartida.Travamento) && _distracao <= 0) _travamento.Subir(CaosAbertos, Passo, AvisosAbafados);
+             if (_travamento.Cheio) Acabar(Desfecho.Derrota);
+             else if (Hora >= _numeros.Sexta.Duracao) FecharODia();
+@@ -231,6 +245,7 @@
+             {
+                 var entrada = _entrada.Dequeue();
+                 if (entrada.Comando == Comando.Tecla) Escrever();
++                else if (entrada.Comando == Comando.Dispensar) _diretor.Dispensar();
+                 else Mesa.Ponteiro(entrada.Tempo, entrada.X, entrada.Y, entrada.Apertado, Aceita(ComandoDaMesa.Pegar));
+             }
+         }
+@@ -276,9 +291,9 @@
+         private void PassarODia()
+         {
+             var n = _numeros.Sexta;
+-            if (_caosDoDia < n.HorasDoCaos.Count && Hora >= n.HorasDoCaos[_caosDoDia])
++            if (_agenda.Chegou(Hora, Arremessos > 0 || Resolvidos > 0))
+             {
+-                _caosDoDia++;
++                _agenda.Marcar(Hora);
+                 SortearCaosDoDia()?.Abrir();
+             }
+             if (!_saiu && Arremessos == 0 && Hora >= n.Feriado)
+--- a/jogo/Assets/SegueEmAnexo/Resources/Dados/numeros.json
++++ b/jogo/Assets/SegueEmAnexo/Resources/Dados/numeros.json
+@@ -4,7 +4,19 @@
+     "abre": 9,
+     "fecha": 18,
+     "limiteDaCombinacao": 480,
+-    "horasDoCaos": [60, 180, 300],
++    "agenda": {
++      "primeiro": [20, 25],
++      "primeiroDaEstreia": [62, 68],
++      "humor": [0.55, 1.6],
++      "deManha": [22, 38],
++      "deTarde": [8.5, 14.5],
++      "ritmoCheio": 300,
++      "ultimo": 560,
++      "aperto": 3,
++      "respiro": 6,
++      "folga": 6,
++      "semReagir": 195
++    },
+     "feriado": 300,
+     "voltaDoFeriado": 333.33,
+     "fimDaDica": 60,
+@@ -15,7 +27,27 @@
+     "entrePerguntas": 75,
+     "avisosDeHora": [14, 16, 17, 17.5, 17.8333]
+   },
+-  "travamento": {"segundosPorPonto": 4, "alivio": 10, "avisos": [60, 85]},
++  "diretor": {
++    "quietude": [9, 12],
++    "limite": 14,
++    "caosDemais": 3,
++    "mexeACada": 3,
++    "interrupcoes": [
++      {"id": "chefe-na-porta", "duracao": 5},
++      {"id": "ze-palpite", "duracao": 7, "clique": true},
++      {"id": "mimosa-passa", "duracao": 8},
++      {"id": "telefone-toca", "duracao": 6, "clique": true},
++      {"id": "cadeira-7-gira", "duracao": 4},
++      {"id": "elevador-apita", "duracao": 4},
++      {"id": "aviaozinho", "duracao": 5, "clique": true},
++      {"id": "luz-pisca", "duracao": 2},
++      {"id": "terminal-fala", "duracao": 5},
++      {"id": "icone-escorrega", "duracao": 3, "efeito": "escorrega", "forca": 45},
++      {"id": "janela-espirra", "duracao": 1.2, "efeito": "pula", "forca": 150},
++      {"id": "ventilador", "duracao": 4, "efeito": "sopra", "forca": 26}
++    ]
++  },
++  "travamento": {"segundosPorPonto": 4, "alivio": 4, "avisos": [60, 85]},
+   "fogo": {"passaEm": 15, "porPalavra": 5},
+   "mao": {
+     "limiar": 900,
