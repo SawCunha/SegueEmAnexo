@@ -1,6 +1,6 @@
 # Câmera da ala
 
-Peças para montar a cena ao vivo no jogo. Não é um vídeo. As regras estão em `docs/design/camera-e-atualizacao.md`.
+Peças para montar a cena ao vivo no jogo. Não é um vídeo. As regras estão em `docs/design/camera-and-update.md`.
 
 **Veja primeiro:** `previa-camera.mp4` (24 s, com o acontecimento ao lado e a câmera no tamanho real), `folha-de-poses.png` (todas as poses) e `previa-so-a-camera.mp4` (só a câmera, em 1220x540).
 

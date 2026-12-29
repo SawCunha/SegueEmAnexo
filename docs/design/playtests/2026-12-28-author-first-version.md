@@ -13,4 +13,4 @@
 | O que disse | Causa provável | O que muda |
 |---|---|---|
 | "A tela do computador deve ter o mesmo comportamento, não só ficar parecida: as telas, a prioridade delas quando clica" | Três camadas fixas de janela | T014 |
-| "O jogo ficou confuso, a tela toda tem que ser aproveitável como em um PC, revise ela por inteiro" | Três barras, faixa reservada, lugares fixos, objetos sem uso, avisos no mesmo canto. A faixa só dos ícones foi leitura errada nossa do primeiro teste | `area-de-trabalho.md`, T014 e T016 |
+| "O jogo ficou confuso, a tela toda tem que ser aproveitável como em um PC, revise ela por inteiro" | Três barras, faixa reservada, lugares fixos, objetos sem uso, avisos no mesmo canto. A faixa só dos ícones foi leitura errada nossa do primeiro teste | `desktop.md`, T014 e T016 |

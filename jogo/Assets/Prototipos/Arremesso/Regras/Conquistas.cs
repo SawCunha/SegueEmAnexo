@@ -18,7 +18,7 @@ namespace Arremesso.Regras
 
     /// <summary>
     /// O que a sessão lembra entre uma sexta e outra: finais vistos e conquistas. Só em memória.
-    /// A lista é a marcada com P em docs/design/conquistas.md.
+    /// A lista é a marcada com P em docs/design/achievements.md.
     /// </summary>
     public sealed class Conquistas
     {

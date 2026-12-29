@@ -2,7 +2,7 @@
 id: T011
 status: doing
 milestone: E01
-skills: gd-dificuldade, codigo-testes-unity
+skills: gd-difficulty, code-tests-unity
 created: 2026-12-28
 ---
 # T011 Sexta mais agitada
@@ -15,4 +15,4 @@ Sempre há algo acontecendo ou por fazer, desde o primeiro meio minuto.
 - [ ] Dado o robô que age a cada 8 s, quando joga os cinco finais, então ainda vence quase sempre; a cada 14 s, a derrota não salta de 0% para 100%
 
 ## Contexto
-`docs/design/playtests/2026-12-28-autor-primeira-versao.md`.
+`docs/design/playtests/2026-12-28-author-first-version.md`.

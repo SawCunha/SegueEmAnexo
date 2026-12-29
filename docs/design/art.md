@@ -46,11 +46,11 @@ O computador é moderno e junta os defeitos de três sistemas. Nome: **TremOS**,
 - **E-mail:** cantos redondos e três bolinhas à esquerda, com símbolo: fechar, que responde com piada, minimizar e maximizar (eram cinco, sem função).
 - **Chat:** chapado, quadrado, fechar à direita, com anúncio no rodapé.
 - **Câmera:** barra cinza antiga, letra de máquina, fechar à esquerda.
-- **Barra de baixo:** uma só, com os alvos numa bandeja, as janelas abertas e os medidores (`area-de-trabalho.md`). Não há mais doca separada. Ícones misturam três temas de propósito.
-- **Terminal e três lojas:** cenário, sem função. A atualização é um caos de verdade, em `camera-e-atualizacao.md`.
+- **Barra de baixo:** uma só, com os alvos numa bandeja, as janelas abertas e os medidores (`desktop.md`). Não há mais doca separada. Ícones misturam três temas de propósito.
+- **Terminal e três lojas:** cenário, sem função. A atualização é um caos de verdade, em `camera-and-update.md`.
 - **Câmera da ala:** peças, poses e prévia em `arte/camera/`. Falta animar quem anda.
 
-Enfeite sem função não pode parecer botão (`telas.md`). Na amostra, as bolinhas do e-mail e o "Começar" ainda parecem: ao fazer a interface, ou funcionam, ou ficam apagados.
+Enfeite sem função não pode parecer botão (`screens.md`). Na amostra, as bolinhas do e-mail e o "Começar" ainda parecem: ao fazer a interface, ou funcionam, ou ficam apagados.
 
 **Piada não é caos.** O jogador distingue na hora:
 

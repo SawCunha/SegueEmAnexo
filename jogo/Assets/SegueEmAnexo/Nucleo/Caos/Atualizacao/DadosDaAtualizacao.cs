@@ -8,7 +8,7 @@ namespace SegueEmAnexo
 
     public enum FormaDaAtualizacao { Espera, Senha }
 
-    /// <summary>Uma frase aprovada em textos.md, com o id de lá.</summary>
+    /// <summary>Uma frase aprovada em texts.md, com o id de lá.</summary>
     public sealed class TextoDaAtualizacao
     {
         public string Id { get; set; }
@@ -59,7 +59,7 @@ namespace SegueEmAnexo
         public int Ate { get; set; }
     }
 
-    /// <summary>Resources/Dados/atualizacao.json: os números de camera-e-atualizacao.md e os textos de textos.md.</summary>
+    /// <summary>Resources/Dados/atualizacao.json: os números de camera-and-update.md e os textos de texts.md.</summary>
     public sealed class DadosDaAtualizacao
     {
         /// <summary>Quantas na primeira sexta do save, na segunda e assim por diante. A última vale para o resto.</summary>

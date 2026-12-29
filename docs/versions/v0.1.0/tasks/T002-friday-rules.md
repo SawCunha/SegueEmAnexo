@@ -2,7 +2,7 @@
 id: T002
 status: done
 milestone: E01
-skills: codigo-testes-unity, codigo-qualidade-csharp
+skills: code-tests-unity, code-quality-csharp
 created: 2026-12-28
 ---
 # T002 Regras da sexta

@@ -17,7 +17,7 @@ published_version: none
 | 2026-12-28 | Desenvolvimento via agentes, com regras no `CLAUDE.md` | Escolha do usuário |
 | 2026-12-28 | Partida de 10 minutos | Decidido no documento do jogo |
 | 2026-12-28 | O código do protótipo é descartável | Ele responde a uma dúvida; o jogo é escrito depois |
-| 2026-12-28 | Conquistas em `design/conquistas.md`; as principais são todos os finais e o déjà vu (rara) | Escolha do usuário |
+| 2026-12-28 | Conquistas em `design/achievements.md`; as principais são todos os finais e o déjà vu (rara) | Escolha do usuário |
 | 2026-12-28 | Travamento de 1% a cada 4 segundos por caos aberto (era 3) | Com 3, quem ignorava os caos perdia antes do feriado do minuto 5 |
 | 2026-12-28 | Vídeos das 18h com animação e fotos de baixa qualidade, tudo caricato | Escolha do usuário |
 | 2026-12-28 | Toda a arte é gerada por IA: o Claude desenha e anima com os programas do ArtCraft | Escolha do usuário |
@@ -26,24 +26,24 @@ published_version: none
 | 2026-12-28 | História aprovada: nomes, escolha dos finais 21 a 24, Seu Tião no 25, anexo do final 9, Cidinha no segundo modo, cadeira 7 e pular o que já foi visto | Escolha do usuário; detalhes no roteiro |
 | 2026-12-28 | Escrever o e-mail: qualquer tecla põe a próxima letra de um texto pronto | Escolha do usuário |
 | 2026-12-28 | O computador do jogo é moderno e mistura o pior do Mac, do Linux e do Windows, em paródia, sem logotipos reais | Escolha do usuário |
-| 2026-12-28 | Abertura como a do TribunalZureta (quadros de aviso com personagem e vídeo curto do logo), telas de conquistas, opções e as demais do menu | Escolha do usuário; desenho em `design/telas.md` |
+| 2026-12-28 | Abertura como a do TribunalZureta (quadros de aviso com personagem e vídeo curto do logo), telas de conquistas, opções e as demais do menu | Escolha do usuário; desenho em `design/screens.md` |
 | 2026-12-28 | O carregamento da partida é uma tela azul quase idêntica à do Windows, dizendo que está iniciando a partida; textos próprios, sem marca | Escolha do usuário |
-| 2026-12-28 | `design/telas.md` aprovado: textos da abertura e da tela azul, ideia do logo, créditos a Mateus Fraga e Samuel Cunha, 3 saves, só português do Brasil, Com RH aberto desde o começo, sexta interrompida não conta | Escolha do usuário |
+| 2026-12-28 | `design/screens.md` aprovado: textos da abertura e da tela azul, ideia do logo, créditos a Mateus Fraga e Samuel Cunha, 3 saves, só português do Brasil, Com RH aberto desde o começo, sexta interrompida não conta | Escolha do usuário |
 | 2026-12-28 | Estilo de arte e os sete personagens aprovados, como em `design/art.md` e `arte/` | Escolha do usuário |
 | 2026-12-28 | Vídeos das 18h com 25 a 30 segundos | Cabe o fim de cada história e dá tempo de ler |
 | 2026-12-28 | O sistema do computador se chama TremOS | Escolha do usuário |
 | 2026-12-28 | Os alvos dos arremessos ficam na doca de baixo | Sempre à vista |
 | 2026-12-28 | A câmera da ala é ao vivo e reage ao que acontece na partida | Escolha do usuário: deixa o jogo mais dinâmico |
-| 2026-12-28 | Caos novo: atualização dos três sistemas do TremOS, que impede de usar o PC ou pede várias vezes uma senha que ninguém sabe, até aceitar | Escolha do usuário; regras em `design/camera-e-atualizacao.md` |
+| 2026-12-28 | Caos novo: atualização dos três sistemas do TremOS, que impede de usar o PC ou pede várias vezes uma senha que ninguém sabe, até aceitar | Escolha do usuário; regras em `design/camera-and-update.md` |
 | 2026-12-28 | A abertura mostra o sistema ligando, com o nome dos três | Escolha do usuário |
 | 2026-12-28 | Queijintosh, o Mac do TremOS: o povo paga caro por algo que os outros fazem igual e mais barato | Escolha do usuário |
 | 2026-12-28 | PC mais fraco: 4 GB de RAM e uma RX 580 | Escolha do usuário |
 | 2026-12-28 | O fogo só come o que já foi escrito, e dá para reescrever o que queimou. E-mail vazio por não escrever não dá o final 8 | Escolha do usuário |
 | 2026-12-28 | No feriado do final 9, a Cadeira 7 fica encostada no botão do Seu Tião | Escolha do usuário |
 | 2026-12-28 | Final 7: a última página tem o obituário na frente e o convite de casamento no verso | Escolha do usuário |
-| 2026-12-28 | Textos da partida aprovados (`design/textos.md`), com os nomes Uaindows, Queijintosh e Trenux | Escolha do usuário |
+| 2026-12-28 | Textos da partida aprovados (`design/texts.md`), com os nomes Uaindows, Queijintosh e Trenux | Escolha do usuário |
 | 2026-12-28 | Vídeo do final 7 aprovado como modelo dos outros, com som e com as piadas novas | Escolha do usuário |
-| 2026-12-28 | Câmera da ala aprovada, com as reações de `design/camera-e-atualizacao.md` | Escolha do usuário |
+| 2026-12-28 | Câmera da ala aprovada, com as reações de `design/camera-and-update.md` | Escolha do usuário |
 | 2026-12-28 | Atualização do sistema: tudo para, menos o relógio; até 2 por sexta, nenhuma na primeira; não conta como caos aberto nem como arremesso | Escolha do usuário; parar tudo evita derrota sem poder agir |
 | 2026-12-28 | Claude decide, aprova, valida com as skills e faz commit e push. Nada que custe dinheiro | Escolha do usuário |
 | 2026-12-28 | Abertura e final 7 Com RH aprovados. O aviso de IA cita também sons e parte dos textos | Delegada; quadros, som e duração conferidos por medida |
@@ -70,7 +70,7 @@ published_version: none
 | 2026-12-28 | E-mail com mais de um assunto: o espaço é o número de palavras do buraco que a peça ocupa; no empate, vale a mais recente | Delegada; fecha uma dúvida da arquitetura |
 | 2026-12-28 | Câmera da ala pronta e aceita, ainda sem partida para ligar. No empate de reações, vale a mais nova | Delegada; 54 testes novos e capturas comparadas com a arte |
 | 2026-12-28 | Regras da partida aceitas. A última página do final 7 leva 8 s de fogo para sair e para no meio se ele apagar; os números de dificuldade ficam como estão até dar para jogar | Delegada; 410 testes, sextas inteiras jogadas por um robô |
-| 2026-12-28 | UI Toolkit confirmado. Fogo em textura por janela, figurinhas em malha única e vídeo com `DSPTime` | Delegada; medidas em `technical/desempenho/RELATORIO.md` |
+| 2026-12-28 | UI Toolkit confirmado. Fogo em textura por janela, figurinhas em malha única e vídeo com `DSPTime` | Delegada; medidas em `technical/performance/REPORT.md` |
 | 2026-12-28 | Meta de memória do jogo: até 1 GB, com o vídeo aberto (era 700 MB) | Escolha do usuário; o PC mais fraco continua com 4 GB |
 | 2026-12-28 | O álbum conta a história de cada final encontrado | Pedido do usuário |
 | 2026-12-28 | "Rever" no álbum vale para todo final visto, sem esperar o 25 | Delegada; quem gostou de um vídeo deve poder mostrá-lo a alguém. O déjà vu na sexta não muda |
@@ -78,14 +78,14 @@ published_version: none
 | 2026-12-28 | Todas as janelas do sistema se arrastam durante a partida, inclusive a da atualização | Pedido do usuário |
 | 2026-12-28 | Primeiro teste do autor: a sexta precisa de mais movimento, o gesto precisa de um padrão estável e todo botão do sistema responde com algo sem sentido | Pedido do usuário; T010 a T012 |
 | 2026-12-28 | Final das 18h, chat, som e pausa aceitos, com a carta de demissão do computador e o botão "Responder" | Delegada; 591 testes e capturas conferidas; som só medido |
-| 2026-12-28 | A primeira derrota mostra a pista que ganhou; as outras, não | Delegada; o roteiro já dizia, e `telas.md` contradizia |
+| 2026-12-28 | A primeira derrota mostra a pista que ganhou; as outras, não | Delegada; o roteiro já dizia, e `screens.md` contradizia |
 | 2026-12-28 | Regras dos finais 3, 6 e 4 aceitas: a briga da ala só vem com a combinação, os três abrem um buraco no e-mail, e o cookie espanta o chefe por 10 s | Delegada; sem ela, o robô perdia muito mais no final 1 |
 | 2026-12-28 | Álbum aceito, com as dez histórias do Sem RH | Delegada; histórias lidas e conferidas com os vídeos |
 | 2026-12-28 | Botões sem sentido aceitos: 33, inclusive na barra de baixo, que antes não entrava em piada | Pedido do usuário; textos aprovados por delegação |
 | 2026-12-28 | As janelas da partida seguem as regras de um computador de verdade: clicou, vem para a frente e vira a ativa, inclusive o e-mail | Pedido do usuário; T014 |
 | 2026-12-28 | Ritmo novo aceito: primeiro caos aos 20 a 25 s, no máximo 14 s sem nada visível, e resolver alivia 4% em vez de 10%. Entra no jogo junto com os finais 3, 6 e 4 | Delegada; medido com robô nos cinco finais |
 | 2026-12-28 | Interrupção leve não move janela: a que espirra treme no lugar, e o ventilador só sopra papel | Delegada; o usuário achou confuso o que se move sozinho e quer o comportamento de um computador |
-| 2026-12-28 | A tela da partida é refeita como a de um PC, em `design/area-de-trabalho.md`: uma barra só embaixo, janelas livres por cima dos ícones, minimizar, maximizar e fechar de verdade. **Substitui** a faixa só dos ícones e a doca separada | Pedido do usuário; o desenho é delegado |
+| 2026-12-28 | A tela da partida é refeita como a de um PC, em `design/desktop.md`: uma barra só embaixo, janelas livres por cima dos ícones, minimizar, maximizar e fechar de verdade. **Substitui** a faixa só dos ícones e a doca separada | Pedido do usuário; o desenho é delegado |
 | 2026-12-28 | Desenho da área de trabalho nova aprovado, com 189 peças e medidas em `arte/interface/area-de-trabalho/` | Aprovado pelo usuário; cinco provas olhadas em tamanho real, reduzidas e em cinza |
 
 ## Dúvidas abertas

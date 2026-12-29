@@ -162,7 +162,7 @@ Folga: começar com 30% sobre o total quando houver horas, e corrigir com o que 
 6. **Final 22, Minino.** Economiza 3 pontos e o vídeo.
 7. **Modo Com RH inteiro.** Economiza a E06. O jogo perde metade do álbum; é o último recurso.
 
-Cortar um final (4 a 6) mexe no número 25, no álbum, nas conquistas, no texto do final 25 e, no caso do 23, na etiqueta e na cadeira vazia do menu. Isso pede uma `jogo-mudanca`.
+Cortar um final (4 a 6) mexe no número 25, no álbum, nas conquistas, no texto do final 25 e, no caso do 23, na etiqueta e na cadeira vazia do menu. Isso pede uma `game-change`.
 
 **Não sugiro cortar:** o gesto, o déjà vu e os finais 1, 7, 9, 10, 24 e 25. Eles seguram a mecânica, a revelação do cursor, a Mimosa, a cadeira e o fim da história.
 
@@ -177,7 +177,7 @@ Cortar um final (4 a 6) mexe no número 25, no álbum, nas conquistas, no texto 
 | Caos demais ao mesmo tempo | A pessoa não sabe o que está travando, ou a E03 piora o que a E01 tinha de bom | Limitar caos abertos; testar combinações de peças a cada entrega |
 | O segundo modo parece repetição | No Com RH, a pessoa pula ou desiste | Testar o Com RH já na E02; se cansar, mudar um caos por final (sugestão do roteiro) ou o corte 2 |
 | Chegar aos 25 finais demora demais | As 25 molduras pedem no mínimo 25 sextas de 10 minutos, ou 4h10, e a pessoa para antes dos extras | Medir quantos finais a pessoa quer ver; abrir os extras antes seria mudança de roteiro, decisão do usuário |
-| Interface escolhida não aguenta | UI Toolkit engasga com janelas, fogo e itens caindo | Decidir em `jogo-arquitetura`, com teste da pior tela antes da E03 |
+| Interface escolhida não aguenta | UI Toolkit engasga com janelas, fogo e itens caindo | Decidir em `game-architecture`, com teste da pior tela antes da E03 |
 | Perda de arquivos no disco exFAT | Arquivo vazio ou sumido depois de gravar | `sync`, commit pequeno e cópia remota ao fim de cada tarefa |
 
 Relatos parecidos dão peso aos dois primeiros riscos de conteúdo. O autor de *There Is No Game: Wrong Dimension* conta que quase não reaproveitou arte entre capítulos, que sentiu ter feito "seis jogos diferentes" e que gravou a narração três vezes ([Film Stories](https://filmstories.co.uk/features/how-i-made-there-is-no-game-wrong-dimension/)). Em *The Stanley Parable*, finais grandes foram cortados, alguns já prontos, e dois viraram um porque não funcionavam nos testes ([Game Informer](https://www.gameinformer.com/b/features/archive/2013/10/01/afterwords-the-stanley-parable.aspx)). Por isso, aqui, cada final é testado em rascunho antes de receber arte.

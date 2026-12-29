@@ -2,7 +2,7 @@
 id: T001
 status: review
 milestone: none
-skills: prototype-fast, create-ui, grafico-vulkan
+skills: prototype-fast, create-ui, graphics-vulkan
 created: 2026-12-28
 ---
 # T001 Protótipo do arremesso
@@ -13,7 +13,7 @@ Quem joga passa a poder viver uma sexta de 10 minutos em caixa cinza e chegar ao
 ## Pronto quando
 - [ ] Dado um ícone na mão, quando solto devagar, então ele é usado; quando solto rápido, então ele voa
 - [x] Dado um final já visto, quando repito a combinação, então aparece REPRISE e uma pista
-- [x] Dada uma conquista marcada P em `design/conquistas.md`, quando a condição acontece, então o aviso aparece uma vez por sessão
+- [x] Dada uma conquista marcada P em `design/achievements.md`, quando a condição acontece, então o aviso aparece uma vez por sessão
 - [x] Dado o build de Linux, quando ele abre, então o log mostra Vulkan e nenhuma exceção
 - [x] O build de Windows é gerado só com Vulkan
 - [x] Os testes das regras passam

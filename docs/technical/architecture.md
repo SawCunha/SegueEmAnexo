@@ -53,7 +53,7 @@ jogo/Assets/SegueEmAnexo/
 De trás para a frente: papel de parede · e-mail · outras janelas (cada uma com o próprio fogo) · avisos que se multiplicam · gente e bicho fora da câmera · peças · ícones · escuro do final 8 · barra de tarefas · atualização do sistema · conquista · telas (pausa, fim) · seta. O botão ⏸ sobe acima da atualização enquanto ela estiver aberta.
 
 - Mover é só `translate`, `rotate` e `scale`, com `UsageHints.DynamicTransform` posto antes de entrar no painel [doc]. Nunca `left`, `top` ou `width` por quadro: refazem o layout [doc].
-- Fogo: quadros de textura trocados, dentro de cada janela. Figurinhas: uma malha só. Nunca `Painter2D` no que muda a cada quadro. Medido em `desempenho/RELATORIO.md`.
+- Fogo: quadros de textura trocados, dentro de cada janela. Figurinhas: uma malha só. Nunca `Painter2D` no que muda a cada quadro. Medido em `performance/REPORT.md`.
 - Mostrar e esconder pose ou camada: `scale` 0 e 1, não `visibility`, que cria memória e multiplica os desenhos. Lanterna em um elemento só.
 - Figurinha, aviso e crachá: elementos criados na carga e reusados.
 - Coordenada única de 1920×1080, para desenho e colisão. O tremor é só desenho. A valsa muda a posição de verdade, no núcleo; "Menos movimento" zera a amplitude, e o travamento continua igual.
@@ -129,7 +129,7 @@ teste Edit ───────────────────────
 Um lugar só decide, `DonoDaEntrada`, nesta ordem: **telas** (pausa, fim) → **atualização do sistema** → **mesa**. Esc e ⏸ são lidos antes dos três; o X da janela e o Alt+F4 são do sistema e nunca são interceptados.
 
 ## Atualização do sistema
-É um caos com família própria (`atualizacao`) e dois tipos, `espera` e `senha`. Quantidade, duração, tentativas, sistemas e finais em que não aparece são dados de `atualizacao.json`, com as regras de `docs/design/camera-e-atualizacao.md`.
+É um caos com família própria (`atualizacao`) e dois tipos, `espera` e `senha`. Quantidade, duração, tentativas, sistemas e finais em que não aparece são dados de `atualizacao.json`, com as regras de `docs/design/camera-and-update.md`.
 
 - **Bloquear:** a camada cobre a mesa e recebe o ponteiro, e o núcleo recusa pegar, soltar e escrever enquanto `Mesa.Bloqueada`. São duas travas: a do núcleo é a que o teste confere. Por baixo, só o relógio anda: travamento, fogo, puxão do chefe e caos com tempo param.
 - **Teclas:** na `espera`, são ignoradas. Na `senha`, vão só para ela: qualquer tecla, ou um clique no campo, desenha bolinhas em número sorteado, e a tentativa vai sozinha 0,8 s depois. Aos 12 s, aceita sozinha. Nenhuma tecla escreve no e-mail.
@@ -172,7 +172,7 @@ Um lugar só decide, `DonoDaEntrada`, nesta ordem: **telas** (pausa, fim) → **
 | `achados` | Easter eggs, por id: a sexta em que saiu; e o pedido da padaria pendente |
 | `ultimoModo`, `jaJogou` | Menu e tela azul |
 
-`extrasQueFalharam` e os números do final 24 não estão na lista de `telas.md`, mas as regras de lá e do roteiro pedem. Total do álbum, folhinha e cadeira vazia são calculados, não gravados.
+`extrasQueFalharam` e os números do final 24 não estão na lista de `screens.md`, mas as regras de lá e do roteiro pedem. Total do álbum, folhinha e cadeira vazia são calculados, não gravados.
 
 - **Quando:** às 18h antes do vídeo; na derrota; na hora em que ganha conquista; ao ver o vídeo até o fim; ao abrir moldura nova. Sair no meio descarta os contadores da sexta, e as conquistas ganhas ficam.
 - **Como:** monta o texto na thread principal e grava em **uma** fila de fundo, para o disco não engasgar um arremesso: `.tmp`, `Flush(true)`, `File.Replace` com `.bak`. Fechar espera a fila. O final 23 só fecha depois de a gravação confirmar.
@@ -266,7 +266,7 @@ Copiar para o `CLAUDE.md` quando este documento sair de rascunho.
 | Velocidade não é clara; outro gesto (botão, estilingue) | `Mao` e a mira | Mesa, caos, finais, save |
 | Buraco e peça não são entendidos | E-mail e `fecha` | Mesa, caos, save |
 | Caos demais ou de menos | Dados | Código |
-| Arremessar não diverte | **Tudo espera**: volta a `gd-loop-mecanicas` | Save, opções, abertura, vídeo |
+| Arremessar não diverte | **Tudo espera**: volta a `gd-core-loop` | Save, opções, abertura, vídeo |
 
 Por isso, antes do resultado, só faz sentido adiantar o que está na última célula.
 
@@ -283,4 +283,4 @@ Por isso, antes do resultado, só faz sentido adiantar o que está na última c�
 4. Final 22: o nome dado ao Minino fica guardado? Final 23: de onde vem "o seu nome" da etiqueta?
 
 ## Skills parceiras deste projeto
-`codigo-testes-unity`, `codigo-desempenho`, `codigo-qualidade-csharp`, `grafico-vulkan`, `create-ui`, `save-systems`.
+`code-tests-unity`, `code-performance`, `code-quality-csharp`, `graphics-vulkan`, `create-ui`, `save-systems`.

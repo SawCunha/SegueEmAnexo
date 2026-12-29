@@ -2,7 +2,7 @@
 id: T015
 status: doing
 milestone: E01
-skills: create-ui, arte-animacao-2d, codigo-testes-unity
+skills: create-ui, art-animation-2d, code-tests-unity
 created: 2026-12-28
 ---
 # T015 Desenhar as interrupções leves

@@ -303,7 +303,7 @@ O total é "de 20" até a pasta aparecer, e só então "de 25", com a aba "NÃO 
 │ [Voltar]                                                │
 └─────────────────────────────────────────────────────────┘
 ```
-Hoje são 38, em `conquistas.md`: 26 visíveis e 12 secretas.
+Hoje são 38, em `achievements.md`: 26 visíveis e 12 secretas.
 
 | Tipo | Como aparece |
 |---|---|
@@ -314,7 +314,7 @@ Hoje são 38, em `conquistas.md`: 26 visíveis e 12 secretas.
 | Nova | Etiqueta "Nova" até a próxima visita |
 
 - As secretas ficam juntas, no grupo "Secretas", mesmo depois de ganhas. Se ficassem em "Finais", a contagem entregaria os extras.
-- **Conserto necessário em `conquistas.md`:** "Todos os finais" é visível e diz "Ver os 25 finais". Até a pasta aparecer, a tela deve dizer só "Ver todos os finais", sem barra nem número.
+- **Conserto necessário em `achievements.md`:** "Todos os finais" é visível e diz "Ver os 25 finais". Até a pasta aparecer, a tela deve dizer só "Ver todos os finais", sem barra nem número.
 - Vazia: "0 de 38" e a primeira medalha já selecionada, com a condição dela.
 - **Na partida:** aviso pequeno por 4 s, com símbolo e nome, num canto que não cobre o e-mail. Vários entram em fila.
 

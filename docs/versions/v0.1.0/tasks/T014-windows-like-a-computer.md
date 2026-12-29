@@ -2,7 +2,7 @@
 id: T014
 status: doing
 milestone: E01
-skills: create-ui, codigo-testes-unity
+skills: create-ui, code-tests-unity
 created: 2026-12-28
 ---
 # T014 Janelas que se comportam como num computador de verdade
@@ -21,7 +21,7 @@ Clicar, arrastar e sobrepor janelas na partida funciona como em qualquer computa
 Pedido do usuário em 2026-12-28: "a tela do computador deve ter o mesmo comportamento, não só ficar parecido: as telas, a prioridade delas quando clica". Hoje há três camadas fixas (`JanelaDaMesa.Camada`), e as janelinhas dos botões ficam numa pilha à parte.
 
 ## Ampliada em 2026-12-28
-Vale a tabela "Comportamento" de `docs/design/area-de-trabalho.md`: janela vai a qualquer lugar, por cima dos ícones; muda de tamanho; minimiza, maximiza e fecha de verdade.
+Vale a tabela "Comportamento" de `docs/design/desktop.md`: janela vai a qualquer lugar, por cima dos ícones; muda de tamanho; minimiza, maximiza e fecha de verdade.
 
 ## Fora desta tarefa
 O teclado continua escrevendo o e-mail, qualquer que seja a janela ativa.

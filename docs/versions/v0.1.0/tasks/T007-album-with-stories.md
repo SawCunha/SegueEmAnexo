@@ -2,7 +2,7 @@
 id: T007
 status: done
 milestone: E01
-skills: create-ui, codigo-testes-unity
+skills: create-ui, code-tests-unity
 created: 2026-12-28
 ---
 # T007 Álbum com as histórias dos finais
@@ -16,7 +16,7 @@ Do menu ou do fim da sexta, o jogador abre o álbum, vê quais finais já encont
 - [x] As histórias dos dez finais do Sem RH estão escritas, com até 90 palavras cada
 
 ## Contexto
-`docs/design/telas.md`, 3.4 e 3.5. Depende da T004, que toca o vídeo e guarda a moldura.
+`docs/design/screens.md`, 3.4 e 3.5. Depende da T004, que toca o vídeo e guarda a moldura.
 
 ## Fora desta tarefa
 Com RH, pasta "NÃO É NADA" e a gaveta dos achados.

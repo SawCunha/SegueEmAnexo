@@ -5,7 +5,7 @@ namespace SegueEmAnexo
 {
     /// <summary>
     /// Joga uma sexta mexendo só o ponteiro e o teclado, um quadro por vez, para as demonstrações e os testes. Cuida de um problema a cada
-    /// tantos segundos, como o robô de camera-e-atualizacao.md. Não serve de jogador bom.
+    /// tantos segundos, como o robô de camera-and-update.md. Não serve de jogador bom.
     /// </summary>
     public sealed class RoboDaSexta
     {

@@ -585,7 +585,7 @@ namespace SegueEmAnexo.Testes
             Assert.AreEqual(10, placar.Vitorias);
         }
 
-        /// <summary>A tabela para comparar com camera-e-atualizacao.md, depois de mudar um número. Demora minutos: só roda se pedirem.</summary>
+        /// <summary>A tabela para comparar com camera-and-update.md, depois de mudar um número. Demora minutos: só roda se pedirem.</summary>
         [Test, Explicit]
         public void Robo_Tabela([Values(7, 1)] int final, [Values(5, 8, 10, 12, 14)] int aCada, [Values] bool aoAcaso)
         {

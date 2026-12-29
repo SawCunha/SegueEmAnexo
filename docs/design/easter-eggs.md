@@ -58,7 +58,7 @@ Pedido do usuário em 2026-12-28: coisas para ir descobrindo ao longo do jogo, m
 - **As contagens são gestos de quem está entediado ou irritado** (clicar no relógio, na impressora, no elevador), então os da camada 1 saem sem querer.
 
 ## Conquistas
-Duas, secretas, em `conquistas.md`: a primeira ao achar qualquer um, e a segunda no 16. Nenhuma entra em "Todos os finais".
+Duas, secretas, em `achievements.md`: a primeira ao achar qualquer um, e a segunda no 16. Nenhuma entra em "Todos os finais".
 
 ## Para construir
 - **Custo:** um sistema P (gatilho, condição, cena curta e gaveta) e 16 conteúdos P. Vira uma tabela em `easter-eggs.json`: alvo, gesto, quantidade, camada, cena e etiqueta.

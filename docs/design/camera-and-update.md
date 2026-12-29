@@ -1,7 +1,7 @@
 # Câmera da ala e atualização do sistema
 Detalha duas decisões do usuário de 2026-12-28. **Decidido por ele:** a câmera é ao vivo e reage; a atualização impede de usar o PC ou pede várias vezes a senha que ninguém sabe, até aceitar; o Queijintosh cobra caro pelo que os outros fazem igual; no feriado, só a Cadeira 7 fica. **O resto foi aprovado em 2026-12-28**, com números de partida. O protótipo do teste T001 não recebe nada disto.
 
-Peças e prévia: `arte/camera/`. Textos: `textos.md`.
+Peças e prévia: `arte/camera/`. Textos: `texts.md`.
 
 ## 1. Câmera
 **Serve para** rir e para saber como a sala está. Nada que o jogador precise para ganhar aparece só nela.
@@ -147,7 +147,7 @@ Rodei `Sexta.cs` sem mudar nada, com um robô que faz a combinação do final 7 
 - **Achado à parte:** entre 12 e 14 s por ação, a derrota pula de 0% para 58%, sem atualização nenhuma. O travamento vira de fácil a impossível muito depressa. Vale olhar no teste T001.
 
 ## 3. O que mudou em outros documentos
-Aplicado em 2026-12-28, menos `telas.md`, que recebe a tabela "Não confundir" quando a tela for feita.
+Aplicado em 2026-12-28, menos `screens.md`, que recebe a tabela "Não confundir" quando a tela for feita.
 
 | Documento | Mudança |
 |---|---|
@@ -155,11 +155,11 @@ Aplicado em 2026-12-28, menos `telas.md`, que recebe a tabela "Não confundir" q
 | `STATUS.md` | A atualização não conta como caos aberto |
 | `loop.md` | Uma linha: a atualização para tudo, menos o relógio |
 | `narrative.md` | "Foram embora": a câmera não fica vazia, sobra a cadeira 7. Vinheta "Sua mesa": a cadeira de costas sai dali no feriado |
-| `telas.md` | A tabela "Não confundir". Na partida, Esc também pausa durante a senha |
+| `screens.md` | A tabela "Não confundir". Na partida, Esc também pausa durante a senha |
 | `art.md` | Ponteiro para `arte/camera/` e a lista de poses. "Atualização eterna" deixa de ser só cenário |
 | `scope.md` | Câmera passa a M ou G; entra a atualização, M, depois da E02 |
-| `textos.md` | A at02, "Mãos longe do mouse", contradiz puxar a barra: vira provocação, ou sai. A df05 é do Tõezim, que na câmera é quem exibe a caneca: passar para o Minino ou a Cidinha |
-| `conquistas.md` | Nada. A atualização não conta em nenhuma |
+| `texts.md` | A at02, "Mãos longe do mouse", contradiz puxar a barra: vira provocação, ou sai. A df05 é do Tõezim, que na câmera é quem exibe a caneca: passar para o Minino ou a Cidinha |
+| `achievements.md` | Nada. A atualização não conta em nenhuma |
 
 ## 4. Decisões aprovadas pelo usuário
 | # | Pergunta | Recomendação |

@@ -25,7 +25,7 @@ Com a atualização por cima, a mediana da CPU da tela não sobe, e a placa gast
 
 ## Fogo e figurinhas: use a E
 - **Fogo em textura, dentro da janela:** uma folha com os 8 quadros, malha refeita só quando o quadro muda (10 por segundo).
-- **Fogo em malha única (C) não serve:** fica na frente de todas as janelas. Veja `capturas/C-fogo-na-frente-errado.jpg`: o fogo das janelas de trás queima o e-mail.
+- **Fogo em malha única (C) não serve:** fica na frente de todas as janelas. Veja `captures/C-fogo-na-frente-errado.jpg`: o fogo das janelas de trás queima o e-mail.
 - **Fogo em material (D) funciona no Vulkan**, com ordem certa, mas quebra os lotes (53 trocas contra 3) e não ganhou nada.
 - **Figurinhas em malha:** um elemento em vez de 300. Elementos (B) também passam; se precisar clicar nelas, use B.
 

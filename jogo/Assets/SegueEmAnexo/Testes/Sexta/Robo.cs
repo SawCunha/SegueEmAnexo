@@ -4,7 +4,7 @@ namespace SegueEmAnexo.Testes
 {
     /// <summary>
     /// Joga sextas inteiras atrás de um final, cuidando de um problema por vez, a cada tantos segundos. É o mesmo tipo de robô de
-    /// camera-e-atualizacao.md, seção "Simulação", mas aqui ele também escreve o e-mail e faz os gestos de verdade.
+    /// camera-and-update.md, seção "Simulação", mas aqui ele também escreve o e-mail e faz os gestos de verdade.
     /// </summary>
     internal static class Robo
     {

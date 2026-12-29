@@ -32,7 +32,7 @@ namespace SegueEmAnexo
         public string Nome { get; set; }
     }
 
-    /// <summary>Uma frase aprovada em textos.md, com o id de lá.</summary>
+    /// <summary>Uma frase aprovada em texts.md, com o id de lá.</summary>
     public sealed class Fala
     {
         public string Id { get; set; }

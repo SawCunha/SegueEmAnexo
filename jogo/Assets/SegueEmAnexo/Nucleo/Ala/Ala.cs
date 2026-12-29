@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace SegueEmAnexo
 {
     /// <summary>
-    /// A câmera da ala: decide onde cada um está e o que mostra. Regras em docs/design/camera-e-atualizacao.md, seção 1; números em camera.json.
+    /// A câmera da ala: decide onde cada um está e o que mostra. Regras em docs/design/camera-and-update.md, seção 1; números em camera.json.
     /// Cada pessoa tem uma base, que sai do que está durando, e no máximo uma reação curta por cima. Quem perde é descartado, e não espera a vez.
     /// </summary>
     public sealed partial class Ala

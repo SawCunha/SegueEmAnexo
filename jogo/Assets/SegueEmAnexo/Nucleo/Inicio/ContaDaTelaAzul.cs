@@ -6,7 +6,7 @@ namespace SegueEmAnexo
 
     /// <summary>
     /// O andamento da tela azul. A porcentagem é o carregamento de verdade: só sobe, em saltos, e nunca passa do que já carregou.
-    /// Se ele acabar cedo, ela segue os saltos até o tempo da tabela de docs/design/telas.md.
+    /// Se ele acabar cedo, ela segue os saltos até o tempo da tabela de docs/design/screens.md.
     /// </summary>
     public sealed class ContaDaTelaAzul
     {

@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace SegueEmAnexo
 {
-    /// <summary>O carregamento da partida, com cara de erro do sistema. Ver a seção 3.1 de docs/design/telas.md.</summary>
+    /// <summary>O carregamento da partida, com cara de erro do sistema. Ver a seção 3.1 de docs/design/screens.md.</summary>
     public sealed class TelaAzul : Tela
     {
         private const float Transicao = 0.25f;

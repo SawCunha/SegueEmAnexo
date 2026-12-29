@@ -2,9 +2,9 @@
 Tudo que se lê das 9h às 18h e nos vídeos. **Aprovado pelo usuário em 2026-12-28.** O que não tem origem marcada nasceu neste documento. Na coluna "Origem":
 - **roteiro**: frase do roteiro, igual.
 - **adaptado**: fato do roteiro, encurtado ou reescrito para caber na tela.
-- **história**: proposta que já estava em `story.md` ou `telas.md`.
+- **história**: proposta que já estava em `story.md` ou `screens.md`.
 
-Menu, tela azul, pausa, fim e pistas da pasta "NÃO É NADA" já estão em `telas.md` e `narrative.md` e não se repetem aqui.
+Menu, tela azul, pausa, fim e pistas da pasta "NÃO É NADA" já estão em `screens.md` e `narrative.md` e não se repetem aqui.
 
 ## Como usar
 - **Chat:** até 10 palavras, uma fala por vez, nada essencial. Cada grupo é um baralho: sorteia sem repetir até acabar, e o baralho continua de uma sexta para a outra.
@@ -221,7 +221,7 @@ Em ordem, uma nova a cada déjà vu. Quando acabar, volta para `ti02`.
 | ti14 | Seu Tião | Tenho pressa não. Perdi ela em 95. | |
 
 ## Atualização
-Um dos três sistemas para tudo e se atualiza, ou pede uma senha que ninguém sabe. Quantas vezes, quanto dura e em que finais não aparece: decisão de `camera-e-atualizacao.md`.
+Um dos três sistemas para tudo e se atualiza, ou pede uma senha que ninguém sabe. Quantas vezes, quanto dura e em que finais não aparece: decisão de `camera-and-update.md`.
 
 - **Senha:** o campo diz sempre "senha da firma". Não existe senha certa, o jogo não guarda o que foi teclado e a tela mostra só bolinhas. Nenhum texto pede a senha da pessoa, do computador dela ou de conta alguma.
 - **Preço do `{SIS_B}`:** é só texto. Nenhuma tela tem botão de comprar nem campo de pagamento, e quem já pagou foi a firma. A piada é o preço e a vaidade, nunca quem não pode pagar.

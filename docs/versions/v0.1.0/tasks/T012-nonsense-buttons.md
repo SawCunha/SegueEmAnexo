@@ -2,7 +2,7 @@
 id: T012
 status: done
 milestone: E01
-skills: create-ui, gd-narrativa
+skills: create-ui, gd-narrative
 created: 2026-12-28
 ---
 # T012 Botões do sistema com funções sem sentido
@@ -16,7 +16,7 @@ Todo botão da tela responde ao clique com algo absurdo, e nenhum estraga a part
 - [x] Dada qualquer resposta aberta, quando quero me livrar dela, então ela fecha com um clique e se arrasta pelo título
 
 ## Contexto
-`docs/design/playtests/2026-12-28-autor-primeira-versao.md`.
+`docs/design/playtests/2026-12-28-author-first-version.md`.
 
 ## Evidência
 2026-12-28, repetido depois de juntar com o álbum: 576 testes EditMode (20 só a pedido) e 98 PlayMode, nenhuma falha. São 33 botões, com 3 ou 4 passos cada, e 7 respostas que dependem de outro botão. A mesma semente, com e sem cliques, dá a mesma sexta. Textos lidos e aceitos; ficam em `Resources/Dados/botoes.json`.

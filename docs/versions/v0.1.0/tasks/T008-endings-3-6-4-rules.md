@@ -2,7 +2,7 @@
 id: T008
 status: done
 milestone: E03
-skills: codigo-testes-unity, codigo-qualidade-csharp
+skills: code-tests-unity, code-quality-csharp
 created: 2026-12-28
 ---
 # T008 Regras dos finais 3, 6 e 4

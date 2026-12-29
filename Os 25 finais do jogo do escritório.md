@@ -59,7 +59,7 @@ Todo final faz a pessoa imaginar algo proibidíssimo e entrega uma besteira sem 
 
 ## Como o caos funciona
 
-O cursor resolve um caos soltando o ícone certo com calma e cria um final arremessando o ícone onde não devia. A receita é a mesma nos dois modos. No segundo, Cidinha ajuda, e a ajuda dela entra no lugar de um caos (tabela em `docs/design/narrativa.md`).
+O cursor resolve um caos soltando o ícone certo com calma e cria um final arremessando o ícone onde não devia. A receita é a mesma nos dois modos. No segundo, Cidinha ajuda, e a ajuda dela entra no lugar de um caos (tabela em `docs/design/narrative.md`).
 
 1. **A partida dura 10 minutos.** Vai das 9h às 18h no relógio do jogo.
 2. **O cursor faz quatro coisas:** clica, arrasta, segura e arremessa. Vale para ícone, arquivo e janela aberta. Soltar devagar é usar; soltar em movimento é arremessar. O teclado serve só para escrever o e-mail: qualquer tecla põe a próxima letra do texto, que já vem pronto. O fogo só come o que já foi escrito, e dá para reescrever o que queimou. E-mail vazio porque ninguém escreveu não dá o final 8.
@@ -68,7 +68,7 @@ O cursor resolve um caos soltando o ícone certo com calma e cria um final arrem
 5. **A combinação chama o resto.** Um ícone arremessado no outro solta a peça e os caos daquele final. Na receita, o primeiro voa e o segundo é o alvo. Dá para combinar até o minuto 8.
 6. **Caos aberto trava o computador.** Cada um soma 1% à barra a cada 4 segundos. Resolver tira 4%.
 7. **Janela pega fogo.** O fogo passa de uma janela para a vizinha. No e-mail, some uma palavra a cada 5 segundos, e fica um buraco. É nele que a peça entra. Qualquer buraco no texto serve: do fogo, do cachorro, da Mimosa ou do antivírus arremessado.
-8. **O sistema se atualiza na pior hora.** O TremOS é a mistura de três sistemas que não se entendem, e cada um tem a própria atualização. Quando ela aparece, impede de usar o PC por um tempo ou pede uma senha que ninguém sabe, várias vezes, até aceitar. Enquanto isso, tudo para, menos o relógio. As regras completas estão em `docs/design/camera-e-atualizacao.md`.
+8. **O sistema se atualiza na pior hora.** O TremOS é a mistura de três sistemas que não se entendem, e cada um tem a própria atualização. Quando ela aparece, impede de usar o PC por um tempo ou pede uma senha que ninguém sabe, várias vezes, até aceitar. Enquanto isso, tudo para, menos o relógio. As regras completas estão em `docs/design/camera-and-update.md`.
 9. **Quem não arremessa nada cai no feriado.** No minuto 5, a ala vai embora, leva junto os caos abertos e o terceiro do dia, e o caminho do final 9 se abre.
 
 A duração está decidida. Os outros números são ponto de partida, para ajustar no primeiro teste.
@@ -490,7 +490,7 @@ O jogo ri do acontecimento, nunca de uma pessoa real: não há nome de político
 
 ## Conquistas
 
-A lista completa está em `docs/design/conquistas.md`. As duas principais:
+A lista completa está em `docs/design/achievements.md`. As duas principais:
 
 - **Todos os finais:** ver os 25 finais, com as duas versões dos 10 primeiros.
 - **Déjà vu (rara):** refazer uma combinação já vista e a peça sair carimbada “REPRISE”.
@@ -500,7 +500,7 @@ As conquistas são guardadas na hora e não se perdem quando o relógio volta pa
 ## Falta decidir
 
 - [x] Nomes dos três sistemas do TremOS: Uaindows, Queijintosh e Trenux
-- [x] Atualização e senha: quantas por sexta, quanto duram e em que finais não aparecem, em `docs/design/camera-e-atualizacao.md`
+- [x] Atualização e senha: quantas por sexta, quanto duram e em que finais não aparecem, em `docs/design/camera-and-update.md`
 - [x] Vídeo das 18h: animação e fotos de baixa qualidade, tudo caricato
 - [x] O jogador escreve o e-mail no teclado
 - [x] Escrever o e-mail: qualquer tecla escreve a próxima letra de um texto pronto
@@ -508,7 +508,7 @@ As conquistas são guardadas na hora e não se perdem quando o relógio volta pa
 - [x] Duração da partida: 10 minutos
 - [x] Nomes: ficam Trem Bão, Santo Antônio do Logo Ali e Padaria da Dona Fiota. O contador é o Seu Nivaldo, a concorrente é a Trem Mió Ltda., e o jogador é só “Chefe”
 - [x] A ala não ganha mais funcionários
-- [x] Nomes das conquistas: ficam os de `docs/design/conquistas.md`
+- [x] Nomes das conquistas: ficam os de `docs/design/achievements.md`
 - [x] Travamento: 1% a cada 4 segundos por caos aberto. Quem ignora os caos chega ao feriado do minuto 5 com 90%
 - [x] Primeira sexta: nada ensinava o arremesso, e a derrota não dava pista. No primeiro minuto, sem caos, um ícone e o alvo dele piscam; a primeira derrota também dá pista. Fora do protótipo, para não estragar o teste com pessoas; o teste pode mudar esta regra
 - [x] Extras 21 a 24: o jogador escolhe a moldura na pasta “NÃO É NADA”, e só as regras dela valem naquela sexta

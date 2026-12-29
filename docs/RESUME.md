@@ -20,6 +20,8 @@ Parada pedida pelo usuário em 2026-12-28, às 21h04, para desligar o computador
 4. Pendências pequenas: história rolando no painel do álbum; easter eggs que disputam clique com os botões; opções de qualidade (T005); som da valsa.
 5. Gerar o build com `faz_build.sh`, que só troca `dist/` se o robô passar e o jogo estiver fechado.
 
+**Nomes dos documentos:** desde 2026-12-29, os arquivos de `docs/` têm nome em inglês, no padrão da 1.2.1 das skills. Os ramos `wip/` ainda citam os antigos (`docs/design/telas.md` é `screens.md`, `textos.md` é `texts.md`, `docs/tecnico/` é `docs/technical/`). Traga o `main` para o ramo antes de continuar.
+
 ## O que o usuário quer nesta versão
 Sexta agitada; tela que funciona como a de um PC, com o desenho aprovado; os cinco finais. O teste com outras pessoas fica por último. Nada pago.
 

@@ -1,5 +1,5 @@
 # Área de trabalho nova
-Segue `docs/design/area-de-trabalho.md`. As provas estão em `provas/` (PNG e SVG com texto editável), `folha.png` mostra as peças novas e `provas/reduzidas-e-cinza.png` é o teste de um segundo.
+Segue `docs/design/desktop.md`. As provas estão em `provas/` (PNG e SVG com texto editável), `folha.png` mostra as peças novas e `provas/reduzidas-e-cinza.png` é o teste de um segundo.
 
 **Refazer:** `bash refaz.sh`, uns 10 segundos. Peças em `desenha.py`, telas e medidas em `provas.py`. O script reescreve os SVG. `pecas.json` tem o formato de `../pecas/pecas.json`; a leitura e a importação são as mesmas. Os nomes não se repetem entre os dois.
 

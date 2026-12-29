@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace SegueEmAnexo.Testes
 {
-    /// <summary>As regras da câmera, uma a uma: docs/design/camera-e-atualizacao.md, seção 1. Os tempos vêm do camera.json de verdade.</summary>
+    /// <summary>As regras da câmera, uma a uma: docs/design/camera-and-update.md, seção 1. Os tempos vêm do camera.json de verdade.</summary>
     public class AlaTestes
     {
         private const float Passo = 1f / 120f;

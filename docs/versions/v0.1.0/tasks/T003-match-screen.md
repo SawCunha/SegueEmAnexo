@@ -2,7 +2,7 @@
 id: T003
 status: done
 milestone: E01
-skills: create-ui, codigo-testes-unity
+skills: create-ui, code-tests-unity
 created: 2026-12-28
 ---
 # T003 Tela da partida
@@ -16,7 +16,7 @@ created: 2026-12-28
 - [x] Câmera, atualização, déjà vu e feriado aparecem na tela
 
 ## Contexto
-`Nucleo/Sexta/LEIA.md`, `docs/technical/architecture.md` e `docs/design/telas.md`.
+`Nucleo/Sexta/LEIA.md`, `docs/technical/architecture.md` e `docs/design/screens.md`.
 
 ## Evidência
 2026-12-28, repetido pela conversa principal depois de juntar ao jogo.

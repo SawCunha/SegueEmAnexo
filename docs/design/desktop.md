@@ -1,5 +1,5 @@
 # Área de trabalho
-Desenho novo da tela da partida, de 2026-12-28, depois do segundo teste do autor: "o jogo ficou confuso, a tela toda tem que ser aproveitável como em um PC". **Vence** `art.md`, `telas.md` e o roteiro onde contradisser.
+Desenho novo da tela da partida, de 2026-12-28, depois do segundo teste do autor: "o jogo ficou confuso, a tela toda tem que ser aproveitável como em um PC". **Vence** `art.md`, `screens.md` e o roteiro onde contradisser.
 
 **Regra que decide tudo:** se a pessoa já sabe usar um computador, já sabe usar esta tela. Quem é absurdo é o conteúdo, nunca o jeito de mexer.
 
