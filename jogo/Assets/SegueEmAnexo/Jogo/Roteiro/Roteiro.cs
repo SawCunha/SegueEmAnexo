@@ -11,14 +11,14 @@ namespace SegueEmAnexo
 {
     /// <summary>
     /// "-roteiro PASTA": passa sozinho por todas as telas, com teclado e mouse de mentira, salva capturas e confere o que aconteceu.
-    /// Os saves e as opções dele são descartáveis. Com "-so-partida", só joga as sextas; com "-so-album", só abre o álbum e revê vídeos; com "-so-botoes", clica em cada botão do sistema; com "-finais-novos", só joga os finais 3, 4 e 6. Com "-em-textura", desenha em 1920x1080 numa janela pequena, que é o jeito de medir em tela virtual. Com "-sem-capturas", serve para medir a memória: tirar a foto da tela gasta a dela. O código de saída é o número de falhas.
+    /// Os saves e as opções dele são descartáveis. Com "-so-partida", só joga as sextas; com "-so-album", só abre o álbum e revê vídeos; com "-so-botoes", clica em cada botão do sistema; com "-finais-novos", só joga os finais 3, 4 e 6; com "-so-interrupcoes", fotografa cada interrupção leve. Com "-em-textura", desenha em 1920x1080 numa janela pequena, que é o jeito de medir em tela virtual. Com "-sem-capturas", serve para medir a memória: tirar a foto da tela gasta a dela. O código de saída é o número de falhas.
     /// </summary>
     public sealed partial class Roteiro : MonoBehaviour
     {
         private JogoEmCena _jogo;
         private EntradaDeMentira _entrada;
         private string _pasta;
-        private bool _semCapturas, _soPartida, _soAlbum, _soBotoes;
+        private bool _semCapturas, _soPartida, _soAlbum, _soBotoes, _soInterrupcoes;
         private RenderTexture _textura;
         private int _capturas, _falhas, _erros, _conferidas;
         private long _maiorMemoria;
@@ -36,6 +36,7 @@ namespace SegueEmAnexo
             roteiro._soAlbum = Array.IndexOf(argumentos, "-so-album") >= 0;
             roteiro._soBotoes = Array.IndexOf(argumentos, "-so-botoes") >= 0;
             roteiro._finaisNovos = Array.IndexOf(argumentos, "-finais-novos") >= 0;
+            roteiro._soInterrupcoes = Array.IndexOf(argumentos, "-so-interrupcoes") >= 0;
             if (Array.IndexOf(argumentos, "-em-textura") >= 0) roteiro.DesenharEmTextura();
             roteiro._semCapturas = Array.IndexOf(argumentos, "-sem-capturas") >= 0;
             roteiro._pasta = Path.GetFullPath(argumentos[i + 1]);
@@ -70,7 +71,9 @@ namespace SegueEmAnexo
             _entrada = new EntradaDeMentira();
             while (_jogo.Raiz == null) yield return null;
 
-            foreach (var parte in _soBotoes
+            foreach (var parte in _soInterrupcoes
+                ? new Func<IEnumerator>[] { PularAbertura, AsInterrupcoes }
+                : _soBotoes
                 ? new Func<IEnumerator>[] { PularAbertura, OsBotoes }
                 : _finaisNovos ? new Func<IEnumerator>[] { PularAbertura, OsFinaisNovos }
                 : _soPartida

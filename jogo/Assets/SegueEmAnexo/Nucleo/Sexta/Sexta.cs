@@ -222,7 +222,7 @@ namespace SegueEmAnexo
                     if (caos.Aberto) caos.Passar(Passo);
                     else caos.Esperar(Passo);
                 PassarPecas();
-                _diretor.Passar(Passo, AlaFora, CaosAbertos, IconePiscando);
+                _diretor.Passar(Passo, AlaFora, CaosAbertos, IconePiscando, CameraOcupada);
             }
             if (Anda(ParteDaPartida.Fogo)) _fogo.Passar(Passo);
             ContarOsAbertos();
@@ -284,7 +284,11 @@ namespace SegueEmAnexo
             if (Atualizacao == null) return;
             var aberta = Atualizacao.Aberta;
             Atualizacao.Passo(Passo);
-            if (!aberta && Atualizacao.Aberta) Mesa.PerderAMao(); // nunca há ícone na mão aqui: janela e peça ficam onde estavam
+            if (!aberta && Atualizacao.Aberta)
+            {
+                Mesa.PerderAMao(); // nunca há ícone na mão aqui: janela e peça ficam onde estavam
+                _diretor.Largar();
+            }
             while (Atualizacao.TentarLer(out var acontecimento)) _diario.Contar(acontecimento);
         }
 

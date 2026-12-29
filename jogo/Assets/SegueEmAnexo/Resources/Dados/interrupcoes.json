@@ -1,0 +1,88 @@
+{
+  "chefe-na-porta": {
+    "desenho": "espia",
+    "pecas": ["seu-geraldao"],
+    "sons": [{"em": 0.3, "som": "porta_abre"}, {"em": 2.95, "som": "chefe_resmunga"}, {"em": 4.4, "som": "porta_fecha"}]
+  },
+  "ze-palpite": {
+    "desenho": "visita",
+    "pecas": ["ze"],
+    "falas": [
+      "Notei que você respira! Quer um lembrete?",
+      "Contei suas vírgulas! Elas estão bem!",
+      "Dica do dia: amanhã tem outra dica!",
+      "Já tentou terminar? Muita gente gosta!",
+      "Imprimi a tela para você ver a tela!",
+      "Pus o seu prazo em ordem alfabética!",
+      "Posso resumir o e-mail! Resumo: e-mail!",
+      "Colori a planilha por humor! Ela está triste!",
+      "Sua cadeira completou 6 horas! Parabéns a ela!",
+      "Achei um erro! Guardei em lugar seguro!",
+      "Marquei sua pausa! Ela vai ser trabalhando!",
+      "Aprendi a assoviar! Está no relatório!"
+    ],
+    "sons": [{"em": 0.15, "som": "ze_aparece"}, {"em": 0.75, "som": "ze_fala"}, {"em": 6.6, "som": "ze_some"}],
+    "somDoClique": "ze_some"
+  },
+  "mimosa-passa": {
+    "desenho": "passa",
+    "pecas": ["mimosa"],
+    "sons": [{"em": 1.9, "som": "mimosa_sino"}, {"em": 2.8, "som": "mimosa_sino"}, {"em": 3.8, "som": "mimosa_muuu"}, {"em": 5.4, "som": "mimosa_sino"}, {"em": 6.3, "som": "mimosa_sino"}]
+  },
+  "telefone-toca": {
+    "desenho": "toca",
+    "pecas": ["telefone"],
+    "falas": ["Era engano.", "Era você mesmo.", "Era para o ramal ao lado.", "Desligaram com educação."],
+    "sons": [{"em": 0.5, "som": "telefone_toca"}, {"em": 1.8, "som": "telefone_toca"}, {"em": 3.1, "som": "telefone_toca"}, {"em": 4.4, "som": "telefone_toca"}],
+    "somDoClique": "telefone_desliga"
+  },
+  "cadeira-7-gira": {
+    "desenho": "ala",
+    "sons": [{"em": 0.4, "som": "cadeira_gira"}]
+  },
+  "elevador-apita": {
+    "desenho": "elevador",
+    "sons": [{"em": 0.25, "som": "elevador_apita"}, {"em": 0.95, "som": "elevador_porta"}, {"em": 2.5, "som": "elevador_porta"}]
+  },
+  "aviaozinho": {
+    "desenho": "voa",
+    "pecas": ["aviao", "bola"],
+    "sons": [{"em": 0.2, "som": "aviao_passa"}, {"em": 3.2, "som": "aviao_passa"}],
+    "somDoClique": "papel_amassa"
+  },
+  "luz-pisca": {
+    "desenho": "luz",
+    "sons": [{"em": 0.05, "som": "luz_falha"}]
+  },
+  "terminal-fala": {
+    "desenho": "terminal",
+    "falas": [
+      "date\nsexta-feira, ainda",
+      "ls\ntrem  trem2\ntrem_final  outro_trem",
+      "sudo cafe\nCom jeito vai. Com sudo, não.",
+      "cd ferias\nEssa pasta fica em outro computador.",
+      "find sentido\n0 resultados em 3 andares",
+      "man reuniao\nNinguém escreveu este manual. Marcaram outra reunião.",
+      "kill reuniao\nA reunião voltou.",
+      "make dinheiro\nNada a fazer.",
+      "echo uai\nuai",
+      "rm tristeza\nArquivo em uso.",
+      "top\n1. café\n2. café\n3. impressora"
+    ],
+    "sons": [{"em": 0.5, "som": "terminal_escreve"}, {"em": 2.1, "som": "terminal_responde"}]
+  },
+  "icone-escorrega": {
+    "desenho": "escorrega",
+    "sons": [{"em": 0.1, "som": "icone_escorrega"}, {"em": 1.9, "som": "icone_sobe"}]
+  },
+  "janela-espirra": {
+    "desenho": "espirra",
+    "falas": ["ATCHIM!", "ATCHIM! Digo, atenção.", "ATCHIM! Desculpe."],
+    "sons": [{"em": 0, "som": "janela_espirra"}]
+  },
+  "ventilador": {
+    "desenho": "vento",
+    "pecas": ["folha_1", "folha_2", "folha_3"],
+    "sons": [{"em": 0, "som": "vento_papeis"}, {"em": 1.75, "som": "papel_cola"}]
+  }
+}

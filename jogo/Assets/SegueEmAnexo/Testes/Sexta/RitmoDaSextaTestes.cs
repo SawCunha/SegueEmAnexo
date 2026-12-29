@@ -26,6 +26,20 @@ namespace SegueEmAnexo.Testes
             return new Jogador(new Sexta(dados, Mundo.Contexto(1, 3, true)));
         }
 
+        // Pedido do usuário: nas sextas de verdade, nenhuma janela muda de lugar sozinha. A regra de mexer continua no diretor,
+        // e quem a testa põe o efeito na mão.
+        private static void Mexer(Numeros n, string id, EfeitoDaInterrupcao efeito, float forca)
+        {
+            var i = n.Diretor.Interrupcoes.Find(x => x.Id == id);
+            (i.Efeito, i.Forca) = (efeito, forca);
+        }
+
+        private static void Soprando(Numeros n) => Mexer(n, "ventilador", EfeitoDaInterrupcao.Sopra, 26);
+
+        [Test]
+        public void NosDadosDeVerdade_NenhumaMexeEmJanela() =>
+            Assert.IsFalse(LeitorDaPartida.Ler().Numeros.Diretor.Interrupcoes.Any(i => i.Efeito == EfeitoDaInterrupcao.Pula || i.Efeito == EfeitoDaInterrupcao.Sopra));
+
         private static void AteInterromper(Jogador j) => j.PassarAte(() => j.Sexta.Interrupcao != null, 16);
 
         /// <summary>O maior tempo sem nada visível, fora do feriado e da atualização.</summary>
@@ -230,6 +244,7 @@ namespace SegueEmAnexo.Testes
                 dados.Numeros.Sexta.Agenda.Primeiro = new[] { 590f, 590f };
                 dados.Numeros.Diretor.Interrupcoes.RemoveAll(i => i.Id != "janela-espirra");
                 dados.Numeros.Diretor.MexeACada = 1;
+                Mexer(dados.Numeros, "janela-espirra", EfeitoDaInterrupcao.Pula, 150);
                 var j = new Jogador(new Sexta(dados, Mundo.Contexto(semente, 3, true)));
                 AteInterromper(j);
                 var janela = j.Sexta.Interrupcao.Janela;
@@ -252,7 +267,7 @@ namespace SegueEmAnexo.Testes
         [Test]
         public void Ventilador_SopraEVolta_ENuncaParaAFaixaDosIcones()
         {
-            var j = So("ventilador");
+            var j = So("ventilador", Soprando);
             var email = j.Aberta("email");
             var (antes, doca) = (email.Area.X, j.Aberta("impressora").Area.X);
             AteInterromper(j);
@@ -266,7 +281,7 @@ namespace SegueEmAnexo.Testes
         [Test]
         public void QuemPegaAlgo_NaoEhAtrapalhado()
         {
-            var j = So("ventilador");
+            var j = So("ventilador", Soprando);
             AteInterromper(j);
             j.Passar(1);
             var chat = j.Aberta("chat");
@@ -283,7 +298,7 @@ namespace SegueEmAnexo.Testes
         [Test]
         public void JanelaNaMao_NaoSaltaComOVento()
         {
-            var j = So("ventilador");
+            var j = So("ventilador", Soprando);
             AteInterromper(j);
             j.Passar(2);
             var chat = j.Aberta("chat");
@@ -378,7 +393,7 @@ namespace SegueEmAnexo.Testes
         [TestCase("\"quietude\": [9, 12]", "\"quietude\": [12, 9]")]
         [TestCase("\"id\": \"mimosa-passa\"", "\"id\": \"luz-pisca\"")]
         [TestCase("\"duracao\": 8", "\"duracao\": 0")]
-        [TestCase("\"efeito\": \"sopra\"", "\"efeito\": \"espalha\"")]
+        [TestCase("\"efeito\": \"escorrega\"", "\"efeito\": \"espalha\"")]
         [TestCase("\"primeiro\": [20, 25]", "\"primeiro\": [20]")]
         [TestCase("\"aperto\": 3", "\"aperto\": 0")]
         public void NumeroErrado_EhErroAoAbrir(string certo, string errado)

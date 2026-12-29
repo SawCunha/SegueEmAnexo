@@ -68,6 +68,7 @@ namespace SegueEmAnexo
                 if (icone.Uso != null) Conferir(icone, icone.Uso, EfeitoDoIcone.Distrai, EfeitoDoIcone.Cola);
                 foreach (var efeito in icone.Arremesso) Conferir(icone, efeito, EfeitoDoIcone.ApagaPalavras, EfeitoDoIcone.EspalhaFogo, EfeitoDoIcone.Grita, EfeitoDoIcone.Digita);
             }
+            foreach (var i in Diretor.Interrupcoes) Exigir(i.SemJanela == null || Janela(i.SemJanela) != null, $"interrupção \"{i.Id}\": a janela \"{i.SemJanela}\" não existe");
             Exigir(Janela(Alvo.Email) != null, "falta a janela do e-mail");
             Exigir(Janela(Alvo.Camera) != null, "falta a janela da câmera");
         }
@@ -154,6 +155,10 @@ namespace SegueEmAnexo
         public float Forca { get; set; }
         /// <summary>Um clique nela a manda embora. Não clicar não custa nada.</summary>
         public bool Clique { get; set; }
+        /// <summary>Acontece na câmera, e a ala reage assim. Com a câmera ocupada, fica para depois.</summary>
+        public MotivoDaAla? Ala { get; set; }
+        /// <summary>Não vem com esta janela aberta: o lugar é dela.</summary>
+        public string SemJanela { get; set; }
     }
 
     public sealed class NumerosDoDiretor
@@ -174,7 +179,7 @@ namespace SegueEmAnexo
                 if (!NumerosDaAgenda.Par(Quietude) || Limite <= 0 || CaosDemais < 1 || MexeACada < 1 || Interrupcoes == null) return false;
                 var ids = new HashSet<string>();
                 foreach (var i in Interrupcoes)
-                    if (string.IsNullOrEmpty(i.Id) || !ids.Add(i.Id) || i.Duracao <= 0 || i.Efeito != EfeitoDaInterrupcao.Nenhum && i.Forca <= 0) return false;
+                    if (string.IsNullOrEmpty(i.Id) || !ids.Add(i.Id) || i.Duracao <= 0 || i.Efeito != EfeitoDaInterrupcao.Nenhum && i.Forca <= 0 || i.Ala is MotivoDaAla ala && !AcontecimentoDaAla.EhAcontecimento(ala)) return false;
                 return true;
             }
         }

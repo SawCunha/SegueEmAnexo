@@ -31,20 +31,20 @@
     "quietude": [9, 12],
     "limite": 14,
     "caosDemais": 3,
-    "mexeACada": 3,
+    "mexeACada": 12,
     "interrupcoes": [
-      {"id": "chefe-na-porta", "duracao": 5},
-      {"id": "ze-palpite", "duracao": 7, "clique": true},
+      {"id": "chefe-na-porta", "duracao": 5, "ala": "chefeEspia"},
+      {"id": "ze-palpite", "duracao": 7, "clique": true, "semJanela": "assistente-ze"},
       {"id": "mimosa-passa", "duracao": 8},
       {"id": "telefone-toca", "duracao": 6, "clique": true},
-      {"id": "cadeira-7-gira", "duracao": 4},
-      {"id": "elevador-apita", "duracao": 4},
+      {"id": "cadeira-7-gira", "duracao": 4, "ala": "cadeiraGira"},
+      {"id": "elevador-apita", "duracao": 4, "ala": "elevadorApita"},
       {"id": "aviaozinho", "duracao": 5, "clique": true},
-      {"id": "luz-pisca", "duracao": 2},
+      {"id": "luz-pisca", "duracao": 2, "ala": "luzPisca"},
       {"id": "terminal-fala", "duracao": 5},
       {"id": "icone-escorrega", "duracao": 3, "efeito": "escorrega", "forca": 45},
-      {"id": "janela-espirra", "duracao": 1.2, "efeito": "pula", "forca": 150},
-      {"id": "ventilador", "duracao": 4, "efeito": "sopra", "forca": 26}
+      {"id": "janela-espirra", "duracao": 1.2},
+      {"id": "ventilador", "duracao": 4}
     ]
   },
   "travamento": {"segundosPorPonto": 4, "alivio": 4, "avisos": [60, 85]},

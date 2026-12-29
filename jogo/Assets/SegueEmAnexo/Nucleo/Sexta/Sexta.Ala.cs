@@ -29,7 +29,7 @@ namespace SegueEmAnexo
             for (var i = primeiro; i < _diario.Lista.Count; i++)
             {
                 var a = _diario.Lista[i];
-                if (Motivo(a.Tipo) is MotivoDaAla motivo) _filaDaAla.Add(new AcontecimentoDaAla(motivo, new PontoDaAla(a.X, a.Y)));
+                if ((a.Tipo == Aconteceu.Interrompeu ? Interrupcao?.Dados.Ala : Motivo(a.Tipo)) is MotivoDaAla motivo) _filaDaAla.Add(new AcontecimentoDaAla(motivo, new PontoDaAla(a.X, a.Y)));
             }
             Ala.Passar(Passo, Situacao, _filaDaAla);
         }
@@ -57,12 +57,16 @@ namespace SegueEmAnexo
             s.ChefePuxando = false;
             foreach (var caos in _caos)
                 if (caos.Aberto && caos is CaosDoChefe) s.ChefePuxando = true;
+            s.MimosaPasseando = Interrupcao?.Id == "mimosa-passa";
             s.Atualizando = Atualizacao == null || !Atualizacao.Aberta ? SistemaAtualizando.Nenhum : (SistemaAtualizando)(1 + (int)Atualizacao.Atual.Sistema);
             s.Final = AlaFora ? 9 : 0; // no feriado que não vinga, a câmera vê a mesma saída; depois, a volta
             var area = _janelaDaCamera.Area;
             s.Janela = new PontoDaAla(area.X + _numeros.Camera.X, area.Y + _numeros.Camera.Y);
             OlharOFogo(s);
         }
+
+        // Quem já corre, puxa ou vê o jogo não larga isso por causa de uma porta.
+        private bool CameraOcupada => Situacao.Fogo != FogoDaAla.Longe || Situacao.ChefePuxando || Situacao.TvLigada;
 
         private void OlharOFogo(SituacaoDaAla s)
         {

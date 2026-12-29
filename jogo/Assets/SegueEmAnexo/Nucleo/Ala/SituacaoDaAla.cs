@@ -7,7 +7,7 @@ namespace SegueEmAnexo
     /// </summary>
     public enum MotivoDaAla
     {
-        Errou, Acertou, Resolveu, PecaNoEmail, FogoNovo, DejaVu, Perguntou,
+        Errou, Acertou, Resolveu, PecaNoEmail, FogoNovo, DejaVu, ChefeEspia, CadeiraGira, ElevadorApita, LuzPisca, Perguntou,
         JogoNaTv, FimDaTarde,
         Travou60, Travou85, DezParaAsSeis, IconeNoAr, ChefePuxa, FogoPerto, TelaApagada,
         Uaindows, Queijintosh, Trenux,
@@ -49,6 +49,8 @@ namespace SegueEmAnexo
         public FogoDaAla Fogo;
         public PontoDaAla OndeQueima;
         public bool ChefePuxando, TelaApagada, SamambaiaChamou, TvLigada;
+        /// <summary>Ela atravessa a área de trabalho: não pode estar também na câmera.</summary>
+        public bool MimosaPasseando;
         public SistemaAtualizando Atualizando;
         public ArDaAla Ar;
         /// <summary>9 quando o feriado começa; de 21 a 25 na sexta inteira de um extra; 0 no resto.</summary>

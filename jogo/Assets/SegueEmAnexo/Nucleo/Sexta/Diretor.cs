@@ -35,6 +35,7 @@ namespace SegueEmAnexo
         private readonly bool[] _usadas;
         private float _quieto, _espera;
         private int _vieram, _ultima = -1;
+        private bool _cameraOcupada;
 
         public Diretor(Numeros numeros, Mesa mesa, Sorteio regras, Sorteio enfeite, Diario diario)
         {
@@ -92,8 +93,10 @@ namespace SegueEmAnexo
 
         /// <param name="calado">A cena é de outro, como o feriado.</param>
         /// <param name="piscando">O ícone que não pode sair do lugar, ou null.</param>
-        public void Passar(float dt, bool calado, int abertos, string piscando)
+        /// <param name="cameraOcupada">A ala já está às voltas com algo maior: o que é da câmera fica para depois.</param>
+        public void Passar(float dt, bool calado, int abertos, string piscando, bool cameraOcupada)
         {
+            _cameraOcupada = cameraOcupada;
             _quieto = calado ? 0 : _quieto + dt;
             if (Atual != null)
             {
@@ -111,6 +114,12 @@ namespace SegueEmAnexo
         public void Dispensar()
         {
             if (Atual != null && Atual.Dados.Clique) Acabar(true);
+        }
+
+        /// <summary>Algo maior tomou a tela: a de agora sai de cena.</summary>
+        public void Largar()
+        {
+            if (Atual != null) Acabar(false);
         }
 
         private void Comecar(bool podeMexer, string piscando)
@@ -142,26 +151,41 @@ namespace SegueEmAnexo
             _diario.Contar(Aconteceu.Interrompeu, Atual.Icone?.Id, dados.Id, valor: dados.Duracao, x: x, y: y);
         }
 
-        // Uma que ainda não apareceu. Quando todas já vieram, o baralho recomeça, sem repetir a última.
+        // Uma que ainda não apareceu. Quando todas já vieram, o baralho recomeça, sem repetir a última. Se as que faltam não cabem agora,
+        // volta uma das outras: melhor repetir do que ficar parado.
         private int Escolher(bool mexe, Sorteio sorteio)
         {
-            for (var volta = 0; volta < 2; volta++)
-            {
-                var podem = 0;
-                for (var i = 0; i < _usadas.Length; i++)
-                    if (Serve(i)) podem++;
-                if (podem > 0)
-                {
-                    var qual = sorteio.Inteiro(1, podem);
-                    for (var i = 0; i < _usadas.Length; i++)
-                        if (Serve(i) && --qual == 0) return i;
-                }
+            if (!Falta())
                 for (var i = 0; i < _usadas.Length; i++)
                     if (Mexe(i) == mexe) _usadas[i] = i == _ultima;
+            for (var volta = 0; volta < 2; volta++)
+            {
+                var repete = volta == 1;
+                var podem = 0;
+                for (var i = 0; i < _usadas.Length; i++)
+                    if (Serve(i, repete)) podem++;
+                if (podem == 0) continue;
+                var qual = sorteio.Inteiro(1, podem);
+                for (var i = 0; i < _usadas.Length; i++)
+                    if (Serve(i, repete) && --qual == 0) return i;
             }
             return -1;
 
-            bool Serve(int i) => !_usadas[i] && Mexe(i) == mexe;
+            bool Serve(int i, bool repete) => (repete ? i != _ultima : !_usadas[i]) && Mexe(i) == mexe && Cabe(i);
+
+            bool Falta()
+            {
+                for (var i = 0; i < _usadas.Length; i++)
+                    if (!_usadas[i] && Mexe(i) == mexe) return true;
+                return false;
+            }
+        }
+
+        private bool Cabe(int i)
+        {
+            var dados = _n.Interrupcoes[i];
+            if (dados.Ala != null && _cameraOcupada) return false;
+            return dados.SemJanela == null || !_mesa.Janela(dados.SemJanela).Aberta;
         }
 
         private bool Mexe(int i) => _n.Interrupcoes[i].Efeito != EfeitoDaInterrupcao.Nenhum;

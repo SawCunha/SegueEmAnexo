@@ -65,7 +65,9 @@ Coisas curtas que o `Diretor` põe quando nada visível acontece há 9 a 12 s; c
 - **`sexta.Interrupcao`:** a de agora, ou null, com `Id`, `Andamento` (de 0 a 1), `Icone` e `Janela`. O objeto é reusado: não o guarde.
 - **Acontecimentos:** `Interrompeu` ao começar e `InterrupcaoAcabou` ao terminar, com o id em `Alvo`. Quem não os conhece os ignora.
 - **`sexta.Dispensar()`:** a pessoa clicou no desenho dela. Só vale nas de `Clique`. A mesa não sabe onde o desenho está: quem acerta o clique é a tela, sem passá-lo ao `Ponteiro`. Não clicar não custa nada.
-- As que mexem na mesa já movem `Icone.X, Y` e `Area`. Somem sem salto quando a pessoa pega algo e ficam paradas com "Menos movimento".
+- **Nenhuma janela muda de lugar sozinha** (pedido do usuário). Só `icone-escorrega` mexe na mesa: move `Icone.X, Y`, some sem salto quando a pessoa pega algo e fica parado com "Menos movimento". Os efeitos `pula` e `sopra` continuam no diretor, mas nenhuma entrada os usa.
+- Em `numeros.json`, `ala` diz como a ala reage (com a câmera ocupada, a interrupção espera) e `semJanela`, com qual janela aberta ela não vem.
+- O desenho e os sons de cada id ficam em `Dados/interrupcoes.json` e em `Jogo/Interrupcoes/`.
 
 | Id | O que desenhar | Na mesa |
 |---|---|---|
@@ -79,8 +81,8 @@ Coisas curtas que o `Diretor` põe quando nada visível acontece há 9 a 12 s; c
 | `luz-pisca` | A luz da ala falha. Com "Menos clarão", só escurece um pouco | |
 | `terminal-fala` | O terminal escreve uma linha sozinho | |
 | `icone-escorrega` | O ícone de `Icone` escorrega e volta | Desce até 45 px |
-| `janela-espirra` | A janela de `Janela` espirra | Muda de lugar, até 150 px. Nunca o e-mail; nunca tampa o texto nem a doca |
-| `ventilador` | Vento, papéis voando | As janelas vão até 26 px para a direita e voltam |
+| `janela-espirra` | Uma janela espirra, tremendo no próprio lugar | |
+| `ventilador` | Vento, papéis voando | |
 
 ## Acontecimentos
 A lista do quadro, na ordem. `Passar` a apaga, e som, chat, câmera e tela leem a mesma. Os campos de cada um estão em `Acontecimento.cs`. Os textos ficam em `dados.Finais.TextosDe(final)`, com chaves como `caos.valsa.1.texto`.

@@ -270,10 +270,10 @@ namespace SegueEmAnexo
         // ---------------------------------------------------------------- o que está embaixo do ponteiro
 
         // Ícone e peça ficam na frente de tudo isto: quem clica neles quer pegar.
-        private bool DaMesa(Vector2 onde)
+        private bool DaMesa(Vector2 onde) => IconeOuPecaEm(_sexta.Mesa, _numeros.Mao.RaioDePegar, onde);
+
+        internal static bool IconeOuPecaEm(Mesa mesa, float raio, Vector2 onde)
         {
-            var mesa = _sexta.Mesa;
-            var raio = _numeros.Mao.RaioDePegar;
             for (var i = 0; i < mesa.Icones.Count; i++)
                 if ((new Vector2(mesa.Icones[i].X, mesa.Icones[i].Y) - onde).sqrMagnitude <= raio * raio) return true;
             for (var i = 0; i < mesa.Pecas.Count; i++)

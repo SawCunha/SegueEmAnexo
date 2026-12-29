@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="../Mesa/Partida.uss" />
     <Style src="../Botoes/Botoes.uss" />
+    <Style src="../Interrupcoes/Interrupcoes.uss" />
     <ui:Template name="Atualizacao" src="../Caos/Atualizacao/Atualizacao.uxml" />
     <ui:VisualElement class="papel-de-parede papel-da-partida" />
     <ui:VisualElement name="palco" picking-mode="Ignore" class="palco">
@@ -19,6 +20,7 @@
                     <ui:VisualElement picking-mode="Ignore" class="cresce" />
                     <ui:Label name="menu-ontem" text="#mesa.menu.ontem" picking-mode="Ignore" class="menu-ontem" />
                 </ui:VisualElement>
+                <ui:VisualElement name="interrupcoes-atras" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement picking-mode="Ignore" class="doca" />
                 <ui:VisualElement name="doca" picking-mode="Ignore" class="ponto" />
                 <ui:VisualElement name="vagas" picking-mode="Ignore" class="ponto" />
@@ -26,6 +28,7 @@
                 <ui:VisualElement name="gente" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="recados" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="janelinhas" picking-mode="Ignore" class="tudo" />
+                <ui:VisualElement name="interrupcoes" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="pecas" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="chefe" picking-mode="Ignore" class="tudo" />
                 <ui:VisualElement name="icones" picking-mode="Ignore" class="ponto" />

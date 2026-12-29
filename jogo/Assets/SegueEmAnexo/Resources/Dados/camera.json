@@ -22,7 +22,7 @@
     "encosta": [-754, -12]
   },
   "mola": {"rigidez": 260, "amortecimento": 19, "rigidezCalma": 90},
-  "pontos": {"ceu": [142, 114], "porta": [1135, 240], "tv": [738, 82]},
+  "pontos": {"ceu": [142, 114], "porta": [1135, 240], "tv": [738, 82], "elevador": [890, 137], "luz": [610, 0]},
   "pessoas": {
     "seu-tiao": {"atraso": 1.3, "borda": "esquerda", "olhos": [179, 302], "alcance": [7, 2.5], "topo": 320},
     "toezim": {"atraso": 0, "borda": "esquerda", "olhos": [427, 214], "alcance": [6, 5], "topo": 385},
@@ -67,6 +67,31 @@
       "puxa": ["seu-tiao"],
       "fases": [{"dura": 0.8, "puxa": "concorda", "outros": "repete"}, {"dura": 1.2, "puxa": "gole", "outros": "repete"}]
     },
+    {
+      "quando": "chefeEspia",
+      "prioridade": 1,
+      "fases": [{"dura": 0.6, "outros": "parado"}, {"dura": 3.7, "outros": "finge", "poses": {"seu-geraldao": "parado"}}, {"dura": 0.9, "outros": "sorriso"}]
+    },
+    {
+      "quando": "cadeiraGira",
+      "prioridade": 1,
+      "puxa": ["cadeira-7"],
+      "fases": [
+        {"dura": 0.5, "puxa": "tedio", "outros": "parado"},
+        {"dura": 0.26, "puxa": "tela"},
+        {"dura": 0.26, "puxa": "parado"},
+        {"dura": 0.3, "puxa": "tela"},
+        {"dura": 0.36, "puxa": "parado"},
+        {"dura": 1.5, "puxa": "alegria", "outros": "acompanha", "olhar": "cadeira-7"},
+        {"dura": 0.8, "puxa": "parado", "outros": "tela"}
+      ]
+    },
+    {
+      "quando": "elevadorApita",
+      "prioridade": 1,
+      "fases": [{"dura": 2.7, "outros": "acompanha", "olhar": "elevador"}, {"dura": 1.3, "outros": "tedio"}]
+    },
+    {"quando": "luzPisca", "prioridade": 1, "fases": [{"dura": 2, "outros": "acompanha", "olhar": "luz"}]},
     {"quando": "jogoNaTv", "prioridade": 3, "fases": [{"dura": 10, "outros": "acompanha", "olhar": "tv"}]},
     {
       "quando": "fimDaTarde",

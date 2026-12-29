@@ -13,10 +13,12 @@ namespace SegueEmAnexo
         {
             Catalogo = CatalogoDeSons.Ler(Textos.LerArquivo("Dados/sons"));
             Mixagem = Mixagem.Ler(Textos.LerArquivo("Dados/mixagem"));
+            Interrupcoes = DadosDasInterrupcoes.Ler(Textos.LerArquivo("Dados/interrupcoes"));
         }
 
         public CatalogoDeSons Catalogo { get; }
         public Mixagem Mixagem { get; }
+        public DadosDasInterrupcoes Interrupcoes { get; }
 
         /// <summary>Null, com um aviso no log, se o arquivo não existe: o jogo segue sem o som.</summary>
         public AudioClip Clipe(string arquivo)
