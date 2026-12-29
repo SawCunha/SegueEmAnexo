@@ -10,10 +10,10 @@ Playtest de 2026-12-29 (`docs/design/playtests/2026-12-29-group-dist-build.md`):
 
 ## O que muda
 **A. Finais na sorte.** Arremessar sem saber a receita leva a um final.
-- Cada final passa a ter várias receitas, todas com graça. A original continua sendo a da história.
-- A peça se anexa sozinha ao e-mail, com ou sem texto. Defender continua existindo, mas é mais leve.
+- O robô mostrou que o final se perde depois da combinação. Por isso, primeiro: a peça se anexa sozinha ao e-mail, com ou sem texto; o travamento não apaga a recompensa de quem já tem peça; e várias combinações juntas não acumulam caos demais.
+- Cada final passa a ter duas ou três receitas, todas com graça. A original continua sendo a da história.
 - Quem não combinou nada até o meio da tarde recebe ajuda crescente: a pista mostra o ícone e também o alvo, e perto do fim um arremesso que acerta algo abre um final que falta.
-- Meta: arremessando ao acaso, 8 em cada 10 primeiras sextas terminam em final. Quem não arremessa nada continua sem final, salvo o 9.
+- Meta na primeira sexta, medida com robô: 60% de finais para quem arremessa ao acaso e quase não resolve nada, 80% para quem resolve metade, 85% para o cuidadoso. Quem não arremessa nada continua sem final, salvo o 9.
 
 **B. Menos repetição.** Mais coisas aleatórias, e nem toda tarefa é "levar o ícone ao lugar".
 - Cada sexta sorteia só parte dos caos, e nenhum volta igual no mesmo dia.

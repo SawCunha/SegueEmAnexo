@@ -30,6 +30,8 @@ namespace SegueEmAnexo.Testes
         public float Escreve;
         /// <summary>Continua apertando depois do texto pronto, o que reescreve os buracos.</summary>
         public bool Reescreve;
+        /// <summary>Falso em quem joga milhares de sextas sem repetir nenhuma: os gestos não se guardam.</summary>
+        public bool GuardaGestos = true;
         public Action AoPassar;
         private float _letra, _x = 960, _y = 1000;
         private bool _apertado;
@@ -72,7 +74,7 @@ namespace SegueEmAnexo.Testes
 
         private void Mandar(Gesto gesto)
         {
-            Gestos.Add(gesto);
+            if (GuardaGestos) Gestos.Add(gesto);
             Enviar(Sexta, gesto);
         }
 
