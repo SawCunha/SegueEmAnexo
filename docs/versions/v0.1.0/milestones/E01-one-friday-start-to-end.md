@@ -1,6 +1,6 @@
 ---
 id: E01
-status: doing
+status: cancelled
 created: 2026-12-28
 ---
 # E01 Uma sexta do começo ao fim
