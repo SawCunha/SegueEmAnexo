@@ -1,6 +1,6 @@
 ---
 track: full
-phase: build
+phase: closed
 engine: Unity 6000.7.1f1
 working_version: v0.1.0
 published_version: none
@@ -89,8 +89,10 @@ published_version: none
 | 2026-12-28 | Desenho da área de trabalho nova aprovado, com 189 peças e medidas em `arte/interface/area-de-trabalho/` | Aprovado pelo usuário; cinco provas olhadas em tamanho real, reduzidas e em cinza |
 | 2026-12-29 | Finais fáceis de acertar na sorte, mais acontecimentos aleatórios e almoço das 12h às 13h com o PC travando ao acaso. **Substitui** a receita única por final e o buraco obrigatório no texto | Pedido do usuário depois de jogar em grupo; M001 |
 | 2026-12-29 | Barra cheia com peça anexada dá o final ("travou enviando"); peça se anexa sozinha em 6 s; vale a última que entrou. **Substitui** a regra de quem ocupa mais espaço | Delegada; robô foi de 0% a cerca de 100% de finais na primeira sexta. Risco aceito: fácil demais, a medir com gente. Plano em `versions/v0.1.0/plans/M001.md` |
+| 2026-12-29 | O jogo é aposentado e fica como lição | Escolha do autor: gostou da ideia, mas não é divertida o suficiente. Ver `closing.md` |
 
 ## Dúvidas abertas
+Ficaram sem resposta, porque o jogo foi encerrado.
 - Soltar ou arremessar é claro e divertido? O autor jogou e aprovou; falta gente que nunca viu (dúvida mortal, em `design/loop.md`)
 - UI Toolkit aguenta o PC mais fraco? Aqui, com RTX 5060, sobra muito. Falta medir com 4 GB e RX 580, onde a memória é o ponto apertado.
 - O ritmo depende dos tokens do Claude, sem horas fixas: o escopo se mede em tarefas, não em semanas.
@@ -105,3 +107,5 @@ published_version: none
 | 2026-12-28 | Fase construção, sem o teste com pessoas que a fase de ideia pedia | Escolha do usuário; entrega E01 aberta |
 | 2026-12-29 | Finais 3, 6 e 4 na tela (T013) e ritmo novo (T011) no jogo; entrega E03 fechada | 780 testes sem falha (3 depois de consertados) e três finais jogados no build |
 | 2026-12-29 | Doze interrupções leves com desenho e som (T015) | 872 testes; um falhou por aviso interno da Unity e passou em quatro repetições |
+| 2026-12-29 | Teste em grupo: repetitivo, chato e nenhum final visto; mudança M001 aceita e parte A feita | `design/playtests/2026-12-29-group-dist-build.md` |
+| 2026-12-29 | Fase encerrada; T016, T019, T020 e E01 canceladas | `closing.md` |

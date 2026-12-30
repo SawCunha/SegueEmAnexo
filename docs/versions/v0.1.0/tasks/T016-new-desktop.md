@@ -1,6 +1,6 @@
 ---
 id: T016
-status: doing
+status: cancelled
 milestone: E01
 skills: art-ui-2d, create-ui, game-ui-ux
 created: 2026-12-28
